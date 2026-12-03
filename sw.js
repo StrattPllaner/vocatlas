@@ -1,7 +1,7 @@
 /* Vocatlas: funciona sin conexión.
    La página se pide primero a la red (así siempre llega la versión nueva) y, si no hay red, sale de la copia guardada.
    Íconos y fuentes salen de la copia y se actualizan por detrás. */
-var V = "vocatlas-v71";
+var V = "vocatlas-v72";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", function (e) {
@@ -23,6 +23,8 @@ function fromNetwork(req, key, fresh) {
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== "GET") return;
+  /* el panel de familias (familia/) es otro sitio: no pasa por esta caché */
+  if (url.origin === location.origin && /\/familia\//.test(url.pathname)) return;
   /* la revisión de versión nueva (?u=) siempre va directo a la red */
   if (url.origin === location.origin && url.searchParams.has("u")) return;
   var page = req.mode === "navigate" || (url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname));

@@ -32,6 +32,9 @@ Estado al 17 de noviembre de 2026. Se marca conforme avanza.
   - [ ] Pendiente: símbolos propios para las 31 carreras nuevas (hoy usan objetos de su área).
 - [x] Logo de la app (18 nov): Rumbo aviador en todos los íconos (`media/logo.jpg` es el original).
 - [ ] Fase 5: perfil.
+- [x] Panel para familias (2 dic): `familia/` aparte + «Mi familia» en Yo; el avance se sube solo en cada guardado y el panel lo ve en vivo. Ver `familia/README.md`.
+  - [ ] Pendiente: crear el proyecto de Firebase y llenar `familia/config.json` (hasta entonces dice «Muy pronto»).
+  - [ ] Pendiente: probar de punta a punta con Firebase real y actualizar el aviso de privacidad.
 - [x] Guion de entrevista de cinco preguntas y formato de autorización: `docs/TESTIMONIOS.md`.
 - [x] Universidades de Morelos y CDMX (10, públicas y privadas) con costo, examen y fuente, desde `datos/fuentes/vocatlas_carreras.json` vía `datos/importar_carreras.py`. Se ven en «Escuelas» de cada carrera y en Yo.
   - [x] Sueldo promedio y cuántos ejercen su carrera (IMCO 2026, promedio nacional) para 15 carreras del mapa.

@@ -1,0 +1,42 @@
+rules_version = '2';
+// Vocatlas Familia. El alumno escribe solo su resumen; el tutor solo puede leer a los alumnos que lo agregaron con un código vigente.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // resumen del alumno (lo escribe la app, lo lee el panel)
+    match /alumnos/{a} {
+      allow read: if request.auth != null &&
+        (request.auth.uid == a || exists(/databases/$(db)/documents/alumnos/$(a)/tutores/$(request.auth.uid)));
+      allow create, update: if request.auth != null && request.auth.uid == a &&
+        request.resource.data.keys().hasOnly(['r', 't']) &&
+        request.resource.data.r is string && request.resource.data.r.size() < 20000;
+      allow delete: if request.auth != null && request.auth.uid == a;
+
+      // quién lo ve: el tutor se agrega con un código del alumno; el alumno o el tutor pueden quitarlo
+      match /tutores/{t} {
+        allow read: if request.auth != null && (request.auth.uid == a || request.auth.uid == t);
+        allow create: if request.auth != null && request.auth.uid == t &&
+          request.resource.data.keys().hasOnly(['c', 'n', 't']) &&
+          request.resource.data.n is string && request.resource.data.n.size() <= 24 &&
+          request.resource.data.t == request.time &&
+          get(/databases/$(db)/documents/codigos/$(request.resource.data.c)).data.a == a &&
+          get(/databases/$(db)/documents/codigos/$(request.resource.data.c)).data.exp > request.time.toMillis();
+        allow delete: if request.auth != null && (request.auth.uid == a || request.auth.uid == t);
+      }
+    }
+
+    // códigos de 6 caracteres, vencen en 24 h; nadie puede listarlos
+    match /codigos/{c} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && c.size() == 6 &&
+        request.resource.data.keys().hasOnly(['a', 'exp']) &&
+        request.resource.data.a == request.auth.uid && request.resource.data.exp is int;
+      allow delete: if request.auth != null && resource.data.a == request.auth.uid;
+    }
+
+    // lista de alumnos de cada tutor (solo la ve él)
+    match /tutores/{t} {
+      allow read, write: if request.auth != null && request.auth.uid == t;
+    }
+  }
+}

@@ -93,6 +93,7 @@ function renderYo(keep){
  h+='<section class="at-sec at-in pf-aj" style="--i:3"><div class="at-sh"><h3>Ajustes</h3></div><div class="ui-card pf-list">'+
   row("edPick","map","Mis carreras",NP+" elegida"+(NP===1?"":"s")+" en tu mapa")+
   row("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"))+
+  row("fmOpen","heart","Mi familia",FAM.sub())+
   row("edPerf2","user","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""))+
   '<div class="pf-edo pf-tema"><span class="pf-row-ic">'+ico(TEMA.dark()?"moon":"sun")+'</span><div class="pf-row-t"><b id="yTemaLab">Día o noche</b><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Automático"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div></div>'+
   '<div class="pf-edo"><span class="pf-row-ic">'+ico("globe")+'</span><div class="pf-row-t"><b id="yEdoLab">Mis estados</b><span>Dónde vives y dónde quieres estudiar</span>'+edoWidget("y","yEdoLab")+'</div></div></div>'+
@@ -105,6 +106,7 @@ function renderYo(keep){
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
  $("#edPerf").onclick=$("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
  $("#edPick").onclick=function(){openPicker("edit")};
+ $("#fmOpen").onclick=FAM.open;
  $("#chg").onclick=function(){appToQuiz()};
  $("#pfAll").onclick=openSkins;
  [].forEach.call(v.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();renderYo(true)}});
