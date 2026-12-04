@@ -58,7 +58,7 @@ var CUENTA=(function(){
   function paint(m){
    var nv=A.email&&!A.verif;
    el.innerHTML='<div class="grab"></div><div class="ct-pay-rb">'+rumboEl()+'</div><h3 id="ctPT">'+esc(que||"Esto es de Premium")+'</h3>'+
-    '<p>Con Premium tienes todas las lecciones de todas las carreras y el panel para tu familia. Cada Premium es para un correo.</p>'+
+    '<p class="ct-price"><b class="num">$149</b><span>pago único</span></p><p>Todas las lecciones de todas las carreras y el panel para tu familia. Es para un correo.</p>'+
     (nv?'<p class="ct-note">Si ya pagaste con <b>'+esc(A.email)+'</b>, primero verifica tu correo.</p><button type="button" class="ui-btn is-block" data-a="ver">Mandar correo de verificación</button><button type="button" class="ui-btn is-block is-sec" data-a="re">Ya lo verifiqué</button>':
      '<p class="ct-note">Tu cuenta: <b>'+esc(A.email||"")+'</b></p><button type="button" class="ui-btn is-block is-sec" data-a="re">Ya pagué: revisar de nuevo</button>')+
     '<button type="button" class="ui-btn is-block is-ghost" data-a="x">Ahora no</button>'+(m?'<p class="ct-err is-ok" role="status">'+esc(m)+'</p>':'');
