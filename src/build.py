@@ -34,7 +34,9 @@ js+=open(src+'rumbo.js').read().replace('/*@skins*/',open(src+'skins.js').read()
 js+=''.join(open(src+f).read()+'\n' for f in ['imgfix.js','pausa.js','iso-lib.js','iso-gen.js','iso-env-old.js','iso-env.js','iso-bld.js','iso-bld2.js','iso-bld3.js','estructuras4.js','iso-map.js','iso-fix.js','islas3.js','simbolos.js','iso-art.js','rumbo-page.js','leccion.js','torre.js','ruta.js','intereses.js','comparar.js','sprite.js','amb.js','mine.js','escuelas.js','sueldo.js','puertas.js','apuntes.js','claridad.js','voz.js','explica.js','perfil.js'])
 # Familia: la configuración de Firebase vive en familia/config.json (la comparte el panel de tutores)
 _fc=json.load(open(os.path.join(src,'..','familia','config.json')))
-js+=open(src+'cuenta.js').read().replace('var CTA_CFG={apiKey:"",projectId:"",authDomain:"",appId:""};','var CTA_CFG='+json.dumps({k:_fc.get(k,'') for k in ('apiKey','projectId','authDomain','appId')})+';')+'\n'
+# «loginActivo»: false = la app abre sin pedir cuenta (el código va, pero apagado)
+_cfg={k:_fc.get(k,'') for k in ('apiKey','projectId','authDomain','appId')} if _fc.get('loginActivo') else {k:'' for k in ('apiKey','projectId','authDomain','appId')}
+js+=open(src+'cuenta.js').read().replace('var CTA_CFG={apiKey:"",projectId:"",authDomain:"",appId:""};','var CTA_CFG='+json.dumps(_cfg)+';')+'\n'
 js+=open(src+'familia.js').read()+'\n'
 css=open(src+'iso.css').read()+open(src+'mine.css').read()+open(src+'perfil.css').read()+open(src+'ruta.css').read()+open(src+'intereses.css').read()+open(src+'comparar.css').read()+open(src+'ancho.css').read()+open(src+'simbolos.css').read()+open(src+'sueldo.css').read()+open(src+'puertas.css').read()+open(src+'ventanas.css').read()+open(src+'explica.css').read()+open(src+'familia.css').read()+open(src+'cuenta.css').read()
 def put(s,a,b,body,anchor,before=True):

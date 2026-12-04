@@ -140,7 +140,7 @@ const IP={realistic:"Hacer con las manos",investigative:"Investigar",artistic:"C
 
 let cfg;
 try{cfg=await (await fetch("config.json",{cache:"no-store"})).json()}catch(e){cfg={}}
-if(!cfg.apiKey){main.innerHTML='<div class="card empty"><h2>Muy pronto</h2><p class="muted">El panel para familias todavía no está conectado.</p></div>';throw new Error("sin config")}
+if(!cfg.apiKey||!cfg.loginActivo){main.innerHTML='<div class="card empty"><h2>Muy pronto</h2><p class="muted">El panel para familias todavía no está conectado.</p></div>';throw new Error("sin config")}
 
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 let me=null,list=[],subs={},data={},sel=localStorage.getItem("vf_sel")||null;

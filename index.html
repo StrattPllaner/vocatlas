@@ -3504,11 +3504,13 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
        <g class="bt4-ring"><path class="bt4-seg" style="--a:0" d="M537.3 398.9 A300 300 0 0 1 464.4 574.8"/><path class="bt4-seg" style="--a:45" d="M434.8 604.4 A300 300 0 0 1 258.9 677.3"/><path class="bt4-seg" style="--a:90" d="M217.1 677.3 A300 300 0 0 1 41.2 604.4"/><path class="bt4-seg" style="--a:135" d="M11.6 574.8 A300 300 0 0 1 -61.3 398.9"/><path class="bt4-seg" style="--a:180" d="M-61.3 357.1 A300 300 0 0 1 11.6 181.2"/><path class="bt4-seg" style="--a:225" d="M41.2 151.6 A300 300 0 0 1 217.1 78.7"/><path class="bt4-seg" style="--a:270" d="M258.9 78.7 A300 300 0 0 1 434.8 151.6"/><path class="bt4-seg" style="--a:315" d="M464.4 181.2 A300 300 0 0 1 537.3 357.1"/><path class="bt4-tk" style="--a:0" d="M508.0 378.0 L478.0 378.0"/><path class="bt4-tk" style="--a:30" d="M471.8 513.0 L458.0 505.0"/><path class="bt4-tk" style="--a:60" d="M373.0 611.8 L365.0 598.0"/><path class="bt4-tk" style="--a:90" d="M238.0 648.0 L238.0 618.0"/><path class="bt4-tk" style="--a:120" d="M103.0 611.8 L111.0 598.0"/><path class="bt4-tk" style="--a:150" d="M4.2 513.0 L18.0 505.0"/><path class="bt4-tk" style="--a:180" d="M-32.0 378.0 L-2.0 378.0"/><path class="bt4-tk" style="--a:210" d="M4.2 243.0 L18.0 251.0"/><path class="bt4-tk" style="--a:240" d="M103.0 144.2 L111.0 158.0"/><path class="bt4-tk" style="--a:270" d="M238.0 108.0 L238.0 138.0"/><path class="bt4-tk" style="--a:300" d="M373.0 144.2 L365.0 158.0"/><path class="bt4-tk" style="--a:330" d="M471.8 243.0 L458.0 251.0"/>
         <text class="bt4-l" style="--a:270" x="238" y="132" text-anchor="middle">N</text><text class="bt4-l" style="--a:90" x="238" y="650" text-anchor="middle">S</text><text class="bt4-l" style="--a:0" x="500" y="394" text-anchor="middle">E</text><text class="bt4-l" style="--a:180" x="-24" y="394" text-anchor="middle">O</text></g>
       </svg>
-      <svg class="bt4-logo" viewBox="44 62 388 388">
-       <g class="bt3-h bt3-l"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="#8E929C"/></g></g>
-       <g class="bt3-h bt3-r"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="#26408A"/></g></g>
-       <circle cx="238" cy="378" r="41" fill="var(--bg,#F7F5EA)" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg></div>
-     <span class="bt4-w">ocatlas</span>
+      <!-- cada manecilla es su propio svg: así el giro lo hace la tarjeta gráfica y no se traba mientras carga la app -->
+      <svg class="bt4-logo bt4-hl" viewBox="44 62 388 388"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="#8E929C"/></g></svg>
+      <svg class="bt4-logo bt4-hr" viewBox="44 62 388 388"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="#26408A"/></g></svg>
+      <svg class="bt4-logo" viewBox="44 62 388 388"><circle cx="238" cy="378" r="41" fill="var(--bg,#F7F5EA)" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg>
+      <span class="bt4-w bt4-wa"><span class="bt4-wi">ocatlas</span></span></div>
+     <span class="bt4-w bt4-ws">ocatlas</span>
+     <script>/* centra el logo solo antes de que salga la palabra (mitad del ancho de la palabra) */(function(){var b=document.querySelector("#boot .bt4"),w=b&&b.querySelector(".bt4-ws");if(!w)return;function m(){b.style.setProperty("--sx",(w.getBoundingClientRect().width/2).toFixed(1)+"px")}m();try{document.fonts.load('900 64px "Nunito"').then(m,m)}catch(e){}})();</script>
     </div>
     <span id="logob" style="display:none"></span>
     <p class="bt-say bt2-say" id="btSay" hidden></p>
@@ -6129,10 +6131,13 @@ function boot(){
  var Wt=[450,600,700,780],fontT=Wt.map(function(){return task()}),sceneT=task(),mapT=(ret&&hasMap()&&S.pick.length&&S.pk)?task():null,after=false;
  function afterFonts(){
   if(after)return;after=true;fontT.forEach(function(f){f()});
-  requestAnimationFrame(function(){
+  /* el trabajo pesado (escena y mapa) espera a que termine la animación del logo (~2.8 s desde que abrió la página),
+     para no robarle cuadros; la pantalla de carga dura al menos 3.5 s de todos modos */
+  var hold=Math.max(0,2800-(window.performance?performance.now():0));
+  setTimeout(function(){requestAnimationFrame(function(){
    ensureFlow();sceneT();
    if(mapT)requestAnimationFrame(function(){try{prebuildMap()}catch(e){MAPSIG=null}mapT()});
-  });
+  })},hold);
  }
  try{
   if(document.fonts&&document.fonts.load){
@@ -13334,7 +13339,7 @@ function renderYo(keep){
    - El estado completo (S) se respalda en cuentas/{uid}/datos/estado, así el avance sigue al alumno a otro dispositivo.
    - Sin conexión: si ya entró antes, la app abre normal (con el último Premium conocido) y sincroniza al volver la red.
    Configuración: CTA_CFG (la llena build.py desde familia/config.json; vacía = la app abre sin pedir cuenta). */
-var CTA_CFG={"apiKey": "AIzaSyCPMGaDo6_AxScxnktaGOrFnD1ZalPuVi4", "projectId": "vocatlas", "authDomain": "vocatlas.firebaseapp.com", "appId": "1:97845585196:web:40c37bd495d8cbc415f889"};
+var CTA_CFG={"apiKey": "", "projectId": "", "authDomain": "", "appId": ""};
 var CUENTA=(function(){
  var K="vocatlas_cuenta",A={},SDKV="10.12.2",LIBRES=3;
  try{A=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){A={}}
