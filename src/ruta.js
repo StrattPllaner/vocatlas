@@ -228,6 +228,8 @@ var PATH=(function(){
  function run(it){
   var id=st.id,c=byId[id];
   if(it.chest!=null){openChest(it);return}
+  /* versión gratis: las primeras CUENTA.LIBRES lecciones de cada carrera */
+  if(typeof CUENTA!=="undefined"&&!CUENTA.premium()&&it.lid&&!it.done){var ix=lessList(id).map(function(x){return x[0]}).indexOf(it.lid);if(ix>=CUENTA.LIBRES){CUENTA.paywall("Las demás lecciones son de Premium");return}}
   var was=it.done,fin=function(){markLesson(id,it.lid);if(!was)complete(it);else refresh(false)};
   if(it.les){var u=st.units[it.u],last=u.items.filter(function(x){return x.lid}).pop()===it;
    carCards(id,function(full){var les=full&&carFind(full,it.lid);

@@ -2,29 +2,17 @@
    El alumno decide: genera un código de 6 letras (dura 24 h) y su tutor lo escribe en el panel aparte
    (familia/index.html). Desde ese momento, cada vez que la app guarda, se sube un RESUMEN (no el estado completo)
    a Firestore y el panel lo ve en vivo. El alumno ve quién está ligado y puede quitarlo cuando quiera.
-   Sin librerías: Firebase por REST (sesión anónima + Firestore), para no sumarle peso a la app.
-   Reglas de seguridad en familia/firestore.rules. Configuración: FAM_CFG (vacía = la función aparece como «pronto»). */
-var FAM_CFG={apiKey:"",projectId:""};
+   Usa la sesión de la cuenta del alumno (src/cuenta.js) y Firestore por REST.
+   Reglas de seguridad en firestore.rules (raíz). */
 var FAM=(function(){
  var K="vocatlas_familia",F={};
  try{F=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){F={}}
  F.opt=F.opt||{cal:true};
  function keep(){try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}}
- function on(){return !!(FAM_CFG.apiKey&&FAM_CFG.projectId)}
- var DB=function(){return "https://firestore.googleapis.com/v1/projects/"+FAM_CFG.projectId+"/databases/(default)/documents/"};
-
- /* ---- sesión anónima (Identity Toolkit) ---- */
- function token(){
-  if(F.tok&&F.exp>Date.now()+60000)return Promise.resolve(F.tok);
-  var u=F.ref?"https://securetoken.googleapis.com/v1/token?key="+FAM_CFG.apiKey:"https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+FAM_CFG.apiKey;
-  var body=F.ref?"grant_type=refresh_token&refresh_token="+encodeURIComponent(F.ref):JSON.stringify({returnSecureToken:true});
-  return fetch(u,{method:"POST",headers:{"Content-Type":F.ref?"application/x-www-form-urlencoded":"application/json"},body:body}).then(function(r){return r.json()}).then(function(j){
-   var t=j.idToken||j.id_token;if(!t)throw new Error("sesion");
-   F.tok=t;F.ref=j.refreshToken||j.refresh_token;F.uid=j.localId||j.user_id;F.exp=Date.now()+(+(j.expiresIn||j.expires_in)||3600)*1000;keep();return t})}
- function req(method,path,body,ka){return token().then(function(t){
-  return fetch(DB()+path,{method:method,keepalive:!!ka,headers:{"Authorization":"Bearer "+t,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){
-   if(r.status===404&&method==="GET")return null;
-   return r.text().then(function(x){var j=x?JSON.parse(x):{};if(!r.ok)throw Object.assign(new Error("fs "+r.status),{status:r.status,j:j});return j})})})}
+ /* usa la sesión de la cuenta (src/cuenta.js) */
+ function on(){return CUENTA.on()&&CUENTA.logged()}
+ function req(m,p,b,ka){return CUENTA.fs(m,p,b,ka)}
+ function uid(){return CUENTA.uid()}
 
  /* ---- el resumen que ve el tutor: solo lo necesario ---- */
  function hoy(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -47,7 +35,7 @@ var FAM=(function(){
   if(busy){again=true;return}busy=true;
   var r=JSON.stringify(resumen());
   if(r===F.lastR&&!ka){busy=false;return}
-  req("PATCH","alumnos/"+F.uid+"?updateMask.fieldPaths=r&updateMask.fieldPaths=t",{fields:{r:{stringValue:r},t:{timestampValue:new Date().toISOString()}}},ka)
+  req("PATCH","alumnos/"+uid(),{fields:{r:{stringValue:r},t:{timestampValue:new Date().toISOString()}}},ka)
    .then(function(){F.lastR=r;keep()}).catch(function(){})
    .then(function(){busy=false;if(again){again=false;push()}})}
  function touched(){
@@ -58,19 +46,20 @@ var FAM=(function(){
  /* ---- código para el tutor ---- */
  var AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
  function nuevoCodigo(n){n=n||0;var c="";var b=new Uint8Array(6);crypto.getRandomValues(b);for(var i=0;i<6;i++)c+=AB[b[i]%AB.length];
-  return token().then(function(){return req("POST","codigos?documentId="+c,{fields:{a:{stringValue:F.uid},exp:{integerValue:String(Date.now()+864e5)}}})})
+  return req("POST","codigos?documentId="+c,{fields:{a:{stringValue:uid()},exp:{integerValue:String(Date.now()+864e5)}}})
    .then(function(){F.share=1;F.code={c:c,exp:Date.now()+864e5};keep();F.lastR=null;push();return c})
    .catch(function(e){if(e.status===409&&n<4)return nuevoCodigo(n+1);throw e})}
- function tutores(){if(!F.uid)return Promise.resolve([]);return req("GET","alumnos/"+F.uid+"/tutores").then(function(j){
+ function tutores(){if(!uid())return Promise.resolve([]);return req("GET","alumnos/"+uid()+"/tutores").then(function(j){
   return ((j&&j.documents)||[]).map(function(d){var f=d.fields||{};return {id:d.name.split("/").pop(),n:(f.n&&f.n.stringValue)||"Tutor",t:f.t&&f.t.timestampValue}})})}
- function quitar(id){return req("DELETE","alumnos/"+F.uid+"/tutores/"+id)}
+ function quitar(id){return req("DELETE","alumnos/"+uid()+"/tutores/"+id)}
  function dejar(){return tutores().then(function(L){return Promise.all(L.map(function(t){return quitar(t.id)}))})
   .then(function(){return F.code?req("DELETE","codigos/"+F.code.c).catch(function(){}):null})
-  .then(function(){return req("DELETE","alumnos/"+F.uid)}).then(function(){F.share=0;F.code=null;F.lastR=null;keep()})}
+  .then(function(){return req("DELETE","alumnos/"+uid())}).then(function(){F.share=0;F.code=null;F.lastR=null;keep()})}
 
  /* ---- pantalla (hoja) dentro de Yo ---- */
- function sub(){return !on()?"Muy pronto":F.share?"Compartiendo tu avance":"Nadie lo ve todavía"}
+ function sub(){return !on()?"Muy pronto":!CUENTA.premium()?"Premium":F.share?"Compartiendo tu avance":"Nadie lo ve todavía"}
  function open(){
+  if(!CUENTA.premium())return CUENTA.paywall("El panel para tu familia es de Premium");
   var el=document.createElement("div");el.className="ui-sheet fm-sheet";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","fmT");
   var close=uiLayer(el,true,function(){if(curView==="yo")renderYo(true)});
   function paint(L,msg){

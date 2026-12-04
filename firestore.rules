@@ -1,0 +1,69 @@
+rules_version = '2';
+// Vocatlas. Una cuenta = un correo (lo impone Firebase Auth). Premium es por correo y solo lo da el administrador.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signed() { return request.auth != null; }
+
+    // Premium por correo: lo escribe solo el administrador (admin/premium.py o el cobro, con credenciales de servidor).
+    // Se lee solo con el correo verificado, para que nadie se registre con el correo de quien pagó.
+    match /premium/{correo} {
+      allow get: if signed() && request.auth.token.email_verified == true &&
+        request.auth.token.email.lower() == correo;
+      allow list, write: if false;
+    }
+    function esPremium() {
+      return request.auth.token.email_verified == true &&
+        exists(/databases/$(db)/documents/premium/$(request.auth.token.email.lower()));
+    }
+
+    // respaldo completo del avance; cada quien el suyo, desde cualquier dispositivo
+    match /cuentas/{u} {
+      allow read, write: if false;
+      match /datos/{doc} {
+        allow read: if signed() && request.auth.uid == u;
+        allow write: if signed() && request.auth.uid == u && doc == 'estado' &&
+          request.resource.data.keys().hasOnly(['s', 't']) &&
+          request.resource.data.s is string && request.resource.data.s.size() < 900000;
+      }
+    }
+
+    // resumen para la familia (lo escribe la app, lo lee el panel)
+    match /alumnos/{a} {
+      allow read: if signed() &&
+        (request.auth.uid == a || exists(/databases/$(db)/documents/alumnos/$(a)/tutores/$(request.auth.uid)));
+      allow create, update: if signed() && request.auth.uid == a &&
+        request.resource.data.keys().hasOnly(['r', 't']) &&
+        request.resource.data.r is string && request.resource.data.r.size() < 20000 &&
+        esPremium();
+      allow delete: if signed() && request.auth.uid == a;
+
+      // quién lo ve: el tutor se agrega con un código vigente del alumno; cualquiera de los dos lo quita
+      match /tutores/{t} {
+        allow read: if signed() && (request.auth.uid == a || request.auth.uid == t);
+        allow create: if signed() && request.auth.uid == t && t != a &&
+          request.resource.data.keys().hasOnly(['c', 'n', 't']) &&
+          request.resource.data.n is string && request.resource.data.n.size() <= 24 &&
+          request.resource.data.t == request.time &&
+          get(/databases/$(db)/documents/codigos/$(request.resource.data.c)).data.a == a &&
+          get(/databases/$(db)/documents/codigos/$(request.resource.data.c)).data.exp > request.time.toMillis();
+        allow delete: if signed() && (request.auth.uid == a || request.auth.uid == t);
+      }
+    }
+
+    // códigos de 6 caracteres, vencen en 24 h; nadie puede listarlos
+    match /codigos/{c} {
+      allow get: if signed();
+      allow create: if signed() && esPremium() && c.size() == 6 &&
+        request.resource.data.keys().hasOnly(['a', 'exp']) &&
+        request.resource.data.a == request.auth.uid && request.resource.data.exp is int &&
+        request.resource.data.exp <= request.time.toMillis() + 86400000 + 60000;
+      allow delete: if signed() && resource.data.a == request.auth.uid;
+    }
+
+    // lista de alumnos de cada tutor (solo la ve él)
+    match /tutores/{t} {
+      allow read, write: if signed() && request.auth.uid == t;
+    }
+  }
+}

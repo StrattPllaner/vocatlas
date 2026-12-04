@@ -52,6 +52,12 @@ input.code{font:800 1.75rem/1 var(--ff);letter-spacing:.3em;text-transform:upper
 .field{margin-bottom:16px}
 .err{color:#C24A2A;font-weight:700;margin:8px 0 0;min-height:1.5em}
 @media (prefers-color-scheme:dark){.err{color:#FFA28A}}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--ink-3);font-size:.875rem}
+.or::before,.or::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.alt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px}
+.err.ok{color:var(--ok)}
+.who{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:-12px 0 12px;font-size:.875rem;color:var(--ink-3);overflow-wrap:anywhere}
+.btn svg{flex:none}
 .join{max-width:440px;margin:6vh auto 0;text-align:center}
 .join .card{text-align:left}
 .join h2{text-align:center}
@@ -106,6 +112,7 @@ input.code{font:800 1.75rem/1 var(--ff);letter-spacing:.3em;text-transform:upper
   <span class="sp"></span>
   <span class="live" id="live" hidden><i></i>En vivo</span>
  </header>
+ <div class="who" id="who" hidden><span id="whoE"></span><button class="btn link" id="out">Cerrar sesión</button></div>
  <main id="main"><p class="muted">Cargando…</p></main>
 </div>
 
@@ -122,7 +129,7 @@ input.code{font:800 1.75rem/1 var(--ff);letter-spacing:.3em;text-transform:upper
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,onSnapshot,serverTimestamp,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $=s=>document.querySelector(s);
@@ -138,11 +145,33 @@ if(!cfg.apiKey){main.innerHTML='<div class="card empty"><h2>Muy pronto</h2><p cl
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 let me=null,list=[],subs={},data={},sel=localStorage.getItem("vf_sel")||null;
 
-onAuthStateChanged(auth,async u=>{
- if(!u){try{await signInAnonymously(auth)}catch(e){main.innerHTML='<div class="card empty"><h2>Sin conexión</h2><p class="muted">Revisa tu internet y recarga la página.</p></div>'}return}
- me=u;
- onSnapshot(doc(db,"tutores",u.uid),s=>{list=(s.exists()&&s.data().a)||[];watch();render()},()=>{list=[];render()});
+let unT=null;
+onAuthStateChanged(auth,u=>{
+ if(unT){unT();unT=null}Object.values(subs).forEach(f=>f());subs={};data={};list=[];
+ if(!u){me=null;$("#live").hidden=true;$("#who").hidden=true;login();return}
+ me=u;$("#who").hidden=false;$("#whoE").textContent=u.email||"";
+ unT=onSnapshot(doc(db,"tutores",u.uid),s=>{list=(s.exists()&&s.data().a)||[];watch();render()},()=>{list=[];render()});
 });
+/* ---- entrar ---- */
+const ERR={"auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Contraseña incorrecta.","auth/user-not-found":"No hay cuenta con ese correo.","auth/email-already-in-use":"Ese correo ya tiene cuenta. Entra con él.","auth/invalid-email":"Revisa el correo.","auth/weak-password":"La contraseña necesita al menos 6 caracteres.","auth/too-many-requests":"Demasiados intentos. Espera unos minutos.","auth/popup-closed-by-user":"Se cerró la ventana de Google.","auth/popup-blocked":"El navegador bloqueó la ventana de Google.","auth/network-request-failed":"No hay conexión.","auth/missing-password":"Escribe tu contraseña."};
+let lmode="in";
+function login(m,note){
+ if(m)lmode=m;const up=lmode==="up",fg=lmode==="fg";
+ main.innerHTML='<section class="join"><h2>'+(fg?"Recupera tu cuenta":up?"Crea tu cuenta":"Hola")+'</h2><p class="muted">'+(fg?"Te mandamos un correo para cambiar tu contraseña.":"Aquí verás, en tiempo real, qué carreras explora tu hijo o hija en Vocatlas y cómo avanza.")+'</p><div class="card">'+
+  (fg?'':'<button class="btn sec" style="width:100%" id="lG"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg>Continuar con Google</button><p class="or">o con tu correo</p>')+
+  '<form id="lF" novalidate><div class="field"><label for="lE">Correo</label><input id="lE" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="'+esc(localStorage.getItem("vf_mail")||"")+'"></div>'+
+  (fg?'':'<div class="field"><label for="lP">Contraseña</label><input id="lP" type="password" autocomplete="'+(up?"new-password":"current-password")+'"></div>')+
+  '<p class="err" id="lX" role="alert">'+(note?esc(note):"")+'</p><button class="btn" style="width:100%" id="lGo">'+(fg?"Enviar correo":up?"Crear cuenta":"Entrar")+'</button></form>'+
+  '<div class="alt">'+(fg?'<button class="btn link" data-m="in">Regresar</button>':up?'<button class="btn link" data-m="in">Ya tengo cuenta</button>':'<button class="btn link" data-m="fg">Olvidé mi contraseña</button><button class="btn link" data-m="up">Crear cuenta</button>')+'</div></div></section>';
+ if(note)$("#lX").classList.add("ok");
+ main.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>login(b.dataset.m));
+ const err=e=>{const x=$("#lX");x.classList.remove("ok");x.textContent=ERR[e&&e.code]||"Algo falló. Intenta de nuevo.";main.querySelectorAll("button,input").forEach(b=>b.disabled=false)};
+ const busy=()=>main.querySelectorAll("button,input").forEach(b=>b.disabled=true);
+ const g=$("#lG");if(g)g.onclick=()=>{busy();const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});signInWithPopup(auth,p).catch(err)};
+ $("#lF").onsubmit=e=>{e.preventDefault();const em=$("#lE").value.trim(),pw=$("#lP")?$("#lP").value:"";localStorage.setItem("vf_mail",em);busy();
+  if(fg)return sendPasswordResetEmail(auth,em).then(()=>login("in","Listo. Revisa tu correo (y la carpeta de spam)."),err);
+  (up?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw).catch(err)};
+}
 
 function watch(){
  Object.keys(subs).forEach(id=>{if(!list.includes(id)){subs[id]();delete subs[id];delete data[id]}});
@@ -162,7 +191,7 @@ function render(){
  $("#live").hidden=!list.length;
  if(!me)return;
  if(!list.length){
-  main.innerHTML='<section class="join"><h2>Hola</h2><p class="muted">Aquí verás, en tiempo real, qué carreras explora tu hijo o hija en Vocatlas y cómo avanza.</p><div class="card"><h3>Para empezar</h3><p style="margin:0 0 16px">Pídele que abra Vocatlas, vaya a <b>Yo → Mi familia</b> y toque «Crear código». Él o ella decide qué compartir.</p><button class="btn" style="width:100%" id="add">Tengo el código</button></div></section>';
+  main.innerHTML='<section class="join"><h2>Hola</h2><p class="muted">Aquí verás, en tiempo real, qué carreras explora tu hijo o hija en Vocatlas y cómo avanza.</p><div class="card"><h3>Para empezar</h3><p style="margin:0 0 16px">Pídele que abra Vocatlas, vaya a <b>Yo → Mi familia</b> y toque «Crear código». Él o ella decide qué compartir.</p><button class="btn" style="width:100%" id="add">Tengo el código</button><p class="muted" style="font-size:.8125rem;margin:12px 0 0">Compartir con la familia es parte de Vocatlas Premium.</p></div></section>';
   $("#add").onclick=openJoin;return}
  if(!list.includes(sel))sel=list[0];
  let h="";
@@ -204,6 +233,7 @@ function student(id){
 
 /* ---- vincular con código ---- */
 function openJoin(){$("#dlg").hidden=false;$("#fErr").textContent="";$("#fCode").value="";$("#fName").value=localStorage.getItem("vf_name")||"";$("#fCode").focus()}
+$("#out").onclick=()=>signOut(auth);
 $("#fCancel").onclick=()=>$("#dlg").hidden=true;
 $("#dlg").onclick=e=>{if(e.target.id==="dlg")$("#dlg").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dlg").hidden=true});
