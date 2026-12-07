@@ -3284,6 +3284,26 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 .bt4{transform:translateY(-40px);animation:bt4Up .6s cubic-bezier(.3,0,.2,1) 1.9s forwards}
 @keyframes bt4Up{to{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.bt4{animation:none;transform:translateY(-10px)}}
+/* carga v5: todo se anima con transform/opacity en capas enteras (nada de piezas internas del svg ni max-width).
+   - .bt4-ws: copia invisible de la palabra; solo ocupa su lugar para centrar el conjunto y medir --sx.
+   - .bt4-wa: la palabra visible, encima de la copia, se destapa de izquierda a derecha.
+   - .bt4-hl/.bt4-hr: las manecillas giran como aguja de brújula y se quedan formando la V. */
+.bt4-w.bt4-ws{visibility:hidden;opacity:0;max-width:none;animation:none}
+.bt4-w.bt4-wa{position:absolute;left:100%;bottom:0;max-width:none;opacity:1;overflow:hidden;pointer-events:none;transform:translateX(-102%);animation:bt4Wi .62s cubic-bezier(.2,.9,.3,1) 2.05s forwards}
+.bt4-wi{display:inline-block;transform:translateX(102%);animation:bt4Wi .62s cubic-bezier(.2,.9,.3,1) 2.05s forwards}
+@keyframes bt4Wi{to{transform:translateX(0)}}
+.bt4-v{transform:none;animation:bt4Slide2 .5s cubic-bezier(.3,0,.2,1) 2.05s both}
+@keyframes bt4Slide2{from{transform:translateX(var(--sx,0))}to{transform:none}}
+.bt4-hl,.bt4-hr{transform-origin:50% 81.4%;will-change:transform}
+.bt4-hl{animation:bt4HL 1.5s cubic-bezier(.25,.8,.3,1) .15s both}
+.bt4-hr{animation:bt4HR 1.5s cubic-bezier(.25,.8,.3,1) .15s both}
+@keyframes bt4HL{from{transform:rotate(-600deg)}to{transform:none}}
+@keyframes bt4HR{from{transform:rotate(-480deg)}to{transform:none}}
+.bt4-seg,.bt4-tk,.bt4-l,.bt4-ring{animation:none!important;opacity:1}
+.bt4-cmp{will-change:transform,opacity;animation:bt4CmpIn .45s ease both,bt4CmpOut .6s cubic-bezier(.5,0,.8,.4) 1.45s forwards}
+@keyframes bt4CmpIn{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes bt4CmpOut{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-50%) scale(1.25) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.bt4-hl,.bt4-hr,.bt4-wi,.bt4-v{animation:none;transform:none}.bt4-cmp{animation:none;opacity:0}}
 /* con otra pestaña al frente, el mapa no se pinta ni anima (vuelve al instante porque no se borra) */
 #app[data-v]:not([data-v=map]) #v-map{visibility:hidden;transition:visibility 0s .32s}
 #app[data-v]:not([data-v=map]) #v-map *{animation-play-state:paused!important}
