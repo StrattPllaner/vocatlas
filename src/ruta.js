@@ -174,12 +174,15 @@ var PATH=(function(){
   for(i=st.items.length-1;i>=0;i--)if(st.items[i].state==="done")return i;return 0}
  /* en la espiral: Rumbo está en la parada actual, al frente; al avanzar, la espiral gira y sube con él */
  function towerRumbo(i,walk){var T=st.tw,it=st.items[i];if(!T||!it)return;
-  if(st.twMaster){st.twMaster=false;var gl0=$("#twGlobe");if(gl0)gl0.hidden=true;TORRE.place(T,i);
+  if(st.twMaster){st.twMaster=false;var gl0=$("#twGlobe");if(gl0)gl0.hidden=true;ulHide(-1);TORRE.place(T,i);
    setTimeout(function(){TORRE.climbTop(T,i,function(){var s2=T.host.querySelector(".tw-star");if(s2)s2.classList.add("is-on","light");if(PZ.rb)mood(PZ.rb,"happy","jump");if(typeof sfx==="function")sfx("ok")})},500);return}
-  if(walk&&T.cur!=null&&T.cur>=0&&T.cur!==i){var gl=$("#twGlobe");if(gl)gl.hidden=true;TORRE.hop(T,T.cur,i,function(){if(PZ.rb)mood(PZ.rb,"happy","jump");towerSelect(i)})}
+  if(walk&&T.cur!=null&&T.cur>=0&&T.cur!==i){var gl=$("#twGlobe");if(gl)gl.hidden=true;ulHide(-1);TORRE.hop(T,T.cur,i,function(){if(PZ.rb)mood(PZ.rb,"happy","jump");towerSelect(i)})}
   else TORRE.place(T,i);
   if(PZ.rb)mood(PZ.rb,it.state==="done"?"happy":"idle")}
  /* el globo acompaña a su botón mientras la espiral gira */
+ /* el letrero de la unidad va justo debajo de su primera lección, donde también sale el globo: mientras el globo
+    está abierto ahí, el letrero se oculta (el nombre de la unidad ya está en la barra de arriba) */
+ function ulHide(u){each(document.querySelectorAll(".tw-stage .tw-ul"),function(e){e.classList.toggle("is-hid",+e.getAttribute("data-u")===u)})}
  function globeFollow(){var g=$("#twGlobe");if(!g||g.hidden||st.sel==null)return;var q=TORRE.pos(st.tw,st.sel);if(!q)return;
   /* medidas guardadas: leerlas en cada cuadro obliga a recalcular la página */
   if(!g.__sw||g.__html!==g.innerHTML.length){g.__sw=g.parentNode.clientWidth;g.__gw=g.offsetWidth||180;g.__html=g.innerHTML.length}
@@ -208,6 +211,7 @@ var PATH=(function(){
  /* globo sobre la parada elegida: título, minutos y el botón para empezar */
  function towerSelect(i){
   st.sel=i;var it=st.items[i],g=$("#twGlobe");if(!g||!it)return;
+  ulHide(st.items.findIndex(function(x){return x.u===it.u})===i?it.u:-1);
   each(document.querySelectorAll(".tw-n"),function(b){b.classList.toggle("is-sel",+b.getAttribute("data-i")===i)});
   var lab=null,meta="";
   if(it.state==="soon")meta="Llega pronto";
@@ -254,7 +258,7 @@ var PATH=(function(){
   if(b){b.innerHTML=chestSVG(true);restart(b,"opened")}
   /* el cofre de la unidad 2 trae además el Rumbo de la carrera */
   var skin=it.chest===1&&RUMBO.SKINS[id]&&!(S.skw&&S.skw[id]);if(skin){S.skw=S.skw||{};S.skw[id]=1;save()}
-  var gl=$("#twGlobe");if(gl)gl.hidden=true;
+  var gl=$("#twGlobe");if(gl)gl.hidden=true;ulHide(-1);
   if(P2){P2.ceremony(id,it.chest,{skin:skin?skinRb(id,"cheer"):null,skinName:skin?RUMBO.SKINS[id].n:null,onSkin:function(){setSkin(id)},
     focus:function(u,cb){if(st.tw&&TORRE.doorFocus)TORRE.doorFocus(st.tw,u,cb);else cb(null)},
     done:function(opened){refresh(false);P2.sync(id,!opened);if(opened){var d=st.el&&st.el.querySelector('.tw-door[data-u="'+it.chest+'"]');P2.open(id,it.chest,d)}}});return}

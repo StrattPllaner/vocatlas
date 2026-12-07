@@ -2602,6 +2602,8 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .rb>.rb3d-u{position:absolute;left:-15%;top:-15%;width:130%;height:130%;pointer-events:none;display:block}
 
 .rb[data-mood=think] .rk-fs{opacity:0}.rb[data-mood=think] .rk-fthink{opacity:1}
+
+.tw-stage .tw-ul.is-hid{opacity:0!important}
 /* ================= Probar: test de intereses y comparador ================= */
 .pb-cards{display:grid;gap:12px;margin:0 0 26px}
 .pb-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--c-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3404,6 +3406,12 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 .tw-lv2.is-open .tw-lv2-fog img{opacity:.18;transition:opacity 1.2s}.tw-lv2.is-open .tw-lv2-l{opacity:1}
 /* en el mapa, los avisos salen debajo de Claridad y del menú (antes tapaban la píldora de Claridad) */
 body:has(#app[data-v=map]) .ui-toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
+/* avisos de #toast (los viejos) tampoco tapan Claridad en el mapa; en la ruta de lecciones salen debajo de la barra de la carrera */
+body:has(#app[data-v=map]) #toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
+body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px) + 116px)}
+/* la barra de la carrera en la ruta va opaca: antes se transparentaban los letreros que pasaban por detrás */
+.rt2-head{background:#FFFBF2}
+.lp-dark .rt2-head{background:#142334}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -11754,12 +11762,15 @@ var PATH=(function(){
   for(i=st.items.length-1;i>=0;i--)if(st.items[i].state==="done")return i;return 0}
  /* en la espiral: Rumbo está en la parada actual, al frente; al avanzar, la espiral gira y sube con él */
  function towerRumbo(i,walk){var T=st.tw,it=st.items[i];if(!T||!it)return;
-  if(st.twMaster){st.twMaster=false;var gl0=$("#twGlobe");if(gl0)gl0.hidden=true;TORRE.place(T,i);
+  if(st.twMaster){st.twMaster=false;var gl0=$("#twGlobe");if(gl0)gl0.hidden=true;ulHide(-1);TORRE.place(T,i);
    setTimeout(function(){TORRE.climbTop(T,i,function(){var s2=T.host.querySelector(".tw-star");if(s2)s2.classList.add("is-on","light");if(PZ.rb)mood(PZ.rb,"happy","jump");if(typeof sfx==="function")sfx("ok")})},500);return}
-  if(walk&&T.cur!=null&&T.cur>=0&&T.cur!==i){var gl=$("#twGlobe");if(gl)gl.hidden=true;TORRE.hop(T,T.cur,i,function(){if(PZ.rb)mood(PZ.rb,"happy","jump");towerSelect(i)})}
+  if(walk&&T.cur!=null&&T.cur>=0&&T.cur!==i){var gl=$("#twGlobe");if(gl)gl.hidden=true;ulHide(-1);TORRE.hop(T,T.cur,i,function(){if(PZ.rb)mood(PZ.rb,"happy","jump");towerSelect(i)})}
   else TORRE.place(T,i);
   if(PZ.rb)mood(PZ.rb,it.state==="done"?"happy":"idle")}
  /* el globo acompaña a su botón mientras la espiral gira */
+ /* el letrero de la unidad va justo debajo de su primera lección, donde también sale el globo: mientras el globo
+    está abierto ahí, el letrero se oculta (el nombre de la unidad ya está en la barra de arriba) */
+ function ulHide(u){each(document.querySelectorAll(".tw-stage .tw-ul"),function(e){e.classList.toggle("is-hid",+e.getAttribute("data-u")===u)})}
  function globeFollow(){var g=$("#twGlobe");if(!g||g.hidden||st.sel==null)return;var q=TORRE.pos(st.tw,st.sel);if(!q)return;
   /* medidas guardadas: leerlas en cada cuadro obliga a recalcular la página */
   if(!g.__sw||g.__html!==g.innerHTML.length){g.__sw=g.parentNode.clientWidth;g.__gw=g.offsetWidth||180;g.__html=g.innerHTML.length}
@@ -11788,6 +11799,7 @@ var PATH=(function(){
  /* globo sobre la parada elegida: título, minutos y el botón para empezar */
  function towerSelect(i){
   st.sel=i;var it=st.items[i],g=$("#twGlobe");if(!g||!it)return;
+  ulHide(st.items.findIndex(function(x){return x.u===it.u})===i?it.u:-1);
   each(document.querySelectorAll(".tw-n"),function(b){b.classList.toggle("is-sel",+b.getAttribute("data-i")===i)});
   var lab=null,meta="";
   if(it.state==="soon")meta="Llega pronto";
@@ -11834,7 +11846,7 @@ var PATH=(function(){
   if(b){b.innerHTML=chestSVG(true);restart(b,"opened")}
   /* el cofre de la unidad 2 trae además el Rumbo de la carrera */
   var skin=it.chest===1&&RUMBO.SKINS[id]&&!(S.skw&&S.skw[id]);if(skin){S.skw=S.skw||{};S.skw[id]=1;save()}
-  var gl=$("#twGlobe");if(gl)gl.hidden=true;
+  var gl=$("#twGlobe");if(gl)gl.hidden=true;ulHide(-1);
   if(P2){P2.ceremony(id,it.chest,{skin:skin?skinRb(id,"cheer"):null,skinName:skin?RUMBO.SKINS[id].n:null,onSkin:function(){setSkin(id)},
     focus:function(u,cb){if(st.tw&&TORRE.doorFocus)TORRE.doorFocus(st.tw,u,cb);else cb(null)},
     done:function(opened){refresh(false);P2.sync(id,!opened);if(opened){var d=st.el&&st.el.querySelector('.tw-door[data-u="'+it.chest+'"]');P2.open(id,it.chest,d)}}});return}
