@@ -7110,7 +7110,9 @@ var RUMBO=(function(){
   if(window.IntersectionObserver)io=new IntersectionObserver(function(es){es.forEach(function(e){VIS.set(e.target,e.isIntersecting)});go()});
   /* transform completo con pivote explícito: traslado, y luego giro y escala alrededor del pivote */
   function T(el,o){if(!el)return;var px=+el.getAttribute("data-px")||0,py=+el.getAttribute("data-py")||0;
-   el.setAttribute("transform","translate("+f((o.x||0)+px)+" "+f((o.y||0)+py)+") rotate("+f(o.r||0)+") scale("+f(o.sx==null?1:o.sx)+" "+f(o.sy==null?1:o.sy)+") translate("+(-px)+" "+(-py)+")")}
+   var v="translate("+f((o.x||0)+px)+" "+f((o.y||0)+py)+") rotate("+f(o.r||0)+") scale("+f(o.sx==null?1:o.sx)+" "+f(o.sy==null?1:o.sy)+") translate("+(-px)+" "+(-py)+")";
+   /* solo se escribe si cambió: cada escritura obliga al navegador a recalcular y repintar esa pieza */
+   if(el.__tf!==v){el.__tf=v;el.setAttribute("transform",v)}}
   function spring(sp,target,dt,k,c,lim){var a=-k*(sp.x-target)-c*sp.v;sp.v+=a*dt;sp.x+=sp.v*dt;if(sp.x>lim){sp.x=lim;sp.v*=-.2}if(sp.x<-lim){sp.x=-lim;sp.v*=-.2}return sp.x}
   /* ---------- ojos: parámetros por expresión (ojo izquierdo, ojo derecho) ----------
      u párpado de arriba (0 abierto, 1 cerrado) · b curva de su borde (+ cuelga, − arco) · t caída hacia afuera
@@ -7318,6 +7320,9 @@ var RUMBO=(function(){
 
    /* ---------- dedos: cada uno con su resorte (rigidez distinta, así se doblan uno tras otro con rebote) ---------- */
    if(st.hk&&!rm){var HP=HPOSE,ts=["relajada","relajada"];
+    /* Rumbo chico (mapa, tarjetas): los dedos miden un par de pixeles, no se animan (ahorra ~16 escrituras por cuadro) */
+    if(!st.pxT||t-st.pxT>1){st.pxT=t;st.px=svg.getBoundingClientRect().width}
+    if(st.px>0&&st.px<110&&st.hkOk)st.hk=st.hk;else{st.hkOk=st.px>0&&st.px<110;
     st.hk.forEach(function(h,i){var nm=i?st.PR:st.PL,Q=HP[nm]||HP.relajada,vw=wr.getAttribute("data-hview");
      var view=vw==="dorso"?-1:vw==="palma"?1:Q.v;
      /* micro movimientos: de vez en cuando un dedo se dobla un poco y se estira */
@@ -7330,7 +7335,8 @@ var RUMBO=(function(){
      var K=[290,260,235,210];
      h.f.forEach(function(fi,k){var tgt=cl(Q.c[k]+(k?dif:0)+(h.mi===k?mic:0),0,1),c=spring(h.c[k],tgt,dt,K[k],14,1.15);
       var sg=k===3?-1:1,base=k===0?spring(h.ta,Q.t+(i?6:0),dt,200,15,180):fi.a0*sp2;
-      T(fi.p,{r:base+c*sg*(k?6:30)+lg*.6,y:k?c*fi.l*.45:0,sy:k?1-c*.3:1});T(fi.d,{r:lg*.8+(k?0:c*40),sy:k?Math.max(.08,1-c*.92):1})})});
+      var q=function(v,n){return Math.round(v*n)/n};
+      T(fi.p,{r:q(base+c*sg*(k?6:30)+lg*.6,2),y:k?q(c*fi.l*.45,20):0,sy:k?q(1-c*.3,50):1});T(fi.d,{r:q(lg*.8+(k?0:c*40),2),sy:k?q(Math.max(.08,1-c*.92),50):1})})})}
    }
    /* la flecha gira de alegría en el acierto y la celebración */
    var spin=0;if(A&&(A.k==="yes"||A.k==="cheer")&&!rm){var sp2=cl(A.t/(A.d*.7),0,1);spin=360*(1-Math.pow(1-sp2,3))}
@@ -7426,7 +7432,10 @@ var RUMBO=(function(){
  return {skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
 /* Rumbo en 3D en toda la app (vendor/3d/rumbo3d.js). Si el navegador no tiene WebGL, se queda el dibujo plano. */
-(function(){if(typeof window==="undefined"||!window.WebGLRenderingContext)return;
+/* diciembre: apagado. En teléfono trababa la app (cada Rumbo se calculaba dos veces y se copiaba de WebGL a un lienzo en
+   cada cuadro) y al caminar volteaba de lado. Para volver a prenderlo basta con R3D_ON=true. */
+var R3D_ON=false;
+(function(){if(!R3D_ON||typeof window==="undefined"||!window.WebGLRenderingContext)return;
  function go(){import("./vendor/3d/rumbo3d.js?v=6548a00ff1").then(function(m){m.auto()}).catch(function(){})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
 
@@ -7446,7 +7455,7 @@ var RUMBO=(function(){
 (function(){if(typeof document==="undefined")return;var SEL=".lc,.pt-room,.ap,.ipsf,.cer,.lp-lesson.on";window.__top=null;var t=0;
  function upd(){t=0;var L=document.querySelectorAll(SEL);window.__top=L.length?L[L.length-1]:null}
  new MutationObserver(function(){if(!t)t=setTimeout(upd,60)}).observe(document.documentElement,{childList:true,subtree:true});
- window.__shown=function(el){var T=window.__top||window.__view;return !T||T.contains(el)}})();
+ window.__shown=function(el){var T=window.__top||(document.body.classList.contains("lp-open")?document.getElementById("plaza"):null)||window.__view;return !T||T.contains(el)}})();
 
 /* ================= ilustración isométrica: biblioteca =================
    Proyección 2:1. Coordenadas del mundo (x, y en el suelo; z hacia arriba) → pantalla.
@@ -11404,7 +11413,7 @@ var TORRE=(function(I){
  /* los seis símbolos 3D de la carrera (media/sym), uno por unidad */
  function symKey(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return q.id+"."+q.v}return ""}
  /* símbolos 3D vivos: el motor se carga solo al abrir una espiral */
- var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){if(!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("./vendor/3d/sym3d.js?v=6548a00ff1"))).then(function(m){m.mount(host)}).catch(function(){})}
+ var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){/* en teléfono y tableta quedan las imágenes fijas: el WebGL en vivo trababa la ruta */if(COARSE||!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("./vendor/3d/sym3d.js?v=6548a00ff1"))).then(function(m){m.mount(host)}).catch(function(){})}
  function symImg(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return "media/sym/"+q.id+"."+q.v+".webp"}return ""}
  function has(id){return !!byId[id]&&typeof ISO!=="undefined"}
  /* la cima: medalla de oro con rosa de los vientos (el rumbo), corona de laurel y listón del color de la carrera.
@@ -11516,7 +11525,7 @@ var TORRE=(function(I){
  var WHEEL='<g class="rk-wheel"><path d="M50 77V92" stroke="#3A3026" stroke-width="3.2" stroke-linecap="round"/><circle cx="50" cy="77" r="9.4" fill="none" stroke="#3A3026" stroke-width="4.6"/><circle cx="50" cy="77" r="9.4" fill="none" stroke="#5B4A3A" stroke-width="2.6"/>'+
   '<path d="M41 77H59M50 77V86" stroke="#5B4A3A" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="77" r="2.6" fill="#E3A845" stroke="#3A3026" stroke-width="1"/></g>';
  /* Rumbo en 3D en la cabina (se ve bien desde cualquier ángulo); si no hay WebGL, queda el dibujo plano de frente */
- var RB3D=null;function drive3d(host){var pl=host.querySelector(".tw-pilot");if(!pl||!window.WebGLRenderingContext||pl.__r3)return;pl.__r3=1;
+ var RB3D=null;function drive3d(host){var pl=host.querySelector(".tw-pilot");if(typeof R3D_ON==="undefined"||!R3D_ON||!pl||!window.WebGLRenderingContext||pl.__r3)return;pl.__r3=1;
   (RB3D||(RB3D=import("./vendor/3d/rumbo3d.js?v=6548a00ff1"))).then(function(m){var r=m.mount(pl,{px:150});if(r)pl.classList.add("is-3d")}).catch(function(){})}
  function drive(host){setTimeout(function(){drive3d(host)},120);var rb=host.querySelector(".tw-pilot .rb");if(!rb)return;rb.classList.add("drive");rb.classList.remove("float");rb.setAttribute("data-pose-l","puño");rb.setAttribute("data-pose-r","puño");
   var root=rb.querySelector(".rk-root"),hd=rb.querySelector(".rk-handL");if(root&&hd&&!root.querySelector(".rk-wheel")){var t=document.createElementNS("http://www.w3.org/2000/svg","g");t.innerHTML=WHEEL;root.insertBefore(t.firstChild,hd)}}

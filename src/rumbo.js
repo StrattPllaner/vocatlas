@@ -656,7 +656,9 @@ var RUMBO=(function(){
   if(window.IntersectionObserver)io=new IntersectionObserver(function(es){es.forEach(function(e){VIS.set(e.target,e.isIntersecting)});go()});
   /* transform completo con pivote explícito: traslado, y luego giro y escala alrededor del pivote */
   function T(el,o){if(!el)return;var px=+el.getAttribute("data-px")||0,py=+el.getAttribute("data-py")||0;
-   el.setAttribute("transform","translate("+f((o.x||0)+px)+" "+f((o.y||0)+py)+") rotate("+f(o.r||0)+") scale("+f(o.sx==null?1:o.sx)+" "+f(o.sy==null?1:o.sy)+") translate("+(-px)+" "+(-py)+")")}
+   var v="translate("+f((o.x||0)+px)+" "+f((o.y||0)+py)+") rotate("+f(o.r||0)+") scale("+f(o.sx==null?1:o.sx)+" "+f(o.sy==null?1:o.sy)+") translate("+(-px)+" "+(-py)+")";
+   /* solo se escribe si cambió: cada escritura obliga al navegador a recalcular y repintar esa pieza */
+   if(el.__tf!==v){el.__tf=v;el.setAttribute("transform",v)}}
   function spring(sp,target,dt,k,c,lim){var a=-k*(sp.x-target)-c*sp.v;sp.v+=a*dt;sp.x+=sp.v*dt;if(sp.x>lim){sp.x=lim;sp.v*=-.2}if(sp.x<-lim){sp.x=-lim;sp.v*=-.2}return sp.x}
   /* ---------- ojos: parámetros por expresión (ojo izquierdo, ojo derecho) ----------
      u párpado de arriba (0 abierto, 1 cerrado) · b curva de su borde (+ cuelga, − arco) · t caída hacia afuera
@@ -864,6 +866,9 @@ var RUMBO=(function(){
 
    /* ---------- dedos: cada uno con su resorte (rigidez distinta, así se doblan uno tras otro con rebote) ---------- */
    if(st.hk&&!rm){var HP=HPOSE,ts=["relajada","relajada"];
+    /* Rumbo chico (mapa, tarjetas): los dedos miden un par de pixeles, no se animan (ahorra ~16 escrituras por cuadro) */
+    if(!st.pxT||t-st.pxT>1){st.pxT=t;st.px=svg.getBoundingClientRect().width}
+    if(st.px>0&&st.px<110&&st.hkOk)st.hk=st.hk;else{st.hkOk=st.px>0&&st.px<110;
     st.hk.forEach(function(h,i){var nm=i?st.PR:st.PL,Q=HP[nm]||HP.relajada,vw=wr.getAttribute("data-hview");
      var view=vw==="dorso"?-1:vw==="palma"?1:Q.v;
      /* micro movimientos: de vez en cuando un dedo se dobla un poco y se estira */
@@ -876,7 +881,8 @@ var RUMBO=(function(){
      var K=[290,260,235,210];
      h.f.forEach(function(fi,k){var tgt=cl(Q.c[k]+(k?dif:0)+(h.mi===k?mic:0),0,1),c=spring(h.c[k],tgt,dt,K[k],14,1.15);
       var sg=k===3?-1:1,base=k===0?spring(h.ta,Q.t+(i?6:0),dt,200,15,180):fi.a0*sp2;
-      T(fi.p,{r:base+c*sg*(k?6:30)+lg*.6,y:k?c*fi.l*.45:0,sy:k?1-c*.3:1});T(fi.d,{r:lg*.8+(k?0:c*40),sy:k?Math.max(.08,1-c*.92):1})})});
+      var q=function(v,n){return Math.round(v*n)/n};
+      T(fi.p,{r:q(base+c*sg*(k?6:30)+lg*.6,2),y:k?q(c*fi.l*.45,20):0,sy:k?q(1-c*.3,50):1});T(fi.d,{r:q(lg*.8+(k?0:c*40),2),sy:k?q(Math.max(.08,1-c*.92),50):1})})})}
    }
    /* la flecha gira de alegría en el acierto y la celebración */
    var spin=0;if(A&&(A.k==="yes"||A.k==="cheer")&&!rm){var sp2=cl(A.t/(A.d*.7),0,1);spin=360*(1-Math.pow(1-sp2,3))}
@@ -972,6 +978,9 @@ var RUMBO=(function(){
  return {skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
 /* Rumbo en 3D en toda la app (vendor/3d/rumbo3d.js). Si el navegador no tiene WebGL, se queda el dibujo plano. */
-(function(){if(typeof window==="undefined"||!window.WebGLRenderingContext)return;
+/* diciembre: apagado. En teléfono trababa la app (cada Rumbo se calculaba dos veces y se copiaba de WebGL a un lienzo en
+   cada cuadro) y al caminar volteaba de lado. Para volver a prenderlo basta con R3D_ON=true. */
+var R3D_ON=false;
+(function(){if(!R3D_ON||typeof window==="undefined"||!window.WebGLRenderingContext)return;
  function go(){import("./vendor/3d/rumbo3d.js?v=__V3D__").then(function(m){m.auto()}).catch(function(){})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
