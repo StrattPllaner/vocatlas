@@ -2768,6 +2768,9 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .ipsf-a .ipsf-no{background:#FFFBF2;border-color:#E2D8C6;color:#14323F}
 .ipsf-r{background:#14323F;color:#F6EFE2}
 .pb2-tag{background:rgba(20,50,63,var(--o));color:#F6EFE2}
+
+/* «Tu perfil» sobre la tarjeta clara: tinta legible (antes crema sobre crema) */
+.pb2-res .pb2-k{color:var(--c-ink-2,#3B5260);opacity:1}
 /* ================= Comparar ================= */
 .cx{font-family:var(--ff);color:var(--c-ink)}
 .cx-t{margin:4px 0 14px;font-size:30px;letter-spacing:-.01em}
@@ -11885,7 +11888,7 @@ function ipName(a){var d=CAT.ip&&CAT.ip.areas&&CAT.ip.areas[a];return d&&d.titul
 /* califica igual que el servicio oficial: base más los puntos medidos de cada respuesta */
 function ipScore(ver,ans){var V=CAT.ip.versiones[ver],s={};IPA.forEach(function(a){s[a]=V.base[a]||0});
  V.preguntas.forEach(function(q){s[q.area]+=V.puntos[q.index-1][(+ans.charAt(q.index-1))-1]});IPA.forEach(function(a){s[a]=Math.round(s[a])});return s}
-function ipMax(ver){var V=CAT.ip.versiones[ver],m=0;IPA.forEach(function(a){var s=V.base[a]||0;V.preguntas.forEach(function(q){if(q.area===a)s+=Math.max.apply(null,V.puntos[q.index-1])});m=Math.max(m,s)});return m||1}
+function ipMax(ver){/* el test corto de la entrada («sf») da 0 a 10 por área; las versiones oficiales se miden de su banco */if(ver==="sf")return 10;var V=CAT.ip&&CAT.ip.versiones&&CAT.ip.versiones[ver],m=0;if(!V)return 1;IPA.forEach(function(a){var s=V.base[a]||0;V.preguntas.forEach(function(q){if(q.area===a)s+=Math.max.apply(null,V.puntos[q.index-1])});m=Math.max(m,s)});return m||1}
 /* carreras de Vocatlas hacia las que apuntan tus intereses. Regla nuestra, no de O*NET: cada carrera tiene el código de intereses
    de su ocupación de referencia; la primera letra pesa 3, la segunda 2 y la tercera 1. */
 function ipMatch(sc,mx){var R=CAT.regla,out=[];
@@ -12018,10 +12021,14 @@ function ipsfRun(){var Q=ipsfItems(),i=0,ans={},el=document.createElement("div")
  function done(){var sc={};IPA.forEach(function(a){sc[a]=0});Q.forEach(function(q){if(ans[q.k])sc[q.a]++});
   var e={t:Date.now(),v:"sf",s:sc};S.ip=(S.ip||[]).concat([e]).slice(-10);save();
   el.querySelector(".ipsf-bar i").style.transform="scaleX(1)";el.querySelector(".ipsf-n").textContent="";
-  var top=IPA.slice().sort(function(a,b){return sc[b]-sc[a]}),M=ipMatch(sc,10).slice(0,5);
-  body.innerHTML='<div class="ipsf-res"><h2>Tus intereses</h2><p>Tus tres áreas más fuertes:</p><ol class="ipsf-top">'+top.slice(0,3).map(function(a,k){return '<li><span class="ipsf-r">'+(k+1)+'</span><div><b>'+IPSF_N[a][0]+'</b><small>'+IPSF_N[a][1]+'</small><span class="ipsf-sb"><i style="width:'+(sc[a]*10)+'%"></i></span></div><em>'+sc[a]+'/10</em></li>'}).join("")+'</ol>'+
-   '<h3>Carreras que van con eso</h3><ul class="ipsf-car">'+M.map(function(m){var c=byId[m.id];return c?'<li><i style="background:'+c.color+'"></i>'+esc(c.name)+'</li>':''}).join("")+'</ul>'+
-   '<button type="button" class="ui-btn is-block" id="ipsfMap">Armar mi mapa con esto</button><button type="button" class="ui-btn is-block is-sec" id="ipsfBack">Elegir temas también</button>'+ipsfCredit()+'</div>';
+  /* solo cuentan las áreas donde marcó algo: un 0/10 no es «de las más fuertes» */
+  var top=IPA.slice().sort(function(a,b){return sc[b]-sc[a]}).filter(function(a){return sc[a]>0}),M=top.length?ipMatch(sc,10).slice(0,5):[];
+  body.innerHTML='<div class="ipsf-res"><h2>Tus intereses</h2><p>'+["No marcaste ninguna actividad. Puedes repetir el test con calma o elegir temas.","Tu área más fuerte:","Tus dos áreas más fuertes:","Tus tres áreas más fuertes:"][Math.min(3,top.length)]+'</p><ol class="ipsf-top">'+top.slice(0,3).map(function(a,k){return '<li><span class="ipsf-r">'+(k+1)+'</span><div><b>'+IPSF_N[a][0]+'</b><small>'+IPSF_N[a][1]+'</small><span class="ipsf-sb"><i style="width:'+(sc[a]*10)+'%"></i></span></div><em>'+sc[a]+'/10</em></li>'}).join("")+'</ol>'+
+   (M.length?'<h3>Carreras que van con eso</h3><ul class="ipsf-car">'+M.map(function(m){var c=byId[m.id];return c?'<li><i style="background:'+c.color+'"></i>'+esc(c.name)+'</li>':''}).join("")+'</ul>':'')+
+   (top.length?'<button type="button" class="ui-btn is-block" id="ipsfMap">Armar mi mapa con esto</button><button type="button" class="ui-btn is-block is-sec" id="ipsfBack">Elegir temas también</button>'
+    :'<button type="button" class="ui-btn is-block" id="ipsfAgain">Repetir el test</button><button type="button" class="ui-btn is-block is-sec" id="ipsfBack">Elegir temas</button>')+ipsfCredit()+'</div>';
+  /* sin ninguna actividad marcada: se quita el resultado vacío para que no cuente como test hecho */
+  if(!top.length){S.ip=S.ip.slice(0,-1);save();body.querySelector("#ipsfAgain").onclick=function(){i=0;ans={};draw()};body.querySelector("#ipsfBack").onclick=function(){close();try{updateCount()}catch(x){}};return}
   body.querySelector("#ipsfMap").onclick=function(){close();if(typeof quizPreview==="function")try{updateCount()}catch(x){}var g=$("#go");if(g){g.disabled=false;g.click()}};
   body.querySelector("#ipsfBack").onclick=function(){close();try{updateCount()}catch(x){}}}
  intro()}
@@ -12030,7 +12037,7 @@ function ipsfRun(){var Q=ipsfItems(),i=0,ans={},el=document.createElement("div")
 function ipLastSF(){var h=(S.ip||[]).filter(function(e){return e.v==="sf"});return h[h.length-1]||null}
 probarTop=function(){var e=ipLastSF();
  if(!e)return '<button type="button" class="pb2-hero" id="pbIP"><span class="pb2-k">Empieza aquí</span><b>Test de intereses</b><span>60 actividades · 5 minutos. Descubre tus 3 tipos de interés y qué carreras van contigo.</span><i class="pb2-go">Hacer el test</i></button>';
- var top=IPA.slice().sort(function(a,b){return e.s[b]-e.s[a]}).slice(0,3),M=ipMatch(e.s,10).filter(function(m){return byId[m.id]&&!(typeof carSoon==="function"&&carSoon(m.id))}).slice(0,6);
+ var top=IPA.slice().sort(function(a,b){return e.s[b]-e.s[a]}).filter(function(a){return e.s[a]>0}).slice(0,3),M=ipMatch(e.s,10).filter(function(m){return byId[m.id]&&!(typeof carSoon==="function"&&carSoon(m.id))}).slice(0,6);
  return '<section class="pb2-res"><div class="pb2-rh"><span class="pb2-k">Tu perfil</span><button type="button" class="pb2-re" id="pbIP">Repetir test</button></div>'+
   '<div class="pb2-tags">'+top.map(function(a,i){return '<span class="pb2-tag" style="--o:'+(1-i*.25)+'">'+IPSF_N[a][0]+'</span>'}).join("")+'</div>'+
   '<p class="pb2-t">Carreras que van con eso</p><div class="pb2-car">'+M.map(function(m){var c=byId[m.id],on=picked(m.id);return '<div class="pb2-c" style="--c:'+c.color+'">'+(typeof SIMB!=="undefined"&&SIMB.has(c.id)?SIMB.icon(c.id,"a",52):'')+'<b>'+esc(c.short||c.name)+'</b><small>'+Math.round(m.m*100)+'% afín</small>'+(on?'<em>En tu mapa</em>':'<button type="button" class="pb2-add" data-add="'+c.id+'">Agregar</button>')+'</div>'}).join("")+'</div></section>'};
