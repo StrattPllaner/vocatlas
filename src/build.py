@@ -31,7 +31,7 @@ import hashlib
 _v3=hashlib.sha1(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','vendor','3d',f),'rb').read() for f in sorted(os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','vendor','3d'))) if f.endswith('.js'))).hexdigest()[:10]
 js+='/* catálogo de contenido, copiado de datos/ por build.py; no se edita aquí */\nvar CAT='+json.dumps(cat,ensure_ascii=False,separators=(',',':'))+';\n'
 js+=open(src+'rumbo.js').read().replace('/*@skins*/',open(src+'skins.js').read())+'\n'
-js+=''.join(open(src+f).read()+'\n' for f in ['imgfix.js','pausa.js','iso-lib.js','iso-gen.js','iso-env-old.js','iso-env.js','iso-bld.js','iso-bld2.js','iso-bld3.js','estructuras4.js','iso-map.js','iso-fix.js','islas3.js','simbolos.js','iso-art.js','rumbo-page.js','leccion.js','torre.js','ruta.js','intereses.js','comparar.js','sprite.js','amb.js','mine.js','escuelas.js','sueldo.js','puertas.js','apuntes.js','claridad.js','voz.js','explica.js','perfil.js'])
+js+=''.join(open(src+f).read()+'\n' for f in ['imgfix.js','pausa.js','iso-lib.js','iso-gen.js','iso-env-old.js','iso-env.js','iso-bld.js','iso-bld2.js','iso-bld3.js','estructuras4.js','iso-map.js','iso-fix.js','islas3.js','simbolos.js','iso-art.js','rumbo-page.js','leccion.js','torre.js','ruta.js','intereses.js','comparar.js','sprite.js','amb.js','mine.js','escuelas.js','sueldo.js','puertas.js','apuntes.js','claridad.js','voz.js','explica.js','perfil.js','globo.js'])
 # Familia: la configuración de Firebase vive en familia/config.json (la comparte el panel de tutores)
 _fc=json.load(open(os.path.join(src,'..','familia','config.json')))
 # «loginActivo»: false = la app abre sin pedir cuenta (el código va, pero apagado)

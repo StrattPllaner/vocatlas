@@ -372,3 +372,27 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 /* tarjetas de «¿Qué tanto te interesa hoy?»: llenan el renglón (auto-fit) y en teléfono la última no se queda sola a la mitad */
 .cl-today{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media (max-width:520px){.cl-today>:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ================= globo del pasaporte ================= */
+.glb{position:relative;height:clamp(150px,24vh,220px);margin:0 0 16px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#123A63 0%,#2C6FA6 55%,#7EC3EA 100%);box-shadow:inset 0 -2px 0 rgba(255,255,255,.25)}
+.glb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* estrellas: un solo elemento con puntos de sombra, quietas (no cuestan nada) */
+.glb-st{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.85;box-shadow:24px 14px #fff,70px 34px rgba(255,255,255,.6),118px 10px #fff,160px 46px rgba(255,255,255,.5),210px 20px #fff,258px 40px rgba(255,255,255,.7),300px 12px #fff,344px 30px rgba(255,255,255,.5),390px 16px #fff,430px 42px rgba(255,255,255,.6),470px 8px #fff,520px 28px rgba(255,255,255,.5),560px 18px #fff,600px 38px rgba(255,255,255,.6),46px 60px rgba(255,255,255,.4),190px 66px rgba(255,255,255,.4),330px 70px rgba(255,255,255,.35),480px 64px rgba(255,255,255,.4)}
+.glb-pin{position:absolute;width:0;height:0;z-index:2}
+.glb-dr{position:absolute;left:-15px;top:-40px;width:30px;height:40px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.glb-sh{position:absolute;left:-8px;top:-3px;width:16px;height:6px;border-radius:50%;background:rgba(0,0,0,.3)}
+.glb-rp{position:absolute;left:-20px;top:-8px;width:40px;height:16px;border-radius:50%;border:2.5px solid #FFE38A;opacity:0}
+.glb-lab{position:absolute;left:0;bottom:46px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;padding:6px 12px 7px;border-radius:14px;background:#FFFFFF;color:#14323F;white-space:nowrap;box-shadow:0 6px 14px rgba(8,30,55,.35)}
+.glb-lab::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;rotate:45deg}
+.glb-lab b{font:900 16px/1.1 var(--ff,Nunito,sans-serif)}.glb-lab small{font:750 11px/1.2 var(--ff,Nunito,sans-serif);color:#5C6B76}
+.glb-pin.on .glb-lab{opacity:1}
+.glb-pin.drop .glb-dr{animation:glbDrop .6s cubic-bezier(.3,1.5,.5,1) both}
+.glb-pin.drop .glb-sh{animation:glbSh .6s cubic-bezier(.3,1.5,.5,1) both}
+.glb-pin.drop .glb-rp{animation:glbRp .9s ease-out .45s both}
+.glb-pin.drop .glb-lab{animation:glbLab .45s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes glbDrop{0%{translate:0 -90px;opacity:0}40%{opacity:1}70%{translate:0 0;scale:1.08 .9}85%{scale:.96 1.05}100%{translate:0 0;scale:1}}
+@keyframes glbSh{0%{scale:.2;opacity:0}70%{scale:1.2;opacity:1}100%{scale:1}}
+@keyframes glbRp{0%{opacity:.9;scale:.3}100%{opacity:0;scale:2.6}}
+@keyframes glbLab{from{opacity:0;translate:-50% 10px;scale:.6}}
+.glb-dr,.glb-sh{transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.glb-pin *{animation:none!important}}
