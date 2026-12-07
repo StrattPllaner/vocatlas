@@ -2832,6 +2832,99 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .cx-list button[aria-pressed=true]{border-color:var(--c-sel-line);background:var(--c-sel)}
 .cx-list i{width:14px;height:14px;border-radius:50%;flex:none}
 @media (max-width:370px){.cx-art{width:72px;height:72px}.cx-row{grid-template-columns:28px 1fr auto 1fr 28px;gap:5px;font-size:12.5px}}
+
+/* ================= Comparar 2: duelo ================= */
+.cx2{font-family:var(--ff);color:var(--c-ink);--ka:#3F7DA6;--kb:#E0843F}
+.cx2-t{margin:4px 0 14px;font-size:30px;letter-spacing:-.01em}
+.cx2-card{background:var(--c-surface,#fff);border:var(--bw,2px) solid var(--c-line);border-bottom-width:calc(var(--bw,2px) + 4px);border-radius:24px;padding:18px 18px 16px;margin:0 0 14px}
+.cx2-card h3{margin:0 0 12px;font-size:18px}
+/* héroe: dos lados de su color con la isla grande y el VS al centro */
+.cx2-hero{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;margin:0 0 14px;border:var(--bw,2px) solid var(--c-line);border-bottom-width:calc(var(--bw,2px) + 4px)}
+.cx2-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:16px 10px 14px;border:0;font:inherit;color:var(--c-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cx2-side[data-s=a]{background:linear-gradient(160deg,color-mix(in srgb,var(--ka) 30%,#fff),color-mix(in srgb,var(--ka) 12%,#fff));animation:cx2InA .5s cubic-bezier(.2,.9,.3,1.1) both}
+.cx2-side[data-s=b]{background:linear-gradient(200deg,color-mix(in srgb,var(--kb) 30%,#fff),color-mix(in srgb,var(--kb) 12%,#fff));animation:cx2InB .5s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes cx2InA{from{translate:-30% 0;opacity:0}}@keyframes cx2InB{from{translate:30% 0;opacity:0}}
+.cx2-side:active{scale:.98}
+.cx2-art{display:block;width:clamp(96px,30vw,180px);aspect-ratio:1;animation:cx2Fl 4s ease-in-out infinite}
+.cx2-side[data-s=b] .cx2-art{animation-delay:-2s}
+@keyframes cx2Fl{50%{translate:0 -6px}}
+.cx2-art svg{width:100%;height:100%;display:block;overflow:visible}
+.cx2-info{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:100%}
+.cx2-side b{font-size:clamp(17px,4.6vw,24px);line-height:1.1;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx2-side small{font-size:12.5px;font-weight:750;color:var(--c-ink-2)}
+.cx2-pg{display:block;width:min(150px,80%);height:7px;border-radius:9px;background:rgba(20,50,63,.12);margin:8px 0 4px;overflow:hidden}
+.cx2-pg i{display:block;height:100%;border-radius:9px;min-width:7px}
+.cx2-side[data-s=a] .cx2-pg i{background:var(--ka)}.cx2-side[data-s=b] .cx2-pg i{background:var(--kb)}
+.cx2-side em{font-style:normal;font-size:12px;font-weight:700;color:var(--c-ink-2)}.cx2-side u{color:var(--c-info-edge);text-underline-offset:2px}
+.cx2-vs{position:absolute;z-index:2;left:50%;top:42%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;border:4px solid var(--c-surface,#fff);background:var(--c-ink);color:#fff;font:900 17px/1 var(--ff);letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 0 rgba(20,50,63,.25);animation:cx2Vs .55s cubic-bezier(.3,1.7,.5,1) .25s both}
+@keyframes cx2Vs{from{scale:0;rotate:-40deg}}
+/* marcador */
+.cx2-sc{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;text-align:center}
+.cx2-sc>b{font-size:44px;line-height:1;font-weight:900;min-width:44px}.cx2-sc>b.a{color:var(--ka)}.cx2-sc>b.b{color:var(--kb)}
+.cx2-sc h3{margin:0 0 10px;font-size:17px}
+.cx2-cells{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.cx2-cells i{width:26px;height:12px;border-radius:6px;animation:cx2Pop .35s cubic-bezier(.3,1.6,.5,1) both}
+.cx2-cells i:nth-child(2){animation-delay:.06s}.cx2-cells i:nth-child(3){animation-delay:.12s}.cx2-cells i:nth-child(4){animation-delay:.18s}.cx2-cells i:nth-child(5){animation-delay:.24s}.cx2-cells i:nth-child(6){animation-delay:.3s}.cx2-cells i:nth-child(7){animation-delay:.36s}
+@keyframes cx2Pop{from{scale:0}}
+.cx2-cells i.a{background:var(--ka)}.cx2-cells i.b{background:var(--kb)}
+.cx2-score p{margin:12px 0 0;font-size:12.5px;color:var(--c-ink-3);text-align:center}
+/* dato: barra partida entre las dos */
+.cx2-m{padding:10px 0;border-top:1px solid var(--c-line,#EDE4D3)}.cx2-m:first-of-type{border-top:0;padding-top:0}
+.cx2-mh{text-align:center;font-size:13.5px;font-weight:800;color:var(--c-ink-2);margin-bottom:6px}.cx2-mh small{display:block;font-size:11.5px;font-weight:650;color:var(--c-ink-3)}
+.cx2-mv{display:grid;grid-template-columns:minmax(76px,auto) 1fr minmax(76px,auto);align-items:center;gap:10px}
+.cx2-n{display:flex;align-items:center;justify-content:center;gap:3px;font-size:16.5px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--c-ink-3);white-space:nowrap}
+.cx2-n.a.is-w{color:color-mix(in srgb,var(--ka) 75%,#14323F)}.cx2-n.b.is-w{color:color-mix(in srgb,var(--kb) 75%,#14323F)}
+.cx2-cr{width:16px;height:12px;color:#E3A845;flex:none;animation:cx2Pop .4s cubic-bezier(.3,1.8,.5,1) .3s both}
+.cx2-tug{display:flex;gap:3px;height:14px;border-radius:9px;overflow:hidden;background:var(--c-off,#EEF1F3)}
+.cx2-tug i{display:block;height:100%;flex-basis:0;transform-origin:left;animation:cx2Grow .7s cubic-bezier(.2,.8,.3,1) both}
+.cx2-tug i.a{background:var(--ka);border-radius:9px 0 0 9px}.cx2-tug i.b{background:var(--kb);border-radius:0 9px 9px 0;transform-origin:right}
+@keyframes cx2Grow{from{scale:0 1}}
+/* estudiarla: pares de pastillas */
+.cx2-hd>div,.cx2-duo>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cx2-hd{margin-bottom:4px}.cx2-hd b{font-size:13px;text-align:center}.cx2-hd b.a{color:color-mix(in srgb,var(--ka) 75%,#14323F)}.cx2-hd b.b{color:color-mix(in srgb,var(--kb) 75%,#14323F)}
+.cx2-duo{padding:8px 0;border-top:1px solid var(--c-line,#EDE4D3)}
+.cx2-duo>span{display:block;text-align:center;font-size:13px;font-weight:800;color:var(--c-ink-2);margin-bottom:6px}
+.cx2-duo>div>*{display:flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:4px 8px;border-radius:12px;font-size:14.5px;font-weight:850;line-height:1.2}
+.cx2-duo>div>b:first-child{background:color-mix(in srgb,var(--ka) 14%,#fff)}.cx2-duo>div>b:last-child{background:color-mix(in srgb,var(--kb) 14%,#fff)}
+.cx2-duo .cxk-pend{justify-self:center;align-self:center;min-height:0}
+.cx2-note{margin:10px 0 0;padding:8px 10px;border-radius:12px;font-size:13.5px;line-height:1.4;background:var(--c-bg,#F6EFE2)}.cx2-note.a{border-left:4px solid var(--ka)}.cx2-note.b{border-left:4px solid var(--kb)}
+/* lo que sentiste sin datos */
+.cx2-empty{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--c-ink-2)}
+.cx2-go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cx2-go button{min-height:48px;padding:6px 10px;border-radius:16px;border:0;border-bottom:4px solid rgba(0,0,0,.22);color:#fff;font:850 14.5px/1.15 var(--ff);cursor:pointer}
+.cx2-go .a{background:var(--ka)}.cx2-go .b{background:var(--kb)}.cx2-go button:active{translate:0 2px}
+.cx2-hex .cx-hex{max-width:340px}
+/* pregunta final */
+.cx2-final{text-align:center}
+.cx2-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cx2-pick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 14px;border-radius:20px;border:2px solid var(--c-line-2);border-bottom-width:6px;background:var(--c-surface);color:var(--c-ink);font:850 16px var(--ff);cursor:pointer;transition:background .2s,color .2s}
+.cx2-pick .cx2-art{width:84px;animation:none}
+.cx2-pick button.a[aria-pressed=true]{background:var(--ka);border-color:color-mix(in srgb,var(--ka) 70%,#000);color:#fff;animation:cx2Pop .35s cubic-bezier(.3,1.6,.5,1)}
+.cx2-pick button.b[aria-pressed=true]{background:var(--kb);border-color:color-mix(in srgb,var(--kb) 70%,#000);color:#fff;animation:cx2Pop .35s cubic-bezier(.3,1.6,.5,1)}
+.cx2-src{margin:4px 0 0}
+@media (prefers-color-scheme:dark){
+ .cx2-side[data-s=a]{background:linear-gradient(160deg,color-mix(in srgb,var(--ka) 40%,#10232C),color-mix(in srgb,var(--ka) 18%,#10232C))}
+ .cx2-side[data-s=b]{background:linear-gradient(200deg,color-mix(in srgb,var(--kb) 40%,#10232C),color-mix(in srgb,var(--kb) 18%,#10232C))}
+ .cx2-duo>div>b:first-child{background:color-mix(in srgb,var(--ka) 22%,transparent)}.cx2-duo>div>b:last-child{background:color-mix(in srgb,var(--kb) 22%,transparent)}
+ .cx2-vs{background:#F6EFE2;color:#14323F}}
+@media (prefers-reduced-motion:reduce){.cx2 *{animation:none!important}}
+/* tableta y compu: cuadrícula con lugares fijos */
+@media (min-width:860px){
+ .vwrap.cx2{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start;grid-template-areas:"t t" "hero hero" "score score" "money job" "hex study" "feel fin" "src src"}
+ .vwrap.cx2>*{min-width:0}
+ .vwrap.cx2>.cx2-t{grid-area:t}.vwrap.cx2>.cx2-hero{grid-area:hero}.vwrap.cx2>.cx2-score{grid-area:score}.vwrap.cx2>.cx2-money{grid-area:money}.vwrap.cx2>.cx2-job{grid-area:job}.vwrap.cx2>.cx2-feel{grid-area:feel}.vwrap.cx2>.cx2-hex{grid-area:hex}.vwrap.cx2>.cx2-study{grid-area:study}.vwrap.cx2>.cx2-final{grid-area:fin}.vwrap.cx2>.cx2-src{grid-area:src}
+ .cx2-money,.cx2-job,.cx2-feel,.cx2-hex,.cx2-study,.cx2-final{align-self:stretch}
+ .cx2-hero{grid-template-columns:1fr 1fr}.cx2-side{flex-direction:row;justify-content:center;gap:18px;padding:22px 24px;text-align:left}
+ .cx2-info{align-items:flex-start}.cx2-side b{text-align:left}.cx2-pg{width:170px}
+ .cx2-art{width:150px}
+ .cx2-vs{top:50%;width:70px;height:70px;font-size:20px}
+ .cx2-score .cx2-sc>b{font-size:56px}
+}
+/* texto oscuro sobre el color de la carrera: algunas son claras (amarillo, verde claro) y el blanco no se leía */
+.cx2-go button{color:#14323F}
+.cx2-go .a{background:color-mix(in srgb,var(--ka) 55%,#fff);border-bottom-color:var(--ka)}.cx2-go .b{background:color-mix(in srgb,var(--kb) 55%,#fff);border-bottom-color:var(--kb)}
+.cx2-pick button.a[aria-pressed=true]{background:color-mix(in srgb,var(--ka) 45%,#fff);border-color:var(--ka);color:#14323F}
+.cx2-pick button.b[aria-pressed=true]{background:color-mix(in srgb,var(--kb) 45%,#fff);border-color:var(--kb);color:#14323F}
 /* ================= pantallas anchas (iPad y computadora) =================
    Como en Strattpllaner: la barra de abajo pasa a ser un riel vertical a la izquierda y el contenido usa todo
    el ancho que queda. Desde 1080 px cada pestaña se acomoda en dos columnas en vez de una tira angosta al centro. */
@@ -12187,30 +12280,62 @@ function cmpBar(lab,va,vb,max,fmt,A,B){var w=function(v){return v==null?0:Math.m
  var win=va!=null&&vb!=null&&va!==vb?(va>vb?"a":"b"):"";
  return '<div class="cx-row"><b class="cx-v'+(win==="a"?" w":"")+'">'+t(va)+'</b><div class="cx-l"><i style="width:'+w(va)+'%;background:'+A.color+'"></i></div><span>'+lab+'</span><div class="cx-r"><i style="width:'+w(vb)+'%;background:'+B.color+'"></i></div><b class="cx-v'+(win==="b"?" w":"")+'">'+t(vb)+'</b></div>'}
 function cmpDato(id,k){var d=(CAT.cif||{})[id+"."+k];return d&&d.estado!=="pendiente"&&d.valor!=null?'<b class="num">'+esc(String(d.valor))+'</b><small>'+esc(d.unidad||"")+(d.estado==="confirmar"?' · por confirmar':'')+'</small>':'<em class="cxk-pend">Pendiente</em>'}
+/* ---------- pantalla: duelo arriba, marcador, datos como barras partidas y la pregunta final ----------
+   Cada dato es una barra partida entre las dos carreras (de su color) y la que gana lleva corona.
+   En compu va en cuadrícula de dos columnas con lugares fijos (ya no columnas sueltas que dejaban huecos). */
+var CX_AREA={salud:"Salud",ing:"Ingenierías",tec:"Tecnología y ciencias",neg:"Negocios y sociedad",arte:"Arte y comunicación"};
+var CX_CROWN='<svg class="cx2-cr" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 12L1 3l5 4 4-6 4 6 5-4-1 9z" fill="currentColor"/></svg>';
 function renderComparar(){
  artDefs();var v=$("#v-comparar"),P=cmpPair();
  if(!P){v.innerHTML='<div class="vwrap cx"><div class="cx-empty">'+rumboEl()+'<h2>Comparar</h2><p>Necesitas al menos dos carreras en tu mapa.</p><button type="button" class="ui-btn is-block" id="cxAdd">Agregar carrera</button></div></div>';
   wireRumbo(v.querySelector(".rb"));v.querySelector("#cxAdd").onclick=function(){openPicker("edit")};return}
- var A=P[0],B=P[1],ma=cmpMine(A.id),mb=cmpMine(B.id),pa=progOf(A.id),pb=progOf(B.id),key=[A.id,B.id].sort().join("|"),pick=(S.duel||{})[key];
- var slot=function(c,side){return '<button type="button" class="cx-slot" data-s="'+side+'" style="--k:'+c.color+'" aria-label="Cambiar '+esc(c.name)+'"><span class="cx-art">'+artSVG(c.id,progOf(c.id).p)+'</span><b>'+esc(c.short||c.name)+'</b><small>Cambiar</small></button>'};
- var h='<div class="vwrap cx"><h2 class="cx-t">Comparar</h2>'+
-  '<div class="cx-duel">'+slot(A,"a")+'<button type="button" class="cx-vs" id="cxSwap" aria-label="Intercambiar lados">VS</button>'+slot(B,"b")+'</div>'+
-  '<section class="ui-card cx-card"><h3>Lo que sentiste</h3>'+
-   cmpBar("Interés",ma.i,mb.i,5,function(x){return x.toFixed(1)},A,B)+
-   cmpBar("Qué tan capaz",ma.c,mb.c,5,function(x){return x.toFixed(1)},A,B)+
-   cmpBar("Cuánto te late",S.rate[A.id],S.rate[B.id],10,function(x){return String(x)},A,B)+
-   (ma.i==null&&mb.i==null&&S.rate[A.id]==null&&S.rate[B.id]==null?'<p class="cx-hint">Se llena al terminar unidades de cada carrera.</p>':'')+'</section>'+
-  '<section class="ui-card cx-card"><h3>Intereses que pide</h3>'+cmpHex(A,B)+((S.ip||[]).length?'':'<button type="button" class="cx-link" id="cxIP">Haz el test de intereses para verte aquí</button>')+'</section>'+
-  '<section class="ui-card cx-card"><h3>Tu avance</h3><div class="cx-prog">'+[[A,pa],[B,pb]].map(function(q){var c=q[0],p=q[1],C=2*Math.PI*30;return '<div><div class="cx-ring"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="cx-track"/><circle cx="36" cy="36" r="30" class="cx-arc" style="stroke:'+c.color+';stroke-dasharray:'+(C*p.p).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b class="num">'+p.done+'<small>/'+p.total+'</small></b></div><span>lecciones</span></div>'}).join("")+'</div></section>'+
-  cmpCarrera(A,B)+
-  '<section class="cx-final"><h3>Hoy, ¿cuál te late más?</h3><div class="cx-pick">'+[A,B].map(function(c){return '<button type="button" data-p="'+c.id+'" aria-pressed="'+(pick===c.id)+'" style="--k:'+c.color+'">'+esc(c.short||c.name)+'</button>'}).join("")+'</div>'+
-   '<button type="button" class="cx-link" data-p="empate" aria-pressed="'+(pick==="empate")+'">Todavía no sé</button></section></div>';
- v.innerHTML=h;
- each(v.querySelectorAll(".cx-slot"),function(b){b.onclick=function(){cmpChoose(b.getAttribute("data-s"))}});
+ var A=P[0],B=P[1],ma=cmpMine(A.id),mb=cmpMine(B.id),key=[A.id,B.id].sort().join("|"),pick=(S.duel||{})[key];
+ var ka=A.color,kb=A.color===B.color?'color-mix(in srgb,'+B.color+' 55%,#14323F)':B.color;
+ var K=CAT.cmp||{},a=K[A.id]||{},b=K[B.id]||{},nm=function(c){return esc(c.short||c.name)};
+ var side=function(c,sd){var p=progOf(c.id);return '<button type="button" class="cx2-side" data-s="'+sd+'" aria-label="Cambiar '+esc(c.name)+'">'+
+  '<span class="cx2-art">'+artSVG(c.id,p.p)+'</span><span class="cx2-info"><b>'+nm(c)+'</b><small>'+(CX_AREA[c.area]||"")+'</small>'+
+  '<span class="cx2-pg"><i style="width:'+Math.round(p.p*100)+'%"></i></span><em>'+p.done+' de '+p.total+' lecciones · <u>Cambiar</u></em></span></button>'};
+ /* datos: [etiqueta, a, b, formato, 1 gana el mayor / −1 el menor / 0 sin ganador, nota, valor para la barra] */
+ var $f=function(n){return "$"+Math.round(n).toLocaleString("es-MX")},pct=function(v){return v+"%"},sa=a.sueldo||{},sb=b.sueldo||{};
+ var M=[["Sueldo promedio al mes",sa.prom,sb.prom,$f,1,(sa.aprox||sb.aprox)?"Algunas, con dato de una carrera parecida":""],
+  ["Recién egresado (menos de 30)",sa.jov,sb.jov,$f,1],["Con experiencia (30 o más)",sa.exp,sb.exp,$f,1],
+  ["Lugar en sueldo, de 79",sa.rank,sb.rank,function(v){return v+".º"},-1,"",function(v){return 80-v}],
+  ["Trabajan en algo de su carrera",a.ejerce,b.ejerce,pct,1],["Desempleo",a.desempleo,b.desempleo,pct,-1],
+  ["Trabajo informal",a.informal,b.informal,pct,-1,"Sin prestaciones ni seguro"],["Mujeres que la ejercen",a.mujeres,b.mujeres,pct,0]];
+ var wa=0,wb=0,cells="";
+ var met=function(m){var va=m[1],vb=m[2],w=null;if(va!=null&&vb!=null&&m[4]&&va!==vb){w=(m[4]>0?va>vb:va<vb)?"a":"b";if(w==="a")wa++;else wb++;cells+='<i class="'+w+'"></i>'}
+  var bv=m[6]||function(x){return x},fa=va==null?0:Math.max(.0001,bv(va)),fb=vb==null?0:Math.max(.0001,bv(vb));
+  var num=function(x,sd){return '<b class="cx2-n '+sd+(w===sd?' is-w':'')+'">'+(w===sd?CX_CROWN:'')+(x==null?'<em class="cxk-pend">Pendiente</em>':m[3](x))+'</b>'};
+  return '<div class="cx2-m"><div class="cx2-mh">'+m[0]+(m[5]?'<small>'+m[5]+'</small>':'')+'</div><div class="cx2-mv">'+num(va,"a")+
+   '<div class="cx2-tug">'+(fa+fb?'<i class="a" style="flex-grow:'+fa+'"></i><i class="b" style="flex-grow:'+fb+'"></i>':'')+'</div>'+num(vb,"b")+'</div></div>'};
+ var money=M.slice(0,4).map(met).join(""),job=M.slice(4).map(met).join(""),tot=wa+wb;
+ /* marcador: en cuántos datos gana cada una */
+ var lead=wa===wb?null:wa>wb?A:B,score='<section class="cx2-card cx2-score"><div class="cx2-sc"><b class="a">'+wa+'</b><div><h3>'+(tot?(lead?nm(lead)+' gana en '+Math.max(wa,wb)+' de '+tot+' datos':'Empate: '+wa+' y '+wb):'Todavía sin datos para comparar')+'</h3>'+
+  '<div class="cx2-cells">'+cells+'</div></div><b class="b">'+wb+'</b></div><p>Sueldo y empleo, promedio de todo México. Lo que más pesa es lo que tú sientes al probarlas.</p></section>';
+ var pill=function(x){return x==null?'<em class="cxk-pend">Pendiente</em>':'<b>'+esc(String(x))+'</b>'};
+ var yrs=function(t){if(t==null)return null;var mm=String(t).match(/^[\d.]+(\s*a\s*[\d.]+)?/);return mm?mm[0]+" años":String(t).split(";")[0]};
+ var duo=function(lab,x,y){return '<div class="cx2-duo"><span>'+lab+'</span><div>'+pill(x)+pill(y)+'</div></div>'};
+ var esc2=function(o,e){var x=o.escuelas&&o.escuelas[e];var pl=function(n,w){return n+" "+w+(n==1?"":"s")};return x?pl(x.pub,"pública")+" · "+pl(x.pri,"privada"):null};
+ var study='<section class="cx2-card cx2-study"><h3>Estudiarla</h3><div class="cx2-hd"><span></span><div><b class="a">'+nm(A)+'</b><b class="b">'+nm(B)+'</b></div></div>'+
+  duo("Duración",yrs(a.duracion),yrs(b.duracion))+duo("Dificultad",a.dificultad,b.dificultad)+duo("Escuelas en Morelos",esc2(a,"MOR"),esc2(b,"MOR"))+duo("Escuelas en CDMX",esc2(a,"CMX"),esc2(b,"CMX"))+
+  [[A,a,"a"],[B,b,"b"]].filter(function(q){return q[1].requiere||q[1].competencia}).map(function(q){return '<p class="cx2-note '+q[2]+'"><b>'+nm(q[0])+':</b> '+esc([q[1].requiere,q[1].competencia].filter(Boolean).join(" "))+'</p>'}).join("")+'</section>';
+ var felt=ma.i!=null||mb.i!=null||S.rate[A.id]!=null||S.rate[B.id]!=null;
+ var feel='<section class="cx2-card cx2-feel"><h3>Lo que sentiste</h3>'+(felt?
+   cmpBar("Interés",ma.i,mb.i,5,function(x){return x.toFixed(1)},{color:ka},{color:kb})+cmpBar("Qué tan capaz",ma.c,mb.c,5,function(x){return x.toFixed(1)},{color:ka},{color:kb})+cmpBar("Cuánto te late",S.rate[A.id],S.rate[B.id],10,function(x){return String(x)},{color:ka},{color:kb}):
+   '<p class="cx2-empty">Todavía no las pruebas. Al terminar unidades aquí ves cuál te interesó más y en cuál te sentiste capaz.</p><div class="cx2-go"><button type="button" data-go="'+A.id+'" class="a">Probar '+nm(A)+'</button><button type="button" data-go="'+B.id+'" class="b">Probar '+nm(B)+'</button></div>')+'</section>';
+ var hex='<section class="cx2-card cx2-hex"><h3>Intereses que pide</h3>'+cmpHex({id:A.id,color:ka,short:A.short,name:A.name},{id:B.id,color:kb,short:B.short,name:B.name})+((S.ip||[]).length?'':'<button type="button" class="cx-link" id="cxIP">Haz el test de intereses para verte aquí</button>')+'</section>';
+ var fin='<section class="cx2-card cx2-final"><h3>Hoy, ¿cuál te late más?</h3><div class="cx2-pick">'+[[A,"a"],[B,"b"]].map(function(q){var c=q[0];return '<button type="button" class="'+q[1]+'" data-p="'+c.id+'" aria-pressed="'+(pick===c.id)+'"><span class="cx2-art">'+artSVG(c.id,progOf(c.id).p)+'</span>'+nm(c)+'</button>'}).join("")+'</div>'+
+  '<button type="button" class="cx-link" data-p="empate" aria-pressed="'+(pick==="empate")+'">Todavía no sé</button></section>';
+ v.innerHTML='<div class="vwrap cx2" style="--ka:'+ka+';--kb:'+kb+'"><h2 class="cx2-t">Comparar</h2>'+
+  '<div class="cx2-hero">'+side(A,"a")+'<button type="button" class="cx2-vs" id="cxSwap" aria-label="Intercambiar lados"><span>VS</span></button>'+side(B,"b")+'</div>'+score+
+  '<section class="cx2-card cx2-money"><h3>Sueldo</h3>'+money+'</section><section class="cx2-card cx2-job"><h3>Empleo</h3>'+job+'</section>'+feel+hex+study+fin+
+  '<p class="cxk-src cx2-src">Sueldo y empleo: IMCO, Compara Carreras 2026 (ENOE, INEGI), promedios de todo México. Escuelas: sitios oficiales de cada universidad'+(a.corte||b.corte?', corte '+esc(a.corte||b.corte):'')+'. Cambian según la universidad y el año.</p></div>';
+ each(v.querySelectorAll(".cx2-side"),function(b2){b2.onclick=function(){cmpChoose(b2.getAttribute("data-s"))}});
  v.querySelector("#cxSwap").onclick=function(){var t=CMP.a;CMP.a=CMP.b;CMP.b=t;renderComparar()};
  var ip=v.querySelector("#cxIP");if(ip)ip.onclick=openIP;
- each(v.querySelectorAll("[data-p]"),function(b){b.onclick=function(){S.duel=S.duel||{};S.duel[key]=b.getAttribute("data-p");save();if(typeof sfx==="function")sfx("tap");
-  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})}});
+ each(v.querySelectorAll("[data-go]"),function(b2){b2.onclick=function(){openCareer(b2.getAttribute("data-go"))}});
+ each(v.querySelectorAll("[data-p]"),function(b2){b2.onclick=function(){S.duel=S.duel||{};S.duel[key]=b2.getAttribute("data-p");save();if(typeof sfx==="function")sfx("tap");
+  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b2?"true":"false")})}});
 }
 /* elegir qué carrera va en cada lado */
 function cmpChoose(side){

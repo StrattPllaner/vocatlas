@@ -26,30 +26,62 @@ function cmpBar(lab,va,vb,max,fmt,A,B){var w=function(v){return v==null?0:Math.m
  var win=va!=null&&vb!=null&&va!==vb?(va>vb?"a":"b"):"";
  return '<div class="cx-row"><b class="cx-v'+(win==="a"?" w":"")+'">'+t(va)+'</b><div class="cx-l"><i style="width:'+w(va)+'%;background:'+A.color+'"></i></div><span>'+lab+'</span><div class="cx-r"><i style="width:'+w(vb)+'%;background:'+B.color+'"></i></div><b class="cx-v'+(win==="b"?" w":"")+'">'+t(vb)+'</b></div>'}
 function cmpDato(id,k){var d=(CAT.cif||{})[id+"."+k];return d&&d.estado!=="pendiente"&&d.valor!=null?'<b class="num">'+esc(String(d.valor))+'</b><small>'+esc(d.unidad||"")+(d.estado==="confirmar"?' · por confirmar':'')+'</small>':'<em class="cxk-pend">Pendiente</em>'}
+/* ---------- pantalla: duelo arriba, marcador, datos como barras partidas y la pregunta final ----------
+   Cada dato es una barra partida entre las dos carreras (de su color) y la que gana lleva corona.
+   En compu va en cuadrícula de dos columnas con lugares fijos (ya no columnas sueltas que dejaban huecos). */
+var CX_AREA={salud:"Salud",ing:"Ingenierías",tec:"Tecnología y ciencias",neg:"Negocios y sociedad",arte:"Arte y comunicación"};
+var CX_CROWN='<svg class="cx2-cr" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 12L1 3l5 4 4-6 4 6 5-4-1 9z" fill="currentColor"/></svg>';
 function renderComparar(){
  artDefs();var v=$("#v-comparar"),P=cmpPair();
  if(!P){v.innerHTML='<div class="vwrap cx"><div class="cx-empty">'+rumboEl()+'<h2>Comparar</h2><p>Necesitas al menos dos carreras en tu mapa.</p><button type="button" class="ui-btn is-block" id="cxAdd">Agregar carrera</button></div></div>';
   wireRumbo(v.querySelector(".rb"));v.querySelector("#cxAdd").onclick=function(){openPicker("edit")};return}
- var A=P[0],B=P[1],ma=cmpMine(A.id),mb=cmpMine(B.id),pa=progOf(A.id),pb=progOf(B.id),key=[A.id,B.id].sort().join("|"),pick=(S.duel||{})[key];
- var slot=function(c,side){return '<button type="button" class="cx-slot" data-s="'+side+'" style="--k:'+c.color+'" aria-label="Cambiar '+esc(c.name)+'"><span class="cx-art">'+artSVG(c.id,progOf(c.id).p)+'</span><b>'+esc(c.short||c.name)+'</b><small>Cambiar</small></button>'};
- var h='<div class="vwrap cx"><h2 class="cx-t">Comparar</h2>'+
-  '<div class="cx-duel">'+slot(A,"a")+'<button type="button" class="cx-vs" id="cxSwap" aria-label="Intercambiar lados">VS</button>'+slot(B,"b")+'</div>'+
-  '<section class="ui-card cx-card"><h3>Lo que sentiste</h3>'+
-   cmpBar("Interés",ma.i,mb.i,5,function(x){return x.toFixed(1)},A,B)+
-   cmpBar("Qué tan capaz",ma.c,mb.c,5,function(x){return x.toFixed(1)},A,B)+
-   cmpBar("Cuánto te late",S.rate[A.id],S.rate[B.id],10,function(x){return String(x)},A,B)+
-   (ma.i==null&&mb.i==null&&S.rate[A.id]==null&&S.rate[B.id]==null?'<p class="cx-hint">Se llena al terminar unidades de cada carrera.</p>':'')+'</section>'+
-  '<section class="ui-card cx-card"><h3>Intereses que pide</h3>'+cmpHex(A,B)+((S.ip||[]).length?'':'<button type="button" class="cx-link" id="cxIP">Haz el test de intereses para verte aquí</button>')+'</section>'+
-  '<section class="ui-card cx-card"><h3>Tu avance</h3><div class="cx-prog">'+[[A,pa],[B,pb]].map(function(q){var c=q[0],p=q[1],C=2*Math.PI*30;return '<div><div class="cx-ring"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="cx-track"/><circle cx="36" cy="36" r="30" class="cx-arc" style="stroke:'+c.color+';stroke-dasharray:'+(C*p.p).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b class="num">'+p.done+'<small>/'+p.total+'</small></b></div><span>lecciones</span></div>'}).join("")+'</div></section>'+
-  cmpCarrera(A,B)+
-  '<section class="cx-final"><h3>Hoy, ¿cuál te late más?</h3><div class="cx-pick">'+[A,B].map(function(c){return '<button type="button" data-p="'+c.id+'" aria-pressed="'+(pick===c.id)+'" style="--k:'+c.color+'">'+esc(c.short||c.name)+'</button>'}).join("")+'</div>'+
-   '<button type="button" class="cx-link" data-p="empate" aria-pressed="'+(pick==="empate")+'">Todavía no sé</button></section></div>';
- v.innerHTML=h;
- each(v.querySelectorAll(".cx-slot"),function(b){b.onclick=function(){cmpChoose(b.getAttribute("data-s"))}});
+ var A=P[0],B=P[1],ma=cmpMine(A.id),mb=cmpMine(B.id),key=[A.id,B.id].sort().join("|"),pick=(S.duel||{})[key];
+ var ka=A.color,kb=A.color===B.color?'color-mix(in srgb,'+B.color+' 55%,#14323F)':B.color;
+ var K=CAT.cmp||{},a=K[A.id]||{},b=K[B.id]||{},nm=function(c){return esc(c.short||c.name)};
+ var side=function(c,sd){var p=progOf(c.id);return '<button type="button" class="cx2-side" data-s="'+sd+'" aria-label="Cambiar '+esc(c.name)+'">'+
+  '<span class="cx2-art">'+artSVG(c.id,p.p)+'</span><span class="cx2-info"><b>'+nm(c)+'</b><small>'+(CX_AREA[c.area]||"")+'</small>'+
+  '<span class="cx2-pg"><i style="width:'+Math.round(p.p*100)+'%"></i></span><em>'+p.done+' de '+p.total+' lecciones · <u>Cambiar</u></em></span></button>'};
+ /* datos: [etiqueta, a, b, formato, 1 gana el mayor / −1 el menor / 0 sin ganador, nota, valor para la barra] */
+ var $f=function(n){return "$"+Math.round(n).toLocaleString("es-MX")},pct=function(v){return v+"%"},sa=a.sueldo||{},sb=b.sueldo||{};
+ var M=[["Sueldo promedio al mes",sa.prom,sb.prom,$f,1,(sa.aprox||sb.aprox)?"Algunas, con dato de una carrera parecida":""],
+  ["Recién egresado (menos de 30)",sa.jov,sb.jov,$f,1],["Con experiencia (30 o más)",sa.exp,sb.exp,$f,1],
+  ["Lugar en sueldo, de 79",sa.rank,sb.rank,function(v){return v+".º"},-1,"",function(v){return 80-v}],
+  ["Trabajan en algo de su carrera",a.ejerce,b.ejerce,pct,1],["Desempleo",a.desempleo,b.desempleo,pct,-1],
+  ["Trabajo informal",a.informal,b.informal,pct,-1,"Sin prestaciones ni seguro"],["Mujeres que la ejercen",a.mujeres,b.mujeres,pct,0]];
+ var wa=0,wb=0,cells="";
+ var met=function(m){var va=m[1],vb=m[2],w=null;if(va!=null&&vb!=null&&m[4]&&va!==vb){w=(m[4]>0?va>vb:va<vb)?"a":"b";if(w==="a")wa++;else wb++;cells+='<i class="'+w+'"></i>'}
+  var bv=m[6]||function(x){return x},fa=va==null?0:Math.max(.0001,bv(va)),fb=vb==null?0:Math.max(.0001,bv(vb));
+  var num=function(x,sd){return '<b class="cx2-n '+sd+(w===sd?' is-w':'')+'">'+(w===sd?CX_CROWN:'')+(x==null?'<em class="cxk-pend">Pendiente</em>':m[3](x))+'</b>'};
+  return '<div class="cx2-m"><div class="cx2-mh">'+m[0]+(m[5]?'<small>'+m[5]+'</small>':'')+'</div><div class="cx2-mv">'+num(va,"a")+
+   '<div class="cx2-tug">'+(fa+fb?'<i class="a" style="flex-grow:'+fa+'"></i><i class="b" style="flex-grow:'+fb+'"></i>':'')+'</div>'+num(vb,"b")+'</div></div>'};
+ var money=M.slice(0,4).map(met).join(""),job=M.slice(4).map(met).join(""),tot=wa+wb;
+ /* marcador: en cuántos datos gana cada una */
+ var lead=wa===wb?null:wa>wb?A:B,score='<section class="cx2-card cx2-score"><div class="cx2-sc"><b class="a">'+wa+'</b><div><h3>'+(tot?(lead?nm(lead)+' gana en '+Math.max(wa,wb)+' de '+tot+' datos':'Empate: '+wa+' y '+wb):'Todavía sin datos para comparar')+'</h3>'+
+  '<div class="cx2-cells">'+cells+'</div></div><b class="b">'+wb+'</b></div><p>Sueldo y empleo, promedio de todo México. Lo que más pesa es lo que tú sientes al probarlas.</p></section>';
+ var pill=function(x){return x==null?'<em class="cxk-pend">Pendiente</em>':'<b>'+esc(String(x))+'</b>'};
+ var yrs=function(t){if(t==null)return null;var mm=String(t).match(/^[\d.]+(\s*a\s*[\d.]+)?/);return mm?mm[0]+" años":String(t).split(";")[0]};
+ var duo=function(lab,x,y){return '<div class="cx2-duo"><span>'+lab+'</span><div>'+pill(x)+pill(y)+'</div></div>'};
+ var esc2=function(o,e){var x=o.escuelas&&o.escuelas[e];var pl=function(n,w){return n+" "+w+(n==1?"":"s")};return x?pl(x.pub,"pública")+" · "+pl(x.pri,"privada"):null};
+ var study='<section class="cx2-card cx2-study"><h3>Estudiarla</h3><div class="cx2-hd"><span></span><div><b class="a">'+nm(A)+'</b><b class="b">'+nm(B)+'</b></div></div>'+
+  duo("Duración",yrs(a.duracion),yrs(b.duracion))+duo("Dificultad",a.dificultad,b.dificultad)+duo("Escuelas en Morelos",esc2(a,"MOR"),esc2(b,"MOR"))+duo("Escuelas en CDMX",esc2(a,"CMX"),esc2(b,"CMX"))+
+  [[A,a,"a"],[B,b,"b"]].filter(function(q){return q[1].requiere||q[1].competencia}).map(function(q){return '<p class="cx2-note '+q[2]+'"><b>'+nm(q[0])+':</b> '+esc([q[1].requiere,q[1].competencia].filter(Boolean).join(" "))+'</p>'}).join("")+'</section>';
+ var felt=ma.i!=null||mb.i!=null||S.rate[A.id]!=null||S.rate[B.id]!=null;
+ var feel='<section class="cx2-card cx2-feel"><h3>Lo que sentiste</h3>'+(felt?
+   cmpBar("Interés",ma.i,mb.i,5,function(x){return x.toFixed(1)},{color:ka},{color:kb})+cmpBar("Qué tan capaz",ma.c,mb.c,5,function(x){return x.toFixed(1)},{color:ka},{color:kb})+cmpBar("Cuánto te late",S.rate[A.id],S.rate[B.id],10,function(x){return String(x)},{color:ka},{color:kb}):
+   '<p class="cx2-empty">Todavía no las pruebas. Al terminar unidades aquí ves cuál te interesó más y en cuál te sentiste capaz.</p><div class="cx2-go"><button type="button" data-go="'+A.id+'" class="a">Probar '+nm(A)+'</button><button type="button" data-go="'+B.id+'" class="b">Probar '+nm(B)+'</button></div>')+'</section>';
+ var hex='<section class="cx2-card cx2-hex"><h3>Intereses que pide</h3>'+cmpHex({id:A.id,color:ka,short:A.short,name:A.name},{id:B.id,color:kb,short:B.short,name:B.name})+((S.ip||[]).length?'':'<button type="button" class="cx-link" id="cxIP">Haz el test de intereses para verte aquí</button>')+'</section>';
+ var fin='<section class="cx2-card cx2-final"><h3>Hoy, ¿cuál te late más?</h3><div class="cx2-pick">'+[[A,"a"],[B,"b"]].map(function(q){var c=q[0];return '<button type="button" class="'+q[1]+'" data-p="'+c.id+'" aria-pressed="'+(pick===c.id)+'"><span class="cx2-art">'+artSVG(c.id,progOf(c.id).p)+'</span>'+nm(c)+'</button>'}).join("")+'</div>'+
+  '<button type="button" class="cx-link" data-p="empate" aria-pressed="'+(pick==="empate")+'">Todavía no sé</button></section>';
+ v.innerHTML='<div class="vwrap cx2" style="--ka:'+ka+';--kb:'+kb+'"><h2 class="cx2-t">Comparar</h2>'+
+  '<div class="cx2-hero">'+side(A,"a")+'<button type="button" class="cx2-vs" id="cxSwap" aria-label="Intercambiar lados"><span>VS</span></button>'+side(B,"b")+'</div>'+score+
+  '<section class="cx2-card cx2-money"><h3>Sueldo</h3>'+money+'</section><section class="cx2-card cx2-job"><h3>Empleo</h3>'+job+'</section>'+feel+hex+study+fin+
+  '<p class="cxk-src cx2-src">Sueldo y empleo: IMCO, Compara Carreras 2026 (ENOE, INEGI), promedios de todo México. Escuelas: sitios oficiales de cada universidad'+(a.corte||b.corte?', corte '+esc(a.corte||b.corte):'')+'. Cambian según la universidad y el año.</p></div>';
+ each(v.querySelectorAll(".cx2-side"),function(b2){b2.onclick=function(){cmpChoose(b2.getAttribute("data-s"))}});
  v.querySelector("#cxSwap").onclick=function(){var t=CMP.a;CMP.a=CMP.b;CMP.b=t;renderComparar()};
  var ip=v.querySelector("#cxIP");if(ip)ip.onclick=openIP;
- each(v.querySelectorAll("[data-p]"),function(b){b.onclick=function(){S.duel=S.duel||{};S.duel[key]=b.getAttribute("data-p");save();if(typeof sfx==="function")sfx("tap");
-  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})}});
+ each(v.querySelectorAll("[data-go]"),function(b2){b2.onclick=function(){openCareer(b2.getAttribute("data-go"))}});
+ each(v.querySelectorAll("[data-p]"),function(b2){b2.onclick=function(){S.duel=S.duel||{};S.duel[key]=b2.getAttribute("data-p");save();if(typeof sfx==="function")sfx("tap");
+  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b2?"true":"false")})}});
 }
 /* elegir qué carrera va en cada lado */
 function cmpChoose(side){
