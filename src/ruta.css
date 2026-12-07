@@ -673,3 +673,8 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .rb[data-mood=think] .rk-fs{opacity:0}.rb[data-mood=think] .rk-fthink{opacity:1}
 
 .tw-stage .tw-ul.is-hid{opacity:0!important}
+/* la avioneta vuela de verdad: además de subir y bajar se ladea y cabecea con otro ritmo (nunca se ve en bucle);
+   usa la propiedad rotate para no pelear con el giro de .is-flying */
+.tw-ship{animation:twBob 2.6s ease-in-out infinite,twRoll 3.9s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes twRoll{0%,100%{rotate:-1.8deg}35%{rotate:2.4deg}70%{rotate:-.4deg}}
+@media (prefers-reduced-motion:reduce){.tw-ship{animation:none}}
