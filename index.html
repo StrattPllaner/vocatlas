@@ -3449,6 +3449,29 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .bt4-wi i{font-style:normal;display:inline-block;opacity:0;translate:0 .32em;scale:.7;transform-origin:50% 90%;animation:bt4L .46s cubic-bezier(.3,1.5,.5,1) calc(2.05s + var(--i)*.05s) forwards}
 @keyframes bt4L{to{opacity:1;translate:0 0;scale:1}}
 @media (prefers-reduced-motion:reduce){.bt4-wi i{animation:none;opacity:1;translate:none;scale:none}}
+
+/* ================= lección: aprovecha la pantalla =================
+   En tableta y compu la pregunta se veía chica con huecos grandes. El texto y Rumbo crecen con el alto y el ancho
+   de la pantalla (con tope), y en pantallas anchas la columna es más ancha. */
+.lc{--lcR:clamp(150px,min(58vw,31vh),330px)}
+@media (min-width:700px){.lc-wrap{max-width:720px}}
+@media (min-width:1100px){.lc-wrap{max-width:780px}}
+.lc-big{font-size:clamp(20px,calc(13px + 1.05vh + .45vw),32px)}
+.lc-q{font-size:clamp(18px,calc(12px + .9vh + .4vw),28px)}
+.lc-buddy{width:calc(var(--lcR) + 50px)}
+.lc-buddy .rb{width:var(--lcR);height:var(--lcR)}
+.lc-buddy .lc-bq{bottom:calc(var(--lcR) - 46px)!important;left:calc(50% + var(--lcR)*.2)!important}
+.lc-rb:empty{display:none}
+/* tableta y compu: el contenido de la lección se agranda parejo (texto, opciones, botón), como un teléfono grande */
+@media (min-width:700px) and (min-height:600px){
+ .lc-wrap,.lc-footin{zoom:1.22}
+ .lc-wrap{max-width:600px}
+ .lc{--lcR:clamp(140px,22vh,240px)}
+ .lc-big{font-size:22px}.lc-q{font-size:19px}}
+@media (min-width:1000px) and (min-height:860px){.lc-wrap,.lc-footin{zoom:1.32}}
+/* tarjetas de «¿Qué tanto te interesa hoy?»: llenan el renglón (auto-fit) y en teléfono la última no se queda sola a la mitad */
+.cl-today{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+@media (max-width:520px){.cl-today>:last-child:nth-child(odd){grid-column:1/-1}}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
