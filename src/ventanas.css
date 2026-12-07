@@ -309,3 +309,5 @@
 .tw-lv2-fog img{position:absolute;height:auto;transform:translate(-50%,-50%);opacity:.62;animation:lvDrift 10s ease-in-out infinite alternate}
 .tw-lv2-fog img:nth-child(2n){animation-duration:13s;animation-direction:alternate-reverse}
 .tw-lv2.is-open .tw-lv2-fog img{opacity:.18;transition:opacity 1.2s}.tw-lv2.is-open .tw-lv2-l{opacity:1}
+/* en el mapa, los avisos salen debajo de Claridad y del menú (antes tapaban la píldora de Claridad) */
+body:has(#app[data-v=map]) .ui-toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
