@@ -6770,8 +6770,11 @@ var RUMBO=(function(){
   var shin='<rect x="'+(hx-5.4).toFixed(2)+'" y="76.6" width="10.8" height="13.4" rx="5.2" fill="'+SBOOT+'"'+sl()+'/>'+
    '<path d="M'+X(44.6)+' 79.4L'+X(45.6)+' 80.6L'+X(45.6)+' 88L'+X(44.6)+' 89Z" fill="'+SBOOTS+'"/>'+
    '<circle cx="'+X(44.2)+'" cy="83.4" r="1.2" fill="'+SGOLD+'"'+sl(.9)+'/>';
-  var foot='<path d="M'+X(36.4)+' 86.4L'+X(46.8)+' 86.4L'+X(47.4)+' 89.6C'+X(47.6)+' 93.6 '+X(46)+' 95.4 '+X(42)+' 95.4L'+X(33.6)+' 95.4C'+X(29.8)+' 95.4 '+X(28.8)+' 92.2 '+X(31.6)+' 90.4C'+X(33.6)+' 89.2 '+X(35.4)+' 88.4 '+X(36.4)+' 86.4Z" fill="'+SBOOT+'"'+sl()+'/>'+
-   '<path d="M'+X(29.4)+' 93.2C'+X(30)+' 95.2 '+X(31.4)+' 95.6 '+X(33.6)+' 95.6L'+X(42)+' 95.6C'+X(45.4)+' 95.6 '+X(47.2)+' 94.6 '+X(47.6)+' 92.6L'+X(47.6)+' 94.4C'+X(47.2)+' 96.6 '+X(45.2)+' 97.2 '+X(42)+' 97.2L'+X(33.6)+' 97.2C'+X(30.6)+' 97.2 '+X(29.2)+' 96 '+X(29.4)+' 93.2Z" fill="'+SSOLE+'"'+sl(1.2)+'/>';
+  /* bota vista de frente (la punta hacia quien mira, como el resto de Rumbo): caña, puntera redonda más ancha y suela */
+  var c=hx,F=function(v){return (c+v).toFixed(2)};
+  var foot='<path d="M'+F(-5.2)+' 86.2L'+F(5.2)+' 86.2L'+F(6.3)+' 89.4C'+F(7.9)+' 91.6 '+F(7.9)+' 95.6 '+F(4.6)+' 95.6L'+F(-4.6)+' 95.6C'+F(-7.9)+' 95.6 '+F(-7.9)+' 91.6 '+F(-6.3)+' 89.4Z" fill="'+SBOOT+'"'+sl()+'/>'+
+   '<ellipse cx="'+F(-.6)+'" cy="91.6" rx="3.4" ry="1.5" fill="#fff" opacity=".22"/>'+
+   '<path d="M'+F(-7.3)+' 93.8C'+F(-7.1)+' 95.5 '+F(-6.1)+' 95.9 '+F(-4.6)+' 95.9L'+F(4.6)+' 95.9C'+F(6.1)+' 95.9 '+F(7.1)+' 95.5 '+F(7.3)+' 93.8L'+F(7.4)+' 95.2C'+F(7.3)+' 96.9 '+F(6.2)+' 97.5 '+F(4.6)+' 97.5L'+F(-4.6)+' 97.5C'+F(-6.2)+' 97.5 '+F(-7.3)+' 96.9 '+F(-7.4)+' 95.2Z" fill="'+SSOLE+'"'+sl(1.2)+'/>';
   return grp(cls,hx,74.8,thigh+grp("rk-knee"+L,hx,81,shin+grp("rk-ft"+L,hx,88.4,foot)))}
  /* cara de Rumbo (modelo T): la referencia cara-rumbo.svg usada tal cual (CARA, la inyecta build.py).
     Sus subtrazos se reparten en piezas sin cambiar su forma: el ojo izquierdo y la sonrisa vienen unidos en el dibujo,
@@ -7163,7 +7166,7 @@ var RUMBO=(function(){
   var HPOSE={relajada:{c:[0,0,0,.02],s:1.05,t:-70,v:-1},saludo:{c:[0,0,0,0],s:1.25,t:-74,v:1},"señalar":{c:[.7,0,1,1],s:.9,t:-20,v:-1},pulgar:{c:[0,1,1,1],s:.8,t:-92,v:1,r:82},
    "puño":{c:[.6,1,1,1],s:.8,t:-24,v:-1},paz:{c:[.7,0,0,1],s:1.7,t:-22,v:1},uno:{c:[.7,0,1,1],s:.9,t:-20,v:1},dos:{c:[.7,0,0,1],s:1.1,t:-20,v:1},tres:{c:[.7,0,0,0],s:1.1,t:-20,v:1},
    celebrando:{c:[0,0,0,0],s:1.55,t:-86,v:1},sosteniendo:{c:[.35,.55,.6,.65],s:.95,t:-36,v:1},aplaudiendo:{c:[.05,.04,.04,.06],s:.9,t:-50,v:1},pensando:{c:[.45,.35,.6,.7],s:.9,t:-40,v:-1}};
-  var DUR={jump:.72,tilt:.6,shake:.45,look:1.1,wave:1.7,yes:1.05,oops:1.7,cheer:1.9,adjust:1.5,sway:2.4,yawn:1.9,tap:1.7,bounce:1.05,compass:1.8,stretch:2.2};
+  var DUR={jump:.72,tilt:.6,shake:.45,look:1.1,wave:1.7,yes:1.05,oops:1.7,cheer:1.9,adjust:1.5,sway:2.4,yawn:1.9,tap:1.7,bounce:1.05,compass:1.8,stretch:2.2,shuffle:2.1,turn:1.1,peek:1.9,nod:1.1};
   function act(st,k){st.act={k:k,t:0,d:DUR[k]}}
   function ease(x){x=cl(x,0,1);return x*x*(3-2*x)}
   /* envolvente: entra en a segundos, sale en b segundos antes del final */
@@ -7180,16 +7183,16 @@ var RUMBO=(function(){
    for(var k in DUR)if(cls.contains("a-"+k)){cls.remove("a-"+k);act(st,k)}
    var loop=cls.contains("walk")?"walk":(cls.contains("cheer")||cls.contains("dance"))?"cheer":"idle";
    /* variaciones en reposo cada 10 a 15 s para que nunca se vea en bucle */
-   if(loop==="idle"&&!st.act&&!cls.contains("p-wave")&&!cls.contains("p-point")&&(dm==="idle"||dm==="happy")&&!rm){st.idleIn-=dt;if(st.idleIn<=0){var opts=["look","adjust","sway","yawn","tap","bounce","compass","stretch","look","tap"].filter(function(o){return o!==st.lastIdle});st.lastIdle=opts[Math.floor(Math.random()*opts.length)];act(st,st.lastIdle);st.idleIn=rnd(5.5,9.5)}}
+   if(loop==="idle"&&!st.act&&!cls.contains("p-wave")&&!cls.contains("p-point")&&(dm==="idle"||dm==="happy")&&!rm){st.idleIn-=dt;if(st.idleIn<=0){var opts=["look","adjust","sway","yawn","tap","bounce","compass","stretch","shuffle","peek","nod","wave","look"].filter(function(o){return o!==st.lastIdle});st.lastIdle=opts[Math.floor(Math.random()*opts.length)];act(st,st.lastIdle);st.idleIn=rnd(5.5,9.5)}}
    /* expresión efectiva: las coreografías pueden poner una por un momento */
    var A=st.act,ovm=null;
-   if(A){var pa=A.t/A.d;ovm=A.k==="yes"||A.k==="cheer"?"joy":A.k==="wave"?"happy":A.k==="oops"?(pa<.45?"sad":"sadhope"):A.k==="yawn"?(pa>.12&&pa<.8?"yawn":null):A.k==="look"||A.k==="compass"?"curious":A.k==="stretch"?(pa>.15&&pa<.7?"yawn":"happy"):A.k==="bounce"||A.k==="tap"?"happy":null;if(ovm)st.ov={m:ovm,until:t+.35}}
+   if(A){var pa=A.t/A.d;ovm=A.k==="yes"||A.k==="cheer"?"joy":A.k==="wave"?"happy":A.k==="oops"?(pa<.45?"sad":"sadhope"):A.k==="yawn"?(pa>.12&&pa<.8?"yawn":null):A.k==="look"||A.k==="compass"?"curious":A.k==="stretch"?(pa>.15&&pa<.7?"yawn":"happy"):A.k==="bounce"||A.k==="tap"||A.k==="shuffle"||A.k==="turn"||A.k==="nod"?"happy":A.k==="peek"?"curious":null;if(ovm)st.ov={m:ovm,until:t+.35}}
    var mood=st.ov&&t<st.ov.until?st.ov.m:dm;if(!EP[mood])mood=EP[dm]?dm:"idle";
    if(st.mood!==mood){if(st.mood!==null&&mood!=="sleep"&&mood!=="joy")blink(st);st.mood=mood}
    /* mezcla suave entre estados (≈200 ms) */
    var a=1-Math.exp(-dt/.07);["idle","walk","cheer"].forEach(function(k){st.w[k]+=((k===loop?1:0)-st.w[k])*a});
    st.pose.wave+=((cls.contains("p-wave")?1:0)-st.pose.wave)*a;st.pose.point+=((cls.contains("p-point")?1:0)-st.pose.point)*a;
-   st.kna=null;var W=st.w,B={x:0,y:0,r:0,sy:1},lift=0,legL=0,legR=0,lyL=0,lyR=0,lxL=0,lxR=0,ksL=1,ksR=1,aL=0,aR=0,sway=0,lean=0,gogY=0,look=null;
+   st.kna=null;st.turn=1;st.nod=0;var W=st.w,B={x:0,y:0,r:0,sy:1},lift=0,legL=0,legR=0,lyL=0,lyR=0,lxL=0,lxR=0,ksL=1,ksR=1,aL=0,aR=0,sway=0,lean=0,gogY=0,look=null;
    if(!rm){
     /* reposo: respiración sutil y flecha que busca el norte */
     var br=Math.sin(t*2*Math.PI/3.4),slp=mood==="sleep"?1.8:1,bw=cls.contains("float")?1:.4;
@@ -7203,21 +7206,21 @@ var RUMBO=(function(){
     /* el ritmo de los pasos va con la velocidad real (wr.__wv: 0 a 1.3) para que los pies no se resbalen */
     var wv=wr.__wv==null?1:cl(wr.__wv,.25,1.3);st.wph+=dt*2*Math.PI/(.56/(.55+.45*wv));
     var ph=st.wph,s1=Math.sin(ph),c2=Math.cos(2*ph),amp=.65+.35*Math.min(1,wv);
-    /* caminar de lado: la pierna que avanza gira desde la cadera, dobla la rodilla y levanta el pie (talón primero al apoyar);
-       la de apoyo queda casi recta. El cuerpo baja al apoyar y sube cuando los pies se cruzan; se inclina con la velocidad */
+    /* marcha vista de frente: Rumbo mira a quien lo ve, así que el pie que avanza SUBE hacia nosotros (se levanta,
+       la caña se acorta por la perspectiva y la bota se ve un poco más grande) y baja plano; nada de patadas de lado.
+       El peso pasa a la pierna de apoyo: la cadera y el cuerpo se corren y se ladean hacia ella. El cuerpo está más
+       alto con la pierna de apoyo recta (pie del otro lado arriba) y cae y se aplasta justo cuando apoya el pie. */
     var cph=Math.cos(ph),swL=Math.max(0,cph),swR=Math.max(0,-cph);
-    lxL+=W.walk*4.3*s1*amp;lxR-=W.walk*4.3*s1*amp;
-    lyL+=W.walk*-2.8*Math.pow(swL,1.4);lyR+=W.walk*-2.8*Math.pow(swR,1.4);
-    legL+=W.walk*-21*s1*amp;legR+=W.walk*21*s1*amp;
-    var knL=W.walk*48*Math.pow(swL,1.1)*amp,knR=W.walk*48*Math.pow(swR,1.1)*amp;
-    st.kn=[knL,knR,W.walk*(-(legL+knL)*.8+9*swL-4*Math.max(0,-s1)*(1-swL)),W.walk*(-(legR+knR)*.8+9*swR-4*Math.max(0,s1)*(1-swR))];
-    /* el peso: al apoyar el talón el cuerpo cae y se aplasta (justo después del contacto, no en él); al cruzarse las
-       piernas sube y se estira. Se mece hacia la pierna que lo carga y se va un poco hacia adelante en cada paso */
-    var dn=Math.pow(Math.max(0,-Math.cos(2*ph-.55)),1.6),upk=Math.pow(Math.max(0,Math.cos(2*ph-.55)),1.2);
-    B.y+=W.walk*amp*(-4.6*upk+1.6*dn);B.sy+=W.walk*amp*(.045*upk-.06*dn);
-    B.r+=W.walk*amp*3.6*s1;B.x+=W.walk*amp*.9*Math.sin(2*ph+.4);
-    aL+=W.walk*-30*s1;aR+=W.walk*30*s1;lean+=W.walk*(5+4*Math.min(1,wv));
-    st.back=W.walk>.5?(cph>0?"L":"R"):null;
+    var eL=Math.pow(swL,1.25),eR=Math.pow(swR,1.25),ac=Math.abs(cph);
+    lyL+=W.walk*-5.2*eL*amp;lyR+=W.walk*-5.2*eR*amp;
+    lxL+=W.walk*.7*eL;lxR+=W.walk*-.7*eR;
+    st.wf=[W.walk*eL*amp,W.walk*eR*amp];
+    st.kn=[0,0,0,0];
+    var land=Math.pow(Math.max(0,1-ac/.32),2);
+    B.y+=W.walk*amp*(-3.2*Math.pow(ac,1.3)+1.4*land);B.sy+=W.walk*amp*(.03*Math.pow(ac,1.3)-.055*land);
+    var wsh=Math.cos(ph-.35);B.x+=W.walk*amp*1.8*wsh;B.r+=W.walk*amp*3.4*wsh;
+    aL+=W.walk*22*cph;aR+=W.walk*22*cph;
+    st.back=null;
     if(W.cheer>.001){var hp=hop((t%.9)/.9);lift+=W.cheer*Math.min(0,hp.y);B.y+=W.cheer*Math.max(0,hp.y);B.sy+=W.cheer*(hp.sy-1);aL+=W.cheer*hp.up*112;aR-=W.cheer*hp.up*112}
     /* poses */
     B.r+=(g.handR?0:st.pose.wave*5*Math.sin(t*2*Math.PI/.6));lean+=st.pose.point*(g.handR?2:5)+(mood==="curious"?-7:0);
@@ -7237,6 +7240,10 @@ var RUMBO=(function(){
      else if(A.k==="bounce"){/* dos rebotes chiquitos en su lugar, con aplastado al caer */var hb=hop(cl(p*2,0,1.999)%1,11);lift+=Math.min(0,hb.y);B.y+=Math.max(0,hb.y);B.sy+=hb.sy-1;aL+=hb.up*30;aR-=hb.up*30}
      else if(A.k==="compass"){/* busca el norte: mira hacia arriba mientras la flecha da vueltas y se asienta */e=env(A,.25,.4);look=[.6,-2];B.r+=-2*e;B.y+=-.6*e}
      else if(A.k==="stretch"){/* se estira: manos arriba, cuerpo alto y delgado; luego se sacude */var es=env(A,.45,.55);B.sy+=.07*es;B.y+=-1.6*es;var sh2=A.t>1.6?Math.sin((A.t-1.6)*2*Math.PI/.2)*(1-cl((A.t-1.6)/.6,0,1)):0;B.r+=2.2*sh2;aL+=140*es;aR-=140*es}
+     else if(A.k==="shuffle"){/* bailecito: pasitos de un pie al otro con la cadera de lado a lado */e=env(A,.25,.35);var sp3=A.t*2*Math.PI/.52;st.wf=[e*Math.pow(Math.max(0,Math.sin(sp3)),1.3)*.8,e*Math.pow(Math.max(0,-Math.sin(sp3)),1.3)*.8];lyL+=-4*st.wf[0];lyR+=-4*st.wf[1];B.x+=2.2*e*Math.sin(sp3+1.2);B.r+=4*e*Math.sin(sp3+1.2);B.y+=-1.2*e*Math.abs(Math.cos(sp3));aL+=40*e;aR-=40*e}
+     else if(A.k==="turn"){/* da una vuelta completa en su lugar con un saltito */st.turn=Math.cos(2*Math.PI*ease(p));var ht=hop(p,6);lift+=Math.min(0,ht.y);B.y+=Math.max(0,ht.y);B.sy+=ht.sy-1}
+     else if(A.k==="peek"){/* se asoma de lado como buscando algo, se queda un momento y regresa */e=env(A,.35,.45);B.r+=-9*e;B.x+=-2.4*e;B.y+=-.8*e;look=[-2.2,-.3];lyR+=-1.4*e}
+     else if(A.k==="nod"){/* asiente dos veces */e=env(A,.1,.2);st.nod=2.2*e*Math.max(0,Math.sin(A.t*2*Math.PI/.5));look=[0,.8]}
      else if(A.k==="look"){B.r+=(p>.22&&p<.58)?-6:p>.78?2*(1-p)/.22:0;look=p<.22?[0,0]:p<.58?[-2,-.4]:p<.85?[2,-.4]:[0,0]}
      if(p>=1)st.act=null}
     /* en el aire recoge las piernas: rodillas dobladas y pies colgando hacia atrás (en cualquier salto) */
@@ -7262,12 +7269,14 @@ var RUMBO=(function(){
    if(rm){ar=0;fl=0;fr=0;gy=0;hy=0;hatr=0;fx=0;fy=0}
    var flip=cls.contains("left")?-1:1;
    /* el salto mueve todo el personaje; la sombra se queda en el suelo y se encoge */
-   T(g.root,{sx:flip,y:lift});
+   var tsx=rm?1:st.turn;if(Math.abs(tsx)<.06)tsx=tsx<0?-.06:.06;T(g.root,{sx:flip*tsx,y:lift});
    var hgt=Math.max(0,-lift);T(g.shadow,{y:-lift,sx:1-hgt/36,sy:1-hgt/36});
    var KN=(st.kn||[0,0,0,0]).slice();if(st.kni){KN[0]+=st.kni[0];KN[1]+=st.kni[1];KN[2]-=st.kni[0]*.6;KN[3]-=st.kni[1]*.6}if(st.kna)for(var kq=0;kq<4;kq++)KN[kq]+=st.kna[kq];if(rm)KN=[0,0,0,0];
    /* sentado (manejando): muslos hacia adelante (se ven cortos) y rodillas dobladas */
    if(cls.contains("drive")){legL=0;legR=0;lxL=lxR=0;lyL=lyR=-5;KN=[-6,6,0,0]}
-   T(g.kneeL,{r:spring(st.sp.knL,KN[0],dt,260,16,80)});T(g.kneeR,{r:-spring(st.sp.knR,KN[1],dt,260,16,80)});T(g.ftL,{r:KN[2]});T(g.ftR,{r:-KN[3]});
+   /* pie que sube hacia nosotros: la caña se acorta (la rodilla viene al frente) y la bota crece un poco */
+   var WF=rm||!st.wf?[0,0]:st.wf;if(cls.contains("drive"))WF=[0,0];
+   T(g.kneeL,{r:spring(st.sp.knL,KN[0],dt,260,16,80),y:-2.6*WF[0]});T(g.kneeR,{r:-spring(st.sp.knR,KN[1],dt,260,16,80),y:-2.6*WF[1]});T(g.ftL,{r:KN[2],sx:1+.13*WF[0],sy:1+.1*WF[0]});T(g.ftR,{r:-KN[3],sx:1+.13*WF[1],sy:1+.1*WF[1]});
    T(g.body,B);T(g.legL,{x:lxL,r:legL,y:lyL+Math.max(0,B.y*.15),sx:ksL,sy:ksL});T(g.legR,{x:lxR,r:legR,y:lyR+Math.max(0,B.y*.15),sx:ksR,sy:ksR});
    /* el pie que avanza va detrás del apoyado: se cambia el orden de las piernas solo cuando hace falta */
    if(st.back!==st.lastBack&&g.legL&&g.legR&&g.legL.parentNode===g.legR.parentNode){var P=g.legL.parentNode;if(st.back==="L"&&g.legL.nextSibling!==g.legR&&g.legL.compareDocumentPosition(g.legR)&Node.DOCUMENT_POSITION_PRECEDING)P.insertBefore(g.legL,g.legR);else if(st.back==="R"&&g.legR.compareDocumentPosition(g.legL)&Node.DOCUMENT_POSITION_PRECEDING)P.insertBefore(g.legR,g.legL);st.lastBack=st.back}
@@ -7276,7 +7285,7 @@ var RUMBO=(function(){
    if(g.handR){var hl={x:0,y:0,r:0},hr={x:0,y:0,r:0},fl2=Math.sin(t*2*Math.PI/2.4),fl3=Math.sin(t*2*Math.PI/2.4+1.7);
     hl.y+=W.idle*1.5*fl2;hr.y+=W.idle*1.5*fl3;hl.x+=W.idle*.6*Math.sin(t*2*Math.PI/3.7);hr.x+=W.idle*.6*Math.sin(t*2*Math.PI/4.3+1);
     /* al caminar, cada mano va al revés de su pierna y describe un arco: sube en los extremos del vaivén */
-    hl.x+=W.walk*-5.2*s1*amp;hr.x+=W.walk*5.2*s1*amp;hl.y+=W.walk*(-1-2.2*s1*s1)*amp;hr.y+=W.walk*(-1-2.2*s1*s1)*amp;
+    var fL=st.wf?st.wf[0]:0,fR=st.wf?st.wf[1]:0;hl.y+=W.walk*-1*amp-3.4*fR;hr.y+=W.walk*-1*amp-3.4*fL;hl.x+=1.6*fR-.6*fL;hr.x+=-1.6*fL+.6*fR;
     var up=W.cheer;if(A&&(A.k==="cheer"||A.k==="yes"||A.k==="jump"))up=Math.max(up,env(A,.15,.3));if(A&&A.k==="stretch")up=Math.max(up,env(A,.45,.55)*1.05);if(A&&A.k==="bounce")up=Math.max(up,.35*env(A,.1,.25));
     hl.x+=up*4;hl.y+=up*-22;hr.x-=up*4;hr.y+=up*-22;hl.r+=up*(-18+12*Math.sin(t*2*Math.PI/.5));hr.r+=up*(18-12*Math.sin(t*2*Math.PI/.5));
     var wv=st.pose.wave;if(A&&A.k==="wave")wv=Math.max(wv,env(A,.22,.35));
@@ -7293,7 +7302,7 @@ var RUMBO=(function(){
      if(PL==="pensando"){hl.x+=29;hl.y+=6;hl.r-=24}
      if(pt>.3)hr.r+=pt*160;
      /* en reposo las manos cuelgan: dedos hacia abajo, inclinadas hacia el cuerpo; al caminar se balancean como péndulo */
-     var hgL=PL==="relajada"?1:0,hgR=PR==="relajada"?1:0,sw=W.walk*-26*s1;
+     var hgL=PL==="relajada"?1:0,hgR=PR==="relajada"?1:0,sw=12*((st.wf?st.wf[1]:0)-(st.wf?st.wf[0]:0));
      hl.r+=hgL*(196+sw);hl.y-=hgL*7.5;hl.x+=hgL*1.4;hr.r-=hgR*(202-sw);hr.y-=hgR*6.5;hr.x-=hgR*1.8;
      var QL=HPOSE[PL]||{},QR=HPOSE[PR]||{},hvw=wr.getAttribute("data-hview"),vf=function(Q){return hvw==="dorso"?-1:hvw==="palma"?1:(Q.v||1)};hl.r-=(QL.r||0)*vf(QL);hr.r+=(QR.r||0)*vf(QR)}
     if(mood==="talk"&&!cls.contains("drive")&&!rm){hr.x+=-3;hr.y+=-10-4*Math.sin(t*4.6);hr.r+=-30+18*Math.sin(t*3.1);hl.y+=-4*Math.max(0,Math.sin(t*3.7+1));hl.r+=8*Math.sin(t*2.9)}
@@ -7327,7 +7336,7 @@ var RUMBO=(function(){
    var spin=0;if(A&&(A.k==="yes"||A.k==="cheer")&&!rm){var sp2=cl(A.t/(A.d*.7),0,1);spin=360*(1-Math.pow(1-sp2,3))}
    /* brújula: dos vueltas que frenan, se pasa un poco del norte y regresa */
    if(A&&A.k==="compass"&&!rm){var cp=cl((A.t-.2)/1.3,0,1);spin=720*(1-Math.pow(1-cp,3))+14*Math.sin(cl((A.t-1.2)/.55,0,1)*Math.PI*2)*(1-cl((A.t-1.2)/.55,0,1))}
-   T(g.face,{x:fx-6*SD,y:fy,sx:1-.2*SD});T(g.brows,{x:fx-6*SD,y:fy,sx:1-.2*SD});
+   var nd=rm?0:st.nod;T(g.face,{x:fx-6*SD,y:fy+nd,sx:1-.2*SD});T(g.brows,{x:fx-6*SD,y:fy+nd,sx:1-.2*SD});
    T(g.hat,{x:-2.2*SD,y:hy,r:hatr+st.asH});if(g.hatb)T(g.hatb,{x:-2.2*SD,y:hy,r:hatr+st.asH});T(g.arrow,{r:ar+st.asA+spin+(+wr.getAttribute("data-spin")||0)});T(g.flapL,{x:-1.5*SD,r:fl});T(g.flapR,{r:fr+st.asF,sx:1-.9*SD});T(g.gog,{x:-5*SD,y:gy,sx:1-.22*SD});
    /* ---------- parpadeo: baja rápido (40 %) y sube más lento (60 %); a veces doble ---------- */
    if(cls.contains("blink")||cls.contains("a-blink")){cls.remove("blink");cls.remove("a-blink");blink(st)}
@@ -7341,7 +7350,7 @@ var RUMBO=(function(){
    else if(now-PTR.t<2500){if(!st.rc||t-st.rcT>.3){st.rc=svg.getBoundingClientRect();st.rcT=t}var rc=st.rc;if(rc.width){var dx=PTR.x-(rc.left+rc.width/2),dy=PTR.y-(rc.top+rc.height*.56);tg=[2.1*cl(dx/180,-1,1)*flip,1.8*cl(dy/180,-1,1)]}}
    if(!tg){var lsel=wr.getAttribute("data-look");if(lsel){if(!st.lk||t-st.lkT>.5){var le=document.querySelector(lsel);st.lk=le?le.getBoundingClientRect():null;st.lkT=t;st.rc=svg.getBoundingClientRect()}if(st.lk&&st.rc){var dx2=st.lk.left+st.lk.width/2-(st.rc.left+st.rc.width/2),dy2=st.lk.top+st.lk.height/2-(st.rc.top+st.rc.height*.56);tg=[2.1*cl(dx2/180,-1,1)*flip,1.8*cl(dy2/180,-1,1)]}}}
    if(!tg&&cls.contains("side"))tg=[-2.2,.2];
-   if(!tg)tg=loop==="walk"?[1.6,0]:cls.contains("p-point")?[2.2,0]:GZ[mood]||null;
+   if(!tg)tg=loop==="walk"?[.8,.2]:cls.contains("p-point")?[2.2,0]:GZ[mood]||null;
    if(!tg){st.gzIn-=dt;if(st.gzIn<=0){st.gzT=[[-1.9,0],[1.9,0],[.9,-1.2],[-.9,.8],[0,0]][Math.floor(Math.random()*5)];st.gzHold=rnd(.7,1.5);st.gzIn=rnd(2.5,6)}if(st.gzHold>0){st.gzHold-=dt;if(st.gzHold<=0)st.gzT=[0,0]}tg=st.gzT}
    /* micro movimientos al sostener la mirada */
    st.micIn-=dt;if(st.micIn<=0){st.mic=[rnd(-.28,.28),rnd(-.22,.22)];st.micIn=rnd(.35,.9)}
