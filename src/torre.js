@@ -285,5 +285,8 @@ var TORRE=(function(I){
  function pos(S,i){var it=S.items[i];return it?{x:it.px,y:it.py,sz:it.sz}:null}
  /* vista previa para #art: los seis símbolos de la carrera */
  function preview(id,p){var s="";for(var f=0;f<6;f++){var q=Math.max(0,Math.min(1,p*6-f)),im=symImg(id,f);s+='<div class="tw-3d tw-pv"><img class="tw-col" src="'+im+'" alt=""></div>'}return '<div class="tw-pvg">'+s+'</div>'}
- return {has:has,build:build,preview:preview,render:render,focus:focus,place:place,hop:hop,climbTop:climbTop,scrollTo:scrollTo,pos:pos,doorFocus:doorFocus,puffURL:puffURL,floorSVG:floorSVG,star:star,symbols:symbols};
+ /* la avioneta con Rumbo manejando, para usarla fuera de la ruta (pantalla de carga) */
+ function planeHTML(rb){return PLANE+'<svg class="tw-scarf" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 5 C12 2 20 9 30 5 L38 8 L30 10 C20 14 12 9 2 11 Z" fill="#F2A23A" stroke="#3A3026" stroke-width="1.4" stroke-linejoin="round"/></svg>'+
+  '<div class="tw-pilot">'+rb+'</div><img class="tw-plane tw-plane-f" src="media/plane.webp" alt="" decoding="async"><div class="tw-wind" aria-hidden="true"><i></i><i></i><i></i></div>'}
+ return {planeHTML:planeHTML,drive:drive,has:has,build:build,preview:preview,render:render,focus:focus,place:place,hop:hop,climbTop:climbTop,scrollTo:scrollTo,pos:pos,doorFocus:doorFocus,puffURL:puffURL,floorSVG:floorSVG,star:star,symbols:symbols};
 })(ISO);

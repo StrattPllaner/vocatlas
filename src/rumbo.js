@@ -770,6 +770,7 @@ var RUMBO=(function(){
     aL+=W.walk*22*cph;aR+=W.walk*22*cph;
     st.back=null;
     if(W.cheer>.001){var hp=hop((t%.9)/.9);lift+=W.cheer*Math.min(0,hp.y);B.y+=W.cheer*Math.max(0,hp.y);B.sy+=W.cheer*(hp.sy-1);aL+=W.cheer*hp.up*112;aR-=W.cheer*hp.up*112}
+    if(cls.contains("drive")){lift=Math.max(lift,-3);B.y=Math.min(B.y,2)}
     /* poses */
     B.r+=(g.handR?0:st.pose.wave*5*Math.sin(t*2*Math.PI/.6));lean+=st.pose.point*(g.handR?2:5)+(mood==="curious"?-7:0);
     /* coreografías */
@@ -857,7 +858,9 @@ var RUMBO=(function(){
     if(cls.contains("drive")&&!rm){var stg=spring(st.sp.steer,(cls.contains("fast")?20:12)*Math.sin(t*2*Math.PI/1.9)+4*Math.sin(t*2*Math.PI/.73),dt,90,9,40),ra=stg*Math.PI/180,WX=50,WY=77,WR=9.4;
      /* agarre: izquierda a las 9 y derecha a las 3 del volante, giradas con él; puños hacia adentro */
      var gl=[WX-WR*Math.cos(ra),WY-WR*Math.sin(ra)],gr=[WX+WR*Math.cos(ra),WY+WR*Math.sin(ra)];
-     hl={x:gl[0]-15,y:gl[1]-70+4,r:70+stg};hr={x:gr[0]-86,y:gr[1]-60+4,r:-70+stg};B.r+=stg*.35;
+     /* manejando puede soltar el volante: la derecha para saludar o señalar, las dos para festejar */
+     var oR=cl(Math.max(wv,pt,up),0,1),oL=cl(up,0,1),wl={x:gl[0]-15,y:gl[1]-70+4,r:70+stg},wr2={x:gr[0]-86,y:gr[1]-60+4,r:-70+stg};
+     hl={x:wl.x+(hl.x-wl.x)*oL,y:wl.y+(hl.y-wl.y)*oL,r:wl.r+(hl.r-wl.r)*oL};hr={x:wr2.x+(hr.x-wr2.x)*oR,y:wr2.y+(hr.y-wr2.y)*oR,r:wr2.r+(hr.r-wr2.r)*oR};B.r+=stg*.35*(1-oR*.6);
      st.g.wheel=st.g.wheel||svg.querySelector(".rk-wheel");if(st.g.wheel)st.g.wheel.setAttribute("transform","rotate("+f(stg)+" "+WX+" "+WY+")")}
     var by=B.y+lift;hl.y+=by;hr.y+=by;
     var sx2=rm?0:1,HK=150,HC=12;
@@ -867,8 +870,8 @@ var RUMBO=(function(){
    /* ---------- dedos: cada uno con su resorte (rigidez distinta, así se doblan uno tras otro con rebote) ---------- */
    if(st.hk&&!rm){var HP=HPOSE,ts=["relajada","relajada"];
     /* Rumbo chico (mapa, tarjetas): los dedos miden un par de pixeles, no se animan (ahorra ~16 escrituras por cuadro) */
-    if(!st.pxT||t-st.pxT>1){st.pxT=t;st.px=svg.getBoundingClientRect().width}
-    if(st.px>0&&st.px<110&&st.hkOk)st.hk=st.hk;else{st.hkOk=st.px>0&&st.px<110;
+    if(!st.wpxT||t-st.wpxT>1){st.wpxT=t;st.wpx=svg.getBoundingClientRect().width}
+    var small=st.wpx>0&&st.wpx<110;if(small&&st.hkOk){}else{st.hkOk=small;
     st.hk.forEach(function(h,i){var nm=i?st.PR:st.PL,Q=HP[nm]||HP.relajada,vw=wr.getAttribute("data-hview");
      var view=vw==="dorso"?-1:vw==="palma"?1:Q.v;
      /* micro movimientos: de vez en cuando un dedo se dobla un poco y se estira */

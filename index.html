@@ -3232,7 +3232,7 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 .bt4-cmp{position:absolute;left:50%;top:81.4%;width:164%;height:164%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
 .bt4-seg{fill:none;stroke:currentColor;stroke-width:18;stroke-linecap:round}
 .bt4-tk{stroke:currentColor;stroke-width:10;stroke-linecap:round;opacity:.7}
-.bt4-l{font:900 56px/1 Nunito,system-ui,sans-serif;fill:currentColor}
+.bt4-l{font:900 50px/1 Nunito,system-ui,sans-serif;fill:currentColor}
 .bt4-seg,.bt4-tk,.bt4-l{transform-box:view-box;transform-origin:238px 378px;animation:bt4Off .7s cubic-bezier(.5,0,.8,.4) forwards;animation-delay:calc(1.05s + var(--a)*.0012s)}
 .bt4-ring{animation:bt4Ring .45s ease both}
 @keyframes bt4Ring{from{opacity:0;transform:scale(.85)}}
@@ -3417,6 +3417,38 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 /* la barra de la carrera en la ruta va opaca: antes se transparentaban los letreros que pasaban por detrás */
 .rt2-head{background:#FFFBF2}
 .lp-dark .rt2-head{background:#142334}
+
+/* ================= armando tu mapa: Rumbo vuela en su avioneta =================
+   Todo se mueve con translate/scale/opacity (lo hace la tarjeta gráfica). La avioneta mide 120×74 y se agranda con
+   --k (lo pone making() según la pantalla). El paisaje corre hacia la derecha porque la avioneta vuela a la izquierda. */
+.mk3{background:linear-gradient(180deg,#9AD8F2 0%,#6CC0EA 46%,#3FA3DA 62%,#2E8FCB 100%);overflow:hidden;place-items:stretch}
+.mk3-bg{position:absolute;inset:0;pointer-events:none}
+.mk3-sea{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,#45A8DD,#2A86C2);box-shadow:0 -1px 0 rgba(255,255,255,.45)}
+.mk3-isl{position:absolute;left:0;top:calc(20% + var(--y));width:clamp(86px,22vw,150px);height:auto;translate:-30vw 0;animation:mk3Isl 2.6s linear calc(.25s + var(--i)*.55s) both}
+@keyframes mk3Isl{from{translate:-30vw 0}to{translate:115vw 0}}
+.mk3-c{position:absolute;left:0;display:block;border-radius:999px;background:#FFFFFF;animation:mk3Cl linear infinite}
+.mk3-c::before,.mk3-c::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.mk3-c::before{width:46%;height:150%;left:16%;bottom:30%}.mk3-c::after{width:34%;height:120%;left:50%;bottom:36%}
+.mk3-c1{top:calc(6% + var(--i)*9%);width:clamp(70px,18vw,130px);height:clamp(20px,5vw,34px);opacity:.75;animation-duration:7s;animation-delay:calc(var(--i)*-1.9s)}
+.mk3-c2{top:calc(30% + var(--i)*15%);width:clamp(120px,32vw,230px);height:clamp(32px,8vw,56px);opacity:.5;animation-duration:2.8s;animation-delay:calc(var(--i)*-1s)}
+@keyframes mk3Cl{from{translate:-40vw 0}to{translate:120vw 0}}
+.mk3-stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sp-6)}
+.mk3-fly{--k:2.4;width:120px;height:74px;scale:var(--k);margin:calc(74px*(var(--k) - 1)/2) 0;animation:mk3In .95s cubic-bezier(.2,.9,.3,1.06) both}
+@keyframes mk3In{from{translate:75vw -6vh}to{translate:0 0}}
+.mk3.go .mk3-fly{animation:mk3Out .55s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes mk3Out{from{translate:0 0}to{translate:-95vw -8vh}}
+.mk3 .tw-ship{width:100%;height:100%}
+.mk3 .tw-pilot .rb{width:100%;height:100%}
+.mk3 #mkSay{margin-top:clamp(18px,4vh,40px);font-size:clamp(20px,5.4vw,28px)}
+@media (prefers-color-scheme:dark){.mk3{background:linear-gradient(180deg,#1B3550 0%,#173049 50%,#123A56 62%,#0E2E45 100%)}.mk3-sea{background:linear-gradient(180deg,#164A6B,#0F3550)}.mk3-c{background:#9DB4C8}}
+@media (prefers-reduced-motion:reduce){.mk3-fly,.mk3-isl,.mk3-c{animation:none}.mk3-isl{translate:calc(10vw + var(--i)*18vw) 0}}
+/* la palabra ya no se destapa con un corte (se veía como una imagen recortada): cada letra sale por su cuenta,
+   de abajo, con un pequeño rebote, una tras otra */
+.bt4-w.bt4-wa{overflow:visible;transform:none;animation:none}
+.bt4-wi{transform:none;animation:none}
+.bt4-wi i{font-style:normal;display:inline-block;opacity:0;translate:0 .32em;scale:.7;transform-origin:50% 90%;animation:bt4L .46s cubic-bezier(.3,1.5,.5,1) calc(2.05s + var(--i)*.05s) forwards}
+@keyframes bt4L{to{opacity:1;translate:0 0;scale:1}}
+@media (prefers-reduced-motion:reduce){.bt4-wi i{animation:none;opacity:1;translate:none;scale:none}}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -3539,14 +3571,14 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
   <div class="bt2">
     <div class="bt4" aria-hidden="true">
      <div class="bt4-v"><svg class="bt4-cmp" viewBox="-80 60 636 636">
-       <g class="bt4-ring"><path class="bt4-seg" style="--a:0" d="M537.3 398.9 A300 300 0 0 1 464.4 574.8"/><path class="bt4-seg" style="--a:45" d="M434.8 604.4 A300 300 0 0 1 258.9 677.3"/><path class="bt4-seg" style="--a:90" d="M217.1 677.3 A300 300 0 0 1 41.2 604.4"/><path class="bt4-seg" style="--a:135" d="M11.6 574.8 A300 300 0 0 1 -61.3 398.9"/><path class="bt4-seg" style="--a:180" d="M-61.3 357.1 A300 300 0 0 1 11.6 181.2"/><path class="bt4-seg" style="--a:225" d="M41.2 151.6 A300 300 0 0 1 217.1 78.7"/><path class="bt4-seg" style="--a:270" d="M258.9 78.7 A300 300 0 0 1 434.8 151.6"/><path class="bt4-seg" style="--a:315" d="M464.4 181.2 A300 300 0 0 1 537.3 357.1"/><path class="bt4-tk" style="--a:0" d="M508.0 378.0 L478.0 378.0"/><path class="bt4-tk" style="--a:30" d="M471.8 513.0 L458.0 505.0"/><path class="bt4-tk" style="--a:60" d="M373.0 611.8 L365.0 598.0"/><path class="bt4-tk" style="--a:90" d="M238.0 648.0 L238.0 618.0"/><path class="bt4-tk" style="--a:120" d="M103.0 611.8 L111.0 598.0"/><path class="bt4-tk" style="--a:150" d="M4.2 513.0 L18.0 505.0"/><path class="bt4-tk" style="--a:180" d="M-32.0 378.0 L-2.0 378.0"/><path class="bt4-tk" style="--a:210" d="M4.2 243.0 L18.0 251.0"/><path class="bt4-tk" style="--a:240" d="M103.0 144.2 L111.0 158.0"/><path class="bt4-tk" style="--a:270" d="M238.0 108.0 L238.0 138.0"/><path class="bt4-tk" style="--a:300" d="M373.0 144.2 L365.0 158.0"/><path class="bt4-tk" style="--a:330" d="M471.8 243.0 L458.0 251.0"/>
-        <text class="bt4-l" style="--a:270" x="238" y="132" text-anchor="middle">N</text><text class="bt4-l" style="--a:90" x="238" y="650" text-anchor="middle">S</text><text class="bt4-l" style="--a:0" x="500" y="394" text-anchor="middle">E</text><text class="bt4-l" style="--a:180" x="-24" y="394" text-anchor="middle">O</text></g>
+       <g class="bt4-ring"><path class="bt4-seg" style="--a:0" d="M537.3 398.9 A300 300 0 0 1 464.4 574.8"/><path class="bt4-seg" style="--a:45" d="M434.8 604.4 A300 300 0 0 1 258.9 677.3"/><path class="bt4-seg" style="--a:90" d="M217.1 677.3 A300 300 0 0 1 41.2 604.4"/><path class="bt4-seg" style="--a:135" d="M11.6 574.8 A300 300 0 0 1 -61.3 398.9"/><path class="bt4-seg" style="--a:180" d="M-61.3 357.1 A300 300 0 0 1 11.6 181.2"/><path class="bt4-seg" style="--a:225" d="M41.2 151.6 A300 300 0 0 1 217.1 78.7"/><path class="bt4-seg" style="--a:270" d="M258.9 78.7 A300 300 0 0 1 434.8 151.6"/><path class="bt4-seg" style="--a:315" d="M464.4 181.2 A300 300 0 0 1 537.3 357.1"/><path class="bt4-tk" style="--a:30" d="M471.8 513.0 L458.0 505.0"/><path class="bt4-tk" style="--a:60" d="M373.0 611.8 L365.0 598.0"/><path class="bt4-tk" style="--a:120" d="M103.0 611.8 L111.0 598.0"/><path class="bt4-tk" style="--a:150" d="M4.2 513.0 L18.0 505.0"/><path class="bt4-tk" style="--a:210" d="M4.2 243.0 L18.0 251.0"/><path class="bt4-tk" style="--a:240" d="M103.0 144.2 L111.0 158.0"/><path class="bt4-tk" style="--a:300" d="M373.0 144.2 L365.0 158.0"/><path class="bt4-tk" style="--a:330" d="M471.8 243.0 L458.0 251.0"/>
+        <text class="bt4-l" style="--a:270" x="238" y="153" text-anchor="middle" dominant-baseline="central">N</text><text class="bt4-l" style="--a:90" x="238" y="603" text-anchor="middle" dominant-baseline="central">S</text><text class="bt4-l" style="--a:0" x="463" y="378" text-anchor="middle" dominant-baseline="central">E</text><text class="bt4-l" style="--a:180" x="13" y="378" text-anchor="middle" dominant-baseline="central">O</text></g>
       </svg>
       <!-- cada manecilla es su propio svg: así el giro lo hace la tarjeta gráfica y no se traba mientras carga la app -->
       <svg class="bt4-logo bt4-hl" viewBox="44 62 388 388"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="#8E929C"/></g></svg>
       <svg class="bt4-logo bt4-hr" viewBox="44 62 388 388"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="#26408A"/></g></svg>
       <svg class="bt4-logo" viewBox="44 62 388 388"><circle cx="238" cy="378" r="41" fill="var(--bg,#F7F5EA)" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg>
-      <span class="bt4-w bt4-wa"><span class="bt4-wi">ocatlas</span></span></div>
+      <span class="bt4-w bt4-wa"><span class="bt4-wi"><i style="--i:0">o</i><i style="--i:1">c</i><i style="--i:2">a</i><i style="--i:3">t</i><i style="--i:4">l</i><i style="--i:5">a</i><i style="--i:6">s</i></span></span></div>
      <span class="bt4-w bt4-ws">ocatlas</span>
      <script>/* centra el logo solo antes de que salga la palabra (mitad del ancho de la palabra) */(function(){var b=document.querySelector("#boot .bt4"),w=b&&b.querySelector(".bt4-ws");if(!w)return;function m(){b.style.setProperty("--sx",(w.getBoundingClientRect().width/2).toFixed(1)+"px")}m();try{document.fonts.load('900 64px "Nunito"').then(m,m)}catch(e){}})();</script>
     </div>
@@ -7224,6 +7256,7 @@ var RUMBO=(function(){
     aL+=W.walk*22*cph;aR+=W.walk*22*cph;
     st.back=null;
     if(W.cheer>.001){var hp=hop((t%.9)/.9);lift+=W.cheer*Math.min(0,hp.y);B.y+=W.cheer*Math.max(0,hp.y);B.sy+=W.cheer*(hp.sy-1);aL+=W.cheer*hp.up*112;aR-=W.cheer*hp.up*112}
+    if(cls.contains("drive")){lift=Math.max(lift,-3);B.y=Math.min(B.y,2)}
     /* poses */
     B.r+=(g.handR?0:st.pose.wave*5*Math.sin(t*2*Math.PI/.6));lean+=st.pose.point*(g.handR?2:5)+(mood==="curious"?-7:0);
     /* coreografías */
@@ -7311,7 +7344,9 @@ var RUMBO=(function(){
     if(cls.contains("drive")&&!rm){var stg=spring(st.sp.steer,(cls.contains("fast")?20:12)*Math.sin(t*2*Math.PI/1.9)+4*Math.sin(t*2*Math.PI/.73),dt,90,9,40),ra=stg*Math.PI/180,WX=50,WY=77,WR=9.4;
      /* agarre: izquierda a las 9 y derecha a las 3 del volante, giradas con él; puños hacia adentro */
      var gl=[WX-WR*Math.cos(ra),WY-WR*Math.sin(ra)],gr=[WX+WR*Math.cos(ra),WY+WR*Math.sin(ra)];
-     hl={x:gl[0]-15,y:gl[1]-70+4,r:70+stg};hr={x:gr[0]-86,y:gr[1]-60+4,r:-70+stg};B.r+=stg*.35;
+     /* manejando puede soltar el volante: la derecha para saludar o señalar, las dos para festejar */
+     var oR=cl(Math.max(wv,pt,up),0,1),oL=cl(up,0,1),wl={x:gl[0]-15,y:gl[1]-70+4,r:70+stg},wr2={x:gr[0]-86,y:gr[1]-60+4,r:-70+stg};
+     hl={x:wl.x+(hl.x-wl.x)*oL,y:wl.y+(hl.y-wl.y)*oL,r:wl.r+(hl.r-wl.r)*oL};hr={x:wr2.x+(hr.x-wr2.x)*oR,y:wr2.y+(hr.y-wr2.y)*oR,r:wr2.r+(hr.r-wr2.r)*oR};B.r+=stg*.35*(1-oR*.6);
      st.g.wheel=st.g.wheel||svg.querySelector(".rk-wheel");if(st.g.wheel)st.g.wheel.setAttribute("transform","rotate("+f(stg)+" "+WX+" "+WY+")")}
     var by=B.y+lift;hl.y+=by;hr.y+=by;
     var sx2=rm?0:1,HK=150,HC=12;
@@ -7321,8 +7356,8 @@ var RUMBO=(function(){
    /* ---------- dedos: cada uno con su resorte (rigidez distinta, así se doblan uno tras otro con rebote) ---------- */
    if(st.hk&&!rm){var HP=HPOSE,ts=["relajada","relajada"];
     /* Rumbo chico (mapa, tarjetas): los dedos miden un par de pixeles, no se animan (ahorra ~16 escrituras por cuadro) */
-    if(!st.pxT||t-st.pxT>1){st.pxT=t;st.px=svg.getBoundingClientRect().width}
-    if(st.px>0&&st.px<110&&st.hkOk)st.hk=st.hk;else{st.hkOk=st.px>0&&st.px<110;
+    if(!st.wpxT||t-st.wpxT>1){st.wpxT=t;st.wpx=svg.getBoundingClientRect().width}
+    var small=st.wpx>0&&st.wpx<110;if(small&&st.hkOk){}else{st.hkOk=small;
     st.hk.forEach(function(h,i){var nm=i?st.PR:st.PL,Q=HP[nm]||HP.relajada,vw=wr.getAttribute("data-hview");
      var view=vw==="dorso"?-1:vw==="palma"?1:Q.v;
      /* micro movimientos: de vez en cuando un dedo se dobla un poco y se estira */
@@ -11625,7 +11660,10 @@ var TORRE=(function(I){
  function pos(S,i){var it=S.items[i];return it?{x:it.px,y:it.py,sz:it.sz}:null}
  /* vista previa para #art: los seis símbolos de la carrera */
  function preview(id,p){var s="";for(var f=0;f<6;f++){var q=Math.max(0,Math.min(1,p*6-f)),im=symImg(id,f);s+='<div class="tw-3d tw-pv"><img class="tw-col" src="'+im+'" alt=""></div>'}return '<div class="tw-pvg">'+s+'</div>'}
- return {has:has,build:build,preview:preview,render:render,focus:focus,place:place,hop:hop,climbTop:climbTop,scrollTo:scrollTo,pos:pos,doorFocus:doorFocus,puffURL:puffURL,floorSVG:floorSVG,star:star,symbols:symbols};
+ /* la avioneta con Rumbo manejando, para usarla fuera de la ruta (pantalla de carga) */
+ function planeHTML(rb){return PLANE+'<svg class="tw-scarf" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 5 C12 2 20 9 30 5 L38 8 L30 10 C20 14 12 9 2 11 Z" fill="#F2A23A" stroke="#3A3026" stroke-width="1.4" stroke-linejoin="round"/></svg>'+
+  '<div class="tw-pilot">'+rb+'</div><img class="tw-plane tw-plane-f" src="media/plane.webp" alt="" decoding="async"><div class="tw-wind" aria-hidden="true"><i></i><i></i><i></i></div>'}
+ return {planeHTML:planeHTML,drive:drive,has:has,build:build,preview:preview,render:render,focus:focus,place:place,hop:hop,climbTop:climbTop,scrollTo:scrollTo,pos:pos,doorFocus:doorFocus,puffURL:puffURL,floorSVG:floorSVG,star:star,symbols:symbols};
 })(ISO);
 
 /* ================= ruta de lecciones de cada carrera =================
@@ -12568,24 +12606,28 @@ function pkApply(add,rem){
  if(curView==="yo")renderYo();if(curView==="probar")renderProbar();if(curView==="atlas")renderAtlas();if(curView==="comparar")renderComparar();
  if(add.length||rem.length)mapChange(add,rem);
 }
-/* Rumbo avisa que está armando el mapa */
+/* Rumbo avisa que está armando el mapa: vuela en su avioneta sobre el mar, pasa sobre una isla por cada área que
+   elegiste y, mientras, maneja, suelta el volante para saludar, señala hacia adelante y festeja al terminar */
 function making(cb){
- /* Rumbo arma el mapa: un pergamino se desenrolla, aparece una isla por cada área que elegiste y Rumbo traza la ruta entre ellas */
  var ars=AREA_ORDER_FLOW.filter(function(a){return S.pick.some(function(id){return byId[id]&&byId[id].area===a})});if(!ars.length)ars=["salud"];
- var P=[[66,160],[150,100],[226,150],[302,92],[378,146]].slice(0,Math.max(2,ars.length)),route="M"+P.map(function(q){return q.join(" ")}).join("L");
- var isl=P.map(function(q,i){var a=ars[i%ars.length],c=AREA_COL_FLOW[a],n=S.pick.filter(function(id){return byId[id]&&byId[id].area===a}).length;
-  return '<g class="mk-isl" style="--i:'+i+'" transform="translate('+q[0]+' '+q[1]+')"><g class="mk-pop"><ellipse cx="0" cy="12" rx="46" ry="17" fill="#7CC7D8" opacity=".55"/><path d="M-36 4Q-36 20 0 22Q36 20 36 4L36 12Q36 28 0 30Q-36 28 -36 12Z" fill="#C79A62"/><ellipse cx="0" cy="4" rx="36" ry="14" fill="#E9D4A0"/><ellipse cx="0" cy="0" rx="27" ry="10" fill="'+c+'"/><ellipse cx="-6" cy="-3" rx="10" ry="3" fill="#FFFFFF" opacity=".25"/></g></g>'}).join("");
- var o=document.createElement("div");o.className="mk mk2";o.setAttribute("role","status");
- o.innerHTML='<div class="mk-in"><div class="mk-map"><svg viewBox="0 0 440 220" aria-hidden="true"><rect x="6" y="6" width="428" height="208" rx="18" class="mk-paper"/>'+
-  '<path d="'+route+'" class="mk-route" pathLength="100"/>'+isl+'</svg><div class="mk-rb">'+rumboEl()+'</div></div><p id="mkSay">Ubicando tus carreras…</p></div>';
- document.body.appendChild(o);void o.offsetWidth;o.classList.add("on");var rb=o.querySelector(".rb");wireRumbo(rb);
- [[900,"Trazando los caminos…"],[1900,"¡Listo! Vamos a verlo"]].forEach(function(q){setTimeout(function(){var e=o.querySelector("#mkSay");if(e){e.classList.add("sw");setTimeout(function(){e.textContent=q[1];e.classList.remove("sw")},180)}},RM()?0:q[0])});
- /* Rumbo brinca de isla en isla siguiendo la ruta */
- var rw=o.querySelector(".mk-rb");if(rw&&rw.animate&&!RM()){var kf=P.map(function(q,i){return {left:(q[0]/440*100-11)+"%",top:(q[1]/220*100-52)+"%",offset:i/(P.length-1)}});
-  var hop=[];kf.forEach(function(k,i){hop.push(k);if(i<kf.length-1){var n2=kf[i+1];hop.push({left:((parseFloat(k.left)+parseFloat(n2.left))/2)+"%",top:(Math.min(parseFloat(k.top),parseFloat(n2.top))-14)+"%",offset:(k.offset+n2.offset)/2})}});
-  rw.style.left=kf[0].left;rw.style.top=kf[0].top;setTimeout(function(){var an=rw.animate(hop,{duration:1300,easing:"linear",fill:"forwards"});an.onfinish=function(){if(rb)mood(rb,"happy","jump")}},950)}
- else if(rb)setTimeout(function(){mood(rb,"happy","jump")},RM()?0:1950);
- setTimeout(function(){cb();setTimeout(function(){o.classList.remove("on");setTimeout(function(){o.remove()},RM()?0:420)},RM()?60:350)},RM()?0:2500);
+ var rm=RM(),DUR=rm?0:3200;
+ /* islas que pasan abajo, del color de cada área, a distintas alturas; nubes en dos capas */
+ var isl=ars.concat(ars.length<3?ars:[]).slice(0,5).map(function(a,i){var c=AREA_COL_FLOW[a];
+  return '<svg class="mk3-isl" style="--i:'+i+';--y:'+(i%2?8:0)+'%" viewBox="-50 -26 100 56" aria-hidden="true"><ellipse cx="0" cy="12" rx="48" ry="16" fill="#FFFFFF" opacity=".28"/><path d="M-38 4Q-38 20 0 22Q38 20 38 4L38 12Q38 28 0 30Q-38 28 -38 12Z" fill="#C79A62"/><ellipse cx="0" cy="4" rx="38" ry="15" fill="#E9D4A0"/><ellipse cx="0" cy="0" rx="29" ry="11" fill="'+c+'"/><ellipse cx="-7" cy="-3" rx="11" ry="3.4" fill="#FFFFFF" opacity=".25"/></svg>'}).join("");
+ var cl=function(k,n){var h="";for(var i=0;i<n;i++)h+='<i class="mk3-c mk3-c'+k+'" style="--i:'+i+';--t:'+(i*37%100)+'%"></i>';return h};
+ var o=document.createElement("div");o.className="mk mk3";o.setAttribute("role","status");
+ o.innerHTML='<div class="mk3-bg" aria-hidden="true">'+cl(1,4)+'<div class="mk3-sea">'+isl+'</div>'+cl(2,3)+'</div>'+
+  '<div class="mk3-stage"><div class="mk3-fly"><div class="tw-ship is-flying">'+TORRE.planeHTML(rumboEl())+'</div></div><p id="mkSay">Ubicando tus carreras…</p></div>';
+ var k=Math.max(1.4,Math.min(3.2,innerWidth*.7/120,innerHeight*.34/74));o.querySelector(".mk3-fly").style.setProperty("--k",k.toFixed(2));
+ document.body.appendChild(o);void o.offsetWidth;o.classList.add("on");
+ var rb=o.querySelector(".rb");wireRumbo(rb);TORRE.drive(o);if(rb)rb.setAttribute("data-mood","happy");
+ /* poses: maneja · saluda · señala adelante · festeja con las dos manos */
+ var R=function(l,r){if(!rb)return;rb.setAttribute("data-pose-l",l);rb.setAttribute("data-pose-r",r)},C=function(add,rem){if(!rb)return;rem.forEach(function(c){rb.classList.remove(c)});add.forEach(function(c){rb.classList.add(c)})};
+ var steps=[[700,function(){R("puño","saludo");C(["p-wave"],[])}],[1600,function(){R("puño","señalar");C(["p-point"],["p-wave"]);rb&&rb.setAttribute("data-mood","curious")}],
+  [2300,function(){R("saludo","saludo");C(["cheer"],["p-point"]);rb&&rb.setAttribute("data-mood","joy")}]];
+ if(!rm)steps.forEach(function(q){setTimeout(q[1],q[0])});
+ [[1100,"Trazando los caminos…"],[2300,"¡Listo! Vamos a verlo"]].forEach(function(q){setTimeout(function(){var e=o.querySelector("#mkSay");if(e){e.classList.add("sw");setTimeout(function(){e.textContent=q[1];e.classList.remove("sw")},180)}},rm?0:q[0])});
+ setTimeout(function(){o.classList.add("go");cb();setTimeout(function(){o.classList.remove("on");setTimeout(function(){o.remove()},rm?0:420)},rm?60:380)},DUR);
 }
 /* las islas emergen del mar una por una y la cámara termina con el mapa completo */
 function emergeMap(){

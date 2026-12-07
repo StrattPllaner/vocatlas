@@ -132,7 +132,7 @@
 .bt4-cmp{position:absolute;left:50%;top:81.4%;width:164%;height:164%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
 .bt4-seg{fill:none;stroke:currentColor;stroke-width:18;stroke-linecap:round}
 .bt4-tk{stroke:currentColor;stroke-width:10;stroke-linecap:round;opacity:.7}
-.bt4-l{font:900 56px/1 Nunito,system-ui,sans-serif;fill:currentColor}
+.bt4-l{font:900 50px/1 Nunito,system-ui,sans-serif;fill:currentColor}
 .bt4-seg,.bt4-tk,.bt4-l{transform-box:view-box;transform-origin:238px 378px;animation:bt4Off .7s cubic-bezier(.5,0,.8,.4) forwards;animation-delay:calc(1.05s + var(--a)*.0012s)}
 .bt4-ring{animation:bt4Ring .45s ease both}
 @keyframes bt4Ring{from{opacity:0;transform:scale(.85)}}
@@ -317,3 +317,35 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 /* la barra de la carrera en la ruta va opaca: antes se transparentaban los letreros que pasaban por detrás */
 .rt2-head{background:#FFFBF2}
 .lp-dark .rt2-head{background:#142334}
+
+/* ================= armando tu mapa: Rumbo vuela en su avioneta =================
+   Todo se mueve con translate/scale/opacity (lo hace la tarjeta gráfica). La avioneta mide 120×74 y se agranda con
+   --k (lo pone making() según la pantalla). El paisaje corre hacia la derecha porque la avioneta vuela a la izquierda. */
+.mk3{background:linear-gradient(180deg,#9AD8F2 0%,#6CC0EA 46%,#3FA3DA 62%,#2E8FCB 100%);overflow:hidden;place-items:stretch}
+.mk3-bg{position:absolute;inset:0;pointer-events:none}
+.mk3-sea{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,#45A8DD,#2A86C2);box-shadow:0 -1px 0 rgba(255,255,255,.45)}
+.mk3-isl{position:absolute;left:0;top:calc(20% + var(--y));width:clamp(86px,22vw,150px);height:auto;translate:-30vw 0;animation:mk3Isl 2.6s linear calc(.25s + var(--i)*.55s) both}
+@keyframes mk3Isl{from{translate:-30vw 0}to{translate:115vw 0}}
+.mk3-c{position:absolute;left:0;display:block;border-radius:999px;background:#FFFFFF;animation:mk3Cl linear infinite}
+.mk3-c::before,.mk3-c::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.mk3-c::before{width:46%;height:150%;left:16%;bottom:30%}.mk3-c::after{width:34%;height:120%;left:50%;bottom:36%}
+.mk3-c1{top:calc(6% + var(--i)*9%);width:clamp(70px,18vw,130px);height:clamp(20px,5vw,34px);opacity:.75;animation-duration:7s;animation-delay:calc(var(--i)*-1.9s)}
+.mk3-c2{top:calc(30% + var(--i)*15%);width:clamp(120px,32vw,230px);height:clamp(32px,8vw,56px);opacity:.5;animation-duration:2.8s;animation-delay:calc(var(--i)*-1s)}
+@keyframes mk3Cl{from{translate:-40vw 0}to{translate:120vw 0}}
+.mk3-stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sp-6)}
+.mk3-fly{--k:2.4;width:120px;height:74px;scale:var(--k);margin:calc(74px*(var(--k) - 1)/2) 0;animation:mk3In .95s cubic-bezier(.2,.9,.3,1.06) both}
+@keyframes mk3In{from{translate:75vw -6vh}to{translate:0 0}}
+.mk3.go .mk3-fly{animation:mk3Out .55s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes mk3Out{from{translate:0 0}to{translate:-95vw -8vh}}
+.mk3 .tw-ship{width:100%;height:100%}
+.mk3 .tw-pilot .rb{width:100%;height:100%}
+.mk3 #mkSay{margin-top:clamp(18px,4vh,40px);font-size:clamp(20px,5.4vw,28px)}
+@media (prefers-color-scheme:dark){.mk3{background:linear-gradient(180deg,#1B3550 0%,#173049 50%,#123A56 62%,#0E2E45 100%)}.mk3-sea{background:linear-gradient(180deg,#164A6B,#0F3550)}.mk3-c{background:#9DB4C8}}
+@media (prefers-reduced-motion:reduce){.mk3-fly,.mk3-isl,.mk3-c{animation:none}.mk3-isl{translate:calc(10vw + var(--i)*18vw) 0}}
+/* la palabra ya no se destapa con un corte (se veía como una imagen recortada): cada letra sale por su cuenta,
+   de abajo, con un pequeño rebote, una tras otra */
+.bt4-w.bt4-wa{overflow:visible;transform:none;animation:none}
+.bt4-wi{transform:none;animation:none}
+.bt4-wi i{font-style:normal;display:inline-block;opacity:0;translate:0 .32em;scale:.7;transform-origin:50% 90%;animation:bt4L .46s cubic-bezier(.3,1.5,.5,1) calc(2.05s + var(--i)*.05s) forwards}
+@keyframes bt4L{to{opacity:1;translate:0 0;scale:1}}
+@media (prefers-reduced-motion:reduce){.bt4-wi i{animation:none;opacity:1;translate:none;scale:none}}

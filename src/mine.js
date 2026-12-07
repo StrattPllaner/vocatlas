@@ -177,24 +177,28 @@ function pkApply(add,rem){
  if(curView==="yo")renderYo();if(curView==="probar")renderProbar();if(curView==="atlas")renderAtlas();if(curView==="comparar")renderComparar();
  if(add.length||rem.length)mapChange(add,rem);
 }
-/* Rumbo avisa que está armando el mapa */
+/* Rumbo avisa que está armando el mapa: vuela en su avioneta sobre el mar, pasa sobre una isla por cada área que
+   elegiste y, mientras, maneja, suelta el volante para saludar, señala hacia adelante y festeja al terminar */
 function making(cb){
- /* Rumbo arma el mapa: un pergamino se desenrolla, aparece una isla por cada área que elegiste y Rumbo traza la ruta entre ellas */
  var ars=AREA_ORDER_FLOW.filter(function(a){return S.pick.some(function(id){return byId[id]&&byId[id].area===a})});if(!ars.length)ars=["salud"];
- var P=[[66,160],[150,100],[226,150],[302,92],[378,146]].slice(0,Math.max(2,ars.length)),route="M"+P.map(function(q){return q.join(" ")}).join("L");
- var isl=P.map(function(q,i){var a=ars[i%ars.length],c=AREA_COL_FLOW[a],n=S.pick.filter(function(id){return byId[id]&&byId[id].area===a}).length;
-  return '<g class="mk-isl" style="--i:'+i+'" transform="translate('+q[0]+' '+q[1]+')"><g class="mk-pop"><ellipse cx="0" cy="12" rx="46" ry="17" fill="#7CC7D8" opacity=".55"/><path d="M-36 4Q-36 20 0 22Q36 20 36 4L36 12Q36 28 0 30Q-36 28 -36 12Z" fill="#C79A62"/><ellipse cx="0" cy="4" rx="36" ry="14" fill="#E9D4A0"/><ellipse cx="0" cy="0" rx="27" ry="10" fill="'+c+'"/><ellipse cx="-6" cy="-3" rx="10" ry="3" fill="#FFFFFF" opacity=".25"/></g></g>'}).join("");
- var o=document.createElement("div");o.className="mk mk2";o.setAttribute("role","status");
- o.innerHTML='<div class="mk-in"><div class="mk-map"><svg viewBox="0 0 440 220" aria-hidden="true"><rect x="6" y="6" width="428" height="208" rx="18" class="mk-paper"/>'+
-  '<path d="'+route+'" class="mk-route" pathLength="100"/>'+isl+'</svg><div class="mk-rb">'+rumboEl()+'</div></div><p id="mkSay">Ubicando tus carreras…</p></div>';
- document.body.appendChild(o);void o.offsetWidth;o.classList.add("on");var rb=o.querySelector(".rb");wireRumbo(rb);
- [[900,"Trazando los caminos…"],[1900,"¡Listo! Vamos a verlo"]].forEach(function(q){setTimeout(function(){var e=o.querySelector("#mkSay");if(e){e.classList.add("sw");setTimeout(function(){e.textContent=q[1];e.classList.remove("sw")},180)}},RM()?0:q[0])});
- /* Rumbo brinca de isla en isla siguiendo la ruta */
- var rw=o.querySelector(".mk-rb");if(rw&&rw.animate&&!RM()){var kf=P.map(function(q,i){return {left:(q[0]/440*100-11)+"%",top:(q[1]/220*100-52)+"%",offset:i/(P.length-1)}});
-  var hop=[];kf.forEach(function(k,i){hop.push(k);if(i<kf.length-1){var n2=kf[i+1];hop.push({left:((parseFloat(k.left)+parseFloat(n2.left))/2)+"%",top:(Math.min(parseFloat(k.top),parseFloat(n2.top))-14)+"%",offset:(k.offset+n2.offset)/2})}});
-  rw.style.left=kf[0].left;rw.style.top=kf[0].top;setTimeout(function(){var an=rw.animate(hop,{duration:1300,easing:"linear",fill:"forwards"});an.onfinish=function(){if(rb)mood(rb,"happy","jump")}},950)}
- else if(rb)setTimeout(function(){mood(rb,"happy","jump")},RM()?0:1950);
- setTimeout(function(){cb();setTimeout(function(){o.classList.remove("on");setTimeout(function(){o.remove()},RM()?0:420)},RM()?60:350)},RM()?0:2500);
+ var rm=RM(),DUR=rm?0:3200;
+ /* islas que pasan abajo, del color de cada área, a distintas alturas; nubes en dos capas */
+ var isl=ars.concat(ars.length<3?ars:[]).slice(0,5).map(function(a,i){var c=AREA_COL_FLOW[a];
+  return '<svg class="mk3-isl" style="--i:'+i+';--y:'+(i%2?8:0)+'%" viewBox="-50 -26 100 56" aria-hidden="true"><ellipse cx="0" cy="12" rx="48" ry="16" fill="#FFFFFF" opacity=".28"/><path d="M-38 4Q-38 20 0 22Q38 20 38 4L38 12Q38 28 0 30Q-38 28 -38 12Z" fill="#C79A62"/><ellipse cx="0" cy="4" rx="38" ry="15" fill="#E9D4A0"/><ellipse cx="0" cy="0" rx="29" ry="11" fill="'+c+'"/><ellipse cx="-7" cy="-3" rx="11" ry="3.4" fill="#FFFFFF" opacity=".25"/></svg>'}).join("");
+ var cl=function(k,n){var h="";for(var i=0;i<n;i++)h+='<i class="mk3-c mk3-c'+k+'" style="--i:'+i+';--t:'+(i*37%100)+'%"></i>';return h};
+ var o=document.createElement("div");o.className="mk mk3";o.setAttribute("role","status");
+ o.innerHTML='<div class="mk3-bg" aria-hidden="true">'+cl(1,4)+'<div class="mk3-sea">'+isl+'</div>'+cl(2,3)+'</div>'+
+  '<div class="mk3-stage"><div class="mk3-fly"><div class="tw-ship is-flying">'+TORRE.planeHTML(rumboEl())+'</div></div><p id="mkSay">Ubicando tus carreras…</p></div>';
+ var k=Math.max(1.4,Math.min(3.2,innerWidth*.7/120,innerHeight*.34/74));o.querySelector(".mk3-fly").style.setProperty("--k",k.toFixed(2));
+ document.body.appendChild(o);void o.offsetWidth;o.classList.add("on");
+ var rb=o.querySelector(".rb");wireRumbo(rb);TORRE.drive(o);if(rb)rb.setAttribute("data-mood","happy");
+ /* poses: maneja · saluda · señala adelante · festeja con las dos manos */
+ var R=function(l,r){if(!rb)return;rb.setAttribute("data-pose-l",l);rb.setAttribute("data-pose-r",r)},C=function(add,rem){if(!rb)return;rem.forEach(function(c){rb.classList.remove(c)});add.forEach(function(c){rb.classList.add(c)})};
+ var steps=[[700,function(){R("puño","saludo");C(["p-wave"],[])}],[1600,function(){R("puño","señalar");C(["p-point"],["p-wave"]);rb&&rb.setAttribute("data-mood","curious")}],
+  [2300,function(){R("saludo","saludo");C(["cheer"],["p-point"]);rb&&rb.setAttribute("data-mood","joy")}]];
+ if(!rm)steps.forEach(function(q){setTimeout(q[1],q[0])});
+ [[1100,"Trazando los caminos…"],[2300,"¡Listo! Vamos a verlo"]].forEach(function(q){setTimeout(function(){var e=o.querySelector("#mkSay");if(e){e.classList.add("sw");setTimeout(function(){e.textContent=q[1];e.classList.remove("sw")},180)}},rm?0:q[0])});
+ setTimeout(function(){o.classList.add("go");cb();setTimeout(function(){o.classList.remove("on");setTimeout(function(){o.remove()},rm?0:420)},rm?60:380)},DUR);
 }
 /* las islas emergen del mar una por una y la cámara termina con el mapa completo */
 function emergeMap(){
