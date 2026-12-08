@@ -3598,6 +3598,20 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .fl-steps li{font-size:12.5px;gap:5px}
  .sc-say{max-width:min(50% - 12px,300px)!important;font-size:14px}
 }
+
+/* línea de grados del pasaporte: las 6 columnas caben siempre en la hoja (antes «Terminé» la ensanchaba 40 px y la hoja se recorría de lado) */
+.tl{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tl-o{min-width:0;padding-left:0;padding-right:0}
+.tl-t{font-size:clamp(11px,3.1vw,12.5px);letter-spacing:-.01em}
+.tl-t b{font-size:clamp(13px,3.7vw,16px);letter-spacing:-.02em}
+/* el círculo punteado de adorno sale 40 px por la derecha: con clip la hoja ya no se puede recorrer de lado */
+.pp2-page{overflow:clip}
+.tl-t{max-width:100%}.tl-t b{white-space:nowrap}
+/* el círculo de las opciones (.rc .mk) compartía clase con la pantalla de carga y quedaba invisible: se le regresan sus estilos */
+.rc .mk{display:block;inset:auto;z-index:auto;opacity:1;background:transparent;transition:border-color var(--t-fast) var(--soft)}
+/* la burbuja de Rumbo va por encima de él (antes su mano tapaba el inicio del texto en pantallas grandes) */
+.sc-say{z-index:4}
+@media (min-width:900px){.sc-say{margin-left:28px}}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -4107,7 +4121,9 @@ function isoDefs(){if(document.getElementById("isoDefsDoc")||typeof ENV==="undef
 /* ---------- estado ---------- */
 function blankState(){return {interests:[],custom:[],res:{},rate:{},seen:{},st:{},chest:{},at:null,edo:null,nick:"",grado:null,edad:null,meta:null,flow:null,pick:[],pk:0,stp:{},skin:null,ip:[],ipd:null,les:{},int:{},auto:{},ver:{},lp:{},bet:{},mig:{},skw:{}}}
 var S=blankState();
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);S.interests=p.interests||[];S.custom=(p.custom||[]).filter(function(w){return typeof w==="string"}).map(function(w){return w.replace(/\s+/g," ").trim()}).filter(function(w,i,a){return w.length>1&&a.findIndex(function(x){return topicKey(x)===topicKey(w)})===i});S.res=p.res||{};S.rate=p.rate||{};S.seen=p.seen||{};S.st=p.st||{};S.chest=p.chest||{};S.at=p.at||null;S.edo=p.edo||null;S.nick=typeof p.nick==="string"?p.nick.slice(0,20):"";S.grado=p.grado||null;S.edad=p.edad==null?null:p.edad;S.meta=p.meta||null;S.flow=p.flow||null;S.stp=p.stp||{};S.pk=p.pk?1:0;
+/* lo guardado puede venir viejo o dañado: cada campo se acepta solo si tiene la forma esperada */
+function OBJ(x,d){return x&&typeof x==="object"&&!Array.isArray(x)?x:(d===undefined?{}:d)}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);S.interests=Array.isArray(p.interests)?p.interests.filter(function(x){return typeof x==="string"}):[];S.custom=(Array.isArray(p.custom)?p.custom:[]).filter(function(w){return typeof w==="string"}).map(function(w){return w.replace(/\s+/g," ").trim()}).filter(function(w,i,a){return w.length>1&&a.findIndex(function(x){return topicKey(x)===topicKey(w)})===i});S.res=OBJ(p.res);S.rate=OBJ(p.rate);S.seen=OBJ(p.seen);S.st=OBJ(p.st);S.chest=OBJ(p.chest);S.at=p.at||null;S.edo=typeof p.edo==="string"?p.edo:null;S.nick=typeof p.nick==="string"?p.nick.slice(0,20):"";S.grado=typeof p.grado==="string"?p.grado:null;S.edad=typeof p.edad==="number"&&p.edad>0&&p.edad<100?p.edad:null;S.meta=OBJ(p.meta,null);S.flow=typeof p.flow==="string"?p.flow:null;S.stp=OBJ(p.stp);S.pk=p.pk?1:0;
  /* mapa personal: quien ya tenía avance con el mapa completo conserva sus carreras con avance como elegidas y ve una vez la pantalla de elección */
  S.skin=typeof p.skin==="string"?p.skin:null;S.dia=p.dia&&typeof p.dia==="object"?p.dia:{};S.edoGo=Array.isArray(p.edoGo)?p.edoGo.filter(function(x){return x==="MOR"||x==="CMX"}):[];S.door=p.door&&typeof p.door==="object"?p.door:{};S.chest=p.chest&&typeof p.chest==="object"?p.chest:(S.chest||{});["les","int","auto","ver","lp","bet","mig","skw"].forEach(function(k){S[k]=p[k]&&typeof p[k]==="object"?p[k]:{}});S.ip=Array.isArray(p.ip)?p.ip:[];S.ipd=p.ipd&&typeof p.ipd.a==="string"?p.ipd:null;S.pick=Array.isArray(p.pick)?p.pick.filter(function(id,i,a){return byId[id]&&a.indexOf(id)===i}):C.filter(function(c){return S.res[c.id]||S.rate[c.id]!=null||(S.st[c.id]&&S.st[c.id].hace)}).map(function(c){return c.id})}}catch(e){}
 S.interests=S.interests.filter(function(id){return LAB[id]});
@@ -6202,7 +6218,7 @@ function flowToQuiz(){
  S.flow="temas";save();FL.fromFlow=true;
  leaveFlow(function(){$("#quiz").classList.add("on");$(".qscroll").scrollTop=0;renderQuiz()});
 }
-var TLG=[["sec3","3.º","secundaria"],["p1","1.º","prepa"],["p2","2.º","prepa"],["p3","3.º","prepa"],["fin","Terminé","la prepa"],["uni","Ya en la","uni"]];
+var TLG=[["sec3","3.º","secu"],["p1","1.º","prepa"],["p2","2.º","prepa"],["p3","3.º","prepa"],["fin","Egresé","de prepa"],["uni","Uni","ya estoy"]];
 function rhythmViz(g){var h='<svg class="viz" viewBox="0 0 64 22" aria-hidden="true">';for(var x=4;x<=60;x+=g)h+='<circle cx="'+x+'" cy="11" r="2.6" fill="currentColor"/>';return h+'</svg>'}
 
 var STEPS={
@@ -12737,6 +12753,8 @@ function openPicker(mode,area){
   if(PK.mode==="edit"){closePicker();return}
   el.classList.remove("on");FL.fromFlow=true;$("#quiz").classList.add("on");$(".qscroll").scrollTop=0;renderQuiz();
  };
+ /* Esc cierra el editor de carreras (solo en modo editar; en el primer armado no hay a dónde volver sin perder lo elegido) */
+ if(!window.__pkEsc){window.__pkEsc=1;document.addEventListener("keydown",function(e){if(e.key!=="Escape"||PK.mode!=="edit")return;var b=$("#pkBack"),pk=b&&b.closest(".on");if(pk&&!document.querySelector(".ui-modal, .sheet.on")){e.preventDefault();b.click()}})}
  pkFilter();pkBar(true);
 }
 function closePicker(){
@@ -13539,7 +13557,7 @@ function videoBind(root){root.querySelectorAll(".vd").forEach(function(d){var v=
    El que elijas se guarda en S.skin y lo usa Rumbo en toda la app. */
 /* el Rumbo de una carrera se gana al terminar su unidad 2 (Pruébala); en las carreras que aún no tienen esa unidad completa, al terminar lo que hay */
 function skinOn(k){return !k||unitDone(k,1)||progOf(k).p>=1}
-function skinName(k){return k?RUMBO.SKINS[k].n:"Rumbo Aviador"}
+function skinName(k){return k&&RUMBO.SKINS[k]?RUMBO.SKINS[k].n:"Rumbo Aviador"}
 function skinShort(k){return skinName(k).replace(/^Rumbo /,"")}
 function skinStatic(k,off){var s=RUMBO.svg("U",null,null,k||null).replace('class="rbx ','class="rbx-static ');return off?ISO.greyAll(s):s}
 function skinRb(k,extra){return '<div class="rb float '+(extra||"")+'" data-mood="idle">'+RUMBO.svg("U",null,null,k||null)+'<div class="burst"></div></div>'}

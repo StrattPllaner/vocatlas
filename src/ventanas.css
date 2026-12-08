@@ -405,3 +405,17 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .fl-steps li{font-size:12.5px;gap:5px}
  .sc-say{max-width:min(50% - 12px,300px)!important;font-size:14px}
 }
+
+/* línea de grados del pasaporte: las 6 columnas caben siempre en la hoja (antes «Terminé» la ensanchaba 40 px y la hoja se recorría de lado) */
+.tl{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tl-o{min-width:0;padding-left:0;padding-right:0}
+.tl-t{font-size:clamp(11px,3.1vw,12.5px);letter-spacing:-.01em}
+.tl-t b{font-size:clamp(13px,3.7vw,16px);letter-spacing:-.02em}
+/* el círculo punteado de adorno sale 40 px por la derecha: con clip la hoja ya no se puede recorrer de lado */
+.pp2-page{overflow:clip}
+.tl-t{max-width:100%}.tl-t b{white-space:nowrap}
+/* el círculo de las opciones (.rc .mk) compartía clase con la pantalla de carga y quedaba invisible: se le regresan sus estilos */
+.rc .mk{display:block;inset:auto;z-index:auto;opacity:1;background:transparent;transition:border-color var(--t-fast) var(--soft)}
+/* la burbuja de Rumbo va por encima de él (antes su mano tapaba el inicio del texto en pantallas grandes) */
+.sc-say{z-index:4}
+@media (min-width:900px){.sc-say{margin-left:28px}}

@@ -124,6 +124,8 @@ function openPicker(mode,area){
   if(PK.mode==="edit"){closePicker();return}
   el.classList.remove("on");FL.fromFlow=true;$("#quiz").classList.add("on");$(".qscroll").scrollTop=0;renderQuiz();
  };
+ /* Esc cierra el editor de carreras (solo en modo editar; en el primer armado no hay a dónde volver sin perder lo elegido) */
+ if(!window.__pkEsc){window.__pkEsc=1;document.addEventListener("keydown",function(e){if(e.key!=="Escape"||PK.mode!=="edit")return;var b=$("#pkBack"),pk=b&&b.closest(".on");if(pk&&!document.querySelector(".ui-modal, .sheet.on")){e.preventDefault();b.click()}})}
  pkFilter();pkBar(true);
 }
 function closePicker(){

@@ -3,7 +3,7 @@
    El que elijas se guarda en S.skin y lo usa Rumbo en toda la app. */
 /* el Rumbo de una carrera se gana al terminar su unidad 2 (Pruébala); en las carreras que aún no tienen esa unidad completa, al terminar lo que hay */
 function skinOn(k){return !k||unitDone(k,1)||progOf(k).p>=1}
-function skinName(k){return k?RUMBO.SKINS[k].n:"Rumbo Aviador"}
+function skinName(k){return k&&RUMBO.SKINS[k]?RUMBO.SKINS[k].n:"Rumbo Aviador"}
 function skinShort(k){return skinName(k).replace(/^Rumbo /,"")}
 function skinStatic(k,off){var s=RUMBO.svg("U",null,null,k||null).replace('class="rbx ','class="rbx-static ');return off?ISO.greyAll(s):s}
 function skinRb(k,extra){return '<div class="rb float '+(extra||"")+'" data-mood="idle">'+RUMBO.svg("U",null,null,k||null)+'<div class="burst"></div></div>'}
