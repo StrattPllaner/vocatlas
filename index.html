@@ -2862,8 +2862,8 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .cx2-sc{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;text-align:center}
 .cx2-sc>b{font-size:44px;line-height:1;font-weight:900;min-width:44px}.cx2-sc>b.a{color:var(--ka)}.cx2-sc>b.b{color:var(--kb)}
 .cx2-sc h3{margin:0 0 10px;font-size:17px}
-.cx2-cells{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
-.cx2-cells i{width:26px;height:12px;border-radius:6px;animation:cx2Pop .35s cubic-bezier(.3,1.6,.5,1) both}
+.cx2-cells{display:flex;gap:5px;justify-content:center}
+.cx2-cells i{flex:0 1 26px;min-width:8px;height:12px;border-radius:6px;animation:cx2Pop .35s cubic-bezier(.3,1.6,.5,1) both}
 .cx2-cells i:nth-child(2){animation-delay:.06s}.cx2-cells i:nth-child(3){animation-delay:.12s}.cx2-cells i:nth-child(4){animation-delay:.18s}.cx2-cells i:nth-child(5){animation-delay:.24s}.cx2-cells i:nth-child(6){animation-delay:.3s}.cx2-cells i:nth-child(7){animation-delay:.36s}
 @keyframes cx2Pop{from{scale:0}}
 .cx2-cells i.a{background:var(--ka)}.cx2-cells i.b{background:var(--kb)}
@@ -3589,6 +3589,15 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 @keyframes glbLab{from{opacity:0;translate:-50% 10px;scale:.6}}
 .glb-dr,.glb-sh{transform-origin:50% 100%}
 @media (prefers-reduced-motion:reduce){.glb-pin *{animation:none!important}}
+
+/* teléfonos angostos (≤360 px): los pasos de arriba caben y la burbuja de Rumbo no queda en columna */
+@media (max-width:360px){
+ .fl-top{gap:8px}
+ .fl-top .wm{display:none}
+ .fl-steps{gap:9px;min-width:0}
+ .fl-steps li{font-size:12.5px;gap:5px}
+ .sc-say{max-width:min(50% - 12px,300px)!important;font-size:14px}
+}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -4977,7 +4986,7 @@ function placeLabels(vw,vh){
   if(l.w&&!l.gh&&x>-l.w/2&&x<vw+l.w/2)x=Math.max(l.w/2+10,Math.min(vw-l.w/2-10,x));
   /* el nombre del área se recorre a un lado si un puente lo atraviesa (medido en pantalla) */
   if(l.t&&!l.gh&&l.w&&ISOW&&ISOW.brs)for(var r=0;r<ISOW.brs.length;r++){var Q=ISOW.brs[r],ya=Q[0][1]*s+view.ty,yb=Q[1][1]*s+view.ty;if(y<Math.min(ya,yb)-12||y>Math.max(ya,yb)+12)continue;
-   var tt=yb===ya?.5:Math.max(0,Math.min(1,(y-ya)/(yb-ya))),bx=(Q[0][0]+tt*(Q[1][0]-Q[0][0]))*s+view.tx,hw=l.w/2+16;if(Math.abs(bx-x)<hw){var xr=bx+hw,xl=bx-hw;x=(xr+l.w/2<vw-6&&(x>=bx||xl-l.w/2<6))?xr:xl}}
+   var tt=yb===ya?.5:Math.max(0,Math.min(1,(y-ya)/(yb-ya))),bx=(Q[0][0]+tt*(Q[1][0]-Q[0][0]))*s+view.tx,hw=l.w/2+16;if(Math.abs(bx-x)<hw){var xr=bx+hw,xl=bx-hw,fr=xr+l.w/2<vw-6,fl=xl-l.w/2>6;x=fr&&(x>=bx||!fl)?xr:fl?xl:((vw-6-(xr+l.w/2))>(xl-l.w/2-6)?xr:xl);/* si no cabe de ningún lado, el lado con más espacio sin salirse de la pantalla */x=Math.max(l.w/2+6,Math.min(vw-l.w/2-6,x))}}
   /* «Islas por descubrir» se queda bajo su islote (no se jala a la pantalla) y se oculta si cae sobre una isla con carreras */
   if(l.gh&&l.t&&ISOW&&ISOW.ibox){var gx0=x-l.w/2-8,gx1=x+l.w/2+8,on=false;for(var b=0;b<ISOW.ibox.length;b++){var B=ISOW.ibox[b];if(gx1>B[0]*s+view.tx&&gx0<B[2]*s+view.tx&&y+12>B[1]*s+view.ty&&y-12<B[3]*s+view.ty){on=true;break}}
    if(on!==!!l.gon){l.gon=on;l.t.style.visibility=on?"hidden":""}}
@@ -6006,7 +6015,8 @@ function bindGlobe(then){
  /* parpadeo propio del globo */
  (function blink(){setTimeout(function(){if(!document.body.contains(box))return;if(!drag&&!glBusy&&!RM()){GL.blink=.1;glDraw();setTimeout(function(){GL.blink=1;glDraw()},120)}blink()},2200+Math.random()*2400)})();
 }
-function hasMap(){return S.interests.length+S.custom.length>=3}
+/* ya tiene mapa si eligió 3 temas o si ya armó su mapa de carreras (el camino del test no guarda temas) */
+function hasMap(){return S.interests.length+S.custom.length>=3||!!(S.pick&&S.pick.length&&S.pk)}
 function nickOk(v){return /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(v||"")}
 var STEPLAB={perfil:"tu pasaporte",metas:"tu ruta",temas:"tus intereses"};
 var AREA_ORDER_FLOW=["salud","ing","tec","neg","arte"],AREA_COL_FLOW={salud:"#3F9C7A",ing:"#E0843F",tec:"#3F7DA6",neg:"#C99A2E",arte:"#9E86BF"};

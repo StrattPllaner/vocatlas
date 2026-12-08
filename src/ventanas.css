@@ -396,3 +396,12 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 @keyframes glbLab{from{opacity:0;translate:-50% 10px;scale:.6}}
 .glb-dr,.glb-sh{transform-origin:50% 100%}
 @media (prefers-reduced-motion:reduce){.glb-pin *{animation:none!important}}
+
+/* teléfonos angostos (≤360 px): los pasos de arriba caben y la burbuja de Rumbo no queda en columna */
+@media (max-width:360px){
+ .fl-top{gap:8px}
+ .fl-top .wm{display:none}
+ .fl-steps{gap:9px;min-width:0}
+ .fl-steps li{font-size:12.5px;gap:5px}
+ .sc-say{max-width:min(50% - 12px,300px)!important;font-size:14px}
+}
