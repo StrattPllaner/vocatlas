@@ -123,7 +123,7 @@
 .hb-rb .rb{position:absolute;left:8%;right:8%;bottom:16%;width:84%;height:auto;animation:hbBob 3.4s ease-in-out infinite}
 @keyframes hbBob{50%{translate:0 -4px}}
 .hb-isle{position:absolute;left:0;right:0;bottom:4%;height:30%;border-radius:50%;background:radial-gradient(60% 70% at 50% 35%,#9FD486 0 55%,#7FB96A 56% 66%,#EBD29E 67% 86%,transparent 87%);filter:drop-shadow(0 4px 0 #D6B57B)}
-.hb-say{position:absolute;z-index:3;left:calc(clamp(10px,4%,34px) + clamp(86px,22vw,124px) + 6px);right:14px;top:50%;translate:0 -60%;margin:0;width:fit-content;max-width:440px;padding:10px 14px;border-radius:18px 18px 18px 6px;background:#FFFBF2;color:#14323F;font:800 15.5px/1.35 var(--ff);box-shadow:0 8px 20px rgba(20,60,90,.16)}
+.hb-say{position:absolute;z-index:3;left:calc(clamp(10px,4%,34px) + clamp(86px,22vw,124px) + 6px);right:14px;top:50%;translate:0 -60%;margin:0;box-sizing:border-box;width:fit-content;max-width:440px;padding:10px 14px;border-radius:18px 18px 18px 6px;background:#FFFBF2;color:#14323F;font:800 15.5px/1.35 var(--ff);box-shadow:0 8px 20px rgba(20,60,90,.16)}
 .hb-say::before{content:"";position:absolute;left:-7px;bottom:10px;width:14px;height:14px;background:inherit;border-radius:3px;rotate:45deg}
 @media (min-width:700px){.hb{height:180px}.hb-say{font-size:18px;padding:13px 18px}}
 @media (prefers-color-scheme:dark){
@@ -157,3 +157,70 @@
 #flow[data-step=metas] .sub-q{margin-top:16px}
 #flow[data-step=metas] .privnote.goal{margin-top:22px;border-radius:20px}
 @media (max-width:420px){#flow[data-step=metas] .rstack .rc{flex-direction:row;align-items:center;min-height:76px}}
+
+/* ================= premios: capa de partículas, saltos y brillos ================= */
+#fxL{position:fixed;inset:0;pointer-events:none;z-index:300;overflow:hidden}
+#fxL i{position:absolute;display:block;will-change:transform,opacity}
+.fx-rise{position:absolute;white-space:nowrap;font:900 18px/1 var(--ff);text-shadow:0 2px 0 #fff,0 0 10px rgba(255,255,255,.8)}
+@media (prefers-color-scheme:dark){.fx-rise{text-shadow:0 2px 0 rgba(0,0,0,.5);filter:brightness(1.35)}}
+.fx-bump{animation:fxBump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes fxBump{35%{scale:1.35}}
+
+/* el tablero da un saltito cuando pega un sello */
+.sb-board.jolt{animation:sbJolt .32s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sbJolt{30%{translate:0 4px}60%{translate:0 -2px}}
+/* la siguiente tarjeta sin sello late e invita */
+.sb-t.is-next{border-color:color-mix(in srgb,var(--tc) 55%,var(--line-2))}
+.sb-t.is-next .sb-slot{border-color:var(--tc);animation:sbSlot 1.6s ease-in-out infinite;position:relative}
+.sb-t.is-next .sb-slot::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:900 28px/1 var(--ff);color:var(--tc)}
+@keyframes sbSlot{50%{scale:1.08;background:color-mix(in srgb,var(--tc) 12%,transparent)}}
+.sb-t.is-next .sb-ic{animation:sbIc 1.6s ease-in-out infinite}
+@keyframes sbIc{50%{rotate:-8deg;scale:1.08}}
+.sb-t:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line-2)}
+.sb-t.is-done:hover{box-shadow:0 6px 0 color-mix(in srgb,var(--tc) 40%,var(--line-2))}
+.sb-t.stamping .sb-slot{animation:sbInk .6s ease-out .2s}
+@keyframes sbInk{0%{background:color-mix(in srgb,var(--tc) 35%,transparent)}100%{background:transparent}}
+
+/* medidor: número que salta, barra con brillo que corre y dorada al llenarse */
+.sb-meter span b{display:inline-block;font-size:17px;color:var(--ink)}
+.sb-bar{position:relative;height:14px}
+.sb-bar i{position:relative;overflow:hidden}
+.sb-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);background-size:200% 100%;animation:sbShine 2.4s linear infinite}
+@keyframes sbShine{from{background-position:150% 0}to{background-position:-50% 0}}
+.sb-bar.glow{animation:sbGlow .7s ease-out}
+@keyframes sbGlow{30%{box-shadow:0 0 0 5px rgba(246,181,61,.35),0 0 18px rgba(246,181,61,.6)}}
+.sb-bar.full i{background:linear-gradient(90deg,#F6B53D,#FFD86B,#F6B53D)}
+.sb-bar.full{box-shadow:0 0 14px rgba(246,181,61,.55)}
+
+/* botón listo: brillo que pasa y saltito de vez en cuando */
+#fGo.go-ready,#mGo{position:relative;overflow:hidden}
+#fGo.go-ready::after,#mGo::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);skew:-20deg;animation:goShine 2.8s ease-in-out infinite}
+@keyframes goShine{0%,55%{left:-40%}100%{left:130%}}
+#fGo.go-ready{animation:goHop 2.8s ease-in-out 1s infinite}
+@keyframes goHop{0%,80%,100%{translate:0 0}86%{translate:0 -5px}92%{translate:0 0}96%{translate:0 -2px}}
+#fGo.go-ready svg,#mGo svg{animation:goArr 1.4s ease-in-out infinite}
+@keyframes goArr{50%{translate:4px 0}}
+
+/* apodo válido: borde verde y palomita */
+.sh-in.ok{border-color:#2E9E62;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%232E9E62'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:26px;padding-right:54px;animation:fxBump .4s cubic-bezier(.3,1.8,.5,1)}
+
+/* meta: la tarjeta sugerida brilla, el resumen se voltea al cambiar y cae el sello «Meta fijada» */
+#flow[data-step=metas] .sug{overflow:hidden}
+#flow[data-step=metas] .sug::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);skew:-20deg;animation:goShine 4s ease-in-out 1s infinite;pointer-events:none}
+#flow[data-step=metas] .sug .cmp .nd{animation-duration:1.6s}
+#flow[data-step=metas] .rc:hover{transform:translateY(-2px)}
+#flow[data-step=metas] .rc.on .ri{animation:fxBump .45s cubic-bezier(.3,1.8,.5,1)}
+.mt-flip{animation:mtFlip .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes mtFlip{0%{transform:perspective(600px) rotateX(-70deg);opacity:.3}100%{transform:none}}
+#mSum{position:relative}
+.mt-stamp{position:absolute;right:12px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;padding:6px 14px;border:3px solid #2E9E62;border-radius:12px;color:#2E9E62;background:color-mix(in srgb,var(--surface) 70%,transparent);font:900 16px/1.05 var(--ff);text-transform:uppercase;letter-spacing:.1em;rotate:-10deg;opacity:0;scale:2.4;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 4px #2E9E62;pointer-events:none}
+.mt-stamp.on{opacity:1;scale:1;animation:sbStamp .5s cubic-bezier(.2,1.6,.4,1)}
+@media (prefers-color-scheme:dark){.mt-stamp{color:#5FD08F;border-color:#5FD08F;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 4px #5FD08F}}
+
+@media (prefers-reduced-motion:reduce){
+ .sb-board.jolt,.sb-t.is-next .sb-slot,.sb-t.is-next .sb-ic,.sb-bar i::after,.sb-bar.glow,#fGo.go-ready,#fGo.go-ready::after,#mGo::after,#fGo.go-ready svg,#mGo svg,#flow[data-step=metas] .sug::after,.mt-flip,.mt-stamp.on,.fx-bump,.sh-in.ok{animation:none}
+}
+.sb-t:not(.is-done) .sb-tx b{white-space:normal;line-height:1.2}
+.hb{min-height:140px}
+.hb-say{translate:0 -50%;max-height:calc(100% - 16px);overflow:hidden}
+@media (max-width:420px){.hb-say{font-size:14px;padding:9px 12px}}

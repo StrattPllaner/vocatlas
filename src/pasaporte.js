@@ -2,6 +2,38 @@
    Un tablero con cuatro tarjetas: Apodo, Grado, Dónde vives y Edad. Tocar una abre una hoja para contestar;
    al cerrarla cae el sello de esa tarjeta. Con apodo y grado listos cae el sello grande «Listo para zarpar».
    Rumbo va arriba, chico, platicando. Sin escena grande ni forma de pasaporte. Colores del tema. */
+/* ================= efectos de premio (salpicadura de tinta, confeti, vibración) =================
+   Partículas con Web Animations en una capa fija que no recibe toques; sin movimiento reducido no sale nada. */
+var FX=(function(){
+ function rm(){return typeof RM==="function"&&RM()}
+ function layer(){var l=document.getElementById("fxL");if(!l){l=document.createElement("div");l.id="fxL";l.setAttribute("aria-hidden","true");document.body.appendChild(l)}return l}
+ function mid(el){var r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+ function rnd(a,b){return a+Math.random()*(b-a)}
+ function bit(c){var i=document.createElement("i"),k=Math.random();i.style.background=c;
+  if(k<.4){var s=rnd(6,10);i.style.width=i.style.height=s+"px";i.style.borderRadius="50%"}
+  else if(k<.75){i.style.width=rnd(5,8)+"px";i.style.height=rnd(10,15)+"px";i.style.borderRadius="2px"}
+  else{var s2=rnd(7,10);i.style.width=i.style.height=s2+"px";i.style.borderRadius="2px"}return i}
+ /* estallido desde un punto o un elemento */
+ function burst(at,cols,n,pow){if(rm()||!at)return;var p=at.nodeType?mid(at):at,L=layer();n=n||16;pow=pow||1;
+  for(var j=0;j<n;j++){var i=bit(cols[j%cols.length]);i.style.left=p[0]+"px";i.style.top=p[1]+"px";L.appendChild(i);
+   var a=rnd(0,Math.PI*2),d=rnd(40,95)*pow,dx=Math.cos(a)*d,dy=Math.sin(a)*d-20*pow,r=rnd(-360,360);
+   var an=i.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},{transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) rotate("+r+"deg) scale(1)",opacity:1,offset:.55},{transform:"translate(calc(-50% + "+dx*1.15+"px),calc(-50% + "+(dy+60*pow)+"px)) rotate("+r*1.6+"deg) scale(.5)",opacity:0}],{duration:rnd(700,1100),easing:"cubic-bezier(.15,.8,.3,1)"});
+   an.onfinish=(function(e){return function(){e.remove()}})(i)}}
+ /* confeti que cae por toda la pantalla */
+ function rain(cols,n){if(rm())return;var L=layer(),W=innerWidth,H=innerHeight;n=n||70;
+  for(var j=0;j<n;j++){var i=bit(cols[j%cols.length]);i.style.left=rnd(0,W)+"px";i.style.top="-20px";L.appendChild(i);
+   var sw=rnd(-80,80),r=rnd(360,1080);
+   var an=i.animate([{transform:"translate(0,0) rotate(0)"},{transform:"translate("+sw+"px,"+(H*.5)+"px) rotate("+r/2+"deg)",offset:.5},{transform:"translate("+(-sw/2)+"px,"+(H+40)+"px) rotate("+r+"deg)"}],{duration:rnd(1800,3000),delay:rnd(0,500),easing:"cubic-bezier(.3,.4,.6,1)",fill:"backwards"});
+   an.onfinish=(function(e){return function(){e.remove()}})(i)}}
+ /* texto que sube y se desvanece («+1») */
+ function rise(at,t,c){if(rm()||!at)return;var p=at.nodeType?mid(at):at,s=document.createElement("b");s.className="fx-rise";s.textContent=t;s.style.color=c||"#E8603C";s.style.left=p[0]+"px";s.style.top=p[1]+"px";layer().appendChild(s);
+  var an=s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:0},{transform:"translate(-50%,-110%) scale(1.15)",opacity:1,offset:.3},{transform:"translate(-50%,-260%) scale(1)",opacity:0}],{duration:1100,easing:"cubic-bezier(.2,.8,.3,1)"});an.onfinish=function(){s.remove()}}
+ function buzz(p){try{if(!rm()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+ function bump(el,cls){if(!el||rm())return;cls=cls||"fx-bump";el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+ var PARTY=["#E8603C","#F6B53D","#2F86C6","#2E9E62","#FFFFFF","#E25C9B"];
+ return {burst:burst,rain:rain,rise:rise,buzz:buzz,bump:bump,PARTY:PARTY,mid:mid};
+})();
+
 var PAS=(function(){
  var GRID=[["sec3","3.º","de secu"],["p1","1.º","de prepa"],["p2","2.º","de prepa"],["p3","3.º","de prepa"],["fin","Ya","terminé la prepa"],["uni","Ya","estoy en la uni"],["otro","Otro","grado"]];
  var EDADES=[12,13,14,15,16,17,18,19,20,21,22];
@@ -49,7 +81,7 @@ var PAS=(function(){
    '<div class="sb-ti" id="sbTi"><h2 class="sb-h fl-focus" tabindex="-1">'+(ed?'Tus sellos':'Antes de zarpar')+'</h2><span class="sb-big'+(ready()?' on still':'')+'" id="sbBig" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span></div>'+
    '<p class="sb-sub">Toca cada tarjeta para ganar su sello. Apodo y grado son necesarios.</p>'+
    '<div class="sb-board" id="sbBoard">'+T.map(function(x,i){return tile(i)}).join("")+'</div>'+
-   '<div class="sb-meter"><div class="sb-bar"><i id="sbBar" style="transform:scaleX('+(count()/4)+')"></i></div><span id="sbCnt">'+count()+' de 4 sellos</span></div>'+
+   '<div class="sb-meter"><div class="sb-bar'+(count()===4?' full':'')+'"><i id="sbBar" style="transform:scaleX('+(count()/4)+')"></i></div><span id="sbCnt"><b>'+count()+'</b> de 4 sellos</span></div>'+
    '<p class="privline">'+(typeof LOCK!=="undefined"?LOCK:'')+'<span>Se guarda solo en este dispositivo. Lo puedes cambiar desde Yo.</span></p>'+
   '</div>';
  }
@@ -58,10 +90,19 @@ var PAS=(function(){
   var b=$p('.sb-t[data-t="'+i+'"]');if(!b)return;
   var nb=document.createElement("div");nb.innerHTML=tile(i);nb=nb.firstChild;
   var now=done(i);b.replaceWith(nb);bindTile(nb);
-  if(now&&!wasDone&&!rm()){nb.classList.add("stamping");if(typeof sfx==="function")try{sfx("pop")}catch(e){}}
-  $p("#sbBar").style.transform="scaleX("+(count()/4)+")";$p("#sbCnt").textContent=count()+" de 4 sellos";
+  var fresh=now&&!wasDone;
+  if(fresh&&!rm()){nb.classList.add("stamping");
+   /* el sello pega a los ~250 ms: ahí salpica la tinta, vibra y sube el +1 */
+   setTimeout(function(){if(!nb.isConnected)return;var sl=nb.querySelector(".sb-slot");if(typeof sfx==="function")try{sfx("stamp")}catch(e){}
+    FX.burst(sl,[T[i].c,T[i].c,"#FFFFFF",T[i].c+"99"],18,.9);FX.buzz(18);FX.rise(sl,"+1 sello",T[i].c);FX.bump($p("#sbBoard"),"jolt")},240)}
+  var n=count(),bar=$p("#sbBar"),cnt=$p("#sbCnt");bar.style.transform="scaleX("+(n/4)+")";
+  cnt.innerHTML='<b>'+n+'</b> de 4 sellos';bar.parentNode.classList.toggle("full",n===4);
+  if(fresh){setTimeout(function(){FX.bump(cnt.querySelector("b"));FX.bump(bar.parentNode,"glow");
+   if(n===4){FX.rain(FX.PARTY,90);FX.buzz([20,50,30,50,40]);if(typeof sfx==="function")try{sfx("win")}catch(e){}talk("¡Los cuatro sellos! Eres de los completitos.","happy","dance")}},420)}
+  nextHint();
   var big=$p("#sbBig");
   if(ready()&&!big.classList.contains("on")){setTimeout(function(){if(!big.isConnected)return;big.classList.add("on");var bd=$p("#sbTi");if(bd&&!rm()){bd.classList.remove("thump");void bd.offsetWidth;bd.classList.add("thump")}
+   setTimeout(function(){FX.burst(big,["#D8432F","#F6B53D","#FFFFFF","#E8603C"],34,1.4);FX.buzz([25,40,25])},260);
    if(typeof sfx==="function")try{sfx("ok")}catch(e){}talk("¡Listo para zarpar"+(nickOk(S.nick)?", "+S.nick:"")+"!","happy","jump")},now&&!wasDone?560:120)}
   else if(!ready())big.classList.remove("on","still");
   foot();
@@ -85,15 +126,15 @@ var PAS=(function(){
   each(el.querySelectorAll("[data-x]"),function(b){b.onclick=function(){close()}});
   $p("#shOk").onclick=function(){if(i===0&&!nickOk(S.nick)){$p("#eNick").textContent=(S.nick||"").trim()?"Usa al menos una letra, porfa.":"Escribe cómo quieres que te llame.";$p("#fNick").focus();return}close()};
   if(i===0){var inp=$p("#fNick"),t=0;
-   inp.addEventListener("input",function(){S.nick=inp.value.replace(/\s+/g," ").trim().slice(0,20);save();if(nickOk(S.nick))$p("#eNick").textContent="";clearTimeout(t);t=setTimeout(function(){if(nickOk(S.nick))talk("¡Mucho gusto, "+S.nick+"!","happy","tilt")},500)});
+   inp.addEventListener("input",function(){S.nick=inp.value.replace(/\s+/g," ").trim().slice(0,20);save();if(nickOk(S.nick))$p("#eNick").textContent="";inp.classList.toggle("ok",nickOk(S.nick));clearTimeout(t);t=setTimeout(function(){if(nickOk(S.nick))talk("¡Mucho gusto, "+S.nick+"!","happy","tilt")},500)});
    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$p("#shOk").click()}});
    setTimeout(function(){try{inp.focus()}catch(e){}},rm()?0:260)}
   if(i===1)each(el.querySelectorAll("[data-g]"),function(b){b.onclick=function(){S.grado=b.getAttribute("data-g");save();
-   each(el.querySelectorAll("[data-g]"),function(o){o.setAttribute("aria-checked",String(o===b))});if(!rm())restart(b,"pop");
+   each(el.querySelectorAll("[data-g]"),function(o){o.setAttribute("aria-checked",String(o===b))});if(!rm())restart(b,"pop");FX.burst(b,[x.c,"#FFFFFF","#F6B53D"],12,.7);FX.buzz(10);
    if(typeof GMSG!=="undefined")talk(GMSG[S.grado],"happy","tilt");setTimeout(function(){if(sheet&&sheet.el===el)close()},420)}});
   if(i===2)bindEdo("f",function(id,goSel){if(goSel)return;talk(edoOk(id)?"¡Saludos hasta "+edoById(id).n+"!":"Por ahora tenemos escuelas de Morelos y CDMX.",edoOk(id)?"happy":"idle",edoOk(id)?"tilt":null)});
   if(i===3)each(el.querySelectorAll("[data-a]"),function(b){b.onclick=function(){var v=b.getAttribute("data-a");S.edad=v==="no"?"no":+v;save();
-   each(el.querySelectorAll("[data-a]"),function(o){o.setAttribute("aria-checked",String(o===b))});if(!rm())restart(b,"pop");setTimeout(function(){if(sheet&&sheet.el===el)close()},420)}});
+   each(el.querySelectorAll("[data-a]"),function(o){o.setAttribute("aria-checked",String(o===b))});if(!rm())restart(b,"pop");FX.burst(b,[x.c,"#FFFFFF","#F6B53D"],12,.7);FX.buzz(10);setTimeout(function(){if(sheet&&sheet.el===el)close()},420)}});
   if(i!==0)setTimeout(function(){var f=el.querySelector('[aria-checked="true"]')||el.querySelector(".sh-body button");if(f)try{f.focus({preventScroll:true})}catch(e){}},rm()?0:220);
  }
  function close(quiet){
@@ -106,15 +147,19 @@ var PAS=(function(){
  }
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sheet){e.preventDefault();close()}});
 
+ /* la siguiente tarjeta sin sello late para invitar a tocarla */
+ function nextHint(){var k=-1;for(var j=0;j<4;j++)if(!done(j)){k=j;break}
+  each(document.querySelectorAll(".sb-t"),function(t){t.classList.toggle("is-next",+t.getAttribute("data-t")===k)})}
  function foot(){
   var b=$p("#fGo"),n=$p("#fNeed");if(!b)return;
+  var was=b.classList.contains("go-ready");b.classList.toggle("go-ready",ready());if(ready()&&!was)FX.bump(b,"fx-bump");
   b.setAttribute("aria-disabled",ready()?"false":"true");
   if(n)n.textContent=ready()?"":!done(0)&&!done(1)?"Para zarpar faltan tu apodo y tu grado.":!done(0)?"Para zarpar falta tu apodo.":"Para zarpar falta tu grado.";
  }
  function bindTile(b){b.onclick=function(){open(+b.getAttribute("data-t"))}}
  function start(){
   wire();
-  each(document.querySelectorAll(".sb-t"),bindTile);
+  each(document.querySelectorAll(".sb-t"),bindTile);nextHint();
   var g=$p("#fGo");if(g)g.onclick=function(){
    if(!ready()){if(!rm())restart(g,"shake");talk("Me falta un sello.","think");open(done(0)?1:0);return}
    if(sheet)close(true);goStep("metas",1)};

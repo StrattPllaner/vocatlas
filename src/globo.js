@@ -87,7 +87,7 @@ var GLOBO=(function(){
  function placePin(g,instant){var pin=g.pin;if(!pin||!g.place)return;var q=proj(g,g.place.lon,g.place.lat);
   pin.querySelector("b").textContent=g.place.n;pin.querySelector("small").textContent=g.place.sub;
   pin.style.left=q[0].toFixed(1)+"px";pin.style.top=q[1].toFixed(1)+"px";pin.hidden=false;
-  pin.classList.remove("up");if(!instant){pin.classList.remove("drop");void pin.offsetWidth;pin.classList.add("drop")}else if(!pin.classList.contains("drop"))pin.classList.add("on")}
+  pin.classList.remove("up");if(!instant){pin.classList.remove("drop");void pin.offsetWidth;pin.classList.add("drop");setTimeout(function(){try{if(navigator.vibrate&&!(typeof RM==="function"&&RM()))navigator.vibrate([15,30,10])}catch(e){}},500)}else if(!pin.classList.contains("drop"))pin.classList.add("on")}
  function loop(g){if(g.raf||!g.vis||!g.host.isConnected)return;
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   g.raf=requestAnimationFrame(function f(now){g.raf=0;if(!g.vis||!g.host.isConnected)return;
