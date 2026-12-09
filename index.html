@@ -3627,89 +3627,122 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .lc-eb{color:color-mix(in srgb,var(--c,#8FC9E8) 45%,#FFFFFF)!important}
  .at-link{color:#8FC9E8!important}
 }
-/* ================= pasaporte: una pregunta a la vez ================= */
-.pw{display:flex;flex-direction:column}
-.pw.go{animation:pwIn .38s cubic-bezier(.2,.9,.3,1.1) both}
-.pw.go.from-l{animation-name:pwInL}
-@keyframes pwIn{from{opacity:0;translate:28px 0}}
-@keyframes pwInL{from{opacity:0;translate:-28px 0}}
-.pw-top{display:flex;align-items:center;gap:12px;margin:2px 0 20px}
-.pw-back,.pw-back-sp{width:40px;height:40px;flex:none}
-.pw-back{display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}
-.pw-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.pw-prog{flex:1;display:flex;gap:6px}
-.pw-prog i{flex:1;height:7px;border-radius:99px;background:var(--line-2);overflow:hidden;position:relative}
-.pw-prog i.d{background:var(--select)}
-.pw-prog i.c::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c-primary,#E8603C);transform-origin:left;animation:pwBar .5s cubic-bezier(.2,.9,.3,1) both}
-@keyframes pwBar{from{transform:scaleX(0)}}
-.pw-cnt{font:800 13px/1 var(--ff);color:var(--ink-2);min-width:26px;text-align:right}
-.pw-q{margin:0 0 6px;font:900 clamp(26px,7.4vw,34px)/1.1 var(--ff);letter-spacing:-.01em;color:var(--ink);outline:none}
-.pw-sub{margin:0 0 20px;font-size:15.5px;line-height:1.4;color:var(--ink-2)}
-.pw .err:empty{display:none}
+/* ================= tus sellos: tablero de cuatro tarjetas ================= */
+/* en este paso no va la isla grande: Rumbo platica arriba, chico, y el tablero ocupa toda la pantalla */
+#flow[data-step=perfil] .fl-slot,#flow[data-step=perfil] .fl-right{display:none!important}
+#flow[data-step=perfil] .fl-left{flex:1 1 auto!important;box-shadow:none}
+#flow[data-step=perfil] .fl-main{justify-content:flex-start}
+#flow[data-step=perfil] .fl-foot-in{max-width:760px;margin-inline:auto}
+.sb{width:100%;max-width:760px;margin:0 auto;padding-top:4px}
 
-/* apodo */
-.pw-in{width:100%;height:64px;padding:0 20px;border-radius:18px;border:2.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:850 26px/1 var(--ff)}
-.pw-in::placeholder{color:var(--ink-3);font-weight:700}
-.pw-in:focus{outline:none;border-color:var(--select);box-shadow:0 0 0 5px color-mix(in srgb,var(--select) 20%,transparent)}
+.sb-hd{display:flex;align-items:flex-end;gap:10px;margin:0 0 14px}
+.sb-rb{width:74px;height:84px;flex:none;position:relative}
+.sb-rb .rb{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
+.sb-say{position:relative;margin:0 0 18px;padding:11px 15px;border-radius:18px 18px 18px 6px;background:var(--surface);border:1.5px solid var(--line-2);color:var(--ink);font:750 15.5px/1.35 var(--ff);box-shadow:0 6px 16px rgba(20,50,63,.08);max-width:440px}
+.sb-ti{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+.sb-h{margin:0;font:900 clamp(27px,7.4vw,38px)/1.08 var(--ff);letter-spacing:-.01em;color:var(--ink);outline:none}
+.sb-sub{margin:0 0 18px;font-size:15.5px;line-height:1.4;color:var(--ink-2)}
 
-/* botones grandes (grado y edad) con fondo y letra del tema; elegido = par «seleccionado» */
-.pw-op,.pw-age,.pw-no{border:2px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--ff);box-shadow:0 4px 0 var(--line-2);transition:transform .12s,box-shadow .12s,background-color .2s,border-color .2s}
-.pw-op:active,.pw-age:active,.pw-no:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line-2)}
-.pw-op[aria-checked=true],.pw-age[aria-checked=true],.pw-no[aria-checked=true]{background:var(--select);border-color:var(--select);color:var(--on-select);box-shadow:0 4px 0 color-mix(in srgb,var(--select) 65%,#000)}
-.pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
-.pw-op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;padding:10px 8px;border-radius:20px;text-align:center}
-.pw-op b{font-weight:900;font-size:28px;line-height:1}
-.pw-op span{font-weight:750;font-size:13.5px;line-height:1.2;opacity:.8}
-.pw-wide{grid-column:1/-1;flex-direction:row;gap:8px;min-height:60px}
-.pw-wide b{font-size:20px}.pw-wide span{font-size:16px}
-.pw-ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
-.pw-age{height:62px;border-radius:18px;font-weight:900;font-size:23px}
-.pw-no{width:100%;margin-top:14px;min-height:54px;border-radius:18px;border-style:dashed;box-shadow:none;font-weight:800;font-size:16px;color:var(--ink-2)}
-.pw.go .pw-op,.pw.go .pw-age{animation:pwPop .42s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--k,0) * 30ms + 80ms)}
-@keyframes pwPop{from{opacity:0;scale:.86}}
+/* tarjetas */
+.sb-board{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:620px){.sb-board{grid-template-columns:1fr 1fr;gap:14px}}
+.sb-t{--ti:color-mix(in srgb,var(--tc) 85%,#14323F);position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;min-height:96px;padding:14px 14px 14px 16px;border-radius:22px;border:2px solid var(--line-2);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:var(--ff);box-shadow:0 4px 0 var(--line-2);transition:transform .12s,box-shadow .12s,border-color .25s,background-color .25s;animation:sbIn .45s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--k) * 60ms)}
+@keyframes sbIn{from{opacity:0;translate:0 14px}}
+.sb-t:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line-2)}
+.sb-t:focus-visible{outline:3px solid var(--tc);outline-offset:3px}
+.sb-t.is-done{border-color:color-mix(in srgb,var(--tc) 50%,var(--line-2));background:color-mix(in srgb,var(--tc) 7%,var(--surface));box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 40%,var(--line-2))}
+.sb-ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 16%,var(--surface));color:var(--ti)}
+.sb-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb-tx{min-width:0}
+.sb-tx small{display:block;font:850 12px/1.2 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3px}
+.sb-tx b{display:block;font:850 19px/1.2 var(--ff);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-t:not(.is-done) .sb-tx b{font-size:16px;font-weight:700;color:var(--ink-3)}
+/* hueco del sello: punteado mientras falta */
+.sb-slot{width:78px;height:62px;display:grid;place-items:center;border:2px dashed var(--line-2);border-radius:14px;transition:border-color .25s}
+.sb-t.is-done .sb-slot{border-color:transparent}
 
-/* dónde vives (usa el globo y los botones de estado de siempre, más grandes) */
-.pw .edo2-q{margin-top:14px}
-.pw .edo2-l{font-weight:800;color:var(--ink-2)}
-.pw .edo2-o button{min-height:50px;font-size:16px}
-.pw .edo2-n{color:var(--ink-2)}
+/* sellos */
+.sb-st{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 8px;border:2.5px solid currentColor;border-radius:10px;color:var(--ti);font:900 11px/1.05 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.07em;rotate:-12deg;opacity:0;scale:1.9;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3.5px currentColor;pointer-events:none}
+.sb-st b{font-size:12.5px}.sb-st small{font-size:7.5px;letter-spacing:.1em;opacity:.9}
+.sb-st.is-round{width:58px;height:58px;padding:0;border-radius:50%;rotate:10deg}.sb-st.is-round b{font-size:16px}
+.sb-t.is-done .sb-st{opacity:.95;scale:1}
+.sb-t.stamping .sb-st{animation:sbStamp .5s cubic-bezier(.2,1.6,.4,1)}
+.sb-t.stamping{animation:sbThump .45s cubic-bezier(.3,1.5,.5,1) .12s}
+@keyframes sbStamp{0%{opacity:0;scale:2.3}55%{opacity:1;scale:.88}100%{scale:1}}
+@keyframes sbThump{30%{translate:0 3px}}
 
-/* el pasaporte: documento con colores propios (azul marino y oro) */
-.ppk{position:relative;margin:4px 0 16px;padding:18px;border-radius:24px;color:#F6EAD0;overflow:clip;
- background:radial-gradient(120% 80% at 100% 0%,rgba(242,193,78,.12),transparent 60%),linear-gradient(155deg,#21425F 0%,#162C45 100%);
- border:1.5px solid rgba(242,193,78,.5);box-shadow:0 18px 40px rgba(8,24,40,.3)}
-.pp-hd{display:flex;align-items:center;gap:10px;margin:0 0 16px}
-.pp-em{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;padding:5px;background:rgba(242,193,78,.16);box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.55)}
-.pp-em svg{width:100%;height:100%;color:#F2C14E!important}
-.pp-hd b{font:900 12.5px/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:#F2C14E}
-.pp-id{display:flex;align-items:center;gap:14px;margin:0 0 16px;min-width:0}
-.pp-ph{position:relative;width:78px;height:78px;flex:none;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#BFE3F5,#8FC9E8);box-shadow:inset 0 0 0 2px rgba(242,193,78,.6)}
-.pp-ph .rb{position:absolute;left:50%;bottom:-14%;width:118%;height:auto;translate:-50% 0}
-.pp-nm{min-width:0}
-.pp-nm small{display:block;font:800 11px/1.2 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#F2C14E}
-.pp-nm b{display:block;font:900 clamp(24px,7vw,30px)/1.1 var(--ff);color:#FFF6E2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pp-rows{border-radius:16px;background:rgba(255,255,255,.06);overflow:hidden}
-.pp-r{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 14px;border:0;border-top:1px solid rgba(255,255,255,.08);background:none;color:inherit;text-align:left;cursor:pointer;font-family:var(--ff)}
-.pp-r:first-child{border-top:0}
-.pp-r:hover,.pp-r:focus-visible{background:rgba(255,255,255,.07)}
-.pp-r span{width:76px;flex:none;font:850 11.5px/1.2 var(--ff);letter-spacing:.1em;text-transform:uppercase;color:#F2C14E}
-.pp-r b{flex:1;min-width:0;font:800 16.5px/1.25 var(--ff);color:#FFF6E2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pp-r b.pp-e{color:rgba(246,234,208,.5);font-weight:700}
-.pp-r svg{width:18px;height:18px;flex:none;fill:none;stroke:rgba(246,234,208,.55);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.pp-stamp{position:absolute;right:14px;top:12px;display:flex;flex-direction:column;align-items:center;padding:5px 12px 6px;border:3px solid #FF7F6B;border-radius:12px;color:#FF7F6B;rotate:-10deg;opacity:0;scale:2;pointer-events:none;box-shadow:inset 0 0 0 2px #1B3550,inset 0 0 0 4px #FF7F6B}
-.pp-stamp b{font:900 16px/1 var(--ff);letter-spacing:.12em;text-transform:uppercase}
-.pp-stamp small{font:800 8.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
-.pp-stamp.on{opacity:.95;scale:1;animation:ppStamp .45s cubic-bezier(.2,1.6,.4,1)}
-.pp-stamp.still{animation:none}
-@keyframes ppStamp{0%{opacity:0;scale:2.2}60%{opacity:1;scale:.9}100%{scale:1}}
-.ppk.thump{animation:ppThump .4s cubic-bezier(.3,1.5,.5,1)}
-@keyframes ppThump{30%{translate:0 4px;scale:.985}}
-@media (prefers-reduced-motion:reduce){.pw.go,.pw.go .pw-op,.pw.go .pw-age,.pw-prog i.c::after,.pp-stamp.on,.ppk.thump{animation:none}}
+/* sello grande, junto al título */
+.sb-big{flex:none;display:flex;flex-direction:column;align-items:center;padding:6px 12px;border:3px solid currentColor;border-radius:12px;color:#D8432F;font:900 13px/1.05 var(--ff);text-transform:uppercase;letter-spacing:.1em;rotate:-9deg;opacity:0;scale:2.2;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 4px currentColor;pointer-events:none}
+.sb-big.on{opacity:.95;scale:1;animation:sbStamp .55s cubic-bezier(.2,1.6,.4,1)}
+.sb-big.still{animation:none}
+.sb-ti.thump{animation:sbThump .45s cubic-bezier(.3,1.5,.5,1)}
 
-/* en teléfono la escena de Rumbo se achica en este paso para que la pregunta y sus botones quepan sin bajar */
-@media (max-width:899px){#flow[data-step=perfil] .fl-slot{height:clamp(160px,min(48vw,25vh),210px)!important;margin-bottom:12px}}
-@media (max-width:899px){#flow[data-step=perfil] .sc-say{bottom:auto!important;top:10px;font-size:14.5px;padding:9px 14px}}
-@media (max-width:400px){.pp-stamp{padding:4px 9px 5px;right:10px;top:10px}.pp-stamp b{font-size:13px}.pp-stamp small{font-size:7.5px}.pp-hd b{letter-spacing:.12em}}
+/* medidor */
+.sb-meter{display:flex;align-items:center;gap:12px;margin:18px 0 6px}
+.sb-bar{flex:1;height:10px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.sb-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#E8603C,#D99A0B,#2E9E62);transform-origin:left;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.sb-meter span{font:850 13.5px/1 var(--ff);color:var(--ink-2);white-space:nowrap}
+
+/* hoja para contestar: desde abajo en teléfono, al centro en pantallas grandes */
+.sh{position:fixed;inset:0;z-index:80}
+.sh-bg{position:absolute;inset:0;background:rgba(8,20,30,.5);opacity:0;transition:opacity .25s}
+.sh.on .sh-bg{opacity:1}
+.sh-card{position:absolute;left:0;right:0;bottom:0;max-height:90vh;overflow:auto;overscroll-behavior:contain;padding:18px 18px calc(18px + var(--sab,0px));border-radius:28px 28px 0 0;background:var(--bg);box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.9,.3,1)}
+.sh.on .sh-card{transform:none}
+@media (min-width:700px){.sh-card{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);border-radius:28px;transform:translate(-50%,-46%) scale(.96);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .2s}.sh.on .sh-card{transform:translate(-50%,-50%);opacity:1}}
+.sh-top{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.sh-ic{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 16%,var(--surface));color:color-mix(in srgb,var(--tc) 85%,#14323F)}
+.sh-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sh-top h3{flex:1;margin:0;font:900 23px/1.15 var(--ff);color:var(--ink)}
+.sh-x{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}
+.sh-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sh-ok{margin-top:18px}
+.sh .err:empty{display:none}
+.sh-in{width:100%;height:62px;padding:0 18px;border-radius:18px;border:2.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:850 24px/1 var(--ff)}
+.sh-in::placeholder{color:var(--ink-3);font-weight:700}
+.sh-in:focus{outline:none;border-color:var(--tc);box-shadow:0 0 0 5px color-mix(in srgb,var(--tc) 22%,transparent)}
+.sh-op,.sh-age,.sh-no{border:2px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--ff);box-shadow:0 4px 0 var(--line-2);transition:transform .12s,box-shadow .12s,background-color .2s,border-color .2s}
+.sh-op:active,.sh-age:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line-2)}
+.sh-op[aria-checked=true],.sh-age[aria-checked=true],.sh-no[aria-checked=true]{background:var(--select);border-color:var(--select);color:var(--on-select);box-shadow:0 4px 0 color-mix(in srgb,var(--select) 65%,#000)}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sh-op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:80px;padding:10px 8px;border-radius:18px;text-align:center}
+.sh-op b{font-weight:900;font-size:26px;line-height:1}.sh-op span{font-weight:750;font-size:13.5px;line-height:1.2;opacity:.8}
+.sh-wide{grid-column:1/-1;flex-direction:row;gap:8px;min-height:56px}.sh-wide b{font-size:19px}.sh-wide span{font-size:15px}
+.sh-ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:10px}
+.sh-age{height:60px;border-radius:16px;font-weight:900;font-size:22px}
+.sh-no{width:100%;margin-top:12px;min-height:52px;border-radius:16px;border-style:dashed;box-shadow:none;font-weight:800;font-size:16px;color:var(--ink-2)}
+.sh .edo2-q{margin-top:14px}.sh .edo2-l{font-weight:800;color:var(--ink-2)}.sh .edo2-o button{min-height:48px;font-size:16px}.sh .edo2-n{color:var(--ink-2)}
+
+/* de noche: iconos y sellos más claros; la burbuja de Rumbo resalta clara con letra oscura */
+@media (prefers-color-scheme:dark){
+ .sb-t,.sh-ic{--ti:color-mix(in srgb,var(--tc) 62%,#FFFFFF)}
+ .sh-ic{color:color-mix(in srgb,var(--tc) 62%,#FFFFFF)}
+ .sb-big{color:#FF7A66}
+ .sb-say{background:#FFF8EC;border-color:transparent;color:#14323F;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+}
+@media (prefers-reduced-motion:reduce){.sb-t,.sb-t.stamping,.sb-t.stamping .sb-st,.sb-big.on,.sb-ti.thump{animation:none}.sh-card,.sh-bg{transition:none}}
+/* el paso ocupa más ancho en pantallas grandes; en compu todo un poco más grande */
+#flow[data-step=perfil] .fl-in,#flow[data-step=perfil] .fl-foot-in{max-width:820px!important}
+@media (min-width:700px){
+ #flow[data-step=perfil] .fl-main{justify-content:center}
+ .sb{padding-top:12px}
+ .sb-rb{width:96px;height:108px}
+ .sb-say{font-size:17px}
+ .sb-t{min-height:118px;padding:18px 18px 18px 20px;gap:16px}
+ .sb-ic{width:58px;height:58px}.sb-ic svg{width:30px;height:30px}
+ .sb-tx b{font-size:22px}
+ .sb-slot{width:92px;height:74px}
+ .sb-st{font-size:12.5px}.sb-st b{font-size:14px}.sb-st.is-round{width:66px;height:66px}
+ .sb-big{font-size:15px}
+}
+/* teléfonos angostos: hueco del sello más chico para que el dato se lea completo */
+@media (max-width:380px){
+ .sb-t{gap:10px;padding:12px 10px 12px 12px;min-height:86px}
+ .sb-ic{width:42px;height:42px;border-radius:14px}.sb-ic svg{width:22px;height:22px}
+ .sb-slot{width:62px;height:54px}
+ .sb-st{padding:4px 6px;font-size:9.5px}.sb-st b{font-size:10.5px}.sb-st small{font-size:6.5px}.sb-st.is-round{width:50px;height:50px}.sb-st.is-round b{font-size:13px}
+ .sb-tx b{font-size:17px}
+}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -6277,7 +6310,7 @@ function goStep(step,dir,fresh){
  var body=$("#flBody"),foot=$("#flFoot"),fl=$("#flow");
  fl.style.setProperty("--dir",dir<0?-1:1);
  function draw(){
-  dropPP();
+  dropPP();if(typeof PAS!=="undefined")PAS.drop();
   FL.step=step;fl.setAttribute("data-step",step);
   if(FL.mode==="new"&&step!=="inicio"){S.flow=step;save()}
   var v=STEPS[step]();
@@ -6343,10 +6376,10 @@ var STEPS={
  perfil:function(){
   var ed=FL.mode==="edit";
   return {
-   body:PAS.shell(),
-   foot:'<p class="fl-need" id="fNeed" aria-live="polite"></p><button class="btn primary wide" id="fGo"><span class="pw-lab">Siguiente</span>'+IC.arrow+'</button>',
-   say:ed?'Cambia lo que quieras.':(S.nick?'¡Hola, '+S.nick+'!':'¡Hola! ¿Cómo te llamo?'),mood:"idle",act:ed?null:"look",
-   bind:function(){PP=null;PAS.start(ed)}
+   body:PAS.shell(ed),
+   foot:'<p class="fl-need" id="fNeed" aria-live="polite"></p><button class="btn primary wide" id="fGo">Zarpar'+IC.arrow+'</button>',
+   say:"",mood:"idle",
+   bind:function(){PP=null;PAS.start()}
   };
  },
  metas:function(){
@@ -13783,115 +13816,127 @@ var GLOBO=(function(){
  function html(){return '<div class="glb" aria-hidden="true"><i class="glb-st"></i><canvas></canvas><div class="glb-pin" hidden><span class="glb-lab"><b></b><small></small></span><svg class="glb-dr" viewBox="0 0 30 40"><path d="M15 39C15 39 2 23.5 2 14a13 13 0 0 1 26 0c0 9.5-13 25-13 25Z" fill="#E8603C" stroke="#9C3A1F" stroke-width="1.6"/><circle cx="15" cy="14" r="5.4" fill="#FFF8EC"/></svg><i class="glb-sh"></i><i class="glb-rp"></i></div></div>'}
  return {mount:mount,go:go,html:html,PLACES:PLACES}})();
 
-/* ================= pasaporte =================
-   Una pregunta a la vez, como plática con Rumbo: apodo → grado → dónde vives → edad → tu pasaporte.
-   Grado y edad avanzan solos al tocarlos. Al final aparece el pasaporte limpio, con un solo sello;
-   cada dato se toca para cambiarlo. Todo usa los colores del tema (se lee igual de día y de noche),
-   salvo la tarjeta del pasaporte, que es un documento y tiene los suyos. */
+/* ================= tus sellos (antes «pasaporte») =================
+   Un tablero con cuatro tarjetas: Apodo, Grado, Dónde vives y Edad. Tocar una abre una hoja para contestar;
+   al cerrarla cae el sello de esa tarjeta. Con apodo y grado listos cae el sello grande «Listo para zarpar».
+   Rumbo va arriba, chico, platicando. Sin escena grande ni forma de pasaporte. Colores del tema. */
 var PAS=(function(){
  var GRID=[["sec3","3.º","de secu"],["p1","1.º","de prepa"],["p2","2.º","de prepa"],["p3","3.º","de prepa"],["fin","Ya","terminé la prepa"],["uni","Ya","estoy en la uni"],["otro","Otro","grado"]];
  var EDADES=[12,13,14,15,16,17,18,19,20,21,22];
- var Q=["Apodo","Grado","Estado","Edad"];
- var cur=0,ed=false,ret=false,advT=0,stamped=false;
+ var IC={
+  n:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+  g:'<path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.2V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.8"/><path d="M21 9v5"/>',
+  e:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
+  a:'<rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10h16M9 3.5V7M15 3.5V7"/>'
+ };
+ var T=[
+  {k:"n",t:"Apodo",q:"¿Cómo te llamo?",st:["Nombre","registrado"],c:"#E8603C",req:1},
+  {k:"g",t:"Grado",q:"¿En qué grado vas?",st:["Grado","verificado"],c:"#2F86C6",req:1},
+  {k:"e",t:"Dónde vives",q:"¿Dónde vives?",st:["MX","estado"],c:"#D99A0B",round:1},
+  {k:"a",t:"Edad",q:"¿Cuántos años tienes?",st:["Edad","anotada"],c:"#2E9E62"}
+ ];
+ var ed=false,sheet=null;
  function $p(s){return document.querySelector(s)}
- function sayR(t,m,a){if(typeof say==="function")try{say(t,m,a)}catch(e){}}
- function edoTxt(){return typeof edoName==="function"&&edoName()?edoName():(S.edo===EDO_NONE?"Otro estado":"")}
- function edadTxt(){return typeof S.edad==="number"?S.edad+" años":S.edad==="no"?"Sin decir":""}
- function gradoTxt(){for(var i=0;i<GRID.length;i++)if(GRID[i][0]===S.grado)return S.grado==="otro"?"Otro":gradoName(S.grado);return ""}
- function ok(i){return i===0?nickOk(S.nick):i===1?!!S.grado:true}
  function rm(){return typeof RM==="function"&&RM()}
+ function edoTxt(){return typeof edoName==="function"&&edoName()?edoName():(S.edo===EDO_NONE?"Otro estado":"")}
+ function edadTxt(){return typeof S.edad==="number"?S.edad+" años":S.edad==="no"?"Prefiero no decirlo":""}
+ function gradoTxt(){return S.grado==="otro"?"Otro":S.grado?gradoName(S.grado):""}
+ function val(i){return i===0?(nickOk(S.nick)?S.nick:""):i===1?gradoTxt():i===2?edoTxt():edadTxt()}
+ function done(i){return !!val(i)}
+ function ready(){return done(0)&&done(1)}
+ function count(){var n=0;for(var i=0;i<4;i++)if(done(i))n++;return n}
 
- function prog(i){return '<div class="pw-top">'+(i>0?'<button type="button" class="pw-back" id="pwBack" aria-label="Pregunta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>':'<span class="pw-back-sp"></span>')+
-  '<div class="pw-prog" role="img" aria-label="Pregunta '+(i+1)+' de 4">'+Q.map(function(q,k){return '<i class="'+(k<i?'d':k===i?'c':'')+'"></i>'}).join("")+'</div><span class="pw-cnt">'+(i+1)+'/4</span></div>'}
+ /* Rumbo platicando arriba */
+ function talk(t,m,a){var b=$p("#pfSay"),rb=$p("#pfRb .rb");if(!b)return;b.textContent=t;if(!rm())restart(b,"pop");if(rb&&typeof mood==="function")try{mood(rb,m||"happy",a)}catch(e){}}
 
- function slide(i){
-  if(i===0)return prog(0)+'<h2 class="pw-q fl-focus" tabindex="-1">¿Cómo te llamo?</h2><p class="pw-sub">Tu nombre o un apodo. Así te voy a decir.</p>'+
-   '<input id="fNick" class="pw-in" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Escribe aquí" value="'+esc(S.nick||"")+'" aria-label="Tu nombre o apodo" aria-describedby="eNick"><p class="err" id="eNick" aria-live="polite"></p>';
-  if(i===1)return prog(1)+'<h2 class="pw-q fl-focus" tabindex="-1">¿En qué grado vas'+(nickOk(S.nick)?', '+esc(S.nick):'')+'?</h2><p class="pw-sub">Toca uno.</p>'+
-   '<div class="pw-grid" role="radiogroup" aria-label="Grado">'+GRID.map(function(g,k){return '<button type="button" role="radio" class="pw-op'+(g[0]==="otro"?' pw-wide':'')+'" data-g="'+g[0]+'" aria-checked="'+(S.grado===g[0])+'" style="--k:'+k+'"><b>'+g[1]+'</b><span>'+g[2]+'</span></button>'}).join("")+'</div>';
-  if(i===2)return prog(2)+'<h2 class="pw-q fl-focus" tabindex="-1" id="pwQ2">¿Dónde vives?</h2><p class="pw-sub">Así te muestro escuelas cerca. Es opcional.</p>'+edoWidget("f","pwQ2");
-  if(i===3)return prog(3)+'<h2 class="pw-q fl-focus" tabindex="-1">¿Cuántos años tienes?</h2><p class="pw-sub">Opcional. Toca uno.</p>'+
-   '<div class="pw-ages" role="radiogroup" aria-label="Edad">'+EDADES.map(function(n,k){return '<button type="button" role="radio" class="pw-age" data-a="'+n+'" aria-checked="'+(S.edad===n)+'" style="--k:'+k+'">'+n+(n===22?'+':'')+'</button>'}).join("")+'</div>'+
-   '<button type="button" role="radio" class="pw-no" data-a="no" aria-checked="'+(S.edad==="no")+'">Prefiero no decirlo</button>';
-  /* el pasaporte */
-  var rows=[["Apodo",S.nick||"",0],["Grado",gradoTxt(),1],["Vive en",edoTxt(),2],["Edad",edadTxt(),3]];
-  return '<h2 class="pw-q fl-focus" tabindex="-1">'+(ed?'Tu pasaporte':'¡Listo, '+esc(S.nick||"")+'!')+'</h2><p class="pw-sub">'+(ed?'Toca un dato para cambiarlo.':'Este es tu pasaporte. Toca un dato si quieres cambiarlo.')+'</p>'+
-   '<div class="ppk" id="ppCard"><div class="pp-hd"><span class="pp-em">'+(typeof logo==="function"?logo():'')+'</span><b>Pasaporte</b></div>'+
-    '<div class="pp-id"><span class="pp-ph">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><span class="pp-nm"><small>Explorador</small><b>'+esc(S.nick||"")+'</b></span></div>'+
-    '<div class="pp-rows">'+rows.map(function(r){return '<button type="button" class="pp-r" data-edit="'+r[2]+'" aria-label="Cambiar '+r[0].toLowerCase()+'"><span>'+r[0]+'</span><b class="'+(r[1]?'':'pp-e')+'">'+(r[1]?esc(r[1]):'Sin poner')+'</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'}).join("")+'</div>'+
-    '<span class="pp-stamp'+(ed?' on':'')+'" id="ppStamp" aria-hidden="true"><b>Aprobado</b><small>Vocatlas · MX</small></span>'+
-   '</div>'+
-   '<p class="privline">'+(typeof LOCK!=="undefined"?LOCK:'')+'<span>Se guarda solo en este dispositivo. Lo puedes cambiar desde Yo.</span></p>';
+ function stampHTML(i){var x=T[i];return '<span class="sb-st'+(x.round?' is-round':'')+'"><b>'+x.st[0]+'</b><small>'+x.st[1]+'</small></span>'}
+ function tile(i){var x=T[i],v=val(i);
+  return '<button type="button" class="sb-t'+(v?' is-done':'')+'" data-t="'+i+'" style="--tc:'+x.c+';--k:'+i+'" aria-label="'+x.t+': '+(v?esc(v)+'. Toca para cambiar':'sin contestar')+'">'+
+   '<span class="sb-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[x.k]+'</svg></span>'+
+   '<span class="sb-tx"><small>'+x.t+(x.req?'':' · opcional')+'</small><b>'+(v?esc(v):'Toca para contestar')+'</b></span>'+
+   '<span class="sb-slot" aria-hidden="true">'+stampHTML(i)+'</span></button>'}
+
+ function shell(edit){
+  ed=!!edit;
+  return '<div class="sb" id="sb">'+
+   '<div class="sb-hd"><span class="sb-rb" id="pfRb">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="sb-say" id="pfSay" aria-live="polite">'+(ed?'Cambia lo que quieras.':nickOk(S.nick)?'¡Hola otra vez, '+esc(S.nick)+'!':'¡Hola! Junta tus sellos y zarpamos.')+'</p></div>'+
+   '<div class="sb-ti" id="sbTi"><h2 class="sb-h fl-focus" tabindex="-1">'+(ed?'Tus sellos':'Antes de zarpar')+'</h2><span class="sb-big'+(ready()?' on still':'')+'" id="sbBig" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span></div>'+
+   '<p class="sb-sub">Toca cada tarjeta para ganar su sello. Apodo y grado son necesarios.</p>'+
+   '<div class="sb-board" id="sbBoard">'+T.map(function(x,i){return tile(i)}).join("")+'</div>'+
+   '<div class="sb-meter"><div class="sb-bar"><i id="sbBar" style="transform:scaleX('+(count()/4)+')"></i></div><span id="sbCnt">'+count()+' de 4 sellos</span></div>'+
+   '<p class="privline">'+(typeof LOCK!=="undefined"?LOCK:'')+'<span>Se guarda solo en este dispositivo. Lo puedes cambiar desde Yo.</span></p>'+
+  '</div>';
  }
+
+ function refresh(i,wasDone){
+  var b=$p('.sb-t[data-t="'+i+'"]');if(!b)return;
+  var nb=document.createElement("div");nb.innerHTML=tile(i);nb=nb.firstChild;
+  var now=done(i);b.replaceWith(nb);bindTile(nb);
+  if(now&&!wasDone&&!rm()){nb.classList.add("stamping");if(typeof sfx==="function")try{sfx("pop")}catch(e){}}
+  $p("#sbBar").style.transform="scaleX("+(count()/4)+")";$p("#sbCnt").textContent=count()+" de 4 sellos";
+  var big=$p("#sbBig");
+  if(ready()&&!big.classList.contains("on")){setTimeout(function(){if(!big.isConnected)return;big.classList.add("on");var bd=$p("#sbTi");if(bd&&!rm()){bd.classList.remove("thump");void bd.offsetWidth;bd.classList.add("thump")}
+   if(typeof sfx==="function")try{sfx("ok")}catch(e){}talk("¡Listo para zarpar"+(nickOk(S.nick)?", "+S.nick:"")+"!","happy","jump")},now&&!wasDone?560:120)}
+  else if(!ready())big.classList.remove("on","still");
+  foot();
+ }
+
+ /* hoja para contestar */
+ function body(i){
+  if(i===0)return '<input id="fNick" class="sh-in" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Tu nombre o un apodo" value="'+esc(S.nick||"")+'" aria-label="Tu nombre o apodo"><p class="err" id="eNick" aria-live="polite"></p>';
+  if(i===1)return '<div class="sh-grid" role="radiogroup" aria-label="Grado">'+GRID.map(function(g,k){return '<button type="button" role="radio" class="sh-op'+(g[0]==="otro"?' sh-wide':'')+'" data-g="'+g[0]+'" aria-checked="'+(S.grado===g[0])+'" style="--k:'+k+'"><b>'+g[1]+'</b><span>'+g[2]+'</span></button>'}).join("")+'</div>';
+  if(i===2)return edoWidget("f","shQ");
+  return '<div class="sh-ages" role="radiogroup" aria-label="Edad">'+EDADES.map(function(n,k){return '<button type="button" role="radio" class="sh-age" data-a="'+n+'" aria-checked="'+(S.edad===n)+'" style="--k:'+k+'">'+n+(n===22?'+':'')+'</button>'}).join("")+'</div><button type="button" role="radio" class="sh-no" data-a="no" aria-checked="'+(S.edad==="no")+'">Prefiero no decirlo</button>';
+ }
+ function open(i){
+  if(sheet)close(true);
+  var x=T[i],was=done(i);
+  var el=document.createElement("div");el.className="sh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","shQ");el.style.setProperty("--tc",x.c);
+  el.innerHTML='<div class="sh-bg" data-x></div><div class="sh-card"><div class="sh-top"><span class="sh-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[x.k]+'</svg></span><h3 id="shQ">'+x.q+'</h3><button type="button" class="sh-x" data-x aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+   '<div class="sh-body">'+body(i)+'</div><button type="button" class="btn primary wide sh-ok" id="shOk">Listo</button></div>';
+  ($p("#flow")||document.body).appendChild(el);sheet={el:el,i:i,was:was};
+  void el.offsetWidth;el.classList.add("on");
+  each(el.querySelectorAll("[data-x]"),function(b){b.onclick=function(){close()}});
+  $p("#shOk").onclick=function(){if(i===0&&!nickOk(S.nick)){$p("#eNick").textContent=(S.nick||"").trim()?"Usa al menos una letra, porfa.":"Escribe cómo quieres que te llame.";$p("#fNick").focus();return}close()};
+  if(i===0){var inp=$p("#fNick"),t=0;
+   inp.addEventListener("input",function(){S.nick=inp.value.replace(/\s+/g," ").trim().slice(0,20);save();if(nickOk(S.nick))$p("#eNick").textContent="";clearTimeout(t);t=setTimeout(function(){if(nickOk(S.nick))talk("¡Mucho gusto, "+S.nick+"!","happy","tilt")},500)});
+   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$p("#shOk").click()}});
+   setTimeout(function(){try{inp.focus()}catch(e){}},rm()?0:260)}
+  if(i===1)each(el.querySelectorAll("[data-g]"),function(b){b.onclick=function(){S.grado=b.getAttribute("data-g");save();
+   each(el.querySelectorAll("[data-g]"),function(o){o.setAttribute("aria-checked",String(o===b))});if(!rm())restart(b,"pop");
+   if(typeof GMSG!=="undefined")talk(GMSG[S.grado],"happy","tilt");setTimeout(function(){if(sheet&&sheet.el===el)close()},420)}});
+  if(i===2)bindEdo("f",function(id,goSel){if(goSel)return;talk(edoOk(id)?"¡Saludos hasta "+edoById(id).n+"!":"Por ahora tenemos escuelas de Morelos y CDMX.",edoOk(id)?"happy":"idle",edoOk(id)?"tilt":null)});
+  if(i===3)each(el.querySelectorAll("[data-a]"),function(b){b.onclick=function(){var v=b.getAttribute("data-a");S.edad=v==="no"?"no":+v;save();
+   each(el.querySelectorAll("[data-a]"),function(o){o.setAttribute("aria-checked",String(o===b))});if(!rm())restart(b,"pop");setTimeout(function(){if(sheet&&sheet.el===el)close()},420)}});
+  if(i!==0)setTimeout(function(){var f=el.querySelector('[aria-checked="true"]')||el.querySelector(".sh-body button");if(f)try{f.focus({preventScroll:true})}catch(e){}},rm()?0:220);
+ }
+ function close(quiet){
+  if(!sheet)return;var s=sheet;sheet=null;
+  s.el.classList.remove("on");setTimeout(function(){if(s.el.parentNode)s.el.parentNode.removeChild(s.el)},rm()?0:260);
+  refresh(s.i,s.was);
+  if(quiet)return;
+  var b=$p('.sb-t[data-t="'+s.i+'"]');if(b)try{b.focus({preventScroll:true})}catch(e){}
+  if(!ready()&&done(s.i)){for(var k=0;k<2;k++)if(!done(k)){talk(k===0?"Ahora, ¿cómo te llamo?":"Ahora tu grado.","idle");break}}
+ }
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sheet){e.preventDefault();close()}});
 
  function foot(){
   var b=$p("#fGo"),n=$p("#fNeed");if(!b)return;
-  var lab=cur===4?(ed?"Listo":"Seguir"):cur===2?(S.edo?"Siguiente":"Saltar"):cur===3?(S.edad!=null?"Siguiente":"Saltar"):"Siguiente";
-  if(ret&&cur<4)lab="Guardar";
-  var t=b.querySelector(".pw-lab");if(t)t.textContent=lab;
-  b.setAttribute("aria-disabled",ok(cur)?"false":"true");
-  if(n)n.textContent=cur===0&&!ok(0)?"Escribe cómo te llamo para seguir.":cur===1&&!ok(1)?"Toca tu grado para seguir.":"";
+  b.setAttribute("aria-disabled",ready()?"false":"true");
+  if(n)n.textContent=ready()?"":!done(0)&&!done(1)?"Para zarpar faltan tu apodo y tu grado.":!done(0)?"Para zarpar falta tu apodo.":"Para zarpar falta tu grado.";
  }
-
- function go(i,dir){
-  clearTimeout(advT);
-  var w=$p("#pw");if(!w)return;cur=i;
-  w.innerHTML=slide(i);w.className="pw"+(dir<0?" from-l":"")+(i===4?" is-pp":"");
-  void w.offsetWidth;if(dir)w.classList.add("go");
-  bind(i);foot();
-  if(i===4&&!ed){if(stamped){var st=$p("#ppStamp");if(st)st.classList.add("on","still")}else stamp()}
-  var h=w.querySelector(".fl-focus");if(h&&dir)try{h.focus({preventScroll:true})}catch(e){}
-  var m=$p("#flMain");if(m)m.scrollTop=0;
-  if(i===0&&dir){var inp=$p("#fNick");if(inp&&!("ontouchstart" in window))setTimeout(function(){try{inp.focus()}catch(e){}},260)}
+ function bindTile(b){b.onclick=function(){open(+b.getAttribute("data-t"))}}
+ function start(){
+  var rb=$p("#pfRb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}
+  each(document.querySelectorAll(".sb-t"),bindTile);
+  var g=$p("#fGo");if(g)g.onclick=function(){
+   if(!ready()){if(!rm())restart(g,"shake");talk("Me falta un sello.","think");open(done(0)?1:0);return}
+   if(sheet)close(true);goStep("metas",1)};
+  foot();
  }
- function next(){
-  if(!ok(cur)){var b=$p("#fGo");if(b&&!rm())restart(b,"shake");
-   if(cur===0){$p("#eNick").textContent=(S.nick||"").trim()?"Usa al menos una letra, porfa.":"Escribe cómo quieres que te llame. Puede ser corto, como Dani.";var i=$p("#fNick");if(i)i.focus()}
-   sayR("Me falta ese dato.","think");return}
-  if(cur===4){goStep("metas",1);return}
-  if(ret){ret=false;go(4,1);return}
-  go(cur+1,1);
- }
- function stamp(){
-  var s=$p("#ppStamp");if(!s)return;
-  stamped=true;setTimeout(function(){if(!s.isConnected)return;s.classList.add("on");if(typeof sfx==="function")try{sfx("ok")}catch(e){}
-   var c=$p("#ppCard");if(c&&!rm()){c.classList.remove("thump");void c.offsetWidth;c.classList.add("thump")}
-   sayR("¡Pasaporte aprobado! Vámonos.","happy","jump")},600);
- }
- function auto(){clearTimeout(advT);advT=setTimeout(next,ret?380:520)}
-
- function bind(i){
-  var w=$p("#pw");
-  var bk=$p("#pwBack");if(bk)bk.onclick=function(){if(ret){ret=false;go(4,-1);return}go(cur-1,-1)};
-  if(i===0){
-   var inp=$p("#fNick"),t=0;
-   inp.addEventListener("input",function(){S.nick=inp.value.replace(/\s+/g," ").trim().slice(0,20);save();if(nickOk(S.nick))$p("#eNick").textContent="";foot();
-    clearTimeout(t);t=setTimeout(function(){if(nickOk(S.nick))sayR("¡Mucho gusto, "+S.nick+"!","happy","tilt")},550)});
-   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();next()}});
-  }
-  if(i===1)each(w.querySelectorAll("[data-g]"),function(b){b.onclick=function(){
-   S.grado=b.getAttribute("data-g");save();
-   each(w.querySelectorAll("[data-g]"),function(x){x.setAttribute("aria-checked",String(x===b))});
-   if(!rm())restart(b,"pop");
-   if(typeof GMSG!=="undefined")sayR(GMSG[S.grado],"happy","tilt");foot();auto()}});
-  if(i===2)bindEdo("f",function(id,goSel){foot();if(goSel)return;
-   sayR(edoOk(id)?"¡Saludos hasta "+edoById(id).n+"!":"Por ahora tenemos escuelas de Morelos y CDMX.",edoOk(id)?"happy":"idle",edoOk(id)?"tilt":null)});
-  if(i===3)each(w.querySelectorAll("[data-a]"),function(b){b.onclick=function(){
-   var v=b.getAttribute("data-a");S.edad=v==="no"?"no":+v;save();
-   each(w.querySelectorAll("[data-a]"),function(x){x.setAttribute("aria-checked",String(x===b))});
-   if(!rm())restart(b,"pop");foot();auto()}});
-  if(i===4)each(w.querySelectorAll("[data-edit]"),function(b){b.onclick=function(){ret=true;go(+b.getAttribute("data-edit"),-1)}});
- }
-
- /* arranque del paso: quien edita cae directo en su pasaporte; quien regresa, en lo que le falta */
- function start(edit){
-  ed=!!edit;ret=false;stamped=false;
-  cur=ed?4:!nickOk(S.nick)?0:!S.grado?1:0;
-  var b=$p("#fGo");if(b)b.onclick=next;
-  go(cur,0);
- }
- function shell(){return '<div class="pw" id="pw"></div>'}
- return {start:start,shell:shell};
+ /* si se sale del paso con una hoja abierta, se quita */
+ function drop(){if(sheet){var s=sheet;sheet=null;if(s.el.parentNode)s.el.parentNode.removeChild(s.el)}}
+ return {shell:shell,start:start,open:open,drop:drop};
 })();
 
 /* ================= Cuenta: inicio de sesión, Premium por correo y avance en la nube =================
