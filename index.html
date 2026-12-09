@@ -185,12 +185,6 @@ nav button:active svg{transform:scale(.84)}
 #mapbox{position:absolute;inset:0;touch-action:none;overflow:hidden;cursor:grab;background:var(--sea-bg);-webkit-user-select:none;user-select:none}
 #mapbox:active{cursor:grabbing}
 /* entrada al mapa: nubes cercanas que se abren más rápido que el mar (paralaje) mientras la cámara baja a la isla de Rumbo */
-.camcl{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
-.camcl i{position:absolute;display:block;height:64px;border-radius:99px;background:#fff;box-shadow:44px -26px 0 8px #fff,96px -4px 0 2px #fff,-30px 10px 0 -6px #fff;opacity:.96;
- animation:camCl var(--cd,1.9s) cubic-bezier(.55,0,.35,1) forwards}
-.camcl.out i{animation-duration:.22s}
-@keyframes camCl{to{transform:translate3d(var(--x),var(--y),0) scale(1.9);opacity:0}}
-@media (prefers-color-scheme:dark){.camcl i{background:#C9D6E6;box-shadow:44px -26px 0 8px #C9D6E6,96px -4px 0 2px #C9D6E6,-30px 10px 0 -6px #C9D6E6;opacity:.55}}
 #mapwrap{position:absolute;inset:0}
 #mapwrap.mreveal{animation:mapIn var(--t-long) var(--spring) both}
 #map{position:absolute;display:block;will-change:transform;transform:translate3d(0,0,0)}
@@ -3527,9 +3521,9 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 @keyframes bt4CmpOut{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-50%) scale(1.25) rotate(25deg)}}
 @media (prefers-reduced-motion:reduce){.bt4-hl,.bt4-hr,.bt4-wi,.bt4-v{animation:none;transform:none}.bt4-cmp{animation:none;opacity:0}}
 /* con otra pestaña al frente, el mapa no se pinta ni anima (vuelve al instante porque no se borra) */
-#app[data-v]:not([data-v=map]) #v-map{visibility:hidden;transition:visibility 0s .32s}
-#app[data-v]:not([data-v=map]) #v-map *{animation-play-state:paused!important}
-#app[data-v=map] #v-map{visibility:visible;transition:none}
+/* (antes: visibility:hidden y «#v-map *{animation-play-state:paused}»; esa regla invalidaba el estilo de cada nodo del mapa
+   en cada cambio de pestaña, cientos de ms con el procesador 4× más lento. content-visibility guarda el dibujo y salta todo) */
+#v-map.cv-off{content-visibility:hidden}
 
 @media (pointer:coarse){.tw-cv{transition:opacity .12s}.tw-sym{animation:none!important}.tw-door .pt-key,.tw-door.s-ready .pt-lab{animation:none!important}}
 /* ---------- Claridad ---------- */
@@ -3622,9 +3616,9 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 .tw-lv2-fog img:nth-child(2n){animation-duration:13s;animation-direction:alternate-reverse}
 .tw-lv2.is-open .tw-lv2-fog img{opacity:.18;transition:opacity 1.2s}.tw-lv2.is-open .tw-lv2-l{opacity:1}
 /* en el mapa, los avisos salen debajo de Claridad y del menú (antes tapaban la píldora de Claridad) */
-body:has(#app[data-v=map]) .ui-toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
+body.on-map .ui-toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
 /* avisos de #toast (los viejos) tampoco tapan Claridad en el mapa; en la ruta de lecciones salen debajo de la barra de la carrera */
-body:has(#app[data-v=map]) #toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
+body.on-map #toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
 body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px) + 116px)}
 /* la barra de la carrera en la ruta va opaca: antes se transparentaban los letreros que pasaban por detrás */
 .rt2-head{background:#FFFBF2}
@@ -4203,6 +4197,57 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 /* una capa de otra pestaña se queda abierta pero no se ve ni se toca */
 .nv-away{visibility:hidden!important;pointer-events:none!important}
 .nv-away *{pointer-events:none!important}
+/* pestañas que no están al frente: siguen armadas pero no se pintan, ni se tocan, ni se recalculan (content-visibility).
+   Antes iban con display:none y cada cambio de pestaña volvía a calcular y acomodar la pestaña entera; así además
+   cada una conserva dónde la dejaste. */
+#app .view:not(#v-map):not(.on):not(.out){display:block;content-visibility:hidden;visibility:hidden;pointer-events:none}
+/* ================= la compuerta de nubes (src/nubes.js) =================
+   Dos cortinas de niebla con la orilla de nubes del mundo (las tiras de #cwall), en dos profundidades. Solo transform y opacity. */
+.cgate{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;contain:strict;--fog:#E6EFF6}
+.cgate.is-fixed{position:fixed;z-index:170}
+.cg-fog{position:absolute;inset:0;background:var(--fog)}
+.cgate i{position:absolute;top:-12%;bottom:-12%;width:64%;will-change:transform}
+.cg-l{left:-8%;background:linear-gradient(to right,var(--fog) 0,var(--fog) 60%,color-mix(in srgb,var(--fog) 0%,transparent) 100%)}
+.cg-r{right:-8%;background:linear-gradient(to left,var(--fog) 0,var(--fog) 60%,color-mix(in srgb,var(--fog) 0%,transparent) 100%)}
+.cgate i::after{content:"";position:absolute;top:0;bottom:0;width:var(--csw,360px)}
+.cg-l::after{right:calc(var(--cin,60px)*-1);background:var(--cwv) repeat-y 0 0/100% auto}
+.cg-r::after{left:calc(var(--cin,60px)*-1);background:var(--cwr) repeat-y 0 41%/100% auto}
+.cgate.no-art i::after{display:none}
+/* la capa de enfrente: más grande, desenfocada, se va más rápido (paralaje) */
+.cgate .cg-f{width:70%;transform:scale(1.3);filter:blur(7px);opacity:.92}
+.cgate .cg-f.cg-l{left:-30%}.cgate .cg-f.cg-r{right:-30%}
+.cg-sun{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;opacity:0;
+ background:radial-gradient(closest-side,rgba(255,238,200,.85),rgba(255,238,200,.28) 45%,rgba(255,238,200,0) 72%)}
+/* abrir */
+.cgate.go .cg-fog{animation:cgFade .8s .35s cubic-bezier(.22,.8,.2,1) both}
+.cgate.go .cg-m.cg-l{animation:cgML 1.45s .12s cubic-bezier(.45,0,.2,1) both}
+.cgate.go .cg-m.cg-r{animation:cgMR 1.45s .12s cubic-bezier(.45,0,.2,1) both}
+.cgate.go .cg-f.cg-l{animation:cgFL 1.15s 0s cubic-bezier(.4,0,.2,1) both}
+.cgate.go .cg-f.cg-r{animation:cgFR 1.15s 0s cubic-bezier(.4,0,.2,1) both}
+.cgate.go .cg-sun{animation:cgSun 1.5s .18s ease-out both}
+.cgate.go.fast .cg-fog{animation-duration:.5s;animation-delay:.12s}
+.cgate.go.fast .cg-m.cg-l,.cgate.go.fast .cg-m.cg-r{animation-duration:1s;animation-delay:.04s}
+.cgate.go.fast .cg-f.cg-l,.cgate.go.fast .cg-f.cg-r{animation-duration:.8s}
+.cgate.go.fast .cg-sun{animation-duration:1s;animation-delay:.05s}
+@keyframes cgFade{to{opacity:0}}
+@keyframes cgML{to{transform:translate3d(-112%,0,0)}}
+@keyframes cgMR{to{transform:translate3d(112%,0,0)}}
+@keyframes cgFL{from{transform:scale(1.3)}to{transform:translate3d(-150%,0,0) scale(1.7);opacity:.25}}
+@keyframes cgFR{from{transform:scale(1.3)}to{transform:translate3d(150%,0,0) scale(1.7);opacity:.25}}
+@keyframes cgSun{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+/* cerrar (entrar o salir de una carrera): las cortinas llegan desde los lados */
+.cgate.shut .cg-fog{opacity:0}
+.cgate.shut .cg-m.cg-l{transform:translate3d(-112%,0,0)}.cgate.shut .cg-m.cg-r{transform:translate3d(112%,0,0)}
+.cgate.shut .cg-f.cg-l{transform:translate3d(-150%,0,0) scale(1.7)}.cgate.shut .cg-f.cg-r{transform:translate3d(150%,0,0) scale(1.7)}
+.cgate.closing i{transition:transform .46s cubic-bezier(.5,0,.3,1)}
+.cgate.closing .cg-fog{transition:opacity .4s ease .06s}
+/* saltar con un toque */
+.cgate.out{opacity:0;transition:opacity .22s ease}
+@media (prefers-color-scheme:dark){.cgate{--fog:#3A5674}.cg-sun{background:radial-gradient(closest-side,rgba(190,215,255,.4),rgba(190,215,255,.12) 45%,rgba(190,215,255,0) 72%)}}
+/* el letrero que vuela al encabezado */
+.cg-fly{position:fixed;z-index:180;pointer-events:none;transform-origin:50% 50%;will-change:transform;display:flex;align-items:center;justify-content:center}
+.cg-fly .ml{position:static!important;transform:none!important;margin:0!important}
+.cg-fly.is-hd{justify-content:flex-start;font:700 19px/1.12 var(--ff);color:#14323F;white-space:nowrap}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -5614,13 +5659,11 @@ function camIntro(){
  if(!vw||w.s>=f.s*.9)return;
  var s0=w.s,s1=f.s,c0=[(vw/2-w.tx)/s0,(vh/2-w.ty)/s0],c1=[(vw/2-f.tx)/s1,(vh/2-f.ty)/s1],dx=c1[0]-c0[0],dy=c1[1]-c0[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,arc=Math.min(140,L*.16);
  view.s=s0;view.tx=w.tx;view.ty=w.ty;apply();
- var cl=document.createElement("div");cl.className="camcl";cl.setAttribute("aria-hidden","true");
- [[-.1,.16,150,-1,-.6,1.7],[.62,.08,190,1,-.5,1.9],[.08,.7,170,-1,.7,1.8],[.66,.74,210,1,.6,2],[.3,.42,120,-.3,-1,1.6]].forEach(function(q){var i=document.createElement("i");
-  i.style.cssText="left:"+(q[0]*vw)+"px;top:"+(q[1]*vh)+"px;width:"+q[2]+"px;--x:"+(q[3]*vw*.75)+"px;--y:"+(q[4]*vh*.45)+"px;--cd:"+q[5]+"s";cl.appendChild(i)});
- box.appendChild(cl);
- var t0=performance.now()+220,dur=1700,me={cl:cl};CAMI=me;
+ /* las nubes de la orilla tapan y se abren hacia los lados mientras la cámara avanza (src/nubes.js) */
+ var gate=NUBES.open(box);
+ var t0=performance.now()+120,dur=1750,me={g:gate};CAMI=me;
  function end(cut){if(CAMI!==me)return;CAMI=null;box.removeEventListener("pointerdown",cutI,true);removeEventListener("keydown",cutI,true);box.removeEventListener("wheel",cutI,true);
-  if(cut){stopAnim();cl.classList.add("out")}setTimeout(function(){cl.remove()},cut?260:500)}
+  if(cut){stopAnim();gate.cut();view.s=s1;view.tx=f.tx;view.ty=f.ty;apply()}}
  function cutI(){end(true)}
  box.addEventListener("pointerdown",cutI,true);addEventListener("keydown",cutI,true);box.addEventListener("wheel",cutI,true);
  loop(function(dt,now){if(CAMI!==me)return false;
@@ -5891,8 +5934,10 @@ function plazaBg(c){
 function enterPlaza(id){
  var c=byId[id];plazaId=id;pzReacted=false;
  if(curView!=="map")showView("map",true);NAV.push("plaza",function(){var b=$("#pzx");if(b)b.click();else exitPlaza()},null,true,"map");
- var p=$("#plaza");buildPlaza(id);
- function show(){
+ /* armar la isla es lo más pesado: con nubes se arma cuando ya taparon la pantalla (no se nota el tirón) */
+ var p=$("#plaza"),built=false,lazy=typeof NUBES!=="undefined"&&!RM();function bld(){if(!built){built=true;buildPlaza(id)}}
+ if(!lazy)bld();
+ function show(){bld();
   /* la carrera ya tapa el mapa: la cámara vuelve a donde estaba, sin redibujar nada */
   if(PZ.cam){stopAnim();view.s=PZ.cam.s;view.tx=PZ.cam.tx;view.ty=PZ.cam.ty;PZ.cam=null;apply()}CAMHOLD=false;clearTimeout(cmT);cmT=setTimeout(idleCommit,120);
   if(typeof PATH!=="undefined"){p.classList.remove("leaving");p.classList.add("on","pz-in");PATH.show();setTimeout(function(){p.classList.remove("pz-in")},1400);return}
@@ -5907,8 +5952,12 @@ function enterPlaza(id){
  var f=framing(c.cx,c.cy-40,view.s*1.3);
  animView(f.s,f.tx,f.ty,T.long);
  setTimeout(function(){
-  var r=boxR();
-  iris(r.left+box.clientWidth/2,r.top+box.clientHeight/2,c.color,true,function(){show()});
+  if(typeof NUBES==="undefined"){var r=boxR();iris(r.left+box.clientWidth/2,r.top+box.clientHeight/2,c.color,true,function(){show()});return}
+  /* las nubes tapan el mapa y se abren sobre la isla de la carrera; el letrero de la isla vuela y se vuelve el encabezado */
+  var lab=document.querySelector('.mpin[data-id="'+id+'"] .pl'),r0=lab&&lab.getBoundingClientRect(),cl=lab&&r0&&r0.width?lab.closest(".mpin").outerHTML:"";
+  NUBES.through(function(){show();var h=p.querySelector(".hd h2");if(!h||!cl)return;var r1=h.getBoundingClientRect();
+   h.style.opacity="0";var w=Math.min(r1.width,h.scrollWidth||r1.width);
+   NUBES.fly(r0,{left:r1.left,top:r1.top,width:Math.max(w,r0.width*.9),height:r1.height},{html:cl,dur:620,done:function(){h.style.transition="opacity .18s";h.style.opacity=""}})},null);
  },T.med);
 }
 function iris(x,y,color,open,mid,end){
@@ -6081,19 +6130,29 @@ function plazaReact(id){
   if(k==="yes")burst(PZ.rb);
  });
 }
-function exitPlaza(){
- var id=plazaId,c=byId[id],p=$("#plaza");if(!id)return;NAV.drop("plaza");if(typeof PATH!=="undefined")PATH.leave();
+/* pre: lo que la isla hace al irse (ruta.leave). Con nubes corre ya tapado: quitar body.lp-open recalcula toda la página (~170 ms con el procesador 4× más lento) */
+function exitPlaza(pre){
+ var id=plazaId,c=byId[id],p=$("#plaza");if(!id){if(pre)pre();return}NAV.drop("plaza");
+ var lazy=typeof NUBES!=="undefined"&&!RM(),pre0=pre;pre=function(){if(pre0)pre0();if(typeof PATH!=="undefined")PATH.leave()};if(!lazy){pre();pre=null}
  closePzCard();cancelAnimationFrame(PZ.raf);
  var react=pzReacted?S.res[id]:null;plazaId=null;
+ var drawn=false;function redraw(){if(!drawn){drawn=true;updateHud(true);refreshMap(id)}}
  function landed(){
   var m=react==="yes"?"happy":react==="mid"?"meh":react==="no"?"no":"idle";
   mood(RB.rb,m,react==="yes"?"jump":react==="mid"?"tilt":react==="no"?"shake":"look");
-  updateHud(true);refreshMap(id);if(react==="yes")burst(RB.rb);
+  redraw();if(react==="yes")burst(RB.rb);
   setTimeout(function(){if(!RB.plan)mood(RB.rb,"idle")},3200);
   idleLook();
  }
  var n=NODES[id],f=framing(n[0],n[1]-30,view.s);
  if(RM()){p.classList.remove("on");view.s=f.s;view.tx=f.tx;view.ty=f.ty;apply();landed();return}
+ if(typeof NUBES!=="undefined"){
+  /* de regreso: las nubes tapan la carrera, el mapa ya está en su lugar al abrirse y el encabezado vuelve a ser el letrero */
+  var h=p.querySelector(".hd h2"),r0=h&&h.getBoundingClientRect();
+  NUBES.through(function(){if(pre)pre();p.classList.remove("on");view.s=f.s;view.tx=f.tx;view.ty=f.ty;apply();redraw();
+   var lab=document.querySelector('.mpin[data-id="'+id+'"] .pl');if(!lab||!r0)return;var r1=lab.getBoundingClientRect();if(!r1.width)return;
+   lab.style.opacity="0";NUBES.fly({left:r0.left,top:r0.top,width:Math.max(r1.width,Math.min(r0.width,h.scrollWidth||r0.width)),height:r0.height},r1,{html:'<span class="cg-fly-t">'+esc(c.name)+'</span>',cls:"is-hd",dur:560,done:function(){lab.style.transition="opacity .18s";lab.style.opacity=""}})},landed);
+  return}
  var r=boxR();
  iris(r.left+box.clientWidth/2,r.top+box.clientHeight/2,c.color,false,function(){
   p.classList.remove("on");
@@ -6195,6 +6254,17 @@ $("#clar").onclick=function(){showView("atlas")};
 /* ---------- vistas ---------- */
 var ORDER=["map","probar","comparar","atlas","yo"],curView="map",outT;
 var VSIG=null;
+/* las pestañas se arman de antemano, una por turno y en ratos libres (con el mapa quieto): la primera visita ya no se traba */
+function prewarm(){
+ var q=["atlas","probar","yo","comparar"],ric=window.requestIdleCallback||function(f){return setTimeout(function(){f({timeRemaining:function(){return 50}})},200)};
+ function step(){if(!q.length)return;ric(function(){
+  if(typeof MVON!=="undefined"&&MVON||!$("#app").classList.contains("on")||document.body.classList.contains("lp-open")){setTimeout(step,1200);return}
+  var v=q.shift();if(v===curView){step();return}
+  var sig;try{sig=JSON.stringify(S)+"|"+(TEMA&&TEMA.get())}catch(e){step();return}
+  VSIG=VSIG||{};if(VSIG[v]!==sig||!document.querySelector("#v-"+v+">*")){VSIG[v]=sig;try{({probar:renderProbar,atlas:renderAtlas,comparar:renderComparar,yo:renderYo})[v]()}catch(e){VSIG[v]=null}}
+  setTimeout(step,400)},{timeout:4000})}
+ setTimeout(step,3500);
+}
 function showView(v,instant){
  if(v!=="map"&&RB.plan){var tg=RB.target;stopWalk();RB.at=tg;S.at=tg;save();var nn=NODES[tg];RB.x=nn[0];RB.y=nn[1];selTerr(null)}
  var prev=curView,from=ORDER.indexOf(prev),to=ORDER.indexOf(v),changed=prev!==v;
@@ -6207,6 +6277,8 @@ function showView(v,instant){
  if(v==="yo")renderYo();}
  clearTimeout(outT);
  each(document.querySelectorAll(".view"),function(s){
+  /* el mapa siempre está armado (display:block); cambiarle clases invalidaba el estilo de sus miles de nodos */
+  if(s.id==="v-map")return;
   var name=s.id.slice(2);
   s.classList.remove("in-r","in-l","out");
   if(name===v){s.classList.add("on");if(changed&&!instant){void s.offsetWidth;s.classList.add(to>from?"in-r":"in-l")}}
@@ -6216,7 +6288,9 @@ function showView(v,instant){
  outT=setTimeout(function(){each(document.querySelectorAll(".view.out"),function(s){s.classList.remove("out")})},T.fast);
  each(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});
  $("#ind").style.setProperty("--i",to);
- curView=v;$("#app").setAttribute("data-v",v);NAV.sync();ambSync();window.__view=v==="map"?null:$("#v-"+v);
+ curView=v;$("#app").setAttribute("data-v",v);NAV.sync();ambSync();
+ /* el mapa con otra pestaña al frente: content-visibility (no se pinta ni anima y vuelve al instante); se aplica al terminar el deslizamiento */
+ var vm=$("#v-map");clearTimeout(showView.cvT);if(v==="map")vm.classList.remove("cv-off");else showView.cvT=setTimeout(function(){if(curView!=="map")vm.classList.add("cv-off")},instant?0:340);window.__view=v==="map"?null:$("#v-"+v);
  if(v==="map"){
   apply();
   if(pendingWave){
@@ -6911,6 +6985,7 @@ function fontsReady(cb){
  go();
 }
 function enterApp(fromDive,emerge){
+ if(!enterApp.pw){enterApp.pw=1;prewarm()}
  var a=$("#app"),mw=$("#mapwrap"),sk=$("#mapskel"),pre=!!MAPSIG&&MAPSIG===mapSig();
  if(!S.pick.length){openPicker("new");return}
  S.pick=S.pick.filter(function(id){return byId[id]});
@@ -8241,6 +8316,46 @@ var NAV=(function(){
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else setTimeout(init,0);
  return {btn:btn,push:push,drop:drop,has:has,back:back,sync:sync,_st:st}
+})();
+
+/* ================= la compuerta de nubes (docs/PLAN-NAVEGACION.md, trabajo 5) =================
+   Las mismas nubes de la orilla del mundo (#cwall: niebla y tiras horneadas en sprite.js) tapan la pantalla y se abren
+   hacia los lados mientras la cámara avanza. Tres profundidades: niebla atrás que se desvanece, un banco de nubes en medio
+   y otro más grande y desenfocado enfrente que se va más rápido; al abrirse se cuela una luz cálida al centro.
+   Todo se mueve con transform y opacity (animaciones de CSS, en el compositor): el mapa no se vuelve a pintar.
+   · NUBES.open(host,{done})        empieza tapando y se abre (entrada al mapa). Devuelve {cut()} para saltarla con un toque.
+   · NUBES.through(mid,done)        tapa, llama mid() ya tapado y se abre sobre lo nuevo (entrar y salir de una carrera).
+   · NUBES.fly(from,to,opt)         el letrero de la isla vuela hasta el encabezado de la carrera (y de regreso), FLIP.
+   Con movimiento reducido nadie la llama: la entrada es directa. */
+var NUBES=(function(){
+ /* las tiras viven en el estilo en línea de #cwall (sprite.js): leerlas de ahí no obliga a recalcular la página
+    (getComputedStyle sobre la isla de una carrera costaba ~190 ms con el procesador 4× más lento) */
+ function vars(){var cw=document.getElementById("cwall"),o={};if(!cw)return o;
+  ["--cwv","--cwr","--csw","--cin"].forEach(function(k){var v=cw.style.getPropertyValue(k).trim();if(v)o[k]=v});
+  o["--fog"]=typeof TEMA!=="undefined"&&TEMA.dark&&TEMA.dark()?"#3A5674":"#E6EFF6";o.ok=cw.classList.contains("ok")&&!!o["--cwv"];return o}
+ function next(f){requestAnimationFrame(function(){requestAnimationFrame(f)})}
+ function make(host,fixed){var g=document.createElement("div");g.className="cgate"+(fixed?" is-fixed":"");g.setAttribute("aria-hidden","true");
+  var v=vars();for(var k in v)if(k.charAt(0)==="-")g.style.setProperty(k,v[k]);if(!v.ok)g.classList.add("no-art");
+  g.innerHTML='<b class="cg-fog"></b><i class="cg-l cg-m"></i><i class="cg-r cg-m"></i><i class="cg-l cg-f"></i><i class="cg-r cg-f"></i><b class="cg-sun"></b>';
+  host.appendChild(g);return g}
+ function open(host,opt){opt=opt||{};var g=make(host,opt.fixed),t;g.classList.add("go");
+  function fin(){clearTimeout(t);if(g.parentNode)g.remove();if(opt.done){var d=opt.done;opt.done=null;d()}}
+  t=setTimeout(fin,1750);
+  return {el:g,cut:function(){if(!g.parentNode)return;g.classList.add("out");clearTimeout(t);t=setTimeout(fin,240)}}}
+ function through(mid,done,opt){opt=opt||{};var g=make(document.body,true);g.classList.add("shut");next(function(){g.classList.add("closing");g.classList.remove("shut")});
+  setTimeout(function(){window.__cgTapa=1;try{mid&&mid()}catch(e){console.error(e)}
+   requestAnimationFrame(function(){g.classList.remove("closing");g.classList.add("go","fast");setTimeout(function(){window.__cgTapa=0},40)});
+   setTimeout(function(){g.remove();done&&done()},1150)},opt.closeMs||460)}
+ /* FLIP: una copia del letrero viaja del rectángulo «from» al «to» por encima de las nubes */
+ function fly(src,to,opt){opt=opt||{};if(!src||!to||!src.width||!to.width)return null;
+  var c=document.createElement("div");c.className="cg-fly"+(opt.cls?" "+opt.cls:"");c.innerHTML=opt.html||"";
+  c.style.cssText="left:"+src.left+"px;top:"+src.top+"px;width:"+src.width+"px;height:"+src.height+"px";document.body.appendChild(c);
+  var sx=to.width/src.width,sy=to.height/src.height,k=Math.min(sx,sy),dx=to.left+to.width/2-(src.left+src.width/2),dy=to.top+to.height/2-(src.top+src.height/2);
+  if(!c.animate){c.remove();return null}
+  var a=c.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px) scale("+k+")",opacity:opt.fade?0:1}],{duration:opt.dur||560,easing:"cubic-bezier(.22,.8,.2,1)",fill:"forwards"});
+  a.onfinish=function(){opt.done&&opt.done();c.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"}).onfinish=function(){c.remove()}};
+  return c}
+ return {open:open,through:through,fly:fly}
 })();
 
 /* ================= imágenes que no cargan =================
@@ -12268,18 +12383,37 @@ var TORRE=(function(I){
   h+='<path d="'+M.closed(plat,-Z)+'" fill="'+look.side+'"/>';
   var dp=M.closed(plat,0);h+='<path d="'+dp+'" fill="'+look.grass+'"/><clipPath id="twPl"><path d="'+dp+'"/></clipPath><g clip-path="url(#twPl)">';
   function vis(x,y,m){var q=P(x,y,0);return q[0]>vx-m&&q[0]<vx+vw+m&&q[1]>vy-m&&q[1]<vy+vh+m}
-  for(var k=0;k<60;k++){var a=rnd()*Math.PI*2,r=rnd()*need,x=Math.cos(a)*r,y=Math.sin(a)*r;if(!vis(x,y,60))continue;var t=rnd(),cc=t<.6?look.grass2:t<.85?"#D3B886":"#BDB6AA",rr=14+rnd()*26,q=P(x,y,0);
-   h+='<ellipse cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" rx="'+f1(rr*1.3)+'" ry="'+f1(rr*.62)+'" fill="'+cc+'" opacity="'+(t<.6?.8:.55)+'"/>'}
+  /* manchas: pocas, grandes y suaves (pasto más oscuro y, a veces, tierra); antes eran 60 chicas que se veían como ruido */
+  for(var k=0;k<9;k++){var a=rnd()*Math.PI*2,r=(.22+rnd()*.72)*need,x=Math.cos(a)*r,y=Math.sin(a)*r,t=rnd();if(!vis(x,y,160))continue;var dirt=t>.8,rr=62+rnd()*62,q=P(x,y,0);
+   h+='<ellipse cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" rx="'+f1(rr*1.35)+'" ry="'+f1(rr*.62)+'" fill="'+(dirt?"#D3B886":look.grass2)+'" opacity="'+(dirt?.24:.42)+'"/>'}
   h+='</g><path d="'+dp+'" fill="none" stroke="#C8F0A8" stroke-width="1.4" opacity=".7"/>';
   /* el edificio de la carrera, el mismo del mapa, en el centro: la escalera de caracol arranca desde ahí; luego árboles y objetos de su bioma */
   var objs=[],BX=0,BY=0;
   /* el edificio va en su propia capa (bldHTML), entre las nubes de atrás y las de adelante */
-  var B=E.BIOME[bio]||E.BIOME.ciudad,placed=[[0,0,112]],want=Math.round(vw*vh/9500);
+  /* árboles y objetos (docs/PLAN-NAVEGACION.md, trabajo 6). Antes: puntos al azar parejo y 62 % árboles, un tapiz sin lugares.
+     Ahora: arboledas de 3 a 7 árboles (centros por disco de Poisson, deterministas con la semilla de la carrera) con pasto
+     abierto entre ellas; libre alrededor del edificio y del arranque de la espiral; bancas y faroles solo en una placita
+     frente al edificio; palmeras y rocas en grupitos sobre la playa. Una especie principal por bioma y un arbusto de orilla. */
+  var B=E.BIOME[bio]||E.BIOME.ciudad,want=Math.round(vw*vh/9500),N=0,CLR=170;
   function inP(x,y,ex){var r=Math.hypot(x,y),t=Math.atan2(y,x);return r<rad(t,ex)}
-  for(var tr=0;tr<600&&objs.length<want+1;tr++){var a2=rnd()*Math.PI*2,r2=Math.sqrt(rnd())*(need+20),x2=Math.cos(a2)*r2,y2=Math.sin(a2)*r2;
-   if(!vis(x2,y2,30)||!inP(x2,y2,18))continue;var ok=true;placed.forEach(function(o){if(Math.hypot(o[0]-x2,o[1]-y2)<(o[2]||16))ok=false});if(!ok)continue;placed.push([x2,y2]);
-   var top=inP(x2,y2,-6),kind;if(!top)kind=rnd()<.55?"palm":"rock";else{var u=rnd();kind=u<.62?(B.tree==="pine"?"treePine":B.tree==="palm"?(rnd()<.6?"palm":"treeRound"):"treeRound"):B.deco[Math.floor(rnd()*B.deco.length)]}
-   var q2=P(x2,y2,top?0:-Z);objs.push({k:x2+y2,s:'<g transform="translate('+f1(q2[0])+' '+f1(q2[1])+')">'+E.one(kind,{d:2,k:/tree|palm/.test(kind)?.85:1,ph:rnd()*3,flip:rnd()<.5})+'</g>'})}
+  function put(x,y,kind,o){var top=inP(x,y,-6),q2=P(x,y,top?0:-Z);objs.push({k:x+y,s:'<g transform="translate('+f1(q2[0])+' '+f1(q2[1])+')">'+E.one(kind,o)+'</g>'});N++}
+  var TR=B.tree==="pine"?"treePine":B.tree==="palm"?"palm":"treeRound",TR2=B.deco.indexOf("bush")>=0?"bush":null,G=[],goal=Math.max(12,Math.round(want*.36));
+  for(var tr=0;tr<500&&N<goal;tr++){var a2=rnd()*Math.PI*2,r2=Math.sqrt(rnd())*need,cx=Math.cos(a2)*r2,cy=Math.sin(a2)*r2;
+   if(Math.hypot(cx,cy)<CLR+55||!inP(cx,cy,-55)||!vis(cx,cy,30))continue;
+   if(G.some(function(g){return Math.hypot(g[0]-cx,g[1]-cy)<195}))continue;
+   G.push([cx,cy]);var n=3+Math.floor(rnd()*5),pts=[];
+   for(var j=0;j<n*8&&pts.length<n;j++){var aa=rnd()*Math.PI*2,rr=pts.length?20+rnd()*38:0,px=cx+Math.cos(aa)*rr,py=cy+Math.sin(aa)*rr;
+    if(pts.some(function(q){return Math.hypot(q[0]-px,q[1]-py)<21})||!inP(px,py,-8))continue;pts.push([px,py])}
+   var big=.8+rnd()*.25;
+   pts.forEach(function(q,j){var edge=j===pts.length-1&&j>1&&TR2&&rnd()<.6;put(q[0],q[1],edge?TR2:TR,{d:2,k:edge?.9:big*(j?.8+rnd()*.2:1),ph:rnd()*3,flip:rnd()<.5})});
+   if(B.deco.indexOf("flowers")>=0&&rnd()<.45)put(cx+44,cy+34,"flowers",{d:2,k:1,ph:0,flip:false})}
+  /* la placita: frente al edificio (hacia quien mira), un farol en cada punta y bancas en medio; un letrero o caja si el bioma lo trae */
+  var F=Math.PI/4,pr=132,extra=B.deco.filter(function(k){return /signpost|crate|cone/.test(k)})[0];
+  [[-.5,"lamp"],[-.18,"bench"],[.18,"bench"],[.5,"lamp"]].forEach(function(q){if(B.deco.indexOf(q[1])<0&&q[1]==="bench")return;put(Math.cos(F+q[0])*pr,Math.sin(F+q[0])*pr,q[1],{d:2,k:1,ph:0,flip:q[0]>0})});
+  if(extra)put(Math.cos(F+.85)*pr,Math.sin(F+.85)*pr,extra,{d:2,k:1,ph:0,flip:false});
+  /* la orilla: grupitos de dos o tres palmeras y rocas sobre la arena */
+  for(var s3=0,t3=0;s3<4&&t3<120;t3++){var a3=rnd()*Math.PI*2,r3=rad(a3,9),x3=Math.cos(a3)*r3,y3=Math.sin(a3)*r3;if(!vis(x3,y3,20))continue;s3++;
+   for(var m=0,mm=2+Math.floor(rnd()*2);m<mm;m++){var b3=a3+(m-.5)*.05,q3=rad(b3,6+rnd()*8);put(Math.cos(b3)*q3,Math.sin(b3)*q3,rnd()<.55?"palm":"rock",{d:2,k:.85,ph:rnd()*3,flip:rnd()<.5})}}
   objs.sort(function(a,b){return a.k-b.k});h+=objs.map(function(o){return o.s}).join("");
   return '<svg class="tw-ground" viewBox="'+f1(vx)+' '+f1(vy)+' '+f1(vw)+' '+f1(vh)+'" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+h+'</svg>'}
  /* el edificio de la carrera, el mismo del mapa, en el centro donde arranca la escalera: capa propia para que se note
@@ -12604,7 +12738,7 @@ var PATH=(function(){
   p.innerHTML=h;st.el=p.querySelector(".lp");st.sc=$("#lpScroll");
   if(st.tower)drawTower(id,cat,pg);else draw(id,cat,pg);
   sideBind();
-  $("#pzx").onclick=function(){leave();exitPlaza()};var eb=$("#lpEsc");if(eb)eb.onclick=function(){escSheet(id)};var sb=$("#lpSu");if(sb)sb.onclick=function(){suSheet(id)};
+  $("#pzx").onclick=function(){exitPlaza(leave)};var eb=$("#lpEsc");if(eb)eb.onclick=function(){escSheet(id)};var sb=$("#lpSu");if(sb)sb.onclick=function(){suSheet(id)};
   if(!st.rz){st.rz=1;var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(function(){if(st.sc&&st.sc.isConnected)placeRumbo(curIndex(),false)},120)})}
   var ci=curIndex();placeRumbo(ci,false);select(ci,false);toCur(ci,false);
  }

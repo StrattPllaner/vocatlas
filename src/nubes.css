@@ -1,0 +1,47 @@
+/* ================= la compuerta de nubes (src/nubes.js) =================
+   Dos cortinas de niebla con la orilla de nubes del mundo (las tiras de #cwall), en dos profundidades. Solo transform y opacity. */
+.cgate{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;contain:strict;--fog:#E6EFF6}
+.cgate.is-fixed{position:fixed;z-index:170}
+.cg-fog{position:absolute;inset:0;background:var(--fog)}
+.cgate i{position:absolute;top:-12%;bottom:-12%;width:64%;will-change:transform}
+.cg-l{left:-8%;background:linear-gradient(to right,var(--fog) 0,var(--fog) 60%,color-mix(in srgb,var(--fog) 0%,transparent) 100%)}
+.cg-r{right:-8%;background:linear-gradient(to left,var(--fog) 0,var(--fog) 60%,color-mix(in srgb,var(--fog) 0%,transparent) 100%)}
+.cgate i::after{content:"";position:absolute;top:0;bottom:0;width:var(--csw,360px)}
+.cg-l::after{right:calc(var(--cin,60px)*-1);background:var(--cwv) repeat-y 0 0/100% auto}
+.cg-r::after{left:calc(var(--cin,60px)*-1);background:var(--cwr) repeat-y 0 41%/100% auto}
+.cgate.no-art i::after{display:none}
+/* la capa de enfrente: más grande, desenfocada, se va más rápido (paralaje) */
+.cgate .cg-f{width:70%;transform:scale(1.3);filter:blur(7px);opacity:.92}
+.cgate .cg-f.cg-l{left:-30%}.cgate .cg-f.cg-r{right:-30%}
+.cg-sun{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;opacity:0;
+ background:radial-gradient(closest-side,rgba(255,238,200,.85),rgba(255,238,200,.28) 45%,rgba(255,238,200,0) 72%)}
+/* abrir */
+.cgate.go .cg-fog{animation:cgFade .8s .35s cubic-bezier(.22,.8,.2,1) both}
+.cgate.go .cg-m.cg-l{animation:cgML 1.45s .12s cubic-bezier(.45,0,.2,1) both}
+.cgate.go .cg-m.cg-r{animation:cgMR 1.45s .12s cubic-bezier(.45,0,.2,1) both}
+.cgate.go .cg-f.cg-l{animation:cgFL 1.15s 0s cubic-bezier(.4,0,.2,1) both}
+.cgate.go .cg-f.cg-r{animation:cgFR 1.15s 0s cubic-bezier(.4,0,.2,1) both}
+.cgate.go .cg-sun{animation:cgSun 1.5s .18s ease-out both}
+.cgate.go.fast .cg-fog{animation-duration:.5s;animation-delay:.12s}
+.cgate.go.fast .cg-m.cg-l,.cgate.go.fast .cg-m.cg-r{animation-duration:1s;animation-delay:.04s}
+.cgate.go.fast .cg-f.cg-l,.cgate.go.fast .cg-f.cg-r{animation-duration:.8s}
+.cgate.go.fast .cg-sun{animation-duration:1s;animation-delay:.05s}
+@keyframes cgFade{to{opacity:0}}
+@keyframes cgML{to{transform:translate3d(-112%,0,0)}}
+@keyframes cgMR{to{transform:translate3d(112%,0,0)}}
+@keyframes cgFL{from{transform:scale(1.3)}to{transform:translate3d(-150%,0,0) scale(1.7);opacity:.25}}
+@keyframes cgFR{from{transform:scale(1.3)}to{transform:translate3d(150%,0,0) scale(1.7);opacity:.25}}
+@keyframes cgSun{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+/* cerrar (entrar o salir de una carrera): las cortinas llegan desde los lados */
+.cgate.shut .cg-fog{opacity:0}
+.cgate.shut .cg-m.cg-l{transform:translate3d(-112%,0,0)}.cgate.shut .cg-m.cg-r{transform:translate3d(112%,0,0)}
+.cgate.shut .cg-f.cg-l{transform:translate3d(-150%,0,0) scale(1.7)}.cgate.shut .cg-f.cg-r{transform:translate3d(150%,0,0) scale(1.7)}
+.cgate.closing i{transition:transform .46s cubic-bezier(.5,0,.3,1)}
+.cgate.closing .cg-fog{transition:opacity .4s ease .06s}
+/* saltar con un toque */
+.cgate.out{opacity:0;transition:opacity .22s ease}
+@media (prefers-color-scheme:dark){.cgate{--fog:#3A5674}.cg-sun{background:radial-gradient(closest-side,rgba(190,215,255,.4),rgba(190,215,255,.12) 45%,rgba(190,215,255,0) 72%)}}
+/* el letrero que vuela al encabezado */
+.cg-fly{position:fixed;z-index:180;pointer-events:none;transform-origin:50% 50%;will-change:transform;display:flex;align-items:center;justify-content:center}
+.cg-fly .ml{position:static!important;transform:none!important;margin:0!important}
+.cg-fly.is-hd{justify-content:flex-start;font:700 19px/1.12 var(--ff);color:#14323F;white-space:nowrap}

@@ -215,9 +215,9 @@
 @keyframes bt4CmpOut{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-50%) scale(1.25) rotate(25deg)}}
 @media (prefers-reduced-motion:reduce){.bt4-hl,.bt4-hr,.bt4-wi,.bt4-v{animation:none;transform:none}.bt4-cmp{animation:none;opacity:0}}
 /* con otra pestaña al frente, el mapa no se pinta ni anima (vuelve al instante porque no se borra) */
-#app[data-v]:not([data-v=map]) #v-map{visibility:hidden;transition:visibility 0s .32s}
-#app[data-v]:not([data-v=map]) #v-map *{animation-play-state:paused!important}
-#app[data-v=map] #v-map{visibility:visible;transition:none}
+/* (antes: visibility:hidden y «#v-map *{animation-play-state:paused}»; esa regla invalidaba el estilo de cada nodo del mapa
+   en cada cambio de pestaña, cientos de ms con el procesador 4× más lento. content-visibility guarda el dibujo y salta todo) */
+#v-map.cv-off{content-visibility:hidden}
 
 @media (pointer:coarse){.tw-cv{transition:opacity .12s}.tw-sym{animation:none!important}.tw-door .pt-key,.tw-door.s-ready .pt-lab{animation:none!important}}
 /* ---------- Claridad ---------- */
@@ -310,9 +310,9 @@
 .tw-lv2-fog img:nth-child(2n){animation-duration:13s;animation-direction:alternate-reverse}
 .tw-lv2.is-open .tw-lv2-fog img{opacity:.18;transition:opacity 1.2s}.tw-lv2.is-open .tw-lv2-l{opacity:1}
 /* en el mapa, los avisos salen debajo de Claridad y del menú (antes tapaban la píldora de Claridad) */
-body:has(#app[data-v=map]) .ui-toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
+body.on-map .ui-toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
 /* avisos de #toast (los viejos) tampoco tapan Claridad en el mapa; en la ruta de lecciones salen debajo de la barra de la carrera */
-body:has(#app[data-v=map]) #toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
+body.on-map #toast{top:calc(env(safe-area-inset-top,0px) + 84px)}
 body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px) + 116px)}
 /* la barra de la carrera en la ruta va opaca: antes se transparentaban los letreros que pasaban por detrás */
 .rt2-head{background:#FFFBF2}

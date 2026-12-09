@@ -38,3 +38,7 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 /* una capa de otra pestaña se queda abierta pero no se ve ni se toca */
 .nv-away{visibility:hidden!important;pointer-events:none!important}
 .nv-away *{pointer-events:none!important}
+/* pestañas que no están al frente: siguen armadas pero no se pintan, ni se tocan, ni se recalculan (content-visibility).
+   Antes iban con display:none y cada cambio de pestaña volvía a calcular y acomodar la pestaña entera; así además
+   cada una conserva dónde la dejaste. */
+#app .view:not(#v-map):not(.on):not(.out){display:block;content-visibility:hidden;visibility:hidden;pointer-events:none}

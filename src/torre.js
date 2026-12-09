@@ -124,18 +124,37 @@ var TORRE=(function(I){
   h+='<path d="'+M.closed(plat,-Z)+'" fill="'+look.side+'"/>';
   var dp=M.closed(plat,0);h+='<path d="'+dp+'" fill="'+look.grass+'"/><clipPath id="twPl"><path d="'+dp+'"/></clipPath><g clip-path="url(#twPl)">';
   function vis(x,y,m){var q=P(x,y,0);return q[0]>vx-m&&q[0]<vx+vw+m&&q[1]>vy-m&&q[1]<vy+vh+m}
-  for(var k=0;k<60;k++){var a=rnd()*Math.PI*2,r=rnd()*need,x=Math.cos(a)*r,y=Math.sin(a)*r;if(!vis(x,y,60))continue;var t=rnd(),cc=t<.6?look.grass2:t<.85?"#D3B886":"#BDB6AA",rr=14+rnd()*26,q=P(x,y,0);
-   h+='<ellipse cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" rx="'+f1(rr*1.3)+'" ry="'+f1(rr*.62)+'" fill="'+cc+'" opacity="'+(t<.6?.8:.55)+'"/>'}
+  /* manchas: pocas, grandes y suaves (pasto más oscuro y, a veces, tierra); antes eran 60 chicas que se veían como ruido */
+  for(var k=0;k<9;k++){var a=rnd()*Math.PI*2,r=(.22+rnd()*.72)*need,x=Math.cos(a)*r,y=Math.sin(a)*r,t=rnd();if(!vis(x,y,160))continue;var dirt=t>.8,rr=62+rnd()*62,q=P(x,y,0);
+   h+='<ellipse cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" rx="'+f1(rr*1.35)+'" ry="'+f1(rr*.62)+'" fill="'+(dirt?"#D3B886":look.grass2)+'" opacity="'+(dirt?.24:.42)+'"/>'}
   h+='</g><path d="'+dp+'" fill="none" stroke="#C8F0A8" stroke-width="1.4" opacity=".7"/>';
   /* el edificio de la carrera, el mismo del mapa, en el centro: la escalera de caracol arranca desde ahí; luego árboles y objetos de su bioma */
   var objs=[],BX=0,BY=0;
   /* el edificio va en su propia capa (bldHTML), entre las nubes de atrás y las de adelante */
-  var B=E.BIOME[bio]||E.BIOME.ciudad,placed=[[0,0,112]],want=Math.round(vw*vh/9500);
+  /* árboles y objetos (docs/PLAN-NAVEGACION.md, trabajo 6). Antes: puntos al azar parejo y 62 % árboles, un tapiz sin lugares.
+     Ahora: arboledas de 3 a 7 árboles (centros por disco de Poisson, deterministas con la semilla de la carrera) con pasto
+     abierto entre ellas; libre alrededor del edificio y del arranque de la espiral; bancas y faroles solo en una placita
+     frente al edificio; palmeras y rocas en grupitos sobre la playa. Una especie principal por bioma y un arbusto de orilla. */
+  var B=E.BIOME[bio]||E.BIOME.ciudad,want=Math.round(vw*vh/9500),N=0,CLR=170;
   function inP(x,y,ex){var r=Math.hypot(x,y),t=Math.atan2(y,x);return r<rad(t,ex)}
-  for(var tr=0;tr<600&&objs.length<want+1;tr++){var a2=rnd()*Math.PI*2,r2=Math.sqrt(rnd())*(need+20),x2=Math.cos(a2)*r2,y2=Math.sin(a2)*r2;
-   if(!vis(x2,y2,30)||!inP(x2,y2,18))continue;var ok=true;placed.forEach(function(o){if(Math.hypot(o[0]-x2,o[1]-y2)<(o[2]||16))ok=false});if(!ok)continue;placed.push([x2,y2]);
-   var top=inP(x2,y2,-6),kind;if(!top)kind=rnd()<.55?"palm":"rock";else{var u=rnd();kind=u<.62?(B.tree==="pine"?"treePine":B.tree==="palm"?(rnd()<.6?"palm":"treeRound"):"treeRound"):B.deco[Math.floor(rnd()*B.deco.length)]}
-   var q2=P(x2,y2,top?0:-Z);objs.push({k:x2+y2,s:'<g transform="translate('+f1(q2[0])+' '+f1(q2[1])+')">'+E.one(kind,{d:2,k:/tree|palm/.test(kind)?.85:1,ph:rnd()*3,flip:rnd()<.5})+'</g>'})}
+  function put(x,y,kind,o){var top=inP(x,y,-6),q2=P(x,y,top?0:-Z);objs.push({k:x+y,s:'<g transform="translate('+f1(q2[0])+' '+f1(q2[1])+')">'+E.one(kind,o)+'</g>'});N++}
+  var TR=B.tree==="pine"?"treePine":B.tree==="palm"?"palm":"treeRound",TR2=B.deco.indexOf("bush")>=0?"bush":null,G=[],goal=Math.max(12,Math.round(want*.36));
+  for(var tr=0;tr<500&&N<goal;tr++){var a2=rnd()*Math.PI*2,r2=Math.sqrt(rnd())*need,cx=Math.cos(a2)*r2,cy=Math.sin(a2)*r2;
+   if(Math.hypot(cx,cy)<CLR+55||!inP(cx,cy,-55)||!vis(cx,cy,30))continue;
+   if(G.some(function(g){return Math.hypot(g[0]-cx,g[1]-cy)<195}))continue;
+   G.push([cx,cy]);var n=3+Math.floor(rnd()*5),pts=[];
+   for(var j=0;j<n*8&&pts.length<n;j++){var aa=rnd()*Math.PI*2,rr=pts.length?20+rnd()*38:0,px=cx+Math.cos(aa)*rr,py=cy+Math.sin(aa)*rr;
+    if(pts.some(function(q){return Math.hypot(q[0]-px,q[1]-py)<21})||!inP(px,py,-8))continue;pts.push([px,py])}
+   var big=.8+rnd()*.25;
+   pts.forEach(function(q,j){var edge=j===pts.length-1&&j>1&&TR2&&rnd()<.6;put(q[0],q[1],edge?TR2:TR,{d:2,k:edge?.9:big*(j?.8+rnd()*.2:1),ph:rnd()*3,flip:rnd()<.5})});
+   if(B.deco.indexOf("flowers")>=0&&rnd()<.45)put(cx+44,cy+34,"flowers",{d:2,k:1,ph:0,flip:false})}
+  /* la placita: frente al edificio (hacia quien mira), un farol en cada punta y bancas en medio; un letrero o caja si el bioma lo trae */
+  var F=Math.PI/4,pr=132,extra=B.deco.filter(function(k){return /signpost|crate|cone/.test(k)})[0];
+  [[-.5,"lamp"],[-.18,"bench"],[.18,"bench"],[.5,"lamp"]].forEach(function(q){if(B.deco.indexOf(q[1])<0&&q[1]==="bench")return;put(Math.cos(F+q[0])*pr,Math.sin(F+q[0])*pr,q[1],{d:2,k:1,ph:0,flip:q[0]>0})});
+  if(extra)put(Math.cos(F+.85)*pr,Math.sin(F+.85)*pr,extra,{d:2,k:1,ph:0,flip:false});
+  /* la orilla: grupitos de dos o tres palmeras y rocas sobre la arena */
+  for(var s3=0,t3=0;s3<4&&t3<120;t3++){var a3=rnd()*Math.PI*2,r3=rad(a3,9),x3=Math.cos(a3)*r3,y3=Math.sin(a3)*r3;if(!vis(x3,y3,20))continue;s3++;
+   for(var m=0,mm=2+Math.floor(rnd()*2);m<mm;m++){var b3=a3+(m-.5)*.05,q3=rad(b3,6+rnd()*8);put(Math.cos(b3)*q3,Math.sin(b3)*q3,rnd()<.55?"palm":"rock",{d:2,k:.85,ph:rnd()*3,flip:rnd()<.5})}}
   objs.sort(function(a,b){return a.k-b.k});h+=objs.map(function(o){return o.s}).join("");
   return '<svg class="tw-ground" viewBox="'+f1(vx)+' '+f1(vy)+' '+f1(vw)+' '+f1(vh)+'" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+h+'</svg>'}
  /* el edificio de la carrera, el mismo del mapa, en el centro donde arranca la escalera: capa propia para que se note

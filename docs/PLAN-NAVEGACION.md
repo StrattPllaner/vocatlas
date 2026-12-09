@@ -356,3 +356,42 @@ Dos propuestas reales en `src/ruta.js` (`hudIn`) y `src/ruta.css` (sección «en
 - **Pestañas:** las dos columnas arrancan en 1024 (antes 1080), igual que el riel.
   - El selector de carreras pasa de 928 a 1200 px.
   - Las subpantallas del Atlas, de 680 a 960 en ancho, con el texto limitado a 68 caracteres.
+
+### Fase 5 · Entrada a través de las nubes (hecha)
+- **Se quitó la capa `.camcl`** de cinco nubes planas. En su lugar va la compuerta de nubes (`src/nubes.js` y `src/nubes.css`), armada con las tiras de nubes horneadas de la orilla del mundo (`#cwall`, de `sprite.js`) y el color de su niebla.
+  - **Atrás:** una niebla que se desvanece.
+  - **En medio:** dos bancos de nubes que se abren a los lados.
+  - **Enfrente:** dos bancos más grandes y desenfocados (7 px) que se van más rápido (paralaje).
+  - **Luz:** una luz cálida que se cuela al centro al abrirse; en oscuro, azul tenue.
+- **Un solo movimiento:** las nubes se abren mientras la cámara avanza del archipiélago a tu isla, 1.9 s en total.
+  - Un toque o una tecla lo salta, y la cámara queda en su destino.
+  - Con movimiento reducido no hay nubes.
+  - Las nubes se animan solo con `transform` y `opacity` en CSS (compositor); el mapa no se repinta.
+- **Entrar y salir de una carrera usa el mismo lenguaje** en lugar del círculo de color (`iris`).
+  - La cámara se acerca, las nubes llegan desde los lados y se abren sobre la isla de la carrera.
+  - **Elemento compartido:** el letrero de la isla en el mapa (`.mpin .pl`) vuela por encima de las nubes y se vuelve el nombre del encabezado; al regresar, el nombre vuelve a ser el letrero.
+  - **Por qué FLIP y no la View Transitions API:** `startViewTransition` congela la página en una captura mientras dura la transición, así que las nubes y la cámara se detendrían justo en ese momento. Se usa FLIP con la Web Animations API, que corre en todos los navegadores y no detiene nada.
+  - **Lo pesado se hace con la pantalla tapada:** armar la isla (`buildPlaza`), quitar `body.lp-open` y volver a dibujar el mapa. El tirón queda escondido.
+- **Rendimiento:** `qa/perf-transiciones.mjs`, Chrome real 360 × 740 con CPU 4×, mismo método que `perf-mapa`. «Visible» = peor cuadro con algo moviéndose en pantalla.
+
+  | Transición | Antes: peor cuadro | Antes: fps | Ahora: peor visible | Ahora: fps |
+  |---|---|---|---|---|
+  | Entrada al mapa | 33 ms | 59.6 | 50 ms | 58.5 |
+  | Mapa → carrera | **583 ms** | 33 | **50 ms** (lo pesado, tapado) | 40 |
+  | Carrera → mapa | 300 ms | 52.6 | **33 ms** | 52 |
+
+- **Cambio de pestañas.** Medido con `probe2` por pestaña; «primero» es el costo de cambiar y «después» el peor cuadro de los 25 siguientes.
+
+  | Medición | Antes | Ahora |
+  |---|---|---|
+  | Primera visita: costo del cambio | 96–226 ms | 34–88 ms |
+  | Primera visita: peor cuadro después | 213–500 ms | 19–45 ms |
+  | Segunda visita: costo del cambio | 23–196 ms | 18–58 ms |
+  | Segunda visita: peor cuadro después | 188–399 ms | 17–33 ms |
+
+  Tres causas, todas previas a este encargo:
+  1. `#app[data-v]:not([data-v=map]) #v-map *{animation-play-state:paused}` invalidaba el estilo de cada nodo del mapa en cada cambio. Ahora `#v-map.cv-off{content-visibility:hidden}`, puesto por `showView` al terminar el deslizamiento.
+  2. `showView` cambiaba las clases de `#v-map` y luego forzaba un acomodo. El mapa ya no entra en ese bucle: siempre está armado.
+  3. Las pestañas iban con `display:none` y había que recalcular y acomodar todo al volver. Ahora las de atrás siguen armadas con `content-visibility:hidden` (además conservan su desplazamiento). Se arman de antemano en ratos libres con el mapa quieto (`prewarm`).
+  - Los avisos usaban `body:has(#app[data-v=map])`; ahora `body.on-map`.
+  - Regresar al mapa todavía cuesta ~100 ms con CPU 4× (volver a pintar el mapa); queda como pendiente.
