@@ -248,4 +248,104 @@ El ambiente (`.amb-m`) se sigue repintando lo mismo, porque lo hace en las pausa
 - El redibujado final del mapa se hace una sola vez, a la escala de llegada: durante el viaje solo cambia la transformación.
 - **Por qué no hay límite de una vez por sesión:** `enterApp()` solo corre al entrar al mapa desde fuera (al abrir la app, desde el pasaporte o desde el selector de carreras), no al cambiar de pestaña dentro de la app. Ese es justo el caso pedido.
 
-(las demás fases se anotan abajo al cerrarse)
+### Fase 5 · El pasaporte como juego (hecha)
+
+`src/pasaporte.js` se reescribió (el módulo `FX` de efectos se conserva) y `src/pasaporte.css` se rehízo para el pasaporte. La franja de Rumbo y la meta no cambian.
+
+**Cómo se ve:**
+
+- Arriba, Rumbo platica en su franja de cielo.
+- Debajo, cinco pestañas, una por hoja, con palomita en las contestadas.
+- Luego el pasaporte: hojas de papel con lomo y número de página.
+- Una pregunta por hoja. Al contestar, la hoja gira sobre el lomo como página real, en 3D (640 ms).
+- Hacia atrás gira hacia el otro lado.
+
+**Cada respuesta deja algo distinto en la hoja**, sin repetir la misma animación:
+
+| Hoja | Qué pasa |
+|---|---|
+| Apodo | El nombre se escribe con tinta azul: se dibuja el trazo (`stroke-dashoffset`) y luego se llena. Salpica tinta y Rumbo dice «¡Mucho gusto, …!». |
+| Grado | Siete boletos grandes, cada uno de su color, con muescas y talón «PASE». El elegido vuela a la hoja, se encoge y se imprime ahí. Los demás se hacen a un lado. |
+| Edad | Rueda con inercia nativa y anclaje, en 3D. Hace clic (sonido y vibración de 5 ms) en cada número. Al confirmar, la edad se sella en verde. Funciona con flechas, Inicio y Fin. Tiene «Prefiero no decirlo». |
+| Vivo en | Mapa de las 32 entidades (ver abajo). |
+| Estudiar | El mismo mapa, acercado al centro del país. Solo Morelos y CDMX se pueden marcar; cada uno planta su bandera, terracota o azul. Hay dos botones grandes que hacen lo mismo. |
+
+**Mapa de México** (`datos/geo/mexico-estados.json`):
+
+- **Fuente:** Natural Earth 1:10m, dominio público. Pesa 20 KB y va dentro de la página. La fuente y la licencia están en `DATOS.md`.
+- **Al tocar un estado:**
+  1. el estado se levanta y se pinta de mostaza, con una sombra de mar; los demás se apagan;
+  2. la cámara se acerca (720 ms);
+  3. cae el pin con rebote;
+  4. Rumbo llega navegando;
+  5. el nombre se sella en la hoja.
+- **Buscador** debajo: usa `edoSearch()` (sin acentos y con alias como «cdmx» o «edomex») y lanza la misma animación.
+- **Estado sin escuelas:** Rumbo dice «Todavía no tengo escuelas de tu estado, pero ya vienen.».
+- **«Ver todo el mapa»** regresa la cámara.
+- **CDMX y Morelos** miden 4 y 10 px en un teléfono. Para que se puedan tocar:
+  - tienen letreros-botón de 44 px con línea guía;
+  - además, cualquier toque a menos de 24 px de su centro cuenta para el más cercano.
+
+**Cierre:**
+
+1. La tapa del pasaporte (azul tinta con el emblema dorado) se cierra sobre la hoja.
+2. Cae el sello «Listo para zarpar»: escala y giro, el pasaporte da un golpe, salpica tinta, vibra y suena.
+3. Rumbo festeja.
+4. El pasaporte sale volando hacia arriba y pasa a la meta.
+
+**Datos.** No cambió cómo se guarda nada; no hizo falta migrar:
+
+- `S.nick`, `S.grado` y `S.edad` igual que antes.
+- `S.edo` ya aceptaba cualquier clave de `EDOS`; ahora se pueden elegir los 32 estados en el mapa.
+- Los usuarios con `S.edo === "no"` («Otro estado») ven «Fuera de México» hasta que elijan uno. El botón «Vivo fuera de México» sigue guardando `"no"`.
+- `S.edoGo` sigue aceptando solo `MOR` y `CMX`.
+  - Antes se llenaba solo al elegir estado. Ahora se propone al abrir la hoja «Estudiar», para que esa pregunta sí aparezca.
+  - Si no elige nada, `edosGo()` usa su estado, como antes.
+
+**Quien ya tiene datos** abre en la hoja final, con todo lleno, sus sellos y el sello grande. Las pestañas llevan a cualquier hoja para cambiarla.
+
+**Accesibilidad y movimiento:**
+
+- Las pestañas son `tablist` y se recorren con flechas.
+- Los boletos son `radiogroup`. La rueda es `spinbutton`, con `aria-valuetext`.
+- El mapa es decorativo para el lector de pantalla: el buscador y los botones hacen lo mismo.
+- El foco va al título de cada hoja; Rumbo habla en una región `aria-live`.
+- **«Sin animaciones»** (abajo, se guarda en `vocatlas_pas_fx`) y el movimiento reducido del sistema hacen lo mismo:
+  - no hay vuelos, giros ni confeti;
+  - los cambios de hoja son un fundido de 180 ms.
+
+**Conflictos con DESIGN.md y cómo se resolvieron:**
+
+- **«Una pregunta por pantalla»** DESIGN lo pide para el test. Aquí también se aplica, porque el pedido lo exige y no choca.
+- **Confeti en cada toque.** La meta soltaba chispas en cada opción (v85). Ahora solo da un saltito; el confeti queda para el sello de la meta y el cierre del pasaporte.
+- **Sellos solo para logros reales.** En la hoja final cada dato contestado muestra su sello, igual que en el tablero anterior. El sello grande sale solo con apodo y grado.
+- **«El pasaporte vuela al mapa».** La primera vez, después del pasaporte va la meta y no el mapa. Por eso vuela hacia arriba y abre la meta. Cuando llega al mapa, entra con la cámara de la fase 4.
+
+**Arreglos encontrados al probar:**
+
+- En Safari, la burbuja de Rumbo se salía a la derecha: `fit-content` ignora el límite derecho. Ahora tiene un ancho máximo explícito.
+- En Safari se veía el reverso en espejo de la hoja al girar.
+- En Safari, la rueda se anclaba 11 px antes, porque usa la caja ya girada en 3D. El giro pasó a un elemento interior.
+- La hoja final tronaba al buscar `PG[5]`.
+- En teléfono angosto, las pestañas perdían su nombre para el lector de pantalla.
+
+---
+
+## Verificación final (9 de diciembre de 2026)
+
+| Prueba | Resultado |
+|---|---|
+| Pasaporte completo en 360 × 740 (CPU 4×), iPhone 15, iPhone 15 Pro Max e iPad | Sin errores de consola. Los datos se guardan bien: `nick`, `grado`, `edad`, `edo` y `edoGo`. |
+| Revisión de accesibilidad (`a11y`) en las seis hojas, en iPad y en Pro Max | Todas «ok». |
+| Contraste en modo oscuro, en las seis hojas | Sin fallas. |
+| Movimiento reducido + solo teclado (Enter, Tab, flechas) | Recorrido completo hasta la meta. |
+| Usuario anterior (`edo: "no"`) | Abre en la hoja final lleno. Buscar «jal» y Enter elige Jalisco, y Rumbo da el aviso honesto. |
+| App completa de punta a punta (`full.txt`: pasaporte → meta → test → mapa → pestañas → lección) | 17 pantallas revisadas, sin errores. |
+| Rumbo: seis modelos hablando y 480 cuadros de uniones | Sin fallas nuevas. |
+| Mapa: `qa/perf-mapa.mjs` antes y después | Ver la fase 3: 29 % menos rasterizado y Rumbo se repinta 8 veces menos. |
+| Entrada de cine | Toque que corta, movimiento reducido y modo oscuro probados. |
+
+**Pendiente:**
+
+- `qa/mapa-personal/ambiente.mjs`, `rendimiento.mjs` y `flow.mjs` buscan botones que ya no están visibles (`#zin`, `#addCar`). Ya fallaban antes de este trabajo.
+- El mapa de México se ve con los colores de las islas, pero no tiene relieve ni árboles. Podría sumarse si se quiere más ilustración.

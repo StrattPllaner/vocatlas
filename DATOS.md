@@ -231,3 +231,30 @@ Celdas = campos llenos / campos del grupo. Grupos: a) básico (5), b) estudiarla
 - Anuarios estadísticos de ANUIES (Formato 911 de la SEP): https://www.anuies.mx (descarga vigente por confirmar)
 - O*NET OnLine e Interest Profiler: https://www.onetonline.org · https://www.onetcenter.org/IP.html
 - Encuesta «La elección profesional», UVM 2019: https://saladeprensa.uvm.mx/
+
+## Mapa de México del pasaporte
+
+`datos/geo/mexico-estados.json` tiene la forma de las 32 entidades. La usa la hoja «¿En qué estado vives?» del pasaporte.
+
+- **Fuente:** Natural Earth, *Admin 1 – States, Provinces*, escala 1:10m, versión 5.1.1 (`ne_10m_admin_1_states_provinces`). https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
+- **Licencia:** dominio público. Natural Earth no pide atribución, pero el mapa dice «Mapa: Natural Earth» en una esquina.
+- **Simplificado** con mapshaper 0.6, al 9 %. Pesa 20 KB y va dentro de la página (`build.py` lo copia a `CAT.mx`), sin pedir nada a otro servidor.
+
+Cómo se generó:
+
+```
+mapshaper ne_10m_admin_1_states_provinces.shp \
+  -filter "adm0_a3==='MEX' && iso_3166_2!=='MX-X01~'" \
+  -each "id=iso_3166_2.replace('MX-','').replace('DIF','CMX')" -filter-fields id \
+  -proj "+proj=lcc +lat_1=17.5 +lat_2=29.5 +lat_0=12 +lon_0=-102 +datum=WGS84" \
+  -filter-islands min-area=150km2 remove-empty \
+  -simplify 9% keep-shapes \
+  -o mx-9%.json format=geojson precision=100
+python3 datos/geo/estados_svg.py mx-9%.json
+```
+
+**Las claves** son las mismas de `EDOS` en la app (por ejemplo `JAL`, `MOR`, `CMX`). En la fuente, la Ciudad de México viene como `MX-DIF` y aquí se renombra a `CMX`.
+
+**Islas:** se quitaron las de menos de 150 km², para que el mapa pese poco.
+
+**Escuelas:** el mapa solo dibuja; no agrega datos. Las escuelas siguen siendo solo de Morelos y CDMX (`edoOk`). Para otro estado, Rumbo dice que todavía no hay.
