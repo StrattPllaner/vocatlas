@@ -158,6 +158,8 @@ Se diseña a mano con su propia lógica de superficies; no es una inversión del
 
 ### 5.1 Familia
 
+> **Actualización (dic 2026, docs/PLAN-NAVEGACION.md):** los títulos y botones pasan a **Outfit** (Google Fonts, OFL), geométrica con remates apenas suavizados, pesos 500–800. El texto corrido sigue en **Nunito**. Motivo: la app usaba Fredoka (M PLUS nunca se aplicó) y las dos redondeadas se leen infantiles; Outfit es sobria sin ser corporativa. Lo de abajo queda como historia.
+
 **M PLUS Rounded 1c** (Google Fonts), redondeada y geométrica.
 - Se carga en pesos 500, 700 y 800, solo el subconjunto latino: unos 85 KB en total. Se precarga el 800 de títulos y se usa `font-display: swap`.
 - Respaldo real: `ui-rounded` (SF Pro Rounded en Apple), luego `"Nunito"`, `system-ui` y `sans-serif`.
@@ -223,6 +225,13 @@ Se diseña de móvil hacia arriba. Cada tamaño se compone a propósito.
 Anchos que se prueban siempre: 320, 360, 390 y 430; 844 × 390 en horizontal; 820 × 1180; 1440 × 900.
 
 ## 7. Formas y elevación
+
+> **Actualización (dic 2026, dirección «menos infantil, más premium», docs/PLAN-NAVEGACION.md):**
+> - El borde inferior sólido de 4 px (nivel 2) y los contornos oscuros con sombra dura ya no se usan en piezas nuevas ni en las que se tocan. El volumen sale de sombras suaves de color tinta (`--shc-1/2/3`) y de capas; el «se hunde» se hace con `scale(.97)`.
+> - Bordes: 1 px en `--hair` o ninguno.
+> - Radios en tokens: `--rad-s` 10, `--rad-m` 14, `--rad-l` 20, `--rad-xl` 24. Los paneles grandes no pasan de 24.
+> - Movimiento: `--spring` sin rebote fuerte y `--glide` para desplazamientos.
+> - Las pantallas que todavía tienen el estilo anterior están listadas en docs/PLAN-NAVEGACION.md.
 
 - **Radios:** 8, 12, 16, 24, 32 y píldora.
   - Campos y chips: 16.
