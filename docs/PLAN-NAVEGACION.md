@@ -1,0 +1,285 @@
+# Plan: navegación, ancho completo, encabezado de carrera, nubes e islas
+
+Fecha: 9 de diciembre de 2026. Diagnóstico de los siete trabajos, con archivo y línea al momento de escribirlo. Las líneas de `index.html` cambian con cada `python3 src/build.py`; las de `src/*.js` y `src/*.css` son estables.
+
+Capturas de antes (los 5 tamaños, usuario con datos guardados): `scratchpad/pw/antes/{mapa,probar,comparar,atlas,yo,isla}.png`.
+
+---
+
+## Dirección visual: menos infantil, más premium
+
+**Qué hace que se vea infantil hoy:**
+
+1. **El borde inferior sólido «de botón de juguete».** DESIGN §7 lo pide como «Nivel 2 · táctil: borde de 2 px + borde inferior sólido de 4 px», y se repite en tarjetas, chips, opciones y en las tarjetas de Comparar (`ancho.css`: `.cx-final{border-bottom-width:calc(var(--bw,2px) + 4px)}`). Es el lenguaje de Duolingo, justo el que el usuario dijo que no quiere parecerse.
+2. **Contornos oscuros gruesos de caricatura:** `#3A3026` con sombra dura `0 4px 0` en el avión, la bufanda, el encabezado de la carrera y los letreros de la ruta (`src/ruta.css`, `src/torre.js:289`).
+3. **Fredoka en títulos** (`--ff`, `index.html:19`). Es una tipografía de globo, muy inflada; su peso 700 se lee como de libro para niños. Además, DESIGN §5 ya la había descartado (pedía M PLUS Rounded), pero nunca se quitó.
+4. **Radios gigantes en paneles grandes:** 26 a 32 px en tarjetas que ocupan media pantalla, más «píldoras» por todos lados.
+5. **Rebotes por todas partes:** `--spring: cubic-bezier(.34,1.4,.64,1)` se usa hasta en el cambio de pestaña.
+
+**Cambios en tokens (fase 0), en un solo lugar (`:root` de `index.html`):**
+
+- **Bordes:** `--bw` baja de 2 px a 1 px, en color de línea (no tinta). Se quita el borde inferior de 4 px como regla general. El «se hunde al tocar» se hace con `scale(.98)` y una sombra que baja.
+- **Sombras de color**, no grises: `--sh-1/2/3` con el tono de tinta azul (`rgba(20,50,63,…)`) en capas suaves, y `--sh-warm` para lo que va sobre el cielo. No hay sombras duras `0 4px 0`.
+- **Radios:** tokens `--r-sm 10`, `--r-md 14`, `--r-lg 20` y `--r-xl 24` (antes 16/24/32). Los paneles grandes usan 20, no 32.
+- **Movimiento:** `--spring` más contenido (`cubic-bezier(.3,1.15,.5,1)`) y una curva nueva, `--glide` (`cubic-bezier(.22,.8,.2,1)`), para desplazamientos y cambios de pantalla.
+- **Tipografía de títulos:** ver la propuesta abajo.
+
+**Propuesta de fuente para títulos: Outfit** (Google Fonts, licencia SIL OFL 1.1). Cuerpo y botones siguen en Nunito, la que el usuario eligió.
+
+- Es geométrica y limpia, con un redondeo leve en los remates. Se ve adulta sin ser corporativa, en la familia visual de Airbnb Cereal o Headspace, y no se parece a Duolingo.
+- Es variable de 100 a 900: un solo archivo, y se pide solo el rango 500–800.
+- Tiene todo el español (á é í ó ú ü ñ ¿ ¡).
+- Hace buen par con Nunito: la geometría de una y la suavidad de la otra no compiten.
+- **Descarté:**
+  - Fredoka, por infantil.
+  - M PLUS Rounded, la de DESIGN: también es muy redonda y en mayúsculas se ve de juguete.
+  - Bricolage Grotesque, que ya se probó en noviembre: demasiado editorial para un juego.
+  - Plus Jakarta Sans: muy corporativa.
+
+**Choque con DESIGN.md.** §5 (tipografía) y §7 (formas y elevación) dicen otra cosa. Este encargo los cambia a propósito y DESIGN.md se actualiza en la fase 0, con una nota de qué cambió y por qué. Los colores y la proporción 60·30·10 no cambian.
+
+**Pantallas que convendría ajustar después** (no se tocan en este encargo, salvo lo que use los tokens):
+
+- La meta y el pasaporte: los boletos y sellos sí son su lenguaje, pero los bordes pueden afinarse.
+- Las lecciones: tarjetas con borde grueso.
+- El test de intereses.
+- Probar y Comparar: tarjetas con borde inferior grueso.
+- La carga.
+
+---
+
+## Trabajo 1 · Usar todo el ancho
+
+**Diagnóstico:**
+
+- **Puntos de quiebre sueltos.** Están repartidos sin tokens: 760 px en `src/ancho.css:12` (riel lateral), 1080 px en `ancho.css:27` (dos columnas), 699 y 900 px en `index.html`, 700 px en `pasaporte.css` y `ventanas.css`, y 520 y 380 px en otros.
+- **Riel lateral en iPad vertical.** Por la regla de 760 px aparece en iPad vertical (820) y queda chico, encimado con el botón «Claridad» del mapa. DESIGN §6.3 dice que el riel es para pantallas de 1024 o más.
+- **Las pestañas** (Probar, Comparar, Claridad y Yo) ya usan dos columnas desde 1080 px. En iPad horizontal y en computadora se ven bien. En iPad vertical son una sola columna sin límite: aceptable, pero la tarjeta de Yo queda gigante.
+- **La isla de la carrera** (`src/ruta.js:113`, `src/torre.js`) es la peor:
+  - el encabezado se limita a 640 px (`iso.css:212`, `.lp-head`) y la espiral es una columna de 680 px (`ruta.css:391`, `.rt7 .rt4-col`);
+  - en 1440 × 900 quedan dos franjas de cielo vacías de ~380 px cada una;
+  - la tarjeta de la lección (`.rt2-card`) flota sobre la espiral, tapándola.
+- **El mapa de islas** ya llena la pantalla. Solo hay que mover sus controles, porque el riel los tapa.
+
+**Reglas `max-width` (39 en `src/*.css` y 26 en el CSS propio de `index.html`).** Qué pasa con cada una:
+
+| Regla | Ancho | Decisión |
+|---|---|---|
+| `index.html .vwrap` | 720 | Se queda en celular; desde tableta lo cambia `ancho.css`. Se revisa con los tokens. |
+| `ancho.css .vwrap` | 1240 | Se amplía a 1320 y se quita en computadoras muy anchas (≥ 1600: 3 columnas). |
+| `comparar.css .vwrap.cx2` | 1180 | Igual que `.vwrap`. |
+| `iso.css .lp-head` | 640 | **Se quita**: el encabezado de carrera nuevo (trabajo 2) se acomoda solo. |
+| `iso.css .lp-col` | 560 | Se queda (texto de lectura). |
+| `ruta.css .rt7 .rt4-col` | 680 | Se queda para la lista; en la isla con espiral se reemplaza por la cuadrícula de 3 columnas. |
+| `ruta.css .lc-wrap`, `.lc-footin`, `.din`, `ventanas.css .lc-wrap` | 560–600 | **Se quedan**: son lecciones (lectura, 60–75 caracteres). |
+| `intereses.css .ipsf-in`, `explica.css .ex`, `puertas.css .pt-in`, `cuenta.css .ct-in`, `ventanas.css .ap-in` | 400–680 | Se quedan: hojas y ventanas de enfoque. |
+| `index.html .ui-sheet`, `.ui-fb .in` | 560 | Se quedan como hojas, pero desde tableta horizontal la hoja de Escuelas y la de Sueldo se abren como panel lateral de 480. |
+| `mine.css .pk-in`, `.pk-topin`, `.pk-barin` | 928 | Se amplían a 1200; la cuadrícula de carreras ya es `auto-fill`. |
+| `mine.css .at-subin` | 680 | Subpantallas del Atlas (pasaporte, informe): a 2 columnas desde 1024. |
+| `index.html .qwrap`, `.qfoot-in` | 800 | Temas: se quedan (enfoque). |
+| `index.html .fl-in`, `pasaporte.css .pg` | 480–640 | Se quedan (pasaporte = enfoque). |
+| `index.html .thead`, `.tbody>*` | 640–760 | Reto viejo: se quedan. |
+| `index.html .pz-head` | 860 | Código viejo de la plaza (no se usa desde la ruta); se deja. |
+| `index.html .hint` | 420 | Se queda (globo de ayuda). |
+| `iso.css .ia`, `#kit .k-wrap` | 1180 | Catálogo interno: se queda. |
+| De texto: `.qhead p`, `.soon p`, `.empty p`, `.splash .lead`, `.fhero .lead`, `.ia-h p`, `.i3-why` | 24–44 em | Se quedan: son anchos de lectura. |
+| De piezas: `.cx-hex`, `.vd`, `.pt-got`, `.tw-globe`, `.sy-badge`, `.pf-sk-rb`, `.pg-ink`, `.whl-w`, `.chip`, `.cmp tbody th`, `.ch-say`, `.bt-say` | — | Se quedan: miden una pieza, no un layout. |
+
+**Plan:**
+
+- **Puntos de quiebre en un solo lugar** (comentario en `:root` y variables para JS en `BP`): celular < 600, tableta vertical 600–1023, tableta horizontal y computadora chica 1024–1279, y computadora ≥ 1280. Las `@media` nuevas los usan.
+- **El riel lateral** sale desde 1024 px y en altura baja (≤ 480 px, celular horizontal). La barra de abajo, en celular y tableta vertical.
+- **Isla de la carrera, de 1024 px en adelante:** escena a todo el ancho, con tres zonas.
+  - Izquierda: la unidad actual, el avance por unidad y los botones de Escuelas y Sueldo.
+  - Centro: la espiral, que la cámara deja centrada en el hueco.
+  - Derecha: Rumbo con su comentario y la próxima lección, con su botón.
+
+  Los paneles son tarjetas translúcidas sobre el cielo, no columnas sólidas.
+- **Isla de la carrera en tableta vertical:** el panel de la próxima lección se acomoda abajo a lo ancho.
+- **Isla de la carrera en celular:** igual que hoy, con el encabezado nuevo.
+
+## Trabajo 2 · Encabezado de la carrera
+
+**Diagnóstico** (`src/ruta.js:118`, estilos `.rt2-head`, `.rt2-back`, `.rt2-t`, `.rt2-pg` y `.rt8-unit` en `src/ruta.css`):
+
+- **El botón de regresar** es de 52 px, verde de la carrera, con contorno oscuro y sombra dura. Es de otro estilo que el resto.
+- **Nombre y unidad** van apilados a la izquierda, y la barra suelta se estira hasta el contador «0 de 9 lecciones». El conjunto pesa hacia la izquierda y la barra no dice nada del recorrido.
+- **No se siente parte de la escena:** es una tarjeta crema con borde, pegada arriba.
+- **Al entrar** de la isla del mapa a la carrera no hay continuidad: `enterPlaza()` (`index.html:5739`) acerca la cámara y abre un círculo del color de la carrera (`iris()`, `index.html:5761`).
+
+**Plan.** Dos propuestas implementadas, que se comparan con `?hud=a` y `?hud=b`. La recomendada queda por defecto.
+
+- **A · «Plan de vuelo».** Una franja sobria en una sola línea:
+  - el botón de regresar común;
+  - «DESTINO» en letra chica y espaciada, y debajo el nombre de la carrera;
+  - a la derecha, «ESCALA» y la unidad actual;
+  - debajo, a todo el ancho, la ruta del viaje: un tramo por lección, con los hechos llenos, el actual que late y los que faltan punteados, más un avioncito en la lección actual.
+
+  En pantallas anchas la franja se hace más larga y la ruta muestra los nombres de las unidades como escalas.
+- **B · «Instrumento».** Una cápsula compacta:
+  - el botón de regresar;
+  - el nombre y la unidad;
+  - un instrumento redondo tipo altímetro o brújula, con la aguja en el avance y el número «3/9» al centro.
+
+  Ocupa menos alto en celular y en pantallas anchas se queda como placa en la esquina, junto a la columna izquierda.
+- **Continuidad del mapa a la carrera:**
+  - el letrero de la isla en el mapa (`.mpin`) se transforma en el panel, con la View Transitions API (`document.startViewTransition` y `view-transition-name: carrera`), donde exista;
+  - donde no (Safari < 18, Firefox), el respaldo es FLIP: se mide el letrero, se crea una copia y se anima su posición y tamaño hasta el panel;
+  - al regresar se hace al revés;
+  - con movimiento reducido no hay transición, solo un fundido corto.
+
+## Trabajo 3 · Un solo botón de regresar
+
+**Inventario de botones de regresar y cerrar:**
+
+| Dónde | Clase o id | Archivo y línea | Qué hace |
+|---|---|---|---|
+| Pasaporte y meta | `iconbtn fl-back` `#flBack` | `index.html:4104` | Regresa un paso del flujo |
+| Temas | `iconbtn` `#qback` | `index.html:4117` | Regresa al flujo |
+| Isla de la carrera | `lp-back rt2-back` `#pzx` | `src/ruta.js:118` | Vuelve al mapa |
+| Subpantallas del Atlas (pasaporte, informe, carrera) | `at-subh` > `ui-iconbtn` | `src/mine.js:367` | Vuelve al Atlas |
+| Lección | `ui-iconbtn` `#lcX` (X) | `src/leccion.js:291` | Sale de la lección |
+| Test de intereses | `ui-iconbtn` `#ipX` (X) | `src/intereses.js:51` | Sale del test |
+| Test de entrada (ipsf) | `ipsf-x` (X) y `ipsf-back` | `src/intereses.js:134` y `:141` | Cierra y regresa una pregunta |
+| Puertas (examen de unidad) | `pt-x` (X) | `src/puertas.js:113` | Cierra |
+| Apuntes | `ap-x` (X) | `src/apuntes.js:35` | Cierra |
+| Sueldo | `su-x` | `index.html:3033` (estilo) | Cierra la hoja |
+| Reto viejo | `iconbtn` `#tx` (X) | `index.html:5962` | Cierra |
+| Plaza vieja | `btn sm` `#pzx`, `iconbtn` `#pzcx` | `index.html:5778`, `5898`, `5910` | Código viejo; la ruta lo reemplazó |
+| Selector de carreras | botón de regresar del modo editar | `index.html:13100` (`openPicker`) | Vuelve |
+| Catálogo de diseño | `ui-iconbtn` `#kBack` | `index.html:14907` | Sale del catálogo |
+| Hojas (`uiLayer`: escuelas, sueldo, comparar, cuenta, perfil, familia) | sin botón; se cierran con el velo o Escape | `index.html:14859` | Cierra |
+
+**El historial no existe.** Nada usa `history.pushState` ni `popstate`. El botón atrás de Android o del navegador sale de la app, porque es una sola página con un solo estado.
+
+**Plan:**
+
+- **Un componente:** `NAV.backBtn(label)` y `NAV.closeBtn(label)`, con clase `.nv-back` y `.nv-x`.
+  - 48 × 48, icono de flecha o X de trazo 2, color de tinta.
+  - Fondo de superficie translúcida (sin vidrio, con un velo sólido al 88 %) y sombra suave.
+  - Siempre arriba a la izquierda, dentro de la zona segura.
+  - Se registra en `#kit`.
+- **Historial propio `NAV`:**
+  - Cada pantalla que se abre encima (carrera, lección, test, subpantalla del Atlas, hojas, pasaporte, temas, selector) llama a `NAV.push(nombre, alCerrar)`. Eso guarda un `history.pushState` con un número de capa.
+  - El botón común llama a `history.back()`. El `popstate` cierra la capa de arriba con su propia función, así el botón atrás del navegador o de Android hace exactamente lo mismo.
+  - Con una protección: si la pila está vacía y estás en una pestaña que no es el mapa, atrás regresa al mapa.
+  - En el mapa, el historial ya no tiene entradas de la app y el navegador hace lo suyo.
+- **Cambiar de pestaña no apila:** usa `replaceState`, para no tener que dar atrás cinco veces.
+- **Deslizar desde la orilla izquierda** (iPhone, en pantallas de navegación, no en el mapa ni en la espiral, que usan arrastre):
+  - un `pointerdown` a menos de 20 px de la orilla, con avance horizontal > 80 px y velocidad, hace `history.back()`;
+  - mientras arrastras, la pantalla se mueve con el dedo.
+
+  En Safari instalado como app no hay gesto propio, por eso se agrega. En Safari del navegador ya existe el gesto del sistema, que dispara `popstate` y funciona solo.
+
+## Trabajo 4 · Moverse entre apartados
+
+**Diagnóstico:**
+
+- **La barra ya existe** (`#nav`, `index.html:4169`), con 5 apartados: Mapa, Probar, Comparar, Claridad (Atlas) y Yo. Cambia de pestaña con `showView()` (`index.html:6043`) y conserva el mapa (la cámara no se toca).
+- **Lo que falla es todo lo que se abre encima,** porque tapa la barra:
+  - la isla de la carrera (`#plaza`, con clase `lp-open` en body);
+  - las subpantallas del Atlas;
+  - el selector de carreras.
+
+  Desde ahí no hay barra: hay que regresar hasta el mapa. Por eso se siente que «hay que salir».
+- **El riel aparece en iPad vertical** (ver trabajo 1).
+- **Los iconos** son de trazo 1.9 y el seleccionado es una píldora oscura grande que se desliza con rebote: se ve pesado.
+
+**Plan:**
+
+- **Se quedan los mismos 5 apartados.** Son los que la app usa de verdad, y DESIGN §6.2 ya los nombraba, salvo Comparar, que se agregó después como pestaña propia.
+  - Mapa: el mundo.
+  - Probar: retos y el test.
+  - Comparar.
+  - Claridad: el Atlas, con tu brújula y tus carreras.
+  - Yo: perfil.
+
+  «Claridad» se renombra **Atlas**. Así se llama la pantalla por dentro y en la documentación, y el número de claridad ya está en el anillo del mapa.
+- **La barra ahora se ve también en la isla de la carrera y en las subpantallas del Atlas.** No se ve en lecciones, test, pasaporte, flujo de entrada, temas ni selector de carreras.
+- **Estado por apartado:**
+  - Si estás en la isla de Medicina y tocas Atlas, la isla se esconde sin cerrarse. Al volver a Mapa sigues en Medicina, en la misma lección de la espiral.
+  - El mapa conserva cámara, zoom y Rumbo, como ya hace.
+  - Las pestañas conservan su posición de desplazamiento (se guarda por pestaña).
+- **Estilo nuevo:**
+  - en lugar de la píldora oscura, una marca fina de color arriba del icono activo, y el icono pasa de contorno a relleno, como pide DESIGN §8;
+  - fondo de superficie con sombra suave;
+  - transición de 220 ms sin rebote.
+- **Zonas seguras:** la barra respeta `safe-area-inset-bottom`, y el contenido deja su alto con una variable `--navh`, para que nada quede tapado.
+
+## Trabajo 5 · Entrada al mapa a través de las nubes
+
+**Diagnóstico.** La capa que no gusta es la que se agregó en la fase 4 del pasaporte:
+
+- `camIntro()` en `index.html:5459`;
+- las nubes `.camcl` en `index.html:177`.
+
+Son cinco nubes planas de CSS que se abren encima del mapa. No tienen relación con las nubes del borde del mundo (`#cwall`, con sus tiras horneadas en `src/sprite.js:88`, `--cwh`, `--cwv`, …) ni con la niebla de los islotes.
+
+**Plan:**
+
+- **Se quita `.camcl`.** En su lugar va una «compuerta de nubes»: tres capas a pantalla completa armadas con las mismas tiras de nubes del borde del mapa (las imágenes que ya hornea `sprite.js`) y con el color de la niebla (`--fog`).
+  - **Atrás:** la niebla, con un desenfoque suave.
+  - **En medio:** bancos de nubes de la orilla.
+  - **Al frente:** nubes grandes, más desenfocadas y que se mueven más rápido.
+
+  Se abren a los lados (izquierda y derecha, con algo de arriba y abajo), cada capa a su velocidad.
+- **Luz:** una luz cálida que se filtra al centro al abrirse (un degradado radial que aparece y se va).
+- **Un solo movimiento:** la cámara empieza ya en movimiento desde el archipiélago completo y sigue hasta la isla. 2.1 s en total.
+- **Solo GPU:** cada capa se dibuja una vez y se mueve con `transform` y `opacity`. El SVG del mapa no se repinta, porque está en modo gesto.
+- **Se puede saltar:** un toque lo corta todo.
+- **Movimiento reducido:** nada; la entrada es directa.
+- **Entrada a la carrera:** el círculo de color (`iris`) se cambia por el mismo lenguaje. La cámara se acerca a la isla, las nubes la tapan rápido y se abren ya sobre la isla de la carrera, con el letrero transformándose en el encabezado (trabajo 2).
+- **Medición:** `qa/perf-mapa.mjs` con un modo nuevo `INTRO=1`, que mide los cuadros de la entrada.
+
+## Trabajo 6 · Isla de la carrera saturada
+
+**Diagnóstico** (`src/torre.js:110-142`, `ground()`):
+
+- **Objetos:** `want=Math.round(vw*vh/9500)`, que en 1440 × 900 da unos 136. Se ponen al azar uniforme con una distancia mínima de 16.
+- **Árboles:** cada punto es árbol con 62 % de probabilidad (`u<.62`).
+- **Decoración del bioma** (`B.deco`, `src/iso-env-old.js:56-59`: flores, arbusto, banca, farol, letrero…): va al azar en medio del pasto.
+- **Manchas:** 60, chicas (radio 14–40), con tres colores.
+- **Resultado:** un tapiz parejo sin lugares.
+
+El mapa de islas (`src/islas3.js`, `iso-map.js`) también reparte árboles, pero con mucha menos densidad, porque cada isla es chica. Se revisa con el mismo criterio.
+
+**Plan.** Reescribir el reparto en `ground()`:
+
+1. Muestreo de disco de Poisson determinista (con la misma semilla de hoy) para elegir de 5 a 9 centros de arboleda, separados por al menos 170 unidades.
+2. Cada arboleda tiene de 3 a 7 árboles a menos de 50 del centro, de una o dos especies del bioma, con tamaños variados.
+3. Zonas libres: un círculo alrededor del edificio y del inicio de la espiral (radio 150), y el borde de playa.
+4. Bancas y faroles solo en una plaza junto al edificio, en un anillo a un lado y alineados.
+5. Manchas: de 6 a 9, grandes (radio 60–120) y con opacidad baja.
+6. Rocas y palmeras solo en la orilla, en grupitos de 2 o 3.
+
+Meta: entre 50 y 70 % menos objetos. Se cuentan antes y después en 5 carreras de biomas distintos: Medicina (jardín), Mecatrónica (industria), Computación (vidrio), Derecho (ciudad) y Arquitectura (barrio).
+
+## Trabajo 7 · Verificación
+
+- Capturas de cada pantalla tocada en 360 × 740, 390 × 844, 820 × 1180, 1180 × 820 y 1440 × 900, en claro y oscuro, con un usuario con datos.
+- **Recorrido solo con la navegación nueva y el botón de regresar.** `qa/navegacion.mjs` (nuevo) entra y sale de cada apartado, de la carrera, de una lección, del test y del pasaporte. También usa `page.goBack()` (el botón atrás) y comprueba que la app no se cierre, que el estado se conserve y que no haya errores.
+- **Movimiento reducido.**
+- **Rendimiento con CPU 4×:**
+  - entrada con nubes;
+  - paso del mapa a la carrera;
+  - cambio de pestaña.
+- Las pruebas de `qa/` que ya existen.
+
+## Orden de las fases
+
+| Fase | Qué |
+|---|---|
+| 0 | Tokens: puntos de quiebre, bordes, sombras, radios, curvas y fuente de títulos. DESIGN.md se actualiza. |
+| 1 | Botón de regresar único, historial y gesto (trabajo 3). |
+| 2 | Navegación siempre disponible y estado por apartado (trabajo 4). |
+| 3 | Encabezado de carrera A y B, y transición de elemento compartido (trabajo 2). |
+| 4 | Ancho completo: isla de la carrera en 3 columnas, revisión de `max-width`, riel (trabajo 1). |
+| 5 | Entrada a través de las nubes (trabajo 5). |
+| 6 | Islas menos saturadas (trabajo 6). |
+| 7 | Verificación completa y resumen (trabajo 7). |
+
+---
+
+## Bitácora
+
+(se llena al cerrar cada fase)
