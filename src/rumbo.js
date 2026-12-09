@@ -695,12 +695,15 @@ var RUMBO=(function(){
     wph:0,sp:{knL:{x:0,v:0},knR:{x:0,v:0},steer:{x:0,v:0},arrow:{x:0,v:0},flapL:{x:0,v:0},flapR:{x:0,v:0},gog:{x:0,v:0},hat:{x:0,v:0},hatR:{x:0,v:0},face:{x:0,v:0},faceX:{x:0,v:0},lean:{x:0,v:0},armL:{x:0,v:0},armR:{x:0,v:0},hLx:{x:0,v:0},hLy:{x:0,v:0},hLr:{x:0,v:0},hRx:{x:0,v:0},hRy:{x:0,v:0},hRr:{x:0,v:0}},
     py:0,vy:0,px:0,vx:0,pr:0,vr:0,idleEye:svg.getAttribute("data-ojos-idle"),asH:svg.getAttribute("data-hatr")?+svg.getAttribute("data-hatr"):svg.getAttribute("data-asim")?-6:0,asA:svg.getAttribute("data-arr")?+svg.getAttribute("data-arr"):svg.getAttribute("data-asim")?5:0,eyefix:!!svg.getAttribute("data-eyefix"),isR:svg.classList.contains("rbx-R")||svg.classList.contains("rbx-P")||svg.classList.contains("rbx-S"),browAuto:!!svg.getAttribute("data-brow-auto"),browO:-1,spin:0,asF:svg.getAttribute("data-asim")?-24:0,bk:(EYES[svg.getAttribute("data-ojos")]||{}).brow||1};
    ST.set(svg,st);if(io)io.observe(svg);else VIS.set(svg,true);return st}
+  var wk=false,wkT=-1e9;
   function frame(now){
-   raf=0;if(last&&now-last<28&&!document.querySelector(".rb.walk")){raf=requestAnimationFrame(frame);return}
+   raf=0;if(now-wkT>300){wkT=now;wk=!!document.querySelector(".rb.walk")}if(last&&now-last<28&&!wk){raf=requestAnimationFrame(frame);return}
    var dt=Math.min(.05,Math.max(0,(now-(last||now))/1000))*(window.__rbSlow||1);last=now;
    if(document.hidden)return;
    var any=false,rm=RMq();
    for(var i=0;i<list.length;i++){var svg=list[i],st=ST.get(svg)||init(svg);if(!VIS.get(svg))continue;if(window.__shown&&!window.__shown(svg))continue;any=true;
+    /* el mapa se está moviendo: el Rumbo del mapa se queda en su pose (no se recalcula ni se repinta), salvo si camina */
+    if(window.__mapMv){if(st.inMap==null)st.inMap=!!(svg.closest&&svg.closest("#mapbox"));if(st.inMap&&!svg.parentNode.classList.contains("walk"))continue}
     /* el Rumbo de la avioneta en 3D no copia el dibujo plano: no hace falta moverlo */
     if(st.p3==null){var pr=svg.parentNode;st.p3=!!(pr&&pr.closest&&pr.closest('.tw-pilot'))}if(st.p3&&svg.parentNode.classList.contains('is-3d'))continue;
     step(svg,st,dt,rm,now)}

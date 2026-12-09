@@ -5204,7 +5204,10 @@ var SMIN=.2,SMAX=1.8,PAD=220,LAYER_MAX=7000;
 function clampS(s){return Math.min(smax(),Math.max(smin(),s))}
 /* el mapa termina donde empiezan las nubes: no se aleja más de lo necesario para ver toda la zona con nubes alrededor */
 function zone(){return ISOW&&ISOW.zone?ISOW.zone:[0,0,WW,WH]}
-function smin(){var z=zone(),vw=box.clientWidth||360,vh=box.clientHeight||640,zw=z[2]-z[0],zh=z[3]-z[1];return Math.max(SMIN,Math.min(vw/zw,vh/zh)*.94,Math.max(vw/zw,vh/zh)*.62)}
+/* tamaño de la caja del mapa: se lee una vez y se invalida solo si cambia (leerlo en cada cuadro obligaba a medir la página) */
+var BW=0,BH=0,SMC=null;function bsz(){if(!BW||!BH){BW=box.clientWidth;BH=box.clientHeight}}
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){BW=0;BH=0;SMC=null}).observe(box);addEventListener("resize",function(){BW=0;BH=0;SMC=null});
+function smin(){var z=zone();bsz();var vw=BW||360,vh=BH||640;if(SMC&&SMC.z===z&&SMC.w===vw&&SMC.h===vh)return SMC.v;var zw=z[2]-z[0],zh=z[3]-z[1],v=Math.max(SMIN,Math.min(vw/zw,vh/zh)*.94,Math.max(vw/zw,vh/zh)*.62);SMC={z:z,w:vw,h:vh,v:v};return v}
 function smax(){return Math.max(smin()*1.5,Math.min(SMAX,LAYER_MAX/Math.max(WW||1,WH||1)))}
 function layerSize(){var w=Math.ceil((WW||1)*cm.s),h=Math.ceil((WH||1)*cm.s);
  svgEls.forEach(function(e){e.style.left="0px";e.style.top="0px";e.style.width=w+"px";e.style.height=h+"px";e.style.transformOrigin="0 0"})}
@@ -5225,11 +5228,23 @@ function idleCommit(){
  if(raf||ptrs.size){cmT=setTimeout(idleCommit,160);return}
  if(cm.s!==view.s)commit();else ambPlace();
 }
+/* modo gesto: mientras la cámara se mueve, el ambiente y el Rumbo del mapa no se recalculan ni se repintan.
+   Se apaga 140 ms después del último movimiento */
+var MVON=false,MVT=0;
+function moving(){if(!MVON){MVON=true;window.__mapMv=true;box.classList.add("mv")}clearTimeout(MVT);MVT=setTimeout(function(){if(ptrs.size||raf){moving();return}MVON=false;window.__mapMv=false;box.classList.remove("mv")},140)}
+/* límites: la zona siempre llena la pantalla; a lo más una franja de nubes en cada orilla.
+   Con el dedo puesto (o mientras regresa) se puede pasar del límite con resistencia, y al soltar vuelve con un rebote suave */
+var SOFT=false,RUB=64;
+function hardT(t,a,b,v,f,s){var lo=v*(1-f)-b*s,hi=v*f-a*s;return lo>hi?(lo+hi)/2:Math.min(hi,Math.max(lo,t))}
+function hardView(){bsz();var z=zone();return {tx:hardT(view.tx,z[0],z[2],BW,.12,view.s),ty:hardT(view.ty,z[1],z[3],BH,.12,view.s)}}
+function settle(){var h=hardView();if(Math.abs(h.tx-view.tx)<.5&&Math.abs(h.ty-view.ty)<.5){apply();return false}
+ if(RM()){view.tx=h.tx;view.ty=h.ty;apply();return true}
+ var a={x:view.tx,y:view.ty},t0=performance.now();SOFT=true;
+ loop(function(dt,now){var t=Math.min(1,(now-t0)/340),e=1-Math.pow(1-t,3);view.tx=a.x+(h.tx-a.x)*e;view.ty=a.y+(h.ty-a.y)*e;apply();if(t>=1){SOFT=false;apply();return false}});return true}
 function apply(){
- var vw=box.clientWidth,vh=box.clientHeight,s=view.s,z=zone();
- /* la zona siempre llena la pantalla; a lo más una franja de nubes en cada orilla */
- function cl(t,a,b,v,f){var lo=v*(1-f)-b*s,hi=v*f-a*s;return lo>hi?(lo+hi)/2:Math.min(hi,Math.max(lo,t))}
- view.tx=cl(view.tx,z[0],z[2],vw,.12);view.ty=cl(view.ty,z[1],z[3],vh,.12);
+ bsz();var vw=BW||box.clientWidth,vh=BH||box.clientHeight,s=view.s,z=zone(),soft=SOFT||(typeof ptrs!=="undefined"&&ptrs.size>0&&!zt);
+ function cl(t,a,b,v,f){var h=hardT(t,a,b,v,f,s);if(!soft||h===t||v*(1-f)-b*s>v*f-a*s)return h;return h+RUB*Math.tanh((t-h)/RUB)}
+ view.tx=cl(view.tx,z[0],z[2],vw,.12);view.ty=cl(view.ty,z[1],z[3],vh,.12);moving();
  var k=view.s/cm.s,ct="translate3d("+view.tx.toFixed(1)+"px,"+view.ty.toFixed(1)+"px,0)"+(Math.abs(k-1)>1e-4?" scale("+k.toFixed(4)+")":"");
  svgEls.forEach(function(e){e.style.transform=ct});
  placeLabels(vw,vh);
@@ -5505,8 +5520,9 @@ function endPtr(e){
    if(gh)openPicker("edit",gh.getAttribute("data-a"));
    else if(rbt&&!RB.plan)mood(RB.rb,"think","look");
    else if(g)goTo(g.getAttribute("data-id"));
-  }else if(down.moved&&!down.pinch&&performance.now()-vel.t<80){
-   momentum(vel.x,vel.y);
+  }else if(down.moved){
+   /* si quedó pasado del límite, regresa con rebote; si no, sigue con inercia */
+   if(!settle()&&!down.pinch&&performance.now()-vel.t<80)momentum(vel.x,vel.y);
   }
   down=null;
  }
@@ -7551,12 +7567,15 @@ var RUMBO=(function(){
     wph:0,sp:{knL:{x:0,v:0},knR:{x:0,v:0},steer:{x:0,v:0},arrow:{x:0,v:0},flapL:{x:0,v:0},flapR:{x:0,v:0},gog:{x:0,v:0},hat:{x:0,v:0},hatR:{x:0,v:0},face:{x:0,v:0},faceX:{x:0,v:0},lean:{x:0,v:0},armL:{x:0,v:0},armR:{x:0,v:0},hLx:{x:0,v:0},hLy:{x:0,v:0},hLr:{x:0,v:0},hRx:{x:0,v:0},hRy:{x:0,v:0},hRr:{x:0,v:0}},
     py:0,vy:0,px:0,vx:0,pr:0,vr:0,idleEye:svg.getAttribute("data-ojos-idle"),asH:svg.getAttribute("data-hatr")?+svg.getAttribute("data-hatr"):svg.getAttribute("data-asim")?-6:0,asA:svg.getAttribute("data-arr")?+svg.getAttribute("data-arr"):svg.getAttribute("data-asim")?5:0,eyefix:!!svg.getAttribute("data-eyefix"),isR:svg.classList.contains("rbx-R")||svg.classList.contains("rbx-P")||svg.classList.contains("rbx-S"),browAuto:!!svg.getAttribute("data-brow-auto"),browO:-1,spin:0,asF:svg.getAttribute("data-asim")?-24:0,bk:(EYES[svg.getAttribute("data-ojos")]||{}).brow||1};
    ST.set(svg,st);if(io)io.observe(svg);else VIS.set(svg,true);return st}
+  var wk=false,wkT=-1e9;
   function frame(now){
-   raf=0;if(last&&now-last<28&&!document.querySelector(".rb.walk")){raf=requestAnimationFrame(frame);return}
+   raf=0;if(now-wkT>300){wkT=now;wk=!!document.querySelector(".rb.walk")}if(last&&now-last<28&&!wk){raf=requestAnimationFrame(frame);return}
    var dt=Math.min(.05,Math.max(0,(now-(last||now))/1000))*(window.__rbSlow||1);last=now;
    if(document.hidden)return;
    var any=false,rm=RMq();
    for(var i=0;i<list.length;i++){var svg=list[i],st=ST.get(svg)||init(svg);if(!VIS.get(svg))continue;if(window.__shown&&!window.__shown(svg))continue;any=true;
+    /* el mapa se está moviendo: el Rumbo del mapa se queda en su pose (no se recalcula ni se repinta), salvo si camina */
+    if(window.__mapMv){if(st.inMap==null)st.inMap=!!(svg.closest&&svg.closest("#mapbox"));if(st.inMap&&!svg.parentNode.classList.contains("walk"))continue}
     /* el Rumbo de la avioneta en 3D no copia el dibujo plano: no hace falta moverlo */
     if(st.p3==null){var pr=svg.parentNode;st.p3=!!(pr&&pr.closest&&pr.closest('.tw-pilot'))}if(st.p3&&svg.parentNode.classList.contains('is-3d'))continue;
     step(svg,st,dt,rm,now)}

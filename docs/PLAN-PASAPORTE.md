@@ -194,4 +194,38 @@ Nada de eso se siente físico: no hay pasaporte que crezca, no hay transición e
 - Caminar, festejar, saludar y hablar suman sobre la pose nueva (revisado en captura).
 - **Uniones:** se revisaron 480 cuadros (U, S, P, O y R, en reposo, caminando, festejando y saludando). Hombros y manos no tienen ninguna falla. Quedan dos fallas que ya existían antes de este cambio (98 contra 99 con la versión anterior): la orejera derecha del modelo S y la cabeza del R al festejar. Ninguno de los dos se usa en la app.
 
+### Fase 3 · Mapa fluido (hecha)
+
+**Cambios en `index.html`:**
+
+- **Modo gesto.** Cada `apply()` enciende la clase `mv` en `#mapbox` y `window.__mapMv`. Se apagan 140 ms después del último movimiento, si ya no hay dedos ni animación. Mientras está encendido:
+  - el ambiente no calcula poses ni se repinta, y su reloj se corre para no saltar al volver;
+  - el motor de Rumbo no recalcula al Rumbo del mapa, salvo que esté caminando.
+
+  Se probó también pausar con CSS las animaciones de adentro (`#mapbox.mv *`) y se quitó: cambiar la clase obligaba a recalcular el estilo de miles de nodos del mapa y aparecían 5 cuadros de más de 50 ms.
+- **Tamaño de la caja en caché** (`BW`, `BH`), invalidado por `ResizeObserver` y `resize`. `smin()` también queda en caché: antes se medía la caja en cada cuadro.
+- **Rebote en los límites.** Con el dedo puesto, el mapa se puede pasar de la orilla con resistencia (hasta ~64 px, curva `tanh`). Al soltar regresa en 340 ms con frenado suave (`settle()`). Si no se pasó, sigue con inercia, como antes. Con movimiento reducido regresa sin animar.
+- **Rumbo** (`src/rumbo.js`) ya no busca `.rb.walk` en todo el documento en cada cuadro: lo revisa cada 300 ms.
+- **Pellizco suavizado: no se hizo.** Los eventos ya se juntan uno por cuadro, y suavizar más hacía que el mapa se quedara atrás del dedo.
+
+**Medición** (`qa/perf-mapa.mjs`, el mismo gesto de 10 s, dos corridas por versión). El script ahora ignora los primeros 400 ms, porque ahí arranca el trazado y daba siempre un cuadro falso de 100 ms. También dice a qué hora cae cada cuadro lento.
+
+| Medida | Antes | Después |
+|---|---|---|
+| Cuadros | 60.0 fps · p95 16.7 ms · 0 cuadros > 50 ms | 59.7–60.0 fps · p95 16.7 ms · 0 cuadros > 50 ms del mapa* |
+| Tareas de rasterizado | 958 y 931 (1109 y 1067 ms) | 672 y 687 (884 y 962 ms), **unas 29 % menos** |
+| Pintado (ciclo completo) | 1605 y 1514 ms | 1334 y 1349 ms, **unos 14 % menos** |
+| Repintados de Rumbo en el mapa | 322 y 290 | **40 y 42** |
+| Rasterizado del arrastre / pellizco / arrastre | 321 / 492 / 145 tareas | 218 / 383 / 70 tareas |
+
+\* Una corrida tuvo un cuadro de 67 ms a los 11.2 s, cuando el gesto ya había terminado: es la captura de pantalla final del script.
+
+El ambiente (`.amb-m`) se sigue repintando lo mismo, porque lo hace en las pausas de 450 ms entre gestos, cuando sí se anima.
+
+**Pruebas:**
+
+- `dinamicas.mjs`: pasa (sin desbordes ni errores).
+- Rebote, probado con toque real: con el dedo puesto llega a +54 px, a los 120 ms va a mitad de camino y a los 620 ms está en el límite con el modo gesto apagado.
+- `ambiente.mjs`, `rendimiento.mjs` y `flow.mjs` ya fallaban antes de este cambio (probado con la versión anterior): esperan los botones `#zin`/`#zout` o `#addCar`, que hoy no están visibles. Queda pendiente ponerlos al día.
+
 (las demás fases se anotan abajo al cerrarse)
