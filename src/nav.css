@@ -1,0 +1,15 @@
+/* ================= navegación (docs/PLAN-NAVEGACION.md) =================
+   Un solo botón de regresar y uno de cerrar en toda la app: 48 px, círculo claro con sombra suave, icono de tinta. */
+.nv-btn{flex:none;position:relative;width:48px;height:48px;padding:0;margin:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+ background:color-mix(in srgb,#FFFBF2 92%,transparent);color:#14323F;
+ box-shadow:0 0 0 1px rgba(20,50,63,.07),0 1px 2px rgba(20,50,63,.06),0 6px 16px -6px rgba(20,50,63,.22);
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s cubic-bezier(.22,.8,.2,1),box-shadow .18s ease,background-color .18s ease}
+.nv-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nv-btn:hover{background:#FFFBF2}
+.nv-btn:active{transform:scale(.92);box-shadow:0 0 0 1px rgba(20,50,63,.07),0 1px 2px rgba(20,50,63,.08)}
+.nv-btn:focus-visible{outline:3px solid var(--c-focus,#3D88B3);outline-offset:3px}
+.nv-btn[hidden]{display:grid!important;visibility:hidden}
+@media (prefers-color-scheme:dark){
+ .nv-btn{background:color-mix(in srgb,#1B3F4F 92%,transparent);color:#F6EFE2;box-shadow:0 0 0 1px rgba(246,239,226,.10),0 6px 16px -6px rgba(0,0,0,.5)}
+ .nv-btn:hover{background:#1F4757}
+}

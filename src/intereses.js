@@ -39,8 +39,8 @@ function openIP(){if(!ipReady("30")&&!ipReady("60")){ipsfRun();return}
  h+=ipCredit();
  var el=atSub("Test de intereses",h,"is-ip");wireRumbo(el.querySelector(".rb"));ipBindCred(el);
  each(el.querySelectorAll(".ip-ver button"),function(b){b.onclick=function(){ver=b.getAttribute("data-v");each(el.querySelectorAll(".ip-ver button"),function(x){x.setAttribute("aria-checked",x===b?"true":"false")});if(S.ipd&&S.ipd.v!==ver){var g=el.querySelector("#ipGo");if(g)g.textContent="Empezar"}}});
- var go=el.querySelector("#ipGo");if(go)go.onclick=function(){if(S.ipd&&S.ipd.v!==ver)S.ipd=null;el.querySelector(".ui-iconbtn").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
- var nw=el.querySelector("#ipNew");if(nw)nw.onclick=function(){S.ipd=null;save();el.querySelector(".ui-iconbtn").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
+ var go=el.querySelector("#ipGo");if(go)go.onclick=function(){if(S.ipd&&S.ipd.v!==ver)S.ipd=null;el.querySelector(".at-x").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
+ var nw=el.querySelector("#ipNew");if(nw)nw.onclick=function(){S.ipd=null;save();el.querySelector(".at-x").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
  each(el.querySelectorAll(".ip-hi"),function(b){b.onclick=function(){ipResult(S.ip[+b.getAttribute("data-h")],true)}});
 }
 /* una pregunta por pantalla; el texto y las opciones son los del banco oficial */
@@ -48,7 +48,7 @@ function ipRun(ver){
  var V=CAT.ip.versiones[ver],n=V.preguntas.length,d=S.ipd&&S.ipd.v===ver?S.ipd:{v:ver,a:""},i=Math.min(d.a.length,n-1);
  var el=document.createElement("div");el.className="lc ip-run";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Test de intereses");
  el.style.setProperty("--c","#3F7DA6");el.style.setProperty("--cd","#2A5878");el.style.setProperty("--ct","#FFFFFF");
- el.innerHTML='<header class="lc-top"><button type="button" class="ui-iconbtn" id="ipX" aria-label="Salir del test">'+ico("x")+'</button><div class="ip-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'"><i></i></div><span class="ip-n num"></span></header>'+
+ el.innerHTML='<header class="lc-top">'+NAV.btn("x","ipX","Salir del test")+'<div class="ip-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'"><i></i></div><span class="ip-n num"></span></header>'+
   '<div class="lc-body"><div class="lc-wrap"><div class="lc-eb">O*NET® Interest Profiler</div><div class="lc-card"></div></div></div>'+
   '<footer class="lc-foot"><div class="lc-footin ip-foot"><button type="button" class="ui-btn is-sec" id="ipB">Anterior</button><small>Preguntas del O*NET® Interest Profiler</small></div></footer>';
  document.body.appendChild(el);
@@ -61,8 +61,10 @@ function ipRun(ver){
    if(d.a.length<=i)d.a+=b.getAttribute("data-v");else setA(i,b.getAttribute("data-v"));S.ipd=d;save();if(typeof sfx==="function")sfx("tap");
    setTimeout(function(){el._busy=false;if(i<n-1){i++;draw()}else if(d.a.length>=n)end()},RM()?0:180)}})}
  function end(){var e={t:Date.now(),v:ver,a:d.a,s:ipScore(ver,d.a)};S.ip=(S.ip||[]).concat([e]).slice(-10);S.ipd=null;save();out();ipResult(e,false);if(typeof quizPreview==="function"&&$("#quiz").classList.contains("on"))try{quizPreview()}catch(x){}if(curView==="probar")renderProbar()}
- function out(){el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260)}
- el.querySelector("#ipX").onclick=function(){out();if(curView==="probar")renderProbar()};
+ function out(){NAV.drop(nv);el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260)}
+ function quit(){out();if(curView==="probar")renderProbar()}
+ var nv=NAV.push("test",quit,el);
+ el.querySelector("#ipX").onclick=quit;
  el.querySelector("#ipB").onclick=function(){if(i>0){i--;draw()}};
  draw();requestAnimationFrame(function(){el.classList.add("on")});
 }
@@ -131,10 +133,11 @@ function ipsfItems(){var L=[];IPA.forEach(function(a){IPSF[a].forEach(function(t
  /* se intercalan las áreas para que no salgan diez seguidas del mismo tipo */
  var o=[];for(var i=0;i<10;i++)IPA.forEach(function(a,j){o.push(L[j*10+((i*7+j*3)%10)])});return o}
 function ipsfRun(){var Q=ipsfItems(),i=0,ans={},el=document.createElement("div");el.className="ipsf";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Test de intereses");
- el.innerHTML='<div class="ipsf-in"><header><button type="button" class="ipsf-x" aria-label="Cerrar">'+IC.x+'</button><div class="ipsf-bar"><i></i></div><span class="ipsf-n"></span></header><div class="ipsf-body"></div></div>';
+ el.innerHTML='<div class="ipsf-in"><header>'+NAV.btn("x",null,"Cerrar","ipsf-x")+'<div class="ipsf-bar"><i></i></div><span class="ipsf-n"></span></header><div class="ipsf-body"></div></div>';
  document.body.appendChild(el);void el.offsetWidth;el.classList.add("on");
  var body=el.querySelector(".ipsf-body");
- function close(){el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:300)}
+ function close(){NAV.drop(nv);el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:300)}
+ var nv=NAV.push("test",close,el);
  el.querySelector(".ipsf-x").onclick=close;
  function intro(){body.innerHTML='<div class="ipsf-intro"><h2>Test de intereses</h2><p>Te vamos a mostrar 60 actividades de trabajo. En cada una dinos si te gustaría hacerla.</p><ul><li>No pienses en cuánto se gana ni en cuánto hay que estudiar.</li><li>No hay respuestas buenas ni malas.</li><li>Son unos 5 minutos.</li></ul><button type="button" class="ui-btn is-block" id="ipsfGo">Empezar</button>'+ipsfCredit()+'</div>';el.querySelector(".ipsf-n").textContent="";body.querySelector("#ipsfGo").onclick=function(){draw()}}
  function draw(){var q=Q[i];el.querySelector(".ipsf-bar i").style.transform="scaleX("+(i/Q.length)+")";el.querySelector(".ipsf-n").textContent=(i+1)+" de "+Q.length;

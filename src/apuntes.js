@@ -32,7 +32,7 @@ var APUNTES=(function(){
  function open(id0){var cs=(typeof MC==="function"?MC():C).filter(function(c){return CAT.car&&CAT.car[c.id]});if(!cs.length){toast("Agrega una carrera a tu mapa para tener su cuaderno.");return}
   var id=id0&&cs.some(function(c){return c.id===id0})?id0:(cs.slice().sort(function(a,b){return progOf(b.id).done-progOf(a.id).done})[0].id);
   var el=document.createElement("div");el.className="ap";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Apuntes");
-  el.innerHTML='<div class="ap-in"><header class="ap-hd"><button type="button" class="ap-x" aria-label="Cerrar">'+IC.x+'</button><div><small>Cuaderno</small><h3>Apuntes</h3></div></header>'+
+  el.innerHTML='<div class="ap-in"><header class="ap-hd">'+NAV.btn("x",null,"Cerrar","ap-x")+'<div><small>Cuaderno</small><h3>Apuntes</h3></div></header>'+
    '<div class="ap-tabs" role="tablist">'+cs.map(function(c){var p=progOf(c.id);return '<button type="button" role="tab" data-id="'+c.id+'" aria-selected="'+(c.id===id)+'" style="--c:'+c.color+'"><i></i>'+h(c.short||c.name)+' <small>'+p.done+'/'+p.total+'</small></button>'}).join("")+'</div>'+
    '<div class="ap-book"><div class="ap-page"></div></div></div>';
   var close=uiLayer(el,true);el.querySelector(".ap-x").onclick=close;

@@ -283,3 +283,21 @@ Meta: entre 50 y 70 % menos objetos. Se cuentan antes y después en 5 carreras d
 ## Bitácora
 
 (se llena al cerrar cada fase)
+
+### Fase 0 · Tokens (hecha)
+- Títulos y botones en **Outfit**; Fredoka fuera. `--spring` y `--e-in` sin rebote fuerte; tokens nuevos `--glide`, `--rad-*`, `--shc-1/2/3` y `--hair` (también en oscuro).
+- `--depth` de 4 a 2 px: el borde inferior «de juguete» queda como un filo fino en toda la app sin rehacer cada pantalla. `.ui-btn` suma una sombra suave de su color.
+- DESIGN.md §5 y §7 llevan la nota de qué cambió y por qué.
+
+### Fase 1 · Regresar (hecha)
+- `src/nav.js` y `src/nav.css`: `NAV.btn("back"|"x", id, texto)` es el único botón. Reemplaza a `#pzx` (isla), `.at-subh` (subpantallas del Atlas), `#lcX` (lección), `#ipX` e `.ipsf-x` (tests), `.pt-x` (puertas), `.ap-x` (apuntes), `#pkBack` (selector), `#flBack` (pasaporte), `#qback` (temas), `#tx` (reto) y `#kBack` (catálogo). Está en `#kit` › Navegación.
+- **Historial con una sola entrada «guardia».** Primero se intentó apilar una entrada por pantalla, pero no es confiable: `history.back()` es asíncrono y Chrome se salta las entradas agregadas sin un toque.
+  - La pila propia (`NAV.push` / `NAV.drop`) lleva la isla, la lección, los tests, el reto y toda capa de `uiLayer` (hojas y subpantallas; los avisos no).
+  - Cualquier atrás consume la guardia, cierra lo de arriba con su propia función y la vuelve a poner.
+  - Sin capas, se usa el botón de regresar visible (flujo, temas, selector). Si tampoco hay, desde una pestaña se vuelve al mapa.
+  - En el mapa, el primer atrás avisa «Toca atrás otra vez para salir» y el segundo sale.
+- **Gesto de la orilla izquierda:** solo en iPhone con la app instalada (`navigator.standalone`), donde Safari no trae el gesto propio; en el navegador ya existe y dispara `popstate`. La capa sigue al dedo y se suelta con más de 80 px. No aplica en el mapa sin capas, para no pelear con el arrastre.
+- Probado en WebKit 390 × 844:
+  - Atlas → atrás → Mapa.
+  - Isla → lección → atrás cierra la lección → atrás cierra la isla → atrás avisa → atrás sale.
+  - Pasaporte de sellos, selector de carreras y test de intereses se cierran con atrás.

@@ -110,7 +110,7 @@ var PUERTAS=(function(){
   var first=!seen(id,u);S.door=S.door||{};S.door[id+":"+u]=1;save();
   var el=document.createElement("div");el.className="pt-room"+(first?" is-first":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",d.t+" "+c.name);el.style.setProperty("--pc",d.col);el.style.setProperty("--cc",c.color);
   el.innerHTML='<div class="pt-door" aria-hidden="true"><i class="pt-leaf l"></i><i class="pt-leaf r"></i></div>'+
-   '<div class="pt-in"><header class="pt-head"><button type="button" class="pt-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+   '<div class="pt-in"><header class="pt-head">'+NAV.btn("x",null,"Cerrar","pt-x")+
    '<div class="pt-ht"><small>Puerta '+(u+1)+' de '+D.length+' · '+esc(c.name)+'</small><h3>'+esc(d.t)+'</h3></div></header>'+
    '<div class="pt-body"><div class="pt-hero"><div class="pt-rb">'+(typeof skinOn==="function"&&RUMBO.SKINS[id]&&skinOn(id)?skinRb(id):rumboEl())+'</div><p class="pt-say">'+esc(SAY[d.k].replace("{c}",c.name))+'</p></div>'+
    '<div class="pt-content">'+body(d.k,id,c)+'</div>'+

@@ -2743,7 +2743,7 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .ipsf.on .ipsf-in{transform:none;opacity:1}
 @media (min-width:700px){.ipsf{align-items:center;padding:24px}.ipsf-in{border-radius:26px;max-height:calc(100dvh - 48px);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
 .ipsf-in header{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px}
-.ipsf-x{width:44px;height:44px;border-radius:14px;border:0;background:var(--sunken,#EEE5D5);color:var(--ink);display:grid;place-items:center;cursor:pointer}.ipsf-x svg{width:20px;height:20px}
+
 .ipsf-bar{flex:1;height:8px;border-radius:999px;background:var(--line,#EDE4D3);overflow:hidden}.ipsf-bar i{display:block;height:100%;background:#3F9C7A;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s}
 .ipsf-n{font-size:13px;font-weight:800;color:var(--ink-2);min-width:52px;text-align:right}
 .ipsf-body{flex:1;overflow-y:auto;padding:8px 20px calc(env(safe-area-inset-bottom,0px) + 24px);display:flex;flex-direction:column}
@@ -3093,8 +3093,8 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 .pt-room.on .pt-leaf.l{transform:rotateY(-100deg);opacity:0}.pt-room.on .pt-leaf.r{transform:rotateY(100deg);opacity:0}
 .pt-head{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:var(--pc);color:#fff;position:relative;z-index:2}
 .pt-head::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(var(--pc),transparent);opacity:.35}
-.pt-x{flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;cursor:pointer}
-.pt-x svg{width:22px;height:22px}.pt-x:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
+
+
 .pt-ht{min-width:0}.pt-ht small{display:block;font-size:12.5px;font-weight:800;opacity:.9}
 .pt-ht h3{margin:2px 0 0;font-size:21px;line-height:1.15;font-weight:900;color:#fff}
 .pt-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 28px)}
@@ -3376,7 +3376,7 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 @media (min-width:760px){.ap{align-items:center;padding:20px}.ap-in{border-radius:26px;max-height:calc(100dvh - 40px);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}}
 .ap-hd{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 8px;color:#F6E3B0}
 .ap-hd small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.ap-hd h3{margin:0;font-size:24px;font-weight:900;color:#FFF3D6}
-.ap-x{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#FFF3D6;display:grid;place-items:center;cursor:pointer}.ap-x svg{width:20px;height:20px}
+
 .ap-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 0;scrollbar-width:none}
 .ap-tabs button{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.1);color:#F6E3B0;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .ap-tabs button i{width:9px;height:9px;border-radius:50%;background:var(--c)}.ap-tabs button small{opacity:.7;font-weight:700}
@@ -3461,7 +3461,7 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 /* ---------- Apuntes con los colores de la app ---------- */
 .ap-in{background:#F6EFE2}
 .ap-hd{color:#14323F}.ap-hd h3{color:#14323F}.ap-hd small{color:#5C6B76;opacity:1}
-.ap-x{background:#FFFBF2;color:#14323F;box-shadow:0 2px 8px rgba(20,50,63,.1)}
+
 .ap-tabs{padding:6px 14px 10px;gap:8px}
 .ap-tabs button{border-radius:999px;background:#FFFBF2;color:#14323F;box-shadow:0 1px 4px rgba(20,50,63,.08)}
 .ap-tabs button[aria-selected=true]{background:#14323F;color:#F6EFE2}
@@ -4062,6 +4062,21 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .ct-price{display:flex;align-items:baseline;justify-content:center;gap:var(--sp-2);margin:0 0 var(--sp-2)!important}
 .ct-price b{font:var(--fw-sb) var(--fs-3xl)/1 var(--ff);color:var(--c-ink)}
 .ct-price span{font:var(--fw-sb) var(--fs-sm)/1 var(--ff);color:var(--c-ink-2)}
+/* ================= navegación (docs/PLAN-NAVEGACION.md) =================
+   Un solo botón de regresar y uno de cerrar en toda la app: 48 px, círculo claro con sombra suave, icono de tinta. */
+.nv-btn{flex:none;position:relative;width:48px;height:48px;padding:0;margin:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+ background:color-mix(in srgb,#FFFBF2 92%,transparent);color:#14323F;
+ box-shadow:0 0 0 1px rgba(20,50,63,.07),0 1px 2px rgba(20,50,63,.06),0 6px 16px -6px rgba(20,50,63,.22);
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s cubic-bezier(.22,.8,.2,1),box-shadow .18s ease,background-color .18s ease}
+.nv-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nv-btn:hover{background:#FFFBF2}
+.nv-btn:active{transform:scale(.92);box-shadow:0 0 0 1px rgba(20,50,63,.07),0 1px 2px rgba(20,50,63,.08)}
+.nv-btn:focus-visible{outline:3px solid var(--c-focus,#3D88B3);outline-offset:3px}
+.nv-btn[hidden]{display:grid!important;visibility:hidden}
+@media (prefers-color-scheme:dark){
+ .nv-btn{background:color-mix(in srgb,#1B3F4F 92%,transparent);color:#F6EFE2;box-shadow:0 0 0 1px rgba(246,239,226,.10),0 6px 16px -6px rgba(0,0,0,.5)}
+ .nv-btn:hover{background:#1F4757}
+}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -4112,7 +4127,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
   <div id="sky" aria-hidden="true"><i class="st" style="left:5%;top:7%;--d:2.2s"></i><i class="st" style="left:12%;top:22%;--d:3.1s"></i><i class="st" style="left:19%;top:4%;--d:2.7s"></i><i class="st" style="left:27%;top:31%;--d:3.4s"></i><i class="st" style="left:33%;top:12%;--d:2.4s"></i><i class="st" style="left:41%;top:26%;--d:3.8s"></i><i class="st" style="left:48%;top:6%;--d:2.9s"></i><i class="st" style="left:55%;top:19%;--d:2.3s"></i><i class="st" style="left:63%;top:9%;--d:3.3s"></i><i class="st" style="left:69%;top:28%;--d:2.6s"></i><i class="st" style="left:76%;top:15%;--d:3.5s"></i><i class="st" style="left:84%;top:4%;--d:2.8s"></i><i class="st" style="left:91%;top:24%;--d:3.0s"></i><i class="st" style="left:96%;top:11%;--d:2.5s"></i><i class="st" style="left:8%;top:44%;--d:3.6s"></i><i class="st" style="left:23%;top:52%;--d:2.4s"></i><i class="st" style="left:88%;top:46%;--d:3.2s"></i><i class="st" style="left:72%;top:60%;--d:2.7s"></i><i class="st" style="left:15%;top:70%;--d:3.1s"></i><i class="st" style="left:93%;top:72%;--d:2.6s"></i></div>
   <div class="fl-left">
     <header class="fl-top" aria-label="Vocatlas, registro">
-      <button type="button" class="iconbtn fl-back" id="flBack" aria-label="Regresar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="nv-btn nv-back fl-back" id="flBack" aria-label="Regresar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
       <span class="logo" id="logof"></span><span class="wm">Vocatlas</span>
       <ol class="fl-steps" id="flSteps" hidden><li><span>Pasaporte</span></li><li><span>Ruta</span></li><li><span>Intereses</span></li><li><span>Mapa</span></li></ol>
     </header>
@@ -4125,7 +4140,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 <div id="quiz" class="screen">
   <div class="qscroll">
     <div class="qwrap">
-      <div class="qtop"><button type="button" class="iconbtn" id="qback" aria-label="Regresar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="logo" id="logoq"></span><span class="wm">Vocatlas</span><span id="rq"></span></div>
+      <div class="qtop"><button type="button" class="nv-btn nv-back" id="qback" aria-label="Regresar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="logo" id="logoq"></span><span class="wm">Vocatlas</span><span id="rq"></span></div>
       <div class="qhead q2-head">
         <h1>¿Qué te apasiona?</h1>
         <p>Toca lo que te llame la atención. Con eso armamos tu mapa.</p>
@@ -5749,6 +5764,7 @@ function plazaBg(c){
 }
 function enterPlaza(id){
  var c=byId[id];plazaId=id;pzReacted=false;
+ NAV.push("plaza",function(){var b=$("#pzx");if(b)b.click();else exitPlaza()},null,true);
  var p=$("#plaza");buildPlaza(id);
  function show(){
   /* la carrera ya tapa el mapa: la cámara vuelve a donde estaba, sin redibujar nada */
@@ -5940,7 +5956,7 @@ function plazaReact(id){
  });
 }
 function exitPlaza(){
- var id=plazaId,c=byId[id],p=$("#plaza");if(!id)return;if(typeof PATH!=="undefined")PATH.leave();
+ var id=plazaId,c=byId[id],p=$("#plaza");if(!id)return;NAV.drop("plaza");if(typeof PATH!=="undefined")PATH.leave();
  closePzCard();cancelAnimationFrame(PZ.raf);
  var react=pzReacted?S.res[id]:null;plazaId=null;
  function landed(){
@@ -5963,6 +5979,7 @@ window.addEventListener("resize",function(){if(plazaId)sizeStage()});
 /* ---------- mini reto ---------- */
 var pendingWave=null;
 function closeTest(){
+ NAV.drop("reto");
  var t=$("#test");if(!t.classList.contains("on"))return;
  if(RM()){t.classList.remove("on");return}
  t.classList.add("leaving");
@@ -5970,7 +5987,8 @@ function closeTest(){
 }
 function openTest(id){
  var c=byId[id],t=$("#test"),reacted=false;closePzCard();
- t.innerHTML='<div class="thead"><button class="iconbtn" id="tx" aria-label="Cerrar reto">'+IC.x+'</button><div class="tpill"><span class="sw" style="background:'+c.color+'"></span><span class="tn">'+esc(c.name)+'</span><span class="tdim">· mini reto</span></div></div>'+
+ NAV.push("reto",closeTest,null,true);
+ t.innerHTML='<div class="thead">'+NAV.btn("x","tx","Cerrar reto")+'<div class="tpill"><span class="sw" style="background:'+c.color+'"></span><span class="tn">'+esc(c.name)+'</span><span class="tdim">· mini reto</span></div></div>'+
   '<div class="tbody" id="tbody"><div class="tq">'+rumboEl()+'<div class="eyebrow">Situación</div><h2>'+esc(c.q)+'</h2></div>'+
   '<div class="opts" id="opts">'+c.o.map(function(o,i){return '<button class="opt sel-able" data-i="'+i+'" style="animation-delay:'+(120+i*60)+'ms"><span class="k">'+"ABC".charAt(i)+'</span><span>'+esc(o)+"</span></button>"}).join("")+'</div><div id="rev"></div></div>';
  t.classList.remove("leaving");t.classList.add("on");
@@ -8019,6 +8037,60 @@ var R3D_ON=false;
 (function(){if(!R3D_ON||typeof window==="undefined"||!window.WebGLRenderingContext)return;
  function go(){import("./vendor/3d/rumbo3d.js?v=6548a00ff1").then(function(m){m.auto()}).catch(function(){})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
+
+/* ================= navegación: un solo botón de regresar y un historial propio =================
+   Ver docs/PLAN-NAVEGACION.md (trabajo 3).
+   · NAV.btn(tipo,id,texto) da el único botón de regresar ("back") o de cerrar ("x") de la app.
+   · Cada capa que se abre encima (la isla de una carrera, una lección, el test, una hoja, una subpantalla) se anota con
+     NAV.push(nombre, cerrar, el) y se quita con NAV.drop(entrada) cuando se cierra sola.
+   · El navegador solo guarda UNA entrada «guardia» encima de la app. Cualquier atrás (el del navegador, el de Android o el gesto
+     de la orilla) la consume; aquí se cierra lo de hasta arriba y la guardia se vuelve a poner. Así el historial nunca se
+     desfasa de lo que se ve, y atrás nunca saca de la app por accidente: en el mapa, sin nada abierto, pide un segundo atrás.
+   · Si no hay capas anotadas, se busca el botón de regresar visible más reciente (el flujo de entrada, los temas, el selector)
+     y luego se vuelve al mapa desde cualquier pestaña. */
+var NAV=(function(){
+ var st=[],armed=0,guard=false,G={vt:"guarda"};
+ var BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>',
+     X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+ function btn(kind,id,label,cls){return '<button type="button" class="nv-btn nv-'+(kind==="x"?"x":"back")+(cls?" "+cls:"")+'"'+(id?' id="'+id+'"':'')+' aria-label="'+esc(label)+'">'+(kind==="x"?X:BACK)+'</button>'}
+ function setGuard(){try{if(!(history.state&&history.state.vt==="guarda"))history.pushState(G,"");guard=true}catch(e){}}
+ function push(name,close,el,once){
+  if(once)for(var i=0;i<st.length;i++)if(st[i].n===name){st[i].c=close;st[i].el=el;return st[i]}
+  var e={n:name,c:close,el:el||null};st.push(e);return e}
+ function drop(e){var i=typeof e==="string"?last(e):st.indexOf(e);if(i>=0)st.splice(i,1)}
+ function last(n){for(var i=st.length-1;i>=0;i--)if(st[i].n===n)return i;return -1}
+ function has(n){return last(n)>=0}
+ function vis(b){if(!b||!b.isConnected)return false;if(b.checkVisibility)return b.checkVisibility({visibilityProperty:true});return !!b.offsetParent}
+ /* atrás: true si cerró algo (o volvió al mapa); false si ya no hay a dónde ir dentro de la app */
+ function back(){
+  while(st.length){var e=st[st.length-1];if(e.el&&!e.el.isConnected){st.pop();continue}st.pop();try{e.c()}catch(err){console.error(err)}return true}
+  var bs=document.querySelectorAll(".nv-btn");for(var i=bs.length-1;i>=0;i--){var b=bs[i];if(b.closest("#kit,.k-phone"))continue;if(vis(b)){b.click();return true}}
+  if(typeof curView!=="undefined"&&curView!=="map"&&$("#app").classList.contains("on")){showView("map");return true}
+  return false}
+ window.addEventListener("popstate",function(){
+  guard=false;
+  if(back()){armed=0;setGuard();return}
+  /* en el mapa sin nada abierto: el primer atrás avisa; el segundo (antes de 2.5 s) sí sale */
+  if(armed&&Date.now()-armed<2500){armed=0;history.back();return}
+  armed=Date.now();if(typeof uiToast==="function")uiToast("Toca atrás otra vez para salir","wave");setGuard();
+ });
+ /* la guardia se pone con el primer toque: Chrome se salta las entradas que una página agrega sin que la toquen */
+ function arm(){setGuard();window.removeEventListener("pointerdown",arm,true);window.removeEventListener("keydown",arm,true)}
+ window.addEventListener("pointerdown",arm,true);window.addEventListener("keydown",arm,true);
+ /* ---------- deslizar desde la orilla izquierda = regresar (iPhone instalado como app, donde Safari no trae el gesto) ---------- */
+ var SW=(window.navigator&&navigator.standalone===true)||/[?&]swipe=1/.test(location.search);
+ if(SW&&window.PointerEvent){var sx=0,sy=0,on=null,id=-1,tgt=null;
+  function layer(){var e=st[st.length-1];if(e&&e.el&&e.el.isConnected)return e.el;var p=$("#plaza");return p&&p.classList.contains("on")?p:null}
+  document.addEventListener("pointerdown",function(ev){if(ev.pointerType!=="touch"||ev.clientX>22)return;tgt=layer();if(!tgt&&!st.length)return;sx=ev.clientX;sy=ev.clientY;on=0;id=ev.pointerId},true);
+  document.addEventListener("pointermove",function(ev){if(on===null||ev.pointerId!==id)return;var dx=ev.clientX-sx,dy=ev.clientY-sy;
+   if(on===0){if(Math.abs(dy)>14&&Math.abs(dy)>dx){on=null;return}if(dx>12)on=1}
+   if(on===1&&tgt){tgt.style.transition="none";tgt.style.transform="translateX("+Math.max(0,dx*.55)+"px)"}},true);
+  document.addEventListener("pointerup",function(ev){if(on===null||ev.pointerId!==id)return;var dx=ev.clientX-sx,ok=on===1&&dx>80;on=null;
+   if(tgt){var t=tgt;t.style.transition="transform .22s cubic-bezier(.22,.8,.2,1)";t.style.transform="";setTimeout(function(){t.style.transition=""},240)}
+   if(ok)back()},true);
+  document.addEventListener("pointercancel",function(){if(tgt){tgt.style.transform="";tgt.style.transition=""}on=null},true)}
+ return {btn:btn,push:push,drop:drop,has:has,back:back,_st:st}
+})();
 
 /* ================= imágenes que no cargan =================
    Si una imagen falla (copia guardada dañada o red que se cortó), se pide otra vez directo al servidor una vez,
@@ -11890,21 +11962,21 @@ var LEC=(function(){
  function next(){
   if(L.i>=L.cards.length-1){finish();return}
   L.i++;render()}
- function finish(){var l=L,el=L.el;if(l.ctx.resume&&S.lp)delete S.lp[l.id+":"+l.les.id];
+ function finish(){var l=L,el=L.el;NAV.drop(l.nav);if(l.ctx.resume&&S.lp)delete S.lp[l.id+":"+l.les.id];
   el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260);L=null;if(l.onDone)l.onDone()}
- function close(){if(!L)return;var el=L.el;el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260);var l=L;L=null;if(l.onClose)l.onClose()}
+ function close(){if(!L)return;NAV.drop(L.nav);var el=L.el;el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260);var l=L;L=null;if(l.onClose)l.onClose()}
  /* abre una lección. ctx: {unit, unitName, unitEnd, color, resume} */
  function open(id,les,ctx,onDone,onClose){
   ctx=ctx||{};var c=byId[id]||{name:"",color:"#3F7DA6"},cards=ctx.v2?v2Cards(id,les,ctx.v2):les.tarjetas.slice();
   if(ctx.unitEnd)cards.push({tipo:"autoevaluacion"});
   var el=document.createElement("div");el.className="lc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",les.titulo);
   var col=ctx.color||c.color;el.style.setProperty("--c",col);el.style.setProperty("--cd",dk(col,.38));el.style.setProperty("--ct",lum(col)>.62?"#14323F":"#FFFFFF");
-  el.innerHTML='<header class="lc-top"><button type="button" class="ui-iconbtn" id="lcX" aria-label="Salir de la lección">'+ico("x")+'</button><div class="lc-seg" aria-hidden="true">'+cards.map(function(){return "<i></i>"}).join("")+'</div></header>'+
+  el.innerHTML='<header class="lc-top">'+NAV.btn("x","lcX","Salir de la lección")+'<div class="lc-seg" aria-hidden="true">'+cards.map(function(){return "<i></i>"}).join("")+'</div></header>'+
    '<div class="lc-body"><div class="lc-wrap"><div class="lc-eb"></div><div class="lc-card"></div><div class="lc-fb" aria-live="polite"></div><div class="lc-buddy" aria-hidden="true"><span class="lc-bq"><svg viewBox="0 0 110 130" aria-hidden="true"><defs><linearGradient id="lqG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".25" stop-color="#F7C948"/><stop offset=".5" stop-color="#E9A21E"/><stop offset=".72" stop-color="#FFD866"/><stop offset="1" stop-color="#B8730E"/></linearGradient><radialGradient id="lqD" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".35" stop-color="#F7C948"/><stop offset="1" stop-color="#B8730E"/></radialGradient></defs><g class="lq-q"><path d="M28 40C28 20 42 10 57 10C74 10 84 22 84 37C84 52 70 56 63 64C59 69 58 73 58 80" fill="none" stroke="#9A5E0C" stroke-width="26" stroke-linecap="round"/><path d="M28 40C28 20 42 10 57 10C74 10 84 22 84 37C84 52 70 56 63 64C59 69 58 73 58 80" fill="none" stroke="url(#lqG)" stroke-width="21" stroke-linecap="round"/><path d="M34 34C36 23 45 17 56 17" fill="none" stroke="#FFFBE6" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M76 30C78 36 77 42 72 47" fill="none" stroke="#FFF3C4" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M30 46C33 52 38 53 41 50" fill="none" stroke="#8A520A" stroke-width="2.4" stroke-linecap="round" opacity=".45"/><circle cx="58" cy="108" r="14" fill="#9A5E0C"/><circle cx="58" cy="107" r="12" fill="url(#lqD)"/><ellipse cx="53" cy="102" rx="4" ry="2.6" fill="#FFFBE6" opacity=".85" transform="rotate(-30 53 102)"/></g></svg></span>'+rumboEl()+'</div></div></div>'+
    '<footer class="lc-foot"><div class="lc-footin"><button type="button" class="ui-btn is-block" id="lcGo"></button></div></footer>';
   (document.getElementById("plaza").classList.contains("on")?document.getElementById("plaza"):document.body).appendChild(el);
   var start=0;if(ctx.resume&&S.lp&&S.lp[id+":"+les.id]!=null)start=Math.min(cards.length-1,S.lp[id+":"+les.id]);
-  L={id:id,les:les,cards:cards,i:start,el:el,onDone:onDone,onClose:onClose,ctx:ctx,phase:0};
+  L={id:id,les:les,cards:cards,i:start,el:el,onDone:onDone,onClose:onClose,ctx:ctx,phase:0};L.nav=NAV.push("leccion",close,el);
   el.querySelector("#lcX").onclick=close;
   el.querySelector("#lcGo").onclick=function(){if(!L||this.disabled)return;if(L.phase||!L.check)next();else L.check()};
   render();requestAnimationFrame(function(){el.classList.add("on")});
@@ -12329,7 +12401,7 @@ var PATH=(function(){
   st.tower=typeof TORRE!=="undefined"&&TORRE.has(id);
   var cu=cat.units.filter(function(u){return u.state==="cur"})[0]||cat.units.filter(function(u){return u.state!=="done"})[0]||cat.units[cat.units.length-1],cui=cat.units.indexOf(cu);
   var h='<div class="lp rt2 rt4 '+(st.tower?"rt8":"rt7")+(dark?" lp-dark":"")+'" style="--c:'+col+';--cd:'+cd+';--ct:'+txt+'">'+
-   '<header class="rt2-head"><button class="lp-back rt2-back" id="pzx" aria-label="Volver al mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+   '<header class="rt2-head">'+NAV.btn("back","pzx","Volver al mapa")+''+
    '<div class="rt2-t"><h2>'+esc(c.name)+'</h2>'+(st.tower?'<small class="rt8-unit">'+(pg.p>=1?"Carrera dominada":"Unidad "+(cui+1)+" · "+esc(cu.t))+'</small>':'')+'<div class="rt2-pg"><div class="rt2-bar"><i style="width:'+(pg.p*100).toFixed(1)+'%"></i></div><b class="num">'+pg.done+(st.tower?' de '+pg.total+' lecciones':'/'+pg.total)+'</b></div></div>'+(typeof escHas==="function"&&escHas(id)&&!(st.tower&&typeof PUERTAS!=="undefined")?'<button type="button" class="rt2-esc" id="lpEsc" aria-label="Dónde estudiar '+esc(c.name)+'">'+icon('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/>',"lp-ic")+'<span><b>Escuelas</b><small>'+escCount2(id)+'</small></span></button>':'')+'</header>'+
    (st.tower?'<div class="rt4-stage tw-wrap" id="lpScroll"><div class="tw-host" id="lpCol"></div></div>':'<div class="rt4-stage" id="lpScroll"><div class="rt4-col" id="lpCol"></div></div>')+
    '<div class="rt2-card" id="lpPop" aria-live="polite"></div>'+(typeof suBtn==="function"&&!(st.tower&&typeof PUERTAS!=="undefined")?suBtn(id):'')+'</div>';
@@ -12554,8 +12626,8 @@ function openIP(){if(!ipReady("30")&&!ipReady("60")){ipsfRun();return}
  h+=ipCredit();
  var el=atSub("Test de intereses",h,"is-ip");wireRumbo(el.querySelector(".rb"));ipBindCred(el);
  each(el.querySelectorAll(".ip-ver button"),function(b){b.onclick=function(){ver=b.getAttribute("data-v");each(el.querySelectorAll(".ip-ver button"),function(x){x.setAttribute("aria-checked",x===b?"true":"false")});if(S.ipd&&S.ipd.v!==ver){var g=el.querySelector("#ipGo");if(g)g.textContent="Empezar"}}});
- var go=el.querySelector("#ipGo");if(go)go.onclick=function(){if(S.ipd&&S.ipd.v!==ver)S.ipd=null;el.querySelector(".ui-iconbtn").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
- var nw=el.querySelector("#ipNew");if(nw)nw.onclick=function(){S.ipd=null;save();el.querySelector(".ui-iconbtn").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
+ var go=el.querySelector("#ipGo");if(go)go.onclick=function(){if(S.ipd&&S.ipd.v!==ver)S.ipd=null;el.querySelector(".at-x").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
+ var nw=el.querySelector("#ipNew");if(nw)nw.onclick=function(){S.ipd=null;save();el.querySelector(".at-x").click();setTimeout(function(){ipRun(ver)},RM()?0:200)};
  each(el.querySelectorAll(".ip-hi"),function(b){b.onclick=function(){ipResult(S.ip[+b.getAttribute("data-h")],true)}});
 }
 /* una pregunta por pantalla; el texto y las opciones son los del banco oficial */
@@ -12563,7 +12635,7 @@ function ipRun(ver){
  var V=CAT.ip.versiones[ver],n=V.preguntas.length,d=S.ipd&&S.ipd.v===ver?S.ipd:{v:ver,a:""},i=Math.min(d.a.length,n-1);
  var el=document.createElement("div");el.className="lc ip-run";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Test de intereses");
  el.style.setProperty("--c","#3F7DA6");el.style.setProperty("--cd","#2A5878");el.style.setProperty("--ct","#FFFFFF");
- el.innerHTML='<header class="lc-top"><button type="button" class="ui-iconbtn" id="ipX" aria-label="Salir del test">'+ico("x")+'</button><div class="ip-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'"><i></i></div><span class="ip-n num"></span></header>'+
+ el.innerHTML='<header class="lc-top">'+NAV.btn("x","ipX","Salir del test")+'<div class="ip-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'"><i></i></div><span class="ip-n num"></span></header>'+
   '<div class="lc-body"><div class="lc-wrap"><div class="lc-eb">O*NET® Interest Profiler</div><div class="lc-card"></div></div></div>'+
   '<footer class="lc-foot"><div class="lc-footin ip-foot"><button type="button" class="ui-btn is-sec" id="ipB">Anterior</button><small>Preguntas del O*NET® Interest Profiler</small></div></footer>';
  document.body.appendChild(el);
@@ -12576,8 +12648,10 @@ function ipRun(ver){
    if(d.a.length<=i)d.a+=b.getAttribute("data-v");else setA(i,b.getAttribute("data-v"));S.ipd=d;save();if(typeof sfx==="function")sfx("tap");
    setTimeout(function(){el._busy=false;if(i<n-1){i++;draw()}else if(d.a.length>=n)end()},RM()?0:180)}})}
  function end(){var e={t:Date.now(),v:ver,a:d.a,s:ipScore(ver,d.a)};S.ip=(S.ip||[]).concat([e]).slice(-10);S.ipd=null;save();out();ipResult(e,false);if(typeof quizPreview==="function"&&$("#quiz").classList.contains("on"))try{quizPreview()}catch(x){}if(curView==="probar")renderProbar()}
- function out(){el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260)}
- el.querySelector("#ipX").onclick=function(){out();if(curView==="probar")renderProbar()};
+ function out(){NAV.drop(nv);el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260)}
+ function quit(){out();if(curView==="probar")renderProbar()}
+ var nv=NAV.push("test",quit,el);
+ el.querySelector("#ipX").onclick=quit;
  el.querySelector("#ipB").onclick=function(){if(i>0){i--;draw()}};
  draw();requestAnimationFrame(function(){el.classList.add("on")});
 }
@@ -12646,10 +12720,11 @@ function ipsfItems(){var L=[];IPA.forEach(function(a){IPSF[a].forEach(function(t
  /* se intercalan las áreas para que no salgan diez seguidas del mismo tipo */
  var o=[];for(var i=0;i<10;i++)IPA.forEach(function(a,j){o.push(L[j*10+((i*7+j*3)%10)])});return o}
 function ipsfRun(){var Q=ipsfItems(),i=0,ans={},el=document.createElement("div");el.className="ipsf";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Test de intereses");
- el.innerHTML='<div class="ipsf-in"><header><button type="button" class="ipsf-x" aria-label="Cerrar">'+IC.x+'</button><div class="ipsf-bar"><i></i></div><span class="ipsf-n"></span></header><div class="ipsf-body"></div></div>';
+ el.innerHTML='<div class="ipsf-in"><header>'+NAV.btn("x",null,"Cerrar","ipsf-x")+'<div class="ipsf-bar"><i></i></div><span class="ipsf-n"></span></header><div class="ipsf-body"></div></div>';
  document.body.appendChild(el);void el.offsetWidth;el.classList.add("on");
  var body=el.querySelector(".ipsf-body");
- function close(){el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:300)}
+ function close(){NAV.drop(nv);el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:300)}
+ var nv=NAV.push("test",close,el);
  el.querySelector(".ipsf-x").onclick=close;
  function intro(){body.innerHTML='<div class="ipsf-intro"><h2>Test de intereses</h2><p>Te vamos a mostrar 60 actividades de trabajo. En cada una dinos si te gustaría hacerla.</p><ul><li>No pienses en cuánto se gana ni en cuánto hay que estudiar.</li><li>No hay respuestas buenas ni malas.</li><li>Son unos 5 minutos.</li></ul><button type="button" class="ui-btn is-block" id="ipsfGo">Empezar</button>'+ipsfCredit()+'</div>';el.querySelector(".ipsf-n").textContent="";body.querySelector("#ipsfGo").onclick=function(){draw()}}
  function draw(){var q=Q[i];el.querySelector(".ipsf-bar i").style.transform="scaleX("+(i/Q.length)+")";el.querySelector(".ipsf-n").textContent=(i+1)+" de "+Q.length;
@@ -13108,7 +13183,7 @@ function openPicker(mode,area){
   mode==="migra"?"Tu mapa ahora es personal: solo muestra las carreras que tú eliges. Ya marcamos las que tenías con avance. Ajusta lo que quieras.":
   "Tu mapa se arma solo con estas. Después puedes agregar o quitar las que quieras.";
  var h='<div class="pk"><header class="pk-top"><div class="pk-topin">'+
-  (mode==="migra"?'':'<button type="button" class="ui-iconbtn" id="pkBack" aria-label="'+(mode==="edit"?"Cerrar sin cambios":"Regresar a tus temas")+'">'+ico(mode==="edit"?"x":"back")+'</button>')+
+  (mode==="migra"?'':NAV.btn(mode==="edit"?"x":"back","pkBack",mode==="edit"?"Cerrar sin cambios":"Regresar a tus temas"))+
   '<div class="pk-tt"><h1>Elige las carreras que quieres explorar</h1><p>'+sub+'</p></div></div></header>'+
   '<div class="pk-scroll" id="pkScroll"><div class="pk-in">'+
   '<div class="pk-tools"><label class="pk-search">'+ico("search")+'<input id="pkQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Buscar carrera" aria-label="Buscar carrera"></label>'+
@@ -13371,10 +13446,10 @@ function renderAtlas(){
 }
 function atSub(title,body,cls){
  var el=document.createElement("div");el.className="at-sub "+(cls||"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",title);
- el.innerHTML='<header class="at-subh noprint"><button type="button" class="ui-iconbtn" aria-label="Volver">'+ico("back")+'</button><h2>'+esc(title)+'</h2></header><div class="at-subb"><div class="at-subin">'+body+'</div></div>';
+ el.innerHTML='<header class="at-subh noprint">'+NAV.btn("back",null,"Volver","at-x")+'<h2>'+esc(title)+'</h2></header><div class="at-subb"><div class="at-subin">'+body+'</div></div>';
  var close=uiLayer(el,false,function(){document.body.classList.remove("rep-open")});
- el.querySelector(".ui-iconbtn").onclick=close;
- setTimeout(function(){uiFocus(el.querySelector(".ui-iconbtn"))},60);
+ el.querySelector(".at-x").onclick=close;
+ setTimeout(function(){uiFocus(el.querySelector(".at-x"))},60);
  return el;
 }
 function openPassport(){
@@ -13608,7 +13683,7 @@ var PUERTAS=(function(){
   var first=!seen(id,u);S.door=S.door||{};S.door[id+":"+u]=1;save();
   var el=document.createElement("div");el.className="pt-room"+(first?" is-first":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",d.t+" "+c.name);el.style.setProperty("--pc",d.col);el.style.setProperty("--cc",c.color);
   el.innerHTML='<div class="pt-door" aria-hidden="true"><i class="pt-leaf l"></i><i class="pt-leaf r"></i></div>'+
-   '<div class="pt-in"><header class="pt-head"><button type="button" class="pt-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+   '<div class="pt-in"><header class="pt-head">'+NAV.btn("x",null,"Cerrar","pt-x")+
    '<div class="pt-ht"><small>Puerta '+(u+1)+' de '+D.length+' · '+esc(c.name)+'</small><h3>'+esc(d.t)+'</h3></div></header>'+
    '<div class="pt-body"><div class="pt-hero"><div class="pt-rb">'+(typeof skinOn==="function"&&RUMBO.SKINS[id]&&skinOn(id)?skinRb(id):rumboEl())+'</div><p class="pt-say">'+esc(SAY[d.k].replace("{c}",c.name))+'</p></div>'+
    '<div class="pt-content">'+body(d.k,id,c)+'</div>'+
@@ -13714,7 +13789,7 @@ var APUNTES=(function(){
  function open(id0){var cs=(typeof MC==="function"?MC():C).filter(function(c){return CAT.car&&CAT.car[c.id]});if(!cs.length){toast("Agrega una carrera a tu mapa para tener su cuaderno.");return}
   var id=id0&&cs.some(function(c){return c.id===id0})?id0:(cs.slice().sort(function(a,b){return progOf(b.id).done-progOf(a.id).done})[0].id);
   var el=document.createElement("div");el.className="ap";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Apuntes");
-  el.innerHTML='<div class="ap-in"><header class="ap-hd"><button type="button" class="ap-x" aria-label="Cerrar">'+IC.x+'</button><div><small>Cuaderno</small><h3>Apuntes</h3></div></header>'+
+  el.innerHTML='<div class="ap-in"><header class="ap-hd">'+NAV.btn("x",null,"Cerrar","ap-x")+'<div><small>Cuaderno</small><h3>Apuntes</h3></div></header>'+
    '<div class="ap-tabs" role="tablist">'+cs.map(function(c){var p=progOf(c.id);return '<button type="button" role="tab" data-id="'+c.id+'" aria-selected="'+(c.id===id)+'" style="--c:'+c.color+'"><i></i>'+h(c.short||c.name)+' <small>'+p.done+'/'+p.total+'</small></button>'}).join("")+'</div>'+
    '<div class="ap-book"><div class="ap-page"></div></div></div>';
   var close=uiLayer(el,true);el.querySelector(".ap-x").onclick=close;
@@ -14873,7 +14948,8 @@ function uiLayer(el,scrim,onClose){
  document.body.appendChild(el);void el.offsetWidth;el.classList.add("on");if(sc)sc.classList.add("on");
  function key(e){if(e.key==="Escape")close()}
  document.addEventListener("keydown",key);
- function close(){document.removeEventListener("keydown",key);el.classList.remove("on");if(sc)sc.classList.remove("on");setTimeout(function(){el.remove();if(sc)sc.remove();if(onClose)onClose()},RM()?0:300)}
+ var nv=/\b(ui-toast|ui-fb)\b/.test(el.className)?null:NAV.push("capa",close,el);
+ function close(){if(nv)NAV.drop(nv);document.removeEventListener("keydown",key);el.classList.remove("on");if(sc)sc.classList.remove("on");setTimeout(function(){el.remove();if(sc)sc.remove();if(onClose)onClose()},RM()?0:300)}
  return close;
 }
 function uiToast(text,m){
@@ -14915,7 +14991,7 @@ function renderKit(){
  function tabs(cur){return '<div class="ui-tabs" role="navigation" aria-label="Secciones">'+[["map","Mapa"],["bulb","Probar"],["compass","Claridad"],["user","Yo"]].map(function(t,i){return '<button class="ui-tab"'+(i===cur?' aria-current="page"':"")+'>'+ico(t[0],"o")+ico(t[0]+"F","f")+t[1]+'</button>'}).join("")+'</div>'}
 
  k.innerHTML=
- '<header class="k-head ui-top"><button class="ui-iconbtn" id="kBack" aria-label="Salir del catálogo">'+ico("back")+'</button><span class="ttl">Catálogo de Vocatlas</span><button class="ui-iconbtn" id="kSnd" aria-label="Sonidos">'+ico(SFX.on?"sound":"mute")+'</button></header>'+
+ '<header class="k-head ui-top">'+NAV.btn("back","kBack","Salir del catálogo")+'<span class="ttl">Catálogo de Vocatlas</span><button class="ui-iconbtn" id="kSnd" aria-label="Sonidos">'+ico(SFX.on?"sound":"mute")+'</button></header>'+
  '<div class="k-wrap">'+
  '<div class="k-intro"><h1>Sistema de diseño</h1><p>Tokens, iconos, Rumbo y componentes con todos sus estados. Todo sale de las variables de <code>:root</code>; nada usa valores sueltos. Cambia el modo claro u oscuro del sistema para ver los dos.</p></div>'+
 
@@ -14965,6 +15041,7 @@ function renderKit(){
  '</div></section>'+
 
  '<section><h2>Navegación</h2><p class="k-sub">Barra superior y barra inferior. El icono activo pasa de contorno a relleno y la pestaña se marca con el color de selección. La barra inferior respeta la zona segura.</p><div class="k-grid">'+
+  '<div class="k-cell"><div class="k-lbl">Regresar y cerrar (NAV.btn): los únicos de la app. 48 px, siempre arriba a la izquierda. La X solo cierra algo que se termina (lección, test, hoja); todo lo demás regresa. El botón atrás del teléfono y del navegador hace lo mismo.</div><div class="k-row" style="display:flex;gap:16px;align-items:center;padding:12px">'+NAV.btn("back",null,"Regresar (muestra)")+NAV.btn("x",null,"Cerrar (muestra)")+'<span style="padding:8px 12px;border-radius:14px;background:#5B8FB0">'+NAV.btn("back",null,"Regresar sobre color (muestra)")+'</span></div></div>'+
   '<div class="k-cell"><div class="k-lbl">Barra superior en un reto</div><div class="k-phone"><div class="ui-top"><button class="ui-iconbtn" aria-label="Cerrar">'+ico("x")+'</button><div class="ui-prog" style="--v:.6"><i></i></div><span class="ui-meter">'+ico("starF")+'12</span></div></div><div class="k-lbl">Barra superior con título</div><div class="k-phone"><div class="ui-top"><button class="ui-iconbtn" aria-label="Regresar">'+ico("back")+'</button><span class="ttl">Saca tu pasaporte</span></div></div></div>'+
   '<div class="k-cell"><div class="k-lbl">Barra inferior · toca para cambiar</div><div class="k-phone" id="kTabs">'+tabs(0)+'</div><div class="k-phone">'+tabs(2)+'</div></div>'+
  '</div></section>'+

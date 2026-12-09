@@ -101,7 +101,7 @@ function openPicker(mode,area){
   mode==="migra"?"Tu mapa ahora es personal: solo muestra las carreras que tú eliges. Ya marcamos las que tenías con avance. Ajusta lo que quieras.":
   "Tu mapa se arma solo con estas. Después puedes agregar o quitar las que quieras.";
  var h='<div class="pk"><header class="pk-top"><div class="pk-topin">'+
-  (mode==="migra"?'':'<button type="button" class="ui-iconbtn" id="pkBack" aria-label="'+(mode==="edit"?"Cerrar sin cambios":"Regresar a tus temas")+'">'+ico(mode==="edit"?"x":"back")+'</button>')+
+  (mode==="migra"?'':NAV.btn(mode==="edit"?"x":"back","pkBack",mode==="edit"?"Cerrar sin cambios":"Regresar a tus temas"))+
   '<div class="pk-tt"><h1>Elige las carreras que quieres explorar</h1><p>'+sub+'</p></div></div></header>'+
   '<div class="pk-scroll" id="pkScroll"><div class="pk-in">'+
   '<div class="pk-tools"><label class="pk-search">'+ico("search")+'<input id="pkQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Buscar carrera" aria-label="Buscar carrera"></label>'+
@@ -364,10 +364,10 @@ function renderAtlas(){
 }
 function atSub(title,body,cls){
  var el=document.createElement("div");el.className="at-sub "+(cls||"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",title);
- el.innerHTML='<header class="at-subh noprint"><button type="button" class="ui-iconbtn" aria-label="Volver">'+ico("back")+'</button><h2>'+esc(title)+'</h2></header><div class="at-subb"><div class="at-subin">'+body+'</div></div>';
+ el.innerHTML='<header class="at-subh noprint">'+NAV.btn("back",null,"Volver","at-x")+'<h2>'+esc(title)+'</h2></header><div class="at-subb"><div class="at-subin">'+body+'</div></div>';
  var close=uiLayer(el,false,function(){document.body.classList.remove("rep-open")});
- el.querySelector(".ui-iconbtn").onclick=close;
- setTimeout(function(){uiFocus(el.querySelector(".ui-iconbtn"))},60);
+ el.querySelector(".at-x").onclick=close;
+ setTimeout(function(){uiFocus(el.querySelector(".at-x"))},60);
  return el;
 }
 function openPassport(){
