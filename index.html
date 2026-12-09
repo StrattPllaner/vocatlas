@@ -3566,29 +3566,49 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .cl-today{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media (max-width:520px){.cl-today>:last-child:nth-child(odd){grid-column:1/-1}}
 
-/* ================= globo del pasaporte ================= */
-.glb{position:relative;height:clamp(150px,24vh,220px);margin:0 0 16px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#123A63 0%,#2C6FA6 55%,#7EC3EA 100%);box-shadow:inset 0 -2px 0 rgba(255,255,255,.25)}
-.glb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* estrellas: un solo elemento con puntos de sombra, quietas (no cuestan nada) */
-.glb-st{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.85;box-shadow:24px 14px #fff,70px 34px rgba(255,255,255,.6),118px 10px #fff,160px 46px rgba(255,255,255,.5),210px 20px #fff,258px 40px rgba(255,255,255,.7),300px 12px #fff,344px 30px rgba(255,255,255,.5),390px 16px #fff,430px 42px rgba(255,255,255,.6),470px 8px #fff,520px 28px rgba(255,255,255,.5),560px 18px #fff,600px 38px rgba(255,255,255,.6),46px 60px rgba(255,255,255,.4),190px 66px rgba(255,255,255,.4),330px 70px rgba(255,255,255,.35),480px 64px rgba(255,255,255,.4)}
-.glb-pin{position:absolute;width:0;height:0;z-index:2}
-.glb-dr{position:absolute;left:-15px;top:-40px;width:30px;height:40px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
-.glb-sh{position:absolute;left:-8px;top:-3px;width:16px;height:6px;border-radius:50%;background:rgba(0,0,0,.3)}
-.glb-rp{position:absolute;left:-20px;top:-8px;width:40px;height:16px;border-radius:50%;border:2.5px solid #FFE38A;opacity:0}
-.glb-lab{position:absolute;left:0;bottom:46px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;padding:6px 12px 7px;border-radius:14px;background:#FFFFFF;color:#14323F;white-space:nowrap;box-shadow:0 6px 14px rgba(8,30,55,.35)}
+/* ================= globo del pasaporte: cielo de día, la Tierra como isla grande ================= */
+.glb{position:relative;height:clamp(170px,27vh,240px);margin:0 0 16px;border-radius:24px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#86CBF0 0%,#B5E1F6 55%,#DDF2FB 100%);box-shadow:inset 0 -1px 0 rgba(20,50,63,.06)}
+.glb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.glb-sun{position:absolute;z-index:0;right:12%;top:12%;width:46px;height:46px;border-radius:50%;background:#FFF1B8;box-shadow:0 0 0 10px rgba(255,241,184,.35),0 0 40px 18px rgba(255,236,160,.45)}
+.glb-cl{position:absolute;height:20px;border-radius:99px;background:#fff;box-shadow:15px -8px 0 2px #fff,32px 0 0 -1px #fff;animation:hbCl linear infinite;left:-80px}
+.glb-c1{z-index:0;width:48px;top:14%;animation-duration:46s;animation-delay:-12s;opacity:.95}
+.glb-c2{z-index:0;width:36px;top:32%;animation-duration:60s;animation-delay:-38s;opacity:.7;scale:.8}
+.glb-c3{z-index:3;width:56px;top:22%;animation-duration:34s;animation-delay:-6s;opacity:.75;filter:blur(.3px)}
+.glb-pin{position:absolute;width:0;height:0;z-index:4}
+.glb-drw{position:absolute;left:-17px;top:-45px;width:34px;height:45px;transform-origin:50% 100%;animation:glbBob 2.8s ease-in-out 1.2s infinite}
+.glb-dr{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 3px rgba(40,20,10,.3))}
+.glb-sh{position:absolute;left:-10px;top:-4px;width:20px;height:8px;border-radius:50%;background:rgba(30,40,20,.32);animation:glbShB 2.8s ease-in-out 1.2s infinite}
+.glb-rp{position:absolute;left:-22px;top:-9px;width:44px;height:18px;border-radius:50%;border:3px solid #FFE07A;opacity:0}
+.glb-sp{position:absolute;left:0;top:-26px;width:0;height:0}
+.glb-sp i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#FFD45C;opacity:0;rotate:var(--a)}
+.glb-sp i:nth-child(even){background:#fff;width:5px;height:5px}
+.glb-lab{position:absolute;left:0;bottom:56px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;padding:6px 13px 7px;border-radius:14px;background:#FFFFFF;color:#14323F;white-space:nowrap;box-shadow:0 6px 16px rgba(8,30,55,.25);opacity:0}
 .glb-lab::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;rotate:45deg}
 .glb-lab b{font:900 16px/1.1 var(--ff,Nunito,sans-serif)}.glb-lab small{font:750 11px/1.2 var(--ff,Nunito,sans-serif);color:#5C6B76}
 .glb-pin.on .glb-lab{opacity:1}
-.glb-pin.drop .glb-dr{animation:glbDrop .6s cubic-bezier(.3,1.5,.5,1) both}
-.glb-pin.drop .glb-sh{animation:glbSh .6s cubic-bezier(.3,1.5,.5,1) both}
-.glb-pin.drop .glb-rp{animation:glbRp .9s ease-out .45s both}
-.glb-pin.drop .glb-lab{animation:glbLab .45s cubic-bezier(.3,1.6,.5,1) .35s both}
-@keyframes glbDrop{0%{translate:0 -90px;opacity:0}40%{opacity:1}70%{translate:0 0;scale:1.08 .9}85%{scale:.96 1.05}100%{translate:0 0;scale:1}}
-@keyframes glbSh{0%{scale:.2;opacity:0}70%{scale:1.2;opacity:1}100%{scale:1}}
-@keyframes glbRp{0%{opacity:.9;scale:.3}100%{opacity:0;scale:2.6}}
-@keyframes glbLab{from{opacity:0;translate:-50% 10px;scale:.6}}
-.glb-dr,.glb-sh{transform-origin:50% 100%}
-@media (prefers-reduced-motion:reduce){.glb-pin *{animation:none!important}}
+.glb-pin.drop .glb-drw{animation:glbDrop .8s cubic-bezier(.3,1.4,.5,1) both,glbBob 2.8s ease-in-out 1.4s infinite}
+.glb-pin.drop .glb-dr{animation:glbSpin .55s ease-out both}
+.glb-pin.drop .glb-sh{animation:glbSh .8s cubic-bezier(.3,1.4,.5,1) both,glbShB 2.8s ease-in-out 1.4s infinite}
+.glb-pin.drop .glb-rp{animation:glbRp 1s ease-out .5s both}
+.glb-pin.drop .glb-rp.r2{animation-delay:.72s}
+.glb-pin.drop .glb-sp i{animation:glbSp .7s ease-out .5s both}
+.glb-pin.drop .glb-lab{animation:glbLab .5s cubic-bezier(.3,1.6,.5,1) .6s both}
+.glb-pin.up .glb-drw{animation:glbUp .22s ease-in both}.glb-pin.up .glb-lab,.glb-pin.up .glb-sh{opacity:0;transition:opacity .15s}
+@keyframes glbDrop{0%{translate:0 -150px;opacity:0}30%{opacity:1}62%{translate:0 0;scale:1.12 .82}78%{translate:0 -10px;scale:.94 1.06}90%{translate:0 0;scale:1.03 .97}100%{translate:0 0;scale:1}}
+@keyframes glbSpin{0%{transform:perspective(200px) rotateY(-540deg)}100%{transform:perspective(200px) rotateY(0)}}
+@keyframes glbUp{to{translate:0 -120px;opacity:0}}
+@keyframes glbBob{50%{translate:0 -5px}}
+@keyframes glbShB{50%{scale:.82;opacity:.75}}
+@keyframes glbSh{0%{scale:.1;opacity:0}62%{scale:1.3;opacity:1}100%{scale:1}}
+@keyframes glbRp{0%{opacity:.95;scale:.3}100%{opacity:0;scale:2.8}}
+@keyframes glbSp{0%{opacity:1;translate:0 0;scale:1}100%{opacity:0;translate:calc(cos(var(--a)) * 34px) calc(sin(var(--a)) * 34px);scale:.3}}
+@keyframes glbLab{from{opacity:0;translate:-50% 12px;scale:.5}to{opacity:1}}
+@media (prefers-color-scheme:dark){
+ .glb{background:linear-gradient(180deg,#2D5C8A 0%,#5D8FB8 60%,#A9C9DE 100%)}
+ .glb-sun{background:#FFE4A8;box-shadow:0 0 0 10px rgba(255,214,150,.22),0 0 40px 18px rgba(255,200,130,.3)}
+ .glb-cl{opacity:.45!important}
+}
+@media (prefers-reduced-motion:reduce){.glb-pin *,.glb-cl{animation:none!important}.glb-pin .glb-lab{opacity:1}}
 
 /* teléfonos angostos (≤360 px): los pasos de arriba caben y la burbuja de Rumbo no queda en columna */
 @media (max-width:360px){
@@ -3629,16 +3649,12 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 }
 /* ================= tus sellos: tablero de cuatro tarjetas ================= */
 /* en este paso no va la isla grande: Rumbo platica arriba, chico, y el tablero ocupa toda la pantalla */
-#flow[data-step=perfil] .fl-slot,#flow[data-step=perfil] .fl-right{display:none!important}
-#flow[data-step=perfil] .fl-left{flex:1 1 auto!important;box-shadow:none}
-#flow[data-step=perfil] .fl-main{justify-content:flex-start}
-#flow[data-step=perfil] .fl-foot-in{max-width:760px;margin-inline:auto}
+#flow[data-step=perfil] .fl-slot,#flow[data-step=perfil] .fl-right,#flow[data-step=metas] .fl-slot,#flow[data-step=metas] .fl-right{display:none!important}
+#flow[data-step=perfil] .fl-left,#flow[data-step=metas] .fl-left{flex:1 1 auto!important;box-shadow:none}
+#flow[data-step=perfil] .fl-main,#flow[data-step=metas] .fl-main{justify-content:flex-start}
+#flow[data-step=perfil] .fl-foot-in,#flow[data-step=metas] .fl-foot-in{max-width:760px;margin-inline:auto}
 .sb{width:100%;max-width:760px;margin:0 auto;padding-top:4px}
 
-.sb-hd{display:flex;align-items:flex-end;gap:10px;margin:0 0 14px}
-.sb-rb{width:74px;height:84px;flex:none;position:relative}
-.sb-rb .rb{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
-.sb-say{position:relative;margin:0 0 18px;padding:11px 15px;border-radius:18px 18px 18px 6px;background:var(--surface);border:1.5px solid var(--line-2);color:var(--ink);font:750 15.5px/1.35 var(--ff);box-shadow:0 6px 16px rgba(20,50,63,.08);max-width:440px}
 .sb-ti{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
 .sb-h{margin:0;font:900 clamp(27px,7.4vw,38px)/1.08 var(--ff);letter-spacing:-.01em;color:var(--ink);outline:none}
 .sb-sub{margin:0 0 18px;font-size:15.5px;line-height:1.4;color:var(--ink-2)}
@@ -3718,16 +3734,12 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .sb-t,.sh-ic{--ti:color-mix(in srgb,var(--tc) 62%,#FFFFFF)}
  .sh-ic{color:color-mix(in srgb,var(--tc) 62%,#FFFFFF)}
  .sb-big{color:#FF7A66}
- .sb-say{background:#FFF8EC;border-color:transparent;color:#14323F;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 }
 @media (prefers-reduced-motion:reduce){.sb-t,.sb-t.stamping,.sb-t.stamping .sb-st,.sb-big.on,.sb-ti.thump{animation:none}.sh-card,.sh-bg{transition:none}}
 /* el paso ocupa más ancho en pantallas grandes; en compu todo un poco más grande */
-#flow[data-step=perfil] .fl-in,#flow[data-step=perfil] .fl-foot-in{max-width:820px!important}
+#flow[data-step=perfil] .fl-in,#flow[data-step=perfil] .fl-foot-in,#flow[data-step=metas] .fl-in,#flow[data-step=metas] .fl-foot-in{max-width:820px!important}
 @media (min-width:700px){
- #flow[data-step=perfil] .fl-main{justify-content:center}
  .sb{padding-top:12px}
- .sb-rb{width:96px;height:108px}
- .sb-say{font-size:17px}
  .sb-t{min-height:118px;padding:18px 18px 18px 20px;gap:16px}
  .sb-ic{width:58px;height:58px}.sb-ic svg{width:30px;height:30px}
  .sb-tx b{font-size:22px}
@@ -3743,6 +3755,57 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .sb-st{padding:4px 6px;font-size:9.5px}.sb-st b{font-size:10.5px}.sb-st small{font-size:6.5px}.sb-st.is-round{width:50px;height:50px}.sb-st.is-round b{font-size:13px}
  .sb-tx b{font-size:17px}
 }
+
+/* ================= franja de cielo con Rumbo (pasaporte y meta) ================= */
+.hb{position:relative;height:clamp(128px,19vh,176px);margin:2px 0 18px;border-radius:26px;overflow:hidden;isolation:isolate;
+ background:linear-gradient(180deg,#8FD0F2 0%,#BFE6F7 58%,#E6F5FB 100%);box-shadow:inset 0 -1px 0 rgba(20,50,63,.06)}
+.hb-sea{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#6EC3E6,#4FA9D6);z-index:0}
+.hb-sea::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.55)}
+.hb-sea::after{content:"";position:absolute;inset:8px 0 0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.5) 38px 54px,transparent 54px 120px);background-size:240px 4px;background-repeat:repeat-x;background-position:0 6px;opacity:.7;animation:hbWave 9s linear infinite}
+@keyframes hbWave{to{background-position:240px 6px}}
+.hb-cl{position:absolute;z-index:0;height:22px;border-radius:99px;background:#fff;opacity:.92;box-shadow:16px -9px 0 2px #fff,34px 0 0 -1px #fff;animation:hbCl linear infinite}
+.hb-c1{width:52px;top:18%;left:-80px;animation-duration:38s}
+.hb-c2{width:40px;top:36%;left:-80px;animation-duration:52s;animation-delay:-20s;opacity:.75;scale:.8}
+.hb-c3{width:60px;top:10%;left:-80px;animation-duration:64s;animation-delay:-41s;opacity:.85}
+@keyframes hbCl{to{translate:calc(100vw + 160px) 0}}
+.hb-rb{position:absolute;z-index:2;left:clamp(10px,4%,34px);bottom:4%;width:clamp(86px,22vw,124px);aspect-ratio:1/1.05}
+.hb-rb .rb{position:absolute;left:8%;right:8%;bottom:16%;width:84%;height:auto;animation:hbBob 3.4s ease-in-out infinite}
+@keyframes hbBob{50%{translate:0 -4px}}
+.hb-isle{position:absolute;left:0;right:0;bottom:4%;height:30%;border-radius:50%;background:radial-gradient(60% 70% at 50% 35%,#9FD486 0 55%,#7FB96A 56% 66%,#EBD29E 67% 86%,transparent 87%);filter:drop-shadow(0 4px 0 #D6B57B)}
+.hb-say{position:absolute;z-index:3;left:calc(clamp(10px,4%,34px) + clamp(86px,22vw,124px) + 6px);right:14px;top:50%;translate:0 -60%;margin:0;width:fit-content;max-width:440px;padding:10px 14px;border-radius:18px 18px 18px 6px;background:#FFFBF2;color:#14323F;font:800 15.5px/1.35 var(--ff);box-shadow:0 8px 20px rgba(20,60,90,.16)}
+.hb-say::before{content:"";position:absolute;left:-7px;bottom:10px;width:14px;height:14px;background:inherit;border-radius:3px;rotate:45deg}
+@media (min-width:700px){.hb{height:180px}.hb-say{font-size:18px;padding:13px 18px}}
+@media (prefers-color-scheme:dark){
+ .hb{background:linear-gradient(180deg,#1E3F66 0%,#3C6B93 60%,#6E97B5 100%)}
+ .hb-sea{background:linear-gradient(180deg,#24577A,#163E5A)}
+ .hb-cl{opacity:.35}
+ .hb-isle{background:radial-gradient(60% 70% at 50% 35%,#5E9A58 0 55%,#4D8448 56% 66%,#B49C6F 67% 86%,transparent 87%);filter:drop-shadow(0 4px 0 #8A7550)}
+}
+@media (prefers-reduced-motion:reduce){.hb-cl,.hb-sea::after,.hb-rb .rb{animation:none}}
+
+/* ================= tu meta: mismo lenguaje que el pasaporte ================= */
+.mt{width:100%;max-width:760px;margin:0 auto}
+#flow[data-step=metas] .fl-h{font:900 clamp(27px,7.4vw,38px)/1.08 var(--ff);letter-spacing:-.01em;margin:0 0 6px}
+#flow[data-step=metas] .fl-p{font-size:15.5px;color:var(--ink-2);margin:0 0 18px}
+#flow[data-step=metas] .sug{border:0;border-radius:24px;padding:22px 22px 20px;color:#FFF8EC;background:radial-gradient(120% 100% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(135deg,#C2432A,#A8521C);box-shadow:0 6px 0 #86321D,0 16px 30px rgba(232,96,60,.25)}
+#flow[data-step=metas] .sug .eyebrow{color:#fff}
+#flow[data-step=metas] .sug h3{color:#fff;font-size:clamp(24px,6.4vw,30px)}
+#flow[data-step=metas] .sug p{color:#fff}
+#flow[data-step=metas] .sug .cmp{color:#FFF8EC;width:52px;height:52px}
+#flow[data-step=metas] .fld{margin:22px 0 0;border:0;padding:0}
+#flow[data-step=metas] .lbl{font:900 17px/1.25 var(--ff);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:10px}
+#flow[data-step=metas] .rstack{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#flow[data-step=metas] .rc{flex-direction:column;align-items:flex-start;gap:10px;min-height:118px;padding:16px;border-radius:20px;border:2px solid var(--line-2);background:var(--surface);box-shadow:0 4px 0 var(--line-2);transition:transform .12s,box-shadow .12s,background-color .2s,border-color .2s}
+#flow[data-step=metas] .rc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line-2)}
+#flow[data-step=metas] .rc .ri{width:44px;height:44px;border-radius:14px}
+#flow[data-step=metas] .rc .tx{font:850 17px/1.2 var(--ff)}
+#flow[data-step=metas] .rc .tx small{display:block;margin-top:4px;font:650 13.5px/1.3 var(--ff);opacity:.8}
+#flow[data-step=metas] .rc.on{background:var(--select);border-color:var(--select);color:var(--on-select);box-shadow:0 4px 0 color-mix(in srgb,var(--select) 65%,#000)}
+#flow[data-step=metas] .seg{gap:10px}
+#flow[data-step=metas] .seg .rc{min-height:52px;flex-direction:row;align-items:center;padding:0 18px;border-radius:16px}
+#flow[data-step=metas] .sub-q{margin-top:16px}
+#flow[data-step=metas] .privnote.goal{margin-top:22px;border-radius:20px}
+@media (max-width:420px){#flow[data-step=metas] .rstack .rc{flex-direction:row;align-items:center;min-height:76px}}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -6263,7 +6326,7 @@ function chartView(){
  var side=!isWide()&&FL.step!=="inicio";
  CHT.querySelector(".ch-sayw").classList.toggle("side",side);CHT.querySelector(".ch-say").style.maxWidth=side?"min(56vw,230px)":"";
 }
-function say(t,m,act){var sc=(FL.step==="metas"||FL.step==="perfil")&&SCN,b=sc?$("#scSay"):$("#chSay");if(!b)return;b.textContent=t||"";if(!RM())restart(b,"pop");mood(sc?SCNRB:SCRB,m||"idle",act)}
+function say(t,m,act){var hb=$("#flBody")&&$("#flBody").querySelector(".hb-say");if(hb&&(FL.step==="metas"||FL.step==="perfil")){if(!t)return;hb.textContent=t;if(!RM())restart(hb,"pop");var hr=$("#flBody").querySelector(".hb-rb .rb");if(hr)mood(hr,m||"idle",act);return}var sc=(FL.step==="metas"||FL.step==="perfil")&&SCN,b=sc?$("#scSay"):$("#chSay");if(!b)return;b.textContent=t||"";if(!RM())restart(b,"pop");mood(sc?SCNRB:SCRB,m||"idle",act)}
 /* pasaporte: se llena mientras escribes */
 function ppHTML(){return '<div class="pp" id="pp" aria-hidden="true"><div class="pp-h"><span>Pasaporte de exploración</span><span>Vocatlas</span></div><dl><div style="grid-column:1/-1"><dt>Nombre</dt><dd class="nm" id="ppN"></dd></div><div><dt>Grado</dt><dd id="ppG"></dd></div><div><dt>Edad</dt><dd id="ppA"></dd></div><div style="grid-column:1/-1"><dt>Estado</dt><dd id="ppE"></dd></div></dl><div class="pp-st" id="ppS">Listo<br>para<br>zarpar</div></div>'}
 function ppSet(id,v){var e=$("#"+id);if(!e)return;e.textContent=v||"—";e.classList.toggle("ppe",!v)}
@@ -6396,15 +6459,15 @@ var STEPS={
    return GIC[M.tipo]+'<p><b style="color:var(--ink)">Tu meta: '+t+', '+ritmoName(M.ritmo).toLowerCase()+'.</b>'+(M.tipo==="top3"&&en?' Cuando la tengas, en Yo verás opciones para estudiar en '+esc(en)+' en cuanto estén listas.':'')+'</p>';
   }
   return {
-   body:'<h2 class="fl-h fl-focus" tabindex="-1">'+(S.nick?'Tu meta, '+esc(S.nick):'Tu meta')+'</h2><p class="fl-p">Te propongo esto '+G.por+'. Ajústalo como quieras.</p>'+
+   body:'<div class="mt">'+PAS.hero("Te armé una propuesta. ¿Qué dices?")+'<h2 class="fl-h fl-focus" tabindex="-1">'+(S.nick?'Tu meta, '+esc(S.nick):'Tu meta')+'</h2><p class="fl-p">Te propongo esto '+G.por+'. Ajústalo como quieras.</p>'+
     '<div class="sug">'+cmp+'<div class="eyebrow">Meta sugerida</div><h3>'+G.t+'</h3><p>'+G.w+'</p></div>'+
     '<fieldset class="fld"><legend class="lbl">¿A qué ritmo quieres ir?</legend><div class="rstack">'+RITMOS.map(function(r){return radioCard("ritmo",r[0],r[1],M.ritmo===r[0],{icon:RIC[r[0]],sub:r[2]})}).join("")+'</div></fieldset>'+
     '<fieldset class="fld"><legend class="lbl">¿Qué quieres lograr?</legend><div class="rstack">'+radioCard("tipo","n","Probar cierto número de carreras",M.tipo==="n",{icon:GIC.n,sub:"Tú eliges cuántas"})+radioCard("tipo","top3","Tener mi top 3",M.tipo==="top3",{icon:GIC.top3,sub:"Las 3 que más te laten, para compararlas"})+'</div><div class="sub-q" id="mSub">'+sub()+'</div></fieldset>'+
-    '<div class="privnote goal" id="mSum" aria-live="polite">'+sum()+'</div>',
+    '<div class="privnote goal" id="mSum" aria-live="polite">'+sum()+'</div></div>',
    foot:'<button class="btn primary wide" id="mGo">'+(ed?'Guardar cambios':'Guardar mi meta')+IC.arrow+'</button>',
    say:"Te armé una propuesta. ¿Qué dices?",mood:"think",act:"look",
    bind:function(){
-    var body=$("#flBody");
+    var body=$("#flBody");PAS.wire();
     function upd(){S.meta=M;save();$("#mSum").innerHTML=sum()}
     function bindSub(){
      bindRadios($("#mSub"),"plazo",function(v){M.plazo=v;upd()});
@@ -13756,52 +13819,82 @@ var GLOBO=(function(){
  /* cada tramo se parte en pedazos de 3° como máximo: así la orilla se curva con el globo y no salen rectas raras */
  LAND=LAND.map(function(P){var o=[];P.forEach(function(p,i){var q=P[(i+1)%P.length],n=Math.max(1,Math.ceil(Math.max(Math.abs(q[0]-p[0]),Math.abs(q[1]-p[1]))/3));for(var k=0;k<n;k++)o.push([p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n])});return o});
  var PLACES={MOR:{n:"Morelos",lat:18.75,lon:-99.07,sub:"México"},CMX:{n:"Ciudad de México",lat:19.43,lon:-99.13,sub:"México"},MX:{n:"México",lat:23.6,lon:-102.5,sub:"Tu estado"}};
+ /* decoración fija sobre el globo (lon, lat): manchas de pasto, árboles, montañas y olitas en el mar */
+ var PATCH=[[-100,45,7],[-88,38,5],[-115,60,6],[-60,-8,8],[-52,-20,5],[-66,-35,4],[20,5,7],[25,-15,6],[10,20,5],[30,55,7],[60,60,8],[95,45,9],[110,30,6],[80,22,5],[135,-25,6],[-40,74,5]];
+ var TREES=[[-100,19],[-92,17],[-103,24],[-96,30],[-85,40],[-78,44],[-120,55],[-100,52],[-62,-4],[-56,-8],[-68,-10],[-50,-14],[-58,-25],[15,2],[22,-4],[28,-10],[20,8],[12,50],[25,56],[40,58],[70,58],[100,55],[115,28],[105,18],[78,20],[145,-30],[120,-25],[-46,66]];
+ var MTS=[[-112,42],[-108,48],[-118,52],[-70,-20],[-71,-32],[-74,-8],[80,32],[88,30],[96,34],[40,-5],[60,45],[-102,26]];
+ var WAVES=[];(function(){for(var la=-60;la<=70;la+=14)for(var lo=-180;lo<180;lo+=22)WAVES.push([lo+(la%28?11:0),la])})();
  var D=Math.PI/180,cur=null;
  function mount(host,code){
   if(!host||host.__g)return;var cv=host.querySelector("canvas"),pin=host.querySelector(".glb-pin");if(!cv||!cv.getContext)return;
   var g={host:host,cv:cv,x:cv.getContext("2d"),pin:pin,lon:-60,lat:-34,z:1,tLon:null,anim:null,raf:0,vis:true,last:0,place:null};host.__g=g;cur=g;
-  function size(){var r=host.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);g.W=r.width;g.H=r.height;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);g.x.setTransform(dpr,0,0,dpr,0,0);
+  function size(){var r=host.getBoundingClientRect();if(r.width<10||r.height<10)return;var dpr=Math.min(2,window.devicePixelRatio||1);g.W=r.width;g.H=r.height;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);g.x.setTransform(dpr,0,0,dpr,0,0);
    g.R0=Math.max(g.W*.82,g.H*1.4);geo(g);draw(g)}
   g.size=size;size();
-  if(window.ResizeObserver)new ResizeObserver(function(){size();placePin(g)}).observe(host);
+  if(window.ResizeObserver)new ResizeObserver(function(){size();placePin(g,true)}).observe(host);
   if(window.IntersectionObserver)new IntersectionObserver(function(es){g.vis=es[0].isIntersecting;loop(g)}).observe(host);
   if(code&&PLACES[code]){var p=PLACES[code];g.z=1.8;geo(g);g.lon=p.lon;g.lat=p.lat-off(g,1.8);g.place=p;draw(g);placePin(g,true)}else loop(g);
   return g}
  /* con zoom el globo crece pero su orilla de arriba se queda en el mismo lugar */
- function geo(g){g.R=g.R0*g.z;g.cx=g.W/2;g.cy=g.H*.42+g.R}
+ function geo(g){g.R=g.R0*g.z;g.cx=g.W/2;g.cy=g.H*.34+g.R}
  /* qué tan al sur del lugar va el centro de la vista para que el lugar quede a ~60 % del alto */
- function off(g,z){var s=1-.2*g.H/(g.R0*z);return Math.asin(Math.max(.3,Math.min(.995,s)))/D}
+ function off(g,z){var s=1-.32*g.H/(g.R0*z);return Math.asin(Math.max(.3,Math.min(.995,s)))/D}
  function proj(g,lon,lat){var l0=g.lon*D,p0=g.lat*D,l=lon*D,p=lat*D,cz=Math.cos(p),dl=l-l0;
   var x=cz*Math.sin(dl),y=Math.cos(p0)*Math.sin(p)-Math.sin(p0)*cz*Math.cos(dl),z=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*cz*Math.cos(dl);
-  if(z<0){var h=Math.hypot(x,y)||1;x/=h;y/=h}return [g.cx+g.R*x,g.cy-g.R*y,z]}
- function draw(g){var x=g.x,W=g.W,H=g.H,R=g.R,cx=g.cx,cy=g.cy;x.clearRect(0,0,W,H);
-  /* resplandor de la atmósfera */
-  var at=x.createRadialGradient(cx,cy,R*.98,cx,cy,R*1.09);at.addColorStop(0,"rgba(160,220,255,.75)");at.addColorStop(1,"rgba(160,220,255,0)");x.fillStyle=at;x.beginPath();x.arc(cx,cy,R*1.09,0,7);x.fill();
-  /* mar */
-  var sea=x.createRadialGradient(cx-R*.25,cy-R*.9,R*.1,cx,cy,R);sea.addColorStop(0,"#5EC2EE");sea.addColorStop(.55,"#3497D3");sea.addColorStop(1,"#1F6FAE");x.fillStyle=sea;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  /* lo que queda detrás se empuja un poco fuera del borde: así las orillas no dibujan una raya sobre el horizonte */
+  if(z<0){var h=Math.hypot(x,y)||1;x=x/h*1.08;y=y/h*1.08}return [g.cx+g.R*x,g.cy-g.R*y,z]}
+ function path(x,pts,dy){x.beginPath();pts.forEach(function(q,i){i?x.lineTo(q[0],q[1]+dy):x.moveTo(q[0],q[1]+dy)});x.closePath()}
+ function draw(g){var x=g.x,W=g.W,H=g.H,R=g.R,cx=g.cx,cy=g.cy,u=Math.min(1.7,Math.max(1,R/300));x.clearRect(0,0,W,H);
+  /* halo claro alrededor (cielo de día, no espacio) */
+  var at=x.createRadialGradient(cx,cy,R*.99,cx,cy,R*1.06);at.addColorStop(0,"rgba(255,255,255,.85)");at.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=at;x.beginPath();x.arc(cx,cy,R*1.06,0,7);x.fill();
+  /* mar, del mismo azul que el de las islas */
+  var sea=x.createLinearGradient(0,cy-R,0,H);sea.addColorStop(0,"#9BE0F7");sea.addColorStop(1,"#4FB2E3");x.fillStyle=sea;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
   x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
-  /* paralelos y meridianos tenues */
-  x.strokeStyle="rgba(255,255,255,.14)";x.lineWidth=1;
-  for(var la=-60;la<=60;la+=30){x.beginPath();var pen=false;for(var lo=-180;lo<=180;lo+=6){var q=proj(g,lo,la);if(q[2]>0){pen?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);pen=true}else pen=false}x.stroke()}
-  for(var lo2=-180;lo2<180;lo2+=30){x.beginPath();var pen2=false;for(var la2=-80;la2<=80;la2+=5){var q2=proj(g,lo2,la2);if(q2[2]>0){pen2?x.lineTo(q2[0],q2[1]):x.moveTo(q2[0],q2[1]);pen2=true}else pen2=false}x.stroke()}
-  /* tierra: sombra, relleno y orilla */
-  LAND.forEach(function(poly){var vis=0,pts=poly.map(function(p){var q=proj(g,p[0],p[1]);if(q[2]>0)vis++;return q});if(!vis)return;
-   x.beginPath();pts.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();
-   x.fillStyle="#8FCB7A";x.fill();x.lineWidth=2;x.strokeStyle="#5E9E57";x.stroke()});
-  /* México resaltado cuando ya elegiste */
-  if(g.place){var m=proj(g,g.place.lon,g.place.lat);if(m[2]>0){var gl=x.createRadialGradient(m[0],m[1],0,m[0],m[1],R*.09);gl.addColorStop(0,"rgba(255,230,140,.9)");gl.addColorStop(1,"rgba(255,230,140,0)");x.fillStyle=gl;x.beginPath();x.arc(m[0],m[1],R*.09,0,7);x.fill()}}
-  /* luz de arriba y sombra de la orilla para que se vea redonda */
-  var sh=x.createRadialGradient(cx-R*.2,cy-R*1.05,R*.2,cx,cy,R*1.02);sh.addColorStop(0,"rgba(255,255,255,.22)");sh.addColorStop(.6,"rgba(255,255,255,0)");sh.addColorStop(1,"rgba(10,40,80,.35)");x.fillStyle=sh;x.fillRect(0,0,W,H);
-  x.restore()}
+  /* olitas */
+  x.strokeStyle="rgba(255,255,255,.55)";x.lineCap="round";x.lineWidth=1.6*u;
+  WAVES.forEach(function(w){var q=proj(g,w[0],w[1]);if(q[2]<.15)return;var s=5*u*q[2];x.globalAlpha=Math.min(1,q[2]*1.4);x.beginPath();x.moveTo(q[0]-s,q[1]);x.quadraticCurveTo(q[0]-s/2,q[1]-s*.5,q[0],q[1]);x.quadraticCurveTo(q[0]+s/2,q[1]+s*.5,q[0]+s,q[1]);x.stroke()});x.globalAlpha=1;
+  var P=[];LAND.forEach(function(poly){var vis=0,pts=poly.map(function(p){var q=proj(g,p[0],p[1]);if(q[2]>0)vis++;return q});if(vis)P.push(pts)});
+  x.lineJoin="round";
+  /* agua bajita turquesa alrededor de la costa */
+  x.strokeStyle="rgba(190,246,240,.85)";x.lineWidth=12*u;P.forEach(function(p){path(x,p,0);x.stroke()});
+  /* grosor de la isla (como las islas del mapa): la tierra corrida hacia abajo en café arena */
+  x.fillStyle="#C99A5E";x.strokeStyle="#C99A5E";x.lineWidth=8*u;P.forEach(function(p){path(x,p,4*u);x.fill();x.stroke()});
+  /* arena */
+  x.fillStyle="#F6E2AE";x.strokeStyle="#F6E2AE";x.lineWidth=8*u;P.forEach(function(p){path(x,p,0);x.fill();x.stroke()});
+  /* pasto */
+  x.fillStyle="#A6DC86";P.forEach(function(p){path(x,p,0);x.fill()});
+  /* textura: manchas de pasto más oscuro, montañas y árboles (solo en lo que mira hacia ti) */
+  x.fillStyle="#92CF75";
+  PATCH.forEach(function(m){var q=proj(g,m[0],m[1]);if(q[2]<.1)return;var r=R*Math.sin(m[2]*D)*.55;x.beginPath();x.ellipse(q[0],q[1],r,r*Math.max(.25,q[2]),0,0,7);x.fill()});
+  var deco=[];MTS.forEach(function(m){var q=proj(g,m[0],m[1]);if(q[2]>.12)deco.push([q,0])});TREES.forEach(function(t){var q=proj(g,t[0],t[1]);if(q[2]>.12)deco.push([q,1])});
+  deco.sort(function(a,b){return a[0][1]-b[0][1]});
+  deco.forEach(function(d){var q=d[0],k=Math.min(1,q[2]*1.3),s=u*k;x.globalAlpha=Math.min(1,q[2]*2);
+   if(d[1]){/* árbol: tronco y copa redonda con brillo */
+    x.fillStyle="rgba(40,80,40,.25)";x.beginPath();x.ellipse(q[0],q[1]+1*s,4.2*s,1.6*s,0,0,7);x.fill();
+    x.fillStyle="#8A5A33";x.fillRect(q[0]-.9*s,q[1]-5*s,1.8*s,5*s);
+    x.fillStyle="#4E9A4A";x.beginPath();x.arc(q[0],q[1]-7*s,4.4*s,0,7);x.fill();
+    x.fillStyle="#6DB85C";x.beginPath();x.arc(q[0]-1.2*s,q[1]-8.2*s,2.4*s,0,7);x.fill()}
+   else{/* montaña con nieve */
+    var h=12*s,w=9*s;x.fillStyle="#9C7B58";x.beginPath();x.moveTo(q[0]-w,q[1]);x.lineTo(q[0],q[1]-h);x.lineTo(q[0]+w,q[1]);x.closePath();x.fill();
+    x.fillStyle="#86664A";x.beginPath();x.moveTo(q[0],q[1]-h);x.lineTo(q[0]+w,q[1]);x.lineTo(q[0]+w*.2,q[1]);x.closePath();x.fill();
+    x.fillStyle="#FFFFFF";x.beginPath();x.moveTo(q[0]-w*.36,q[1]-h*.62);x.lineTo(q[0],q[1]-h);x.lineTo(q[0]+w*.36,q[1]-h*.62);x.lineTo(q[0]+w*.12,q[1]-h*.68);x.lineTo(q[0]-w*.05,q[1]-h*.58);x.closePath();x.fill()}});
+  x.globalAlpha=1;
+  /* donde vives: halo dorado bajo el pin */
+  if(g.place&&!g.anim){var m=proj(g,g.place.lon,g.place.lat);if(m[2]>0){var gl=x.createRadialGradient(m[0],m[1],0,m[0],m[1],26*u);gl.addColorStop(0,"rgba(255,226,120,.85)");gl.addColorStop(1,"rgba(255,226,120,0)");x.fillStyle=gl;x.beginPath();x.ellipse(m[0],m[1],26*u,15*u,0,0,7);x.fill()}}
+  /* luz del sol arriba a la izquierda y sombra suave en la orilla para que se vea redonda */
+  var sh=x.createRadialGradient(cx-R*.35,cy-R*1.02,R*.1,cx,cy,R*1.01);sh.addColorStop(0,"rgba(255,250,225,.3)");sh.addColorStop(.7,"rgba(255,255,255,0)");sh.addColorStop(1,"rgba(20,70,110,.1)");x.fillStyle=sh;x.fillRect(0,0,W,H);
+  x.restore();
+  /* borde de luz en el horizonte */
+  x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=2;x.beginPath();x.arc(cx,cy,R-1,Math.PI*1.05,Math.PI*1.95);x.stroke()}
  function placePin(g,instant){var pin=g.pin;if(!pin||!g.place)return;var q=proj(g,g.place.lon,g.place.lat);
   pin.querySelector("b").textContent=g.place.n;pin.querySelector("small").textContent=g.place.sub;
   pin.style.left=q[0].toFixed(1)+"px";pin.style.top=q[1].toFixed(1)+"px";pin.hidden=false;
-  if(!instant){pin.classList.remove("drop");void pin.offsetWidth;pin.classList.add("drop")}else pin.classList.add("on")}
+  pin.classList.remove("up");if(!instant){pin.classList.remove("drop");void pin.offsetWidth;pin.classList.add("drop")}else if(!pin.classList.contains("drop"))pin.classList.add("on")}
  function loop(g){if(g.raf||!g.vis||!g.host.isConnected)return;
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   g.raf=requestAnimationFrame(function f(now){g.raf=0;if(!g.vis||!g.host.isConnected)return;
    var dt=g.last?Math.min(.1,(now-g.last)/1000):0;
-   if(g.anim){var a=g.anim,k=Math.min(1,(now-a.t0)/a.ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;g.lon=a.l0+(a.l1-a.l0)*e;g.lat=a.p0+(a.p1-a.p0)*e;g.z=a.z0+(a.z1-a.z0)*e*e;geo(g);draw(g);g.last=now;
+   if(g.anim){var a=g.anim,k=Math.min(1,(now-a.t0)/a.ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;g.lon=a.l0+(a.l1-a.l0)*e;g.lat=a.p0+(a.p1-a.p0)*e;g.z=a.z0+(a.z1-a.z0)*e*e-(a.dip||0)*Math.sin(Math.PI*k);geo(g);draw(g);g.last=now;
     if(k>=1){g.anim=null;g.last=0;placePin(g);if(typeof sfx==="function")try{sfx("pop")}catch(_){}return}
     g.raf=requestAnimationFrame(f);return}
    if(g.place||rm)return;
@@ -13809,11 +13902,19 @@ var GLOBO=(function(){
    if(g.last&&now-g.last<32){g.raf=requestAnimationFrame(f);return}
    g.lon+=dt*9;if(g.lon>180)g.lon-=360;g.last=now;draw(g);g.raf=requestAnimationFrame(f)})}
  function go(code){var g=cur;if(!g||!g.host.isConnected)return;var p=PLACES[code]||PLACES.MX;
-  if(g.place===p)return;g.place=p;if(g.pin){g.pin.classList.remove("drop","on");g.pin.hidden=true}
-  var l1=p.lon,d=((l1-g.lon)%360+540)%360-180;/* camino corto, pero al menos media vuelta para que se note el giro */
-  if(Math.abs(d)<120)d+=d<0?-360:360;
-  g.anim={t0:performance.now(),ms:1600,l0:g.lon,l1:g.lon+d,p0:g.lat,p1:p.lat-off(g,1.8),z0:g.z,z1:1.8};g.last=0;cancelAnimationFrame(g.raf);g.raf=0;loop(g)}
- function html(){return '<div class="glb" aria-hidden="true"><i class="glb-st"></i><canvas></canvas><div class="glb-pin" hidden><span class="glb-lab"><b></b><small></small></span><svg class="glb-dr" viewBox="0 0 30 40"><path d="M15 39C15 39 2 23.5 2 14a13 13 0 0 1 26 0c0 9.5-13 25-13 25Z" fill="#E8603C" stroke="#9C3A1F" stroke-width="1.6"/><circle cx="15" cy="14" r="5.4" fill="#FFF8EC"/></svg><i class="glb-sh"></i><i class="glb-rp"></i></div></div>'}
+  if(g.place===p)return;var had=!!g.place;g.place=p;if(g.pin){g.pin.classList.add("up");setTimeout(function(){if(g.anim){g.pin.classList.remove("drop","on","up");g.pin.hidden=true}},had?220:0)}
+  var l1=p.lon,d=((l1-g.lon)%360+540)%360-180;
+  /* la primera vez da al menos media vuelta para que se note el giro; si ya había lugar, salta: se aleja un poco y vuelve a acercarse */
+  if(!had&&Math.abs(d)<120)d+=d<0?-360:360;
+  g.anim={t0:performance.now(),ms:had?1100:1900,l0:g.lon,l1:g.lon+d,p0:g.lat,p1:p.lat-off(g,1.8),z0:g.z,z1:1.8,dip:had?.55:.25};g.last=0;cancelAnimationFrame(g.raf);g.raf=0;loop(g)}
+ function html(){return '<div class="glb" aria-hidden="true"><i class="glb-sun"></i><i class="glb-cl glb-c1"></i><i class="glb-cl glb-c2"></i><canvas></canvas><i class="glb-cl glb-c3"></i>'+
+  '<div class="glb-pin" hidden><i class="glb-rp"></i><i class="glb-rp r2"></i><i class="glb-sh"></i>'+
+  '<span class="glb-sp">'+[0,1,2,3,4,5,6,7].map(function(i){return '<i style="--a:'+(i*45+22)+'deg"></i>'}).join("")+'</span>'+
+  '<span class="glb-drw"><svg class="glb-dr" viewBox="0 0 44 58"><defs><linearGradient id="glbPg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#D4432A"/></linearGradient></defs>'+
+  '<path d="M22 56C22 56 3 35 3 21a19 19 0 0 1 38 0c0 14-19 35-19 35Z" fill="url(#glbPg)" stroke="#A3341F" stroke-width="2"/>'+
+  '<path d="M10 15a13 13 0 0 1 9-9" fill="none" stroke="#FFD2BE" stroke-width="3" stroke-linecap="round" opacity=".8"/>'+
+  '<circle cx="22" cy="21" r="10.5" fill="#FFF8EC"/><path d="M16.5 22.5 22 17.5l5.5 5v5.2h-11Z" fill="#D4432A"/><rect x="20.4" y="24" width="3.2" height="3.7" rx=".6" fill="#FFF8EC"/></svg></span>'+
+  '<span class="glb-lab"><b></b><small></small></span></div></div>'}
  return {mount:mount,go:go,html:html,PLACES:PLACES}})();
 
 /* ================= tus sellos (antes «pasaporte») =================
@@ -13847,7 +13948,11 @@ var PAS=(function(){
  function count(){var n=0;for(var i=0;i<4;i++)if(done(i))n++;return n}
 
  /* Rumbo platicando arriba */
- function talk(t,m,a){var b=$p("#pfSay"),rb=$p("#pfRb .rb");if(!b)return;b.textContent=t;if(!rm())restart(b,"pop");if(rb&&typeof mood==="function")try{mood(rb,m||"happy",a)}catch(e){}}
+ function talk(t,m,a){if(typeof say==="function")try{say(t,m||"happy",a)}catch(e){}}
+ /* franja de cielo con Rumbo platicando (pasaporte y meta) */
+ function hero(t){return '<div class="hb" aria-live="polite"><i class="hb-cl hb-c1"></i><i class="hb-cl hb-c2"></i><i class="hb-cl hb-c3"></i><i class="hb-sea"></i>'+
+  '<span class="hb-rb"><i class="hb-isle"></i>'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say">'+t+'</p></div>'}
+ function wire(){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}}
 
  function stampHTML(i){var x=T[i];return '<span class="sb-st'+(x.round?' is-round':'')+'"><b>'+x.st[0]+'</b><small>'+x.st[1]+'</small></span>'}
  function tile(i){var x=T[i],v=val(i);
@@ -13859,7 +13964,7 @@ var PAS=(function(){
  function shell(edit){
   ed=!!edit;
   return '<div class="sb" id="sb">'+
-   '<div class="sb-hd"><span class="sb-rb" id="pfRb">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="sb-say" id="pfSay" aria-live="polite">'+(ed?'Cambia lo que quieras.':nickOk(S.nick)?'¡Hola otra vez, '+esc(S.nick)+'!':'¡Hola! Junta tus sellos y zarpamos.')+'</p></div>'+
+   hero(ed?'Cambia lo que quieras.':nickOk(S.nick)?'¡Hola otra vez, '+esc(S.nick)+'!':'¡Hola! Junta tus sellos y zarpamos.')+
    '<div class="sb-ti" id="sbTi"><h2 class="sb-h fl-focus" tabindex="-1">'+(ed?'Tus sellos':'Antes de zarpar')+'</h2><span class="sb-big'+(ready()?' on still':'')+'" id="sbBig" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span></div>'+
    '<p class="sb-sub">Toca cada tarjeta para ganar su sello. Apodo y grado son necesarios.</p>'+
    '<div class="sb-board" id="sbBoard">'+T.map(function(x,i){return tile(i)}).join("")+'</div>'+
@@ -13927,7 +14032,7 @@ var PAS=(function(){
  }
  function bindTile(b){b.onclick=function(){open(+b.getAttribute("data-t"))}}
  function start(){
-  var rb=$p("#pfRb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}
+  wire();
   each(document.querySelectorAll(".sb-t"),bindTile);
   var g=$p("#fGo");if(g)g.onclick=function(){
    if(!ready()){if(!rm())restart(g,"shake");talk("Me falta un sello.","think");open(done(0)?1:0);return}
@@ -13936,7 +14041,7 @@ var PAS=(function(){
  }
  /* si se sale del paso con una hoja abierta, se quita */
  function drop(){if(sheet){var s=sheet;sheet=null;if(s.el.parentNode)s.el.parentNode.removeChild(s.el)}}
- return {shell:shell,start:start,open:open,drop:drop};
+ return {shell:shell,start:start,open:open,drop:drop,hero:hero,wire:wire};
 })();
 
 /* ================= Cuenta: inicio de sesión, Premium por correo y avance en la nube =================

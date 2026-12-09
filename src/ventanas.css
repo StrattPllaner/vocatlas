@@ -373,29 +373,49 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .cl-today{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media (max-width:520px){.cl-today>:last-child:nth-child(odd){grid-column:1/-1}}
 
-/* ================= globo del pasaporte ================= */
-.glb{position:relative;height:clamp(150px,24vh,220px);margin:0 0 16px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#123A63 0%,#2C6FA6 55%,#7EC3EA 100%);box-shadow:inset 0 -2px 0 rgba(255,255,255,.25)}
-.glb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* estrellas: un solo elemento con puntos de sombra, quietas (no cuestan nada) */
-.glb-st{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.85;box-shadow:24px 14px #fff,70px 34px rgba(255,255,255,.6),118px 10px #fff,160px 46px rgba(255,255,255,.5),210px 20px #fff,258px 40px rgba(255,255,255,.7),300px 12px #fff,344px 30px rgba(255,255,255,.5),390px 16px #fff,430px 42px rgba(255,255,255,.6),470px 8px #fff,520px 28px rgba(255,255,255,.5),560px 18px #fff,600px 38px rgba(255,255,255,.6),46px 60px rgba(255,255,255,.4),190px 66px rgba(255,255,255,.4),330px 70px rgba(255,255,255,.35),480px 64px rgba(255,255,255,.4)}
-.glb-pin{position:absolute;width:0;height:0;z-index:2}
-.glb-dr{position:absolute;left:-15px;top:-40px;width:30px;height:40px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
-.glb-sh{position:absolute;left:-8px;top:-3px;width:16px;height:6px;border-radius:50%;background:rgba(0,0,0,.3)}
-.glb-rp{position:absolute;left:-20px;top:-8px;width:40px;height:16px;border-radius:50%;border:2.5px solid #FFE38A;opacity:0}
-.glb-lab{position:absolute;left:0;bottom:46px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;padding:6px 12px 7px;border-radius:14px;background:#FFFFFF;color:#14323F;white-space:nowrap;box-shadow:0 6px 14px rgba(8,30,55,.35)}
+/* ================= globo del pasaporte: cielo de día, la Tierra como isla grande ================= */
+.glb{position:relative;height:clamp(170px,27vh,240px);margin:0 0 16px;border-radius:24px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#86CBF0 0%,#B5E1F6 55%,#DDF2FB 100%);box-shadow:inset 0 -1px 0 rgba(20,50,63,.06)}
+.glb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.glb-sun{position:absolute;z-index:0;right:12%;top:12%;width:46px;height:46px;border-radius:50%;background:#FFF1B8;box-shadow:0 0 0 10px rgba(255,241,184,.35),0 0 40px 18px rgba(255,236,160,.45)}
+.glb-cl{position:absolute;height:20px;border-radius:99px;background:#fff;box-shadow:15px -8px 0 2px #fff,32px 0 0 -1px #fff;animation:hbCl linear infinite;left:-80px}
+.glb-c1{z-index:0;width:48px;top:14%;animation-duration:46s;animation-delay:-12s;opacity:.95}
+.glb-c2{z-index:0;width:36px;top:32%;animation-duration:60s;animation-delay:-38s;opacity:.7;scale:.8}
+.glb-c3{z-index:3;width:56px;top:22%;animation-duration:34s;animation-delay:-6s;opacity:.75;filter:blur(.3px)}
+.glb-pin{position:absolute;width:0;height:0;z-index:4}
+.glb-drw{position:absolute;left:-17px;top:-45px;width:34px;height:45px;transform-origin:50% 100%;animation:glbBob 2.8s ease-in-out 1.2s infinite}
+.glb-dr{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 3px rgba(40,20,10,.3))}
+.glb-sh{position:absolute;left:-10px;top:-4px;width:20px;height:8px;border-radius:50%;background:rgba(30,40,20,.32);animation:glbShB 2.8s ease-in-out 1.2s infinite}
+.glb-rp{position:absolute;left:-22px;top:-9px;width:44px;height:18px;border-radius:50%;border:3px solid #FFE07A;opacity:0}
+.glb-sp{position:absolute;left:0;top:-26px;width:0;height:0}
+.glb-sp i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#FFD45C;opacity:0;rotate:var(--a)}
+.glb-sp i:nth-child(even){background:#fff;width:5px;height:5px}
+.glb-lab{position:absolute;left:0;bottom:56px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;padding:6px 13px 7px;border-radius:14px;background:#FFFFFF;color:#14323F;white-space:nowrap;box-shadow:0 6px 16px rgba(8,30,55,.25);opacity:0}
 .glb-lab::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;rotate:45deg}
 .glb-lab b{font:900 16px/1.1 var(--ff,Nunito,sans-serif)}.glb-lab small{font:750 11px/1.2 var(--ff,Nunito,sans-serif);color:#5C6B76}
 .glb-pin.on .glb-lab{opacity:1}
-.glb-pin.drop .glb-dr{animation:glbDrop .6s cubic-bezier(.3,1.5,.5,1) both}
-.glb-pin.drop .glb-sh{animation:glbSh .6s cubic-bezier(.3,1.5,.5,1) both}
-.glb-pin.drop .glb-rp{animation:glbRp .9s ease-out .45s both}
-.glb-pin.drop .glb-lab{animation:glbLab .45s cubic-bezier(.3,1.6,.5,1) .35s both}
-@keyframes glbDrop{0%{translate:0 -90px;opacity:0}40%{opacity:1}70%{translate:0 0;scale:1.08 .9}85%{scale:.96 1.05}100%{translate:0 0;scale:1}}
-@keyframes glbSh{0%{scale:.2;opacity:0}70%{scale:1.2;opacity:1}100%{scale:1}}
-@keyframes glbRp{0%{opacity:.9;scale:.3}100%{opacity:0;scale:2.6}}
-@keyframes glbLab{from{opacity:0;translate:-50% 10px;scale:.6}}
-.glb-dr,.glb-sh{transform-origin:50% 100%}
-@media (prefers-reduced-motion:reduce){.glb-pin *{animation:none!important}}
+.glb-pin.drop .glb-drw{animation:glbDrop .8s cubic-bezier(.3,1.4,.5,1) both,glbBob 2.8s ease-in-out 1.4s infinite}
+.glb-pin.drop .glb-dr{animation:glbSpin .55s ease-out both}
+.glb-pin.drop .glb-sh{animation:glbSh .8s cubic-bezier(.3,1.4,.5,1) both,glbShB 2.8s ease-in-out 1.4s infinite}
+.glb-pin.drop .glb-rp{animation:glbRp 1s ease-out .5s both}
+.glb-pin.drop .glb-rp.r2{animation-delay:.72s}
+.glb-pin.drop .glb-sp i{animation:glbSp .7s ease-out .5s both}
+.glb-pin.drop .glb-lab{animation:glbLab .5s cubic-bezier(.3,1.6,.5,1) .6s both}
+.glb-pin.up .glb-drw{animation:glbUp .22s ease-in both}.glb-pin.up .glb-lab,.glb-pin.up .glb-sh{opacity:0;transition:opacity .15s}
+@keyframes glbDrop{0%{translate:0 -150px;opacity:0}30%{opacity:1}62%{translate:0 0;scale:1.12 .82}78%{translate:0 -10px;scale:.94 1.06}90%{translate:0 0;scale:1.03 .97}100%{translate:0 0;scale:1}}
+@keyframes glbSpin{0%{transform:perspective(200px) rotateY(-540deg)}100%{transform:perspective(200px) rotateY(0)}}
+@keyframes glbUp{to{translate:0 -120px;opacity:0}}
+@keyframes glbBob{50%{translate:0 -5px}}
+@keyframes glbShB{50%{scale:.82;opacity:.75}}
+@keyframes glbSh{0%{scale:.1;opacity:0}62%{scale:1.3;opacity:1}100%{scale:1}}
+@keyframes glbRp{0%{opacity:.95;scale:.3}100%{opacity:0;scale:2.8}}
+@keyframes glbSp{0%{opacity:1;translate:0 0;scale:1}100%{opacity:0;translate:calc(cos(var(--a)) * 34px) calc(sin(var(--a)) * 34px);scale:.3}}
+@keyframes glbLab{from{opacity:0;translate:-50% 12px;scale:.5}to{opacity:1}}
+@media (prefers-color-scheme:dark){
+ .glb{background:linear-gradient(180deg,#2D5C8A 0%,#5D8FB8 60%,#A9C9DE 100%)}
+ .glb-sun{background:#FFE4A8;box-shadow:0 0 0 10px rgba(255,214,150,.22),0 0 40px 18px rgba(255,200,130,.3)}
+ .glb-cl{opacity:.45!important}
+}
+@media (prefers-reduced-motion:reduce){.glb-pin *,.glb-cl{animation:none!important}.glb-pin .glb-lab{opacity:1}}
 
 /* teléfonos angostos (≤360 px): los pasos de arriba caben y la burbuja de Rumbo no queda en columna */
 @media (max-width:360px){

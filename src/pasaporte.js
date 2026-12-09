@@ -29,7 +29,11 @@ var PAS=(function(){
  function count(){var n=0;for(var i=0;i<4;i++)if(done(i))n++;return n}
 
  /* Rumbo platicando arriba */
- function talk(t,m,a){var b=$p("#pfSay"),rb=$p("#pfRb .rb");if(!b)return;b.textContent=t;if(!rm())restart(b,"pop");if(rb&&typeof mood==="function")try{mood(rb,m||"happy",a)}catch(e){}}
+ function talk(t,m,a){if(typeof say==="function")try{say(t,m||"happy",a)}catch(e){}}
+ /* franja de cielo con Rumbo platicando (pasaporte y meta) */
+ function hero(t){return '<div class="hb" aria-live="polite"><i class="hb-cl hb-c1"></i><i class="hb-cl hb-c2"></i><i class="hb-cl hb-c3"></i><i class="hb-sea"></i>'+
+  '<span class="hb-rb"><i class="hb-isle"></i>'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say">'+t+'</p></div>'}
+ function wire(){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}}
 
  function stampHTML(i){var x=T[i];return '<span class="sb-st'+(x.round?' is-round':'')+'"><b>'+x.st[0]+'</b><small>'+x.st[1]+'</small></span>'}
  function tile(i){var x=T[i],v=val(i);
@@ -41,7 +45,7 @@ var PAS=(function(){
  function shell(edit){
   ed=!!edit;
   return '<div class="sb" id="sb">'+
-   '<div class="sb-hd"><span class="sb-rb" id="pfRb">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="sb-say" id="pfSay" aria-live="polite">'+(ed?'Cambia lo que quieras.':nickOk(S.nick)?'¡Hola otra vez, '+esc(S.nick)+'!':'¡Hola! Junta tus sellos y zarpamos.')+'</p></div>'+
+   hero(ed?'Cambia lo que quieras.':nickOk(S.nick)?'¡Hola otra vez, '+esc(S.nick)+'!':'¡Hola! Junta tus sellos y zarpamos.')+
    '<div class="sb-ti" id="sbTi"><h2 class="sb-h fl-focus" tabindex="-1">'+(ed?'Tus sellos':'Antes de zarpar')+'</h2><span class="sb-big'+(ready()?' on still':'')+'" id="sbBig" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span></div>'+
    '<p class="sb-sub">Toca cada tarjeta para ganar su sello. Apodo y grado son necesarios.</p>'+
    '<div class="sb-board" id="sbBoard">'+T.map(function(x,i){return tile(i)}).join("")+'</div>'+
@@ -109,7 +113,7 @@ var PAS=(function(){
  }
  function bindTile(b){b.onclick=function(){open(+b.getAttribute("data-t"))}}
  function start(){
-  var rb=$p("#pfRb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}
+  wire();
   each(document.querySelectorAll(".sb-t"),bindTile);
   var g=$p("#fGo");if(g)g.onclick=function(){
    if(!ready()){if(!rm())restart(g,"shake");talk("Me falta un sello.","think");open(done(0)?1:0);return}
@@ -118,5 +122,5 @@ var PAS=(function(){
  }
  /* si se sale del paso con una hoja abierta, se quita */
  function drop(){if(sheet){var s=sheet;sheet=null;if(s.el.parentNode)s.el.parentNode.removeChild(s.el)}}
- return {shell:shell,start:start,open:open,drop:drop};
+ return {shell:shell,start:start,open:open,drop:drop,hero:hero,wire:wire};
 })();
