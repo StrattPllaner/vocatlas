@@ -11,7 +11,8 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 #zout{border-radius:0 0 16px 16px;margin-top:-8px;box-shadow:none;border-top:1px solid rgba(20,50,63,.1)}
 .addc{left:auto;bottom:auto;right:calc(68px + var(--sar));top:calc(12px + var(--sat));min-height:48px;padding:0 16px 0 12px;border-radius:16px;font-size:14.5px}
 @media (hover:none) and (pointer:coarse){#zin,#zout{display:none}}
-@media (min-width:760px){
+/* riel lateral: tableta horizontal y computadora (≥1024) o celular acostado (poca altura). Ver PLAN-NAVEGACION, trabajo 1 */
+@media (min-width:1024px),(max-height:480px) and (orientation:landscape){
  #nav{left:calc(14px + var(--sal));top:calc(28px + var(--sat));bottom:auto;transform:none;width:88px;flex-direction:column;padding:6px;border-radius:30px}
  #nav .ind{left:6px;right:6px;top:6px;bottom:auto;width:auto;height:calc((100% - 12px) / 5);transform:translateY(calc(var(--i,0) * 100%))}
  #nav button{flex:none;min-height:72px;font-size:12.5px;border-radius:24px}

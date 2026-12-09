@@ -2956,7 +2956,8 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 #zout{border-radius:0 0 16px 16px;margin-top:-8px;box-shadow:none;border-top:1px solid rgba(20,50,63,.1)}
 .addc{left:auto;bottom:auto;right:calc(68px + var(--sar));top:calc(12px + var(--sat));min-height:48px;padding:0 16px 0 12px;border-radius:16px;font-size:14.5px}
 @media (hover:none) and (pointer:coarse){#zin,#zout{display:none}}
-@media (min-width:760px){
+/* riel lateral: tableta horizontal y computadora (≥1024) o celular acostado (poca altura). Ver PLAN-NAVEGACION, trabajo 1 */
+@media (min-width:1024px),(max-height:480px) and (orientation:landscape){
  #nav{left:calc(14px + var(--sal));top:calc(28px + var(--sat));bottom:auto;transform:none;width:88px;flex-direction:column;padding:6px;border-radius:30px}
  #nav .ind{left:6px;right:6px;top:6px;bottom:auto;width:auto;height:calc((100% - 12px) / 5);transform:translateY(calc(var(--i,0) * 100%))}
  #nav button{flex:none;min-height:72px;font-size:12.5px;border-radius:24px}
@@ -4077,6 +4078,31 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .nv-btn{background:color-mix(in srgb,#1B3F4F 92%,transparent);color:#F6EFE2;box-shadow:0 0 0 1px rgba(246,239,226,.10),0 6px 16px -6px rgba(0,0,0,.5)}
  .nv-btn:hover{background:#1F4757}
 }
+
+/* ---------- barra de secciones ----------
+   Abajo en celular y tableta vertical; riel a la izquierda desde 1024 px o con el celular acostado (ancho.css).
+   Vive en <body> para quedar encima de la isla de una carrera y de las subpantallas; se esconde en lecciones, tests,
+   el flujo de entrada, el selector y el reto (NAV.sync pone body.nv-on). Sobria: superficie clara, una pastilla tenue
+   que se desliza bajo la sección activa y el icono que se rellena; sin rebote. */
+#nav{position:fixed;z-index:160;background:color-mix(in srgb,var(--surface,#FFFBF2) 90%,transparent);border:1px solid var(--hair,rgba(20,50,63,.08));
+ box-shadow:0 1px 2px rgba(20,50,63,.05),0 12px 32px -10px rgba(20,50,63,.22);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+ transition:opacity .22s var(--glide,ease),visibility 0s linear .22s}
+body:not(.nv-on) #nav{opacity:0;visibility:hidden;pointer-events:none}
+body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
+#nav .ind{background:rgba(20,50,63,.07);box-shadow:none;transition:transform .26s var(--glide,cubic-bezier(.22,.8,.2,1))}
+#nav button{color:var(--ink-3,rgba(20,50,63,.7));font-family:var(--ff);font-weight:600;letter-spacing:.005em;transition:color .2s ease}
+#nav button.on{color:var(--ink,#14323F)}
+#nav svg{stroke-width:1.8;transition:transform .2s var(--glide,ease),fill .2s ease}
+#nav button.on svg{fill:color-mix(in srgb,var(--accent,#E8603C) 22%,transparent);stroke-width:2}
+#nav button:active svg{transform:scale(.9)}
+@media (prefers-color-scheme:dark){
+ #nav{background:color-mix(in srgb,#14323F 88%,transparent);border-color:rgba(246,239,226,.08);box-shadow:0 12px 32px -10px rgba(0,0,0,.6)}
+ #nav .ind{background:rgba(246,239,226,.09)}
+ #nav button{color:rgba(246,239,226,.62)}#nav button.on{color:#F6EFE2}
+}
+/* una capa de otra pestaña se queda abierta pero no se ve ni se toca */
+.nv-away{visibility:hidden!important;pointer-events:none!important}
+.nv-away *{pointer-events:none!important}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -5764,7 +5790,7 @@ function plazaBg(c){
 }
 function enterPlaza(id){
  var c=byId[id];plazaId=id;pzReacted=false;
- NAV.push("plaza",function(){var b=$("#pzx");if(b)b.click();else exitPlaza()},null,true);
+ if(curView!=="map")showView("map",true);NAV.push("plaza",function(){var b=$("#pzx");if(b)b.click();else exitPlaza()},null,true,"map");
  var p=$("#plaza");buildPlaza(id);
  function show(){
   /* la carrera ya tapa el mapa: la cámara vuelve a donde estaba, sin redibujar nada */
@@ -6090,7 +6116,7 @@ function showView(v,instant){
  outT=setTimeout(function(){each(document.querySelectorAll(".view.out"),function(s){s.classList.remove("out")})},T.fast);
  each(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});
  $("#ind").style.setProperty("--i",to);
- curView=v;$("#app").setAttribute("data-v",v);ambSync();window.__view=v==="map"?null:$("#v-"+v);
+ curView=v;$("#app").setAttribute("data-v",v);NAV.sync();ambSync();window.__view=v==="map"?null:$("#v-"+v);
  if(v==="map"){
   apply();
   if(pendingWave){
@@ -8054,16 +8080,19 @@ var NAV=(function(){
      X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
  function btn(kind,id,label,cls){return '<button type="button" class="nv-btn nv-'+(kind==="x"?"x":"back")+(cls?" "+cls:"")+'"'+(id?' id="'+id+'"':'')+' aria-label="'+esc(label)+'">'+(kind==="x"?X:BACK)+'</button>'}
  function setGuard(){try{if(!(history.state&&history.state.vt==="guarda"))history.pushState(G,"");guard=true}catch(e){}}
- function push(name,close,el,once){
-  if(once)for(var i=0;i<st.length;i++)if(st[i].n===name){st[i].c=close;st[i].el=el;return st[i]}
-  var e={n:name,c:close,el:el||null};st.push(e);return e}
- function drop(e){var i=typeof e==="string"?last(e):st.indexOf(e);if(i>=0)st.splice(i,1)}
+ /* cada capa recuerda de qué pestaña es (v): al cambiar de pestaña se esconde sin cerrarse y al volver sigue igual */
+ function push(name,close,el,once,v){
+  v=v||(typeof curView!=="undefined"?curView:"map");
+  if(once)for(var i=0;i<st.length;i++)if(st[i].n===name){st[i].c=close;st[i].el=el||null;st[i].v=v;sync();return st[i]}
+  var e={n:name,c:close,el:el||null,v:v};st.push(e);sync();return e}
+ function drop(e){var i=typeof e==="string"?last(e):st.indexOf(e);if(i>=0){var x=st.splice(i,1)[0];if(x.el)x.el.classList.remove("nv-away")}sync()}
  function last(n){for(var i=st.length-1;i>=0;i--)if(st[i].n===n)return i;return -1}
  function has(n){return last(n)>=0}
  function vis(b){if(!b||!b.isConnected)return false;if(b.checkVisibility)return b.checkVisibility({visibilityProperty:true});return !!b.offsetParent}
  /* atrás: true si cerró algo (o volvió al mapa); false si ya no hay a dónde ir dentro de la app */
  function back(){
-  while(st.length){var e=st[st.length-1];if(e.el&&!e.el.isConnected){st.pop();continue}st.pop();try{e.c()}catch(err){console.error(err)}return true}
+  var cv=typeof curView!=="undefined"?curView:"map";
+  for(var j=st.length-1;j>=0;j--){var e=st[j];if(e.el&&!e.el.isConnected){st.splice(j,1);continue}if(e.v!==cv)continue;st.splice(j,1);try{e.c()}catch(err){console.error(err)}sync();return true}
   var bs=document.querySelectorAll(".nv-btn");for(var i=bs.length-1;i>=0;i--){var b=bs[i];if(b.closest("#kit,.k-phone"))continue;if(vis(b)){b.click();return true}}
   if(typeof curView!=="undefined"&&curView!=="map"&&$("#app").classList.contains("on")){showView("map");return true}
   return false}
@@ -8089,7 +8118,29 @@ var NAV=(function(){
    if(tgt){var t=tgt;t.style.transition="transform .22s cubic-bezier(.22,.8,.2,1)";t.style.transform="";setTimeout(function(){t.style.transition=""},240)}
    if(ok)back()},true);
   document.addEventListener("pointercancel",function(){if(tgt){tgt.style.transform="";tgt.style.transition=""}on=null},true)}
- return {btn:btn,push:push,drop:drop,has:has,back:back,_st:st}
+ /* ---------- la barra de secciones: siempre a la mano, menos en lo que pide atención completa ---------- */
+ var nav=null,TABS={map:"Mapa",probar:"Probar",comparar:"Comparar",atlas:"Atlas",yo:"Yo"};
+ function sync(){
+  if(!nav)return;var app=document.getElementById("app"),cv=typeof curView!=="undefined"?curView:"map";
+  var off=!app||!app.classList.contains("on")||["flow","quiz","pick","test"].some(function(k){var e=document.getElementById(k);return e&&e.classList.contains("on")})||
+   st.some(function(e){return e.n==="leccion"||e.n==="test"})||!!document.querySelector(".lc,.ipsf");
+  document.body.classList.toggle("nv-on",!off);
+  st.forEach(function(e){if(e.el)e.el.classList.toggle("nv-away",e.v!==cv)});
+  var pz=document.getElementById("plaza");if(pz)pz.classList.toggle("nv-away",cv!=="map"&&pz.classList.contains("on"));
+ }
+ function init(){
+  nav=document.getElementById("nav");if(!nav)return;
+  document.body.appendChild(nav);nav.setAttribute("aria-label","Secciones");
+  Array.prototype.forEach.call(nav.querySelectorAll("button[data-v]"),function(b){var k=b.getAttribute("data-v");
+   if(TABS[k]&&b.lastChild&&b.lastChild.nodeType===3)b.lastChild.textContent=TABS[k];
+   /* tocar «Mapa» estando ya en el mapa con una carrera abierta: vuelve al mapa (como tocar la pestaña activa en cualquier app) */
+   b.addEventListener("click",function(ev){if(k==="map"&&typeof curView!=="undefined"&&curView==="map"&&typeof plazaId!=="undefined"&&plazaId){ev.stopImmediatePropagation();back()}},true)});
+  if(window.MutationObserver){var mo=new MutationObserver(sync);["app","flow","quiz","pick","test","plaza"].forEach(function(k){var e=document.getElementById(k);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});
+   mo.observe(document.body,{childList:true})}
+  sync();
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else setTimeout(init,0);
+ return {btn:btn,push:push,drop:drop,has:has,back:back,sync:sync,_st:st}
 })();
 
 /* ================= imágenes que no cargan =================

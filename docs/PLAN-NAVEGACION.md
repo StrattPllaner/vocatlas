@@ -301,3 +301,19 @@ Meta: entre 50 y 70 % menos objetos. Se cuentan antes y después en 5 carreras d
   - Atlas → atrás → Mapa.
   - Isla → lección → atrás cierra la lección → atrás cierra la isla → atrás avisa → atrás sale.
   - Pasaporte de sellos, selector de carreras y test de intereses se cierran con atrás.
+
+### Fase 2 · Moverse entre apartados (hecha)
+- **La barra `#nav` vive ahora en `<body>`** (la mueve `NAV` al arrancar). Así queda encima de la isla de la carrera y de las subpantallas.
+  - Se esconde sola (`body.nv-on`, lo calcula `NAV.sync`) en la lección, los tests, el reto, el flujo de entrada y pasaporte, los temas y el selector de carreras.
+- **Secciones (5):** Mapa, Probar, Comparar, Atlas y Yo. «Claridad» pasa a **Atlas**, su nombre en todo el proyecto; la claridad ya vive en el anillo del mapa.
+- **Estado por sección:**
+  - Cada capa de la pila recuerda su pestaña. Si estás en la isla de Medicina y tocas Atlas, la isla se esconde (`.nv-away`) sin cerrarse; al tocar Mapa vuelve igual (lección elegida, espiral, cámara).
+  - Tocar Mapa otra vez con la isla abierta regresa al mapa, como tocar la pestaña activa en cualquier app.
+  - Atrás solo cierra capas de la pestaña que ves; si la de arriba es de otra pestaña, primero te lleva al mapa.
+  - Las pestañas conservan su desplazamiento (cada `.view` es su propio contenedor y solo se rearma si cambió algo).
+- **Riel:** desde 1024 px o con el celular acostado (≤ 480 px de alto); antes salía desde 760 y quedaba apretado en iPad vertical, que ahora usa la barra de abajo.
+- **Estilo:**
+  - superficie translúcida con línea fina y sombra suave;
+  - una pastilla tenue que se desliza (sin rebote, `--glide`);
+  - el icono activo se rellena con un toque de terracota;
+  - letras en Outfit.

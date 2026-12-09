@@ -14,16 +14,19 @@ var NAV=(function(){
      X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
  function btn(kind,id,label,cls){return '<button type="button" class="nv-btn nv-'+(kind==="x"?"x":"back")+(cls?" "+cls:"")+'"'+(id?' id="'+id+'"':'')+' aria-label="'+esc(label)+'">'+(kind==="x"?X:BACK)+'</button>'}
  function setGuard(){try{if(!(history.state&&history.state.vt==="guarda"))history.pushState(G,"");guard=true}catch(e){}}
- function push(name,close,el,once){
-  if(once)for(var i=0;i<st.length;i++)if(st[i].n===name){st[i].c=close;st[i].el=el;return st[i]}
-  var e={n:name,c:close,el:el||null};st.push(e);return e}
- function drop(e){var i=typeof e==="string"?last(e):st.indexOf(e);if(i>=0)st.splice(i,1)}
+ /* cada capa recuerda de qué pestaña es (v): al cambiar de pestaña se esconde sin cerrarse y al volver sigue igual */
+ function push(name,close,el,once,v){
+  v=v||(typeof curView!=="undefined"?curView:"map");
+  if(once)for(var i=0;i<st.length;i++)if(st[i].n===name){st[i].c=close;st[i].el=el||null;st[i].v=v;sync();return st[i]}
+  var e={n:name,c:close,el:el||null,v:v};st.push(e);sync();return e}
+ function drop(e){var i=typeof e==="string"?last(e):st.indexOf(e);if(i>=0){var x=st.splice(i,1)[0];if(x.el)x.el.classList.remove("nv-away")}sync()}
  function last(n){for(var i=st.length-1;i>=0;i--)if(st[i].n===n)return i;return -1}
  function has(n){return last(n)>=0}
  function vis(b){if(!b||!b.isConnected)return false;if(b.checkVisibility)return b.checkVisibility({visibilityProperty:true});return !!b.offsetParent}
  /* atrás: true si cerró algo (o volvió al mapa); false si ya no hay a dónde ir dentro de la app */
  function back(){
-  while(st.length){var e=st[st.length-1];if(e.el&&!e.el.isConnected){st.pop();continue}st.pop();try{e.c()}catch(err){console.error(err)}return true}
+  var cv=typeof curView!=="undefined"?curView:"map";
+  for(var j=st.length-1;j>=0;j--){var e=st[j];if(e.el&&!e.el.isConnected){st.splice(j,1);continue}if(e.v!==cv)continue;st.splice(j,1);try{e.c()}catch(err){console.error(err)}sync();return true}
   var bs=document.querySelectorAll(".nv-btn");for(var i=bs.length-1;i>=0;i--){var b=bs[i];if(b.closest("#kit,.k-phone"))continue;if(vis(b)){b.click();return true}}
   if(typeof curView!=="undefined"&&curView!=="map"&&$("#app").classList.contains("on")){showView("map");return true}
   return false}
@@ -49,5 +52,27 @@ var NAV=(function(){
    if(tgt){var t=tgt;t.style.transition="transform .22s cubic-bezier(.22,.8,.2,1)";t.style.transform="";setTimeout(function(){t.style.transition=""},240)}
    if(ok)back()},true);
   document.addEventListener("pointercancel",function(){if(tgt){tgt.style.transform="";tgt.style.transition=""}on=null},true)}
- return {btn:btn,push:push,drop:drop,has:has,back:back,_st:st}
+ /* ---------- la barra de secciones: siempre a la mano, menos en lo que pide atención completa ---------- */
+ var nav=null,TABS={map:"Mapa",probar:"Probar",comparar:"Comparar",atlas:"Atlas",yo:"Yo"};
+ function sync(){
+  if(!nav)return;var app=document.getElementById("app"),cv=typeof curView!=="undefined"?curView:"map";
+  var off=!app||!app.classList.contains("on")||["flow","quiz","pick","test"].some(function(k){var e=document.getElementById(k);return e&&e.classList.contains("on")})||
+   st.some(function(e){return e.n==="leccion"||e.n==="test"})||!!document.querySelector(".lc,.ipsf");
+  document.body.classList.toggle("nv-on",!off);
+  st.forEach(function(e){if(e.el)e.el.classList.toggle("nv-away",e.v!==cv)});
+  var pz=document.getElementById("plaza");if(pz)pz.classList.toggle("nv-away",cv!=="map"&&pz.classList.contains("on"));
+ }
+ function init(){
+  nav=document.getElementById("nav");if(!nav)return;
+  document.body.appendChild(nav);nav.setAttribute("aria-label","Secciones");
+  Array.prototype.forEach.call(nav.querySelectorAll("button[data-v]"),function(b){var k=b.getAttribute("data-v");
+   if(TABS[k]&&b.lastChild&&b.lastChild.nodeType===3)b.lastChild.textContent=TABS[k];
+   /* tocar «Mapa» estando ya en el mapa con una carrera abierta: vuelve al mapa (como tocar la pestaña activa en cualquier app) */
+   b.addEventListener("click",function(ev){if(k==="map"&&typeof curView!=="undefined"&&curView==="map"&&typeof plazaId!=="undefined"&&plazaId){ev.stopImmediatePropagation();back()}},true)});
+  if(window.MutationObserver){var mo=new MutationObserver(sync);["app","flow","quiz","pick","test","plaza"].forEach(function(k){var e=document.getElementById(k);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});
+   mo.observe(document.body,{childList:true})}
+  sync();
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else setTimeout(init,0);
+ return {btn:btn,push:push,drop:drop,has:has,back:back,sync:sync,_st:st}
 })();
