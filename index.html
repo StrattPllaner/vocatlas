@@ -4114,7 +4114,7 @@ function poiSVG(c){
  if(typeof ART!=="undefined"&&ART.has(c.id)){isoDefs();return '<g transform="translate(0 8) scale(.84)">'+ART.get(c.id,1,"s")+'</g>'}
  return '<g transform="scale(.92)">'+(LM[c.id]?LM[c.id](c):lmBase(40))+'</g>'}
 /* degradados de las ilustraciones (halos, reflectores): una sola vez en el documento */
-function isoDefs(){if(document.getElementById("isoDefsDoc")||typeof ENV==="undefined")return;var d=document.createElement("div");d.innerHTML='<svg id="isoDefsDoc" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+ENV.DEFS+'</defs></svg>';document.body.appendChild(d.firstChild)}
+function isoDefs(){if(document.getElementById("isoDefsDoc")||typeof ENV==="undefined")return;var d=document.createElement("div");d.innerHTML='<svg id="isoDefsDoc" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+ENV.DEFS+'</defs></svg>';document.body.insertBefore(d.firstChild,document.body.firstChild)}
 
 
 
@@ -6416,6 +6416,8 @@ $("#qback").onclick=function(){
 };
 
 /* ---------- arranque ---------- */
+/* los degradados compartidos van primero en la página: si la primera copia quedara dentro de una pantalla oculta, los dibujos que los usan se verían sin brillo */
+try{if(document.body)isoDefs();else document.addEventListener("DOMContentLoaded",isoDefs)}catch(e){}
 function fontsReady(cb){
  var fired=false;function go(){if(!fired){fired=true;requestAnimationFrame(cb)}}
  try{
