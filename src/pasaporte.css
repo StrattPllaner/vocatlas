@@ -1,68 +1,83 @@
-/* ================= pasaporte ================= */
-/* página de datos: colores fijos de documento (azul marino y oro), igual de día y de noche */
-.pc{position:relative;margin:14px 0 18px;padding:14px 14px 12px;border-radius:20px;color:#F3E6C4;overflow:clip;isolation:isolate;
- background:repeating-radial-gradient(circle at 85% 120%,rgba(242,193,78,.07) 0 1px,transparent 1px 9px),linear-gradient(150deg,#1F3F5E 0%,#162D47 60%,#1B3653 100%);
- border:1.5px solid rgba(242,193,78,.5);box-shadow:0 18px 36px rgba(8,24,40,.32),inset 0 1px 0 rgba(255,255,255,.08)}
-.pc-hd{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-.pc-em{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;padding:6px;background:rgba(242,193,78,.16);box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.55)}
-.pc-em svg{width:100%;height:100%;color:#F2C14E!important}
-.pc-tt b{display:block;font:900 15px/1.1 var(--ff);letter-spacing:.2em;text-transform:uppercase;color:#F2C14E}
-.pc-tt small{display:block;font:700 10.5px/1.3 var(--ff);letter-spacing:.04em;color:rgba(243,230,196,.85)}
-.pc-no{margin-left:auto;font:800 12.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#F7B6A0;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.2)}
-.pc-body{display:grid;grid-template-columns:clamp(78px,24%,104px) 1fr;gap:14px;align-items:start}
-.pc-ph{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#BFE3F5,#8FC9E8);box-shadow:inset 0 0 0 2px rgba(242,193,78,.5)}
-.pc-ph .rb{position:absolute;left:50%;bottom:-6%;width:112%;height:auto;translate:-50% 0}
-.pc-ph-t{position:absolute;left:0;right:0;bottom:0;padding:3px 0;text-align:center;font:900 8.5px/1.2 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#14323F;background:rgba(242,193,78,.9)}
-.pc-fs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;min-width:0}
-.pc-f{min-width:0}.pc-wide{grid-column:1/-1}
-.pc-f span{display:block;font:800 9.5px/1.2 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#F2C14E;margin-bottom:2px}
-.pc-f b{display:block;font:800 14.5px/1.25 var(--ff);color:#FFF6E2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.25em}
-.pc-wide b{font-size:clamp(18px,5vw,22px);letter-spacing:.01em}
-.pc-sm b{font:800 12.5px/1.25 ui-monospace,Menlo,monospace;color:rgba(255,246,226,.8)}
-.pc-f b.pc-e::before{content:"· · · ·";color:rgba(243,230,196,.3);letter-spacing:.2em}
-.pc-f b.pc-tick{animation:pcTick .12s ease-out}
-@keyframes pcTick{from{color:#F2C14E}}
-.pc-mrz{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22);font:700 clamp(9.5px,2.75vw,12.5px)/1.45 ui-monospace,Menlo,monospace;letter-spacing:.11em;color:rgba(243,230,196,.78);white-space:pre;overflow:hidden}
-/* brillo holográfico que cruza la página (solo se mueve con transform: no cuesta) */
-.pc-holo{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:inherit}
-.pc-holo::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.10) 35%,rgba(150,215,255,.18) 50%,rgba(255,190,235,.12) 62%,transparent);transform:translateX(0) skewX(-8deg);animation:pcHolo 6.5s cubic-bezier(.45,0,.3,1) infinite}
-@keyframes pcHolo{0%,55%{transform:translateX(0) skewX(-8deg)}100%{transform:translateX(420%) skewX(-8deg)}}
-/* sellos: caen con golpe al completar cada dato */
-.pc-st{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 9px;border:2.5px solid currentColor;border-radius:10px;font:900 11px/1.05 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;opacity:0;scale:1.9;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(22,45,71,.9),inset 0 0 0 3.5px currentColor}
-.pc-st small{font-size:8px;letter-spacing:.12em;opacity:.85}
-.pc-st1{color:#6EE0A0;left:20px;top:150px;rotate:-14deg}
-.pc-st2{color:#8FD3FF;right:12px;top:46px;rotate:9deg}
-.pc-st3{color:#FFC861;left:4px;top:46px;rotate:-10deg;width:52px;height:52px;border-radius:50%;padding:0}
-.pc-st3 b{font-size:14px}
-.pc-big{color:#FF7A66;right:14px;bottom:12px;rotate:-6deg;padding:6px 12px;font-size:13px;border-radius:12px}
-.pc-st.on{opacity:.93;scale:1;animation:pcStamp .42s cubic-bezier(.2,1.6,.4,1)}
-.pc-quiet .pc-st.on{animation:none}
-@keyframes pcStamp{0%{opacity:0;scale:2.1}60%{opacity:1;scale:.92}100%{scale:1}}
-.pc-thump{animation:pcThump .38s cubic-bezier(.3,1.5,.5,1)}
-@keyframes pcThump{30%{translate:0 3px;scale:.985}}
-@media (prefers-reduced-motion:reduce){.pc-holo::before,.pc-st.on,.pc-thump,.pc-f b.pc-tick{animation:none}}
+/* ================= pasaporte: una pregunta a la vez ================= */
+.pw{display:flex;flex-direction:column}
+.pw.go{animation:pwIn .38s cubic-bezier(.2,.9,.3,1.1) both}
+.pw.go.from-l{animation-name:pwInL}
+@keyframes pwIn{from{opacity:0;translate:28px 0}}
+@keyframes pwInL{from{opacity:0;translate:-28px 0}}
+.pw-top{display:flex;align-items:center;gap:12px;margin:2px 0 20px}
+.pw-back,.pw-back-sp{width:40px;height:40px;flex:none}
+.pw-back{display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}
+.pw-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pw-prog{flex:1;display:flex;gap:6px}
+.pw-prog i{flex:1;height:7px;border-radius:99px;background:var(--line-2);overflow:hidden;position:relative}
+.pw-prog i.d{background:var(--select)}
+.pw-prog i.c::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c-primary,#E8603C);transform-origin:left;animation:pwBar .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pwBar{from{transform:scaleX(0)}}
+.pw-cnt{font:800 13px/1 var(--ff);color:var(--ink-2);min-width:26px;text-align:right}
+.pw-q{margin:0 0 6px;font:900 clamp(26px,7.4vw,34px)/1.1 var(--ff);letter-spacing:-.01em;color:var(--ink);outline:none}
+.pw-sub{margin:0 0 20px;font-size:15.5px;line-height:1.4;color:var(--ink-2)}
+.pw .err:empty{display:none}
 
-/* preguntas: tarjetas numeradas con los colores del tema */
-.pq{margin:0 0 12px;padding:16px;border-radius:20px;border:1px solid var(--line-2);background:var(--surface);min-inline-size:0;transition:border-color var(--t-fast,.2s)}
-.pq-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0}
-.pq-n{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 14px/1 var(--ff);background:var(--select);color:var(--on-select);transition:background-color .25s}
-.pq.done .pq-n{background:#2E9E62;color:#fff;font-size:0}
-.pq.done .pq-n::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.6px 2.6px;rotate:-45deg;translate:0 -1px}
-.pq-t{font:850 17px/1.25 var(--ff);color:var(--ink)}
-.pq-op{margin-left:auto;font:750 11.5px/1 var(--ff);font-style:normal;color:var(--ink-2);background:var(--sunken);padding:5px 9px;border-radius:99px}
-.pq-in{width:100%;height:54px;padding:0 16px;border-radius:14px;border:2px solid var(--line-2);background:var(--bg);color:var(--ink);font:800 20px/1 var(--ff)}
-.pq-in::placeholder{color:var(--ink-3);font-weight:650}
-.pq-in:focus{outline:none;border-color:var(--select);box-shadow:0 0 0 4px color-mix(in srgb,var(--select) 22%,transparent)}
-.pq .agerow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
-.pq .agerow .pq-in{width:96px;text-align:center}
-.pq .agerow .rc{flex:1;min-width:170px;min-height:54px}
-.pq-help{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
-.pq .err:empty{display:none}
-.pq .edo2-l{color:var(--ink-2)}
-.pq .edo2-n{color:var(--ink-2)}
-/* grado: cuadrícula de botones grandes */
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;clear:both}
-.pg .pg-o{flex-direction:column;justify-content:center;gap:0;min-height:66px;padding:8px 6px;border-radius:14px;text-align:center;border:2px solid var(--line-2)}
-.pg .pg-o .tx{font:700 12.5px/1.2 var(--ff)}
-.pg .pg-o .tx b{display:block;font:900 19px/1.1 var(--ff)}
-.pg .pg-o.on{background:var(--select);color:var(--on-select);border-color:var(--select)}
+/* apodo */
+.pw-in{width:100%;height:64px;padding:0 20px;border-radius:18px;border:2.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:850 26px/1 var(--ff)}
+.pw-in::placeholder{color:var(--ink-3);font-weight:700}
+.pw-in:focus{outline:none;border-color:var(--select);box-shadow:0 0 0 5px color-mix(in srgb,var(--select) 20%,transparent)}
+
+/* botones grandes (grado y edad) con fondo y letra del tema; elegido = par «seleccionado» */
+.pw-op,.pw-age,.pw-no{border:2px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--ff);box-shadow:0 4px 0 var(--line-2);transition:transform .12s,box-shadow .12s,background-color .2s,border-color .2s}
+.pw-op:active,.pw-age:active,.pw-no:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line-2)}
+.pw-op[aria-checked=true],.pw-age[aria-checked=true],.pw-no[aria-checked=true]{background:var(--select);border-color:var(--select);color:var(--on-select);box-shadow:0 4px 0 color-mix(in srgb,var(--select) 65%,#000)}
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.pw-op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;padding:10px 8px;border-radius:20px;text-align:center}
+.pw-op b{font-weight:900;font-size:28px;line-height:1}
+.pw-op span{font-weight:750;font-size:13.5px;line-height:1.2;opacity:.8}
+.pw-wide{grid-column:1/-1;flex-direction:row;gap:8px;min-height:60px}
+.pw-wide b{font-size:20px}.pw-wide span{font-size:16px}
+.pw-ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
+.pw-age{height:62px;border-radius:18px;font-weight:900;font-size:23px}
+.pw-no{width:100%;margin-top:14px;min-height:54px;border-radius:18px;border-style:dashed;box-shadow:none;font-weight:800;font-size:16px;color:var(--ink-2)}
+.pw.go .pw-op,.pw.go .pw-age{animation:pwPop .42s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--k,0) * 30ms + 80ms)}
+@keyframes pwPop{from{opacity:0;scale:.86}}
+
+/* dónde vives (usa el globo y los botones de estado de siempre, más grandes) */
+.pw .edo2-q{margin-top:14px}
+.pw .edo2-l{font-weight:800;color:var(--ink-2)}
+.pw .edo2-o button{min-height:50px;font-size:16px}
+.pw .edo2-n{color:var(--ink-2)}
+
+/* el pasaporte: documento con colores propios (azul marino y oro) */
+.ppk{position:relative;margin:4px 0 16px;padding:18px;border-radius:24px;color:#F6EAD0;overflow:clip;
+ background:radial-gradient(120% 80% at 100% 0%,rgba(242,193,78,.12),transparent 60%),linear-gradient(155deg,#21425F 0%,#162C45 100%);
+ border:1.5px solid rgba(242,193,78,.5);box-shadow:0 18px 40px rgba(8,24,40,.3)}
+.pp-hd{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.pp-em{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;padding:5px;background:rgba(242,193,78,.16);box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.55)}
+.pp-em svg{width:100%;height:100%;color:#F2C14E!important}
+.pp-hd b{font:900 12.5px/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:#F2C14E}
+.pp-id{display:flex;align-items:center;gap:14px;margin:0 0 16px;min-width:0}
+.pp-ph{position:relative;width:78px;height:78px;flex:none;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#BFE3F5,#8FC9E8);box-shadow:inset 0 0 0 2px rgba(242,193,78,.6)}
+.pp-ph .rb{position:absolute;left:50%;bottom:-14%;width:118%;height:auto;translate:-50% 0}
+.pp-nm{min-width:0}
+.pp-nm small{display:block;font:800 11px/1.2 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#F2C14E}
+.pp-nm b{display:block;font:900 clamp(24px,7vw,30px)/1.1 var(--ff);color:#FFF6E2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-rows{border-radius:16px;background:rgba(255,255,255,.06);overflow:hidden}
+.pp-r{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 14px;border:0;border-top:1px solid rgba(255,255,255,.08);background:none;color:inherit;text-align:left;cursor:pointer;font-family:var(--ff)}
+.pp-r:first-child{border-top:0}
+.pp-r:hover,.pp-r:focus-visible{background:rgba(255,255,255,.07)}
+.pp-r span{width:76px;flex:none;font:850 11.5px/1.2 var(--ff);letter-spacing:.1em;text-transform:uppercase;color:#F2C14E}
+.pp-r b{flex:1;min-width:0;font:800 16.5px/1.25 var(--ff);color:#FFF6E2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-r b.pp-e{color:rgba(246,234,208,.5);font-weight:700}
+.pp-r svg{width:18px;height:18px;flex:none;fill:none;stroke:rgba(246,234,208,.55);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pp-stamp{position:absolute;right:14px;top:12px;display:flex;flex-direction:column;align-items:center;padding:5px 12px 6px;border:3px solid #FF7F6B;border-radius:12px;color:#FF7F6B;rotate:-10deg;opacity:0;scale:2;pointer-events:none;box-shadow:inset 0 0 0 2px #1B3550,inset 0 0 0 4px #FF7F6B}
+.pp-stamp b{font:900 16px/1 var(--ff);letter-spacing:.12em;text-transform:uppercase}
+.pp-stamp small{font:800 8.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.pp-stamp.on{opacity:.95;scale:1;animation:ppStamp .45s cubic-bezier(.2,1.6,.4,1)}
+.pp-stamp.still{animation:none}
+@keyframes ppStamp{0%{opacity:0;scale:2.2}60%{opacity:1;scale:.9}100%{scale:1}}
+.ppk.thump{animation:ppThump .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ppThump{30%{translate:0 4px;scale:.985}}
+@media (prefers-reduced-motion:reduce){.pw.go,.pw.go .pw-op,.pw.go .pw-age,.pw-prog i.c::after,.pp-stamp.on,.ppk.thump{animation:none}}
+
+/* en teléfono la escena de Rumbo se achica en este paso para que la pregunta y sus botones quepan sin bajar */
+@media (max-width:899px){#flow[data-step=perfil] .fl-slot{height:clamp(160px,min(48vw,25vh),210px)!important;margin-bottom:12px}}
+@media (max-width:899px){#flow[data-step=perfil] .sc-say{bottom:auto!important;top:10px;font-size:14.5px;padding:9px 14px}}
+@media (max-width:400px){.pp-stamp{padding:4px 9px 5px;right:10px;top:10px}.pp-stamp b{font-size:13px}.pp-stamp small{font-size:7.5px}.pp-hd b{letter-spacing:.12em}}
