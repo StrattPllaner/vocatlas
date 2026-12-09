@@ -107,6 +107,51 @@ var PATH=(function(){
     Cada unidad es una sección con su número, de qué trata y su avance; debajo, sus lecciones con título, tipo y minutos.
     Rumbo se asoma en la que sigue. Al final, el edificio de la carrera como meta. */
  var KIND={chat:["Plática con Rumbo","chat"],reto:["Reto","bolt"],voltear:["Tarjetas","layers"],testi:["Historia real","quote"],dato:["Datos reales","chart"],lee:["Lectura y preguntas","book"],sobre:["Sobre ti","user"],juega:["Preguntas","check"],examen:["Examen · apruebas con 7","check"]};
+ /* ---------- el encabezado de la carrera (docs/PLAN-NAVEGACION.md, trabajo 2) ----------
+    La carrera se lee como el destino y la unidad como la escala en la que vas. Dos propuestas para comparar con ?hud=a / ?hud=b:
+    A «plan de vuelo»: destino a la izquierda, escala a la derecha y abajo la ruta, un tramo por lección (agrupados por unidad).
+    B «instrumento»: el nombre y la escala, y un altímetro con una marca por lección. Queda la A (la recomendada). */
+ var HUD=(/[?&]hud=([ab])/.exec(location.search)||[])[1]||"a";
+ function hudIn(id,cat,pg){
+  var c=byId[id],done=pg.p>=1,cu=cat.units.filter(function(u){return u.state==="cur"})[0]||cat.units.filter(function(u){return u.state!=="done"})[0]||cat.units[cat.units.length-1],cui=cat.units.indexOf(cu);
+  var cur=null;cat.all.some(function(it){if(it.lid&&!it.done&&it.state!=="soon"){cur=it;return true}});
+  var stopK=done?"Llegaste":"Escala "+(cui+1)+" de "+cat.units.length,stop=done?"Carrera dominada":esc(cu.t),lab=pg.done+" de "+pg.total+" lecciones";
+  if(HUD==="b"){
+   var a0=135,sw=270,r=23,P=function(a,rr){a=a*Math.PI/180;return (30+Math.cos(a)*rr).toFixed(2)+" "+(30+Math.sin(a)*rr).toFixed(2)},n=Math.max(1,pg.total),tk="";
+   for(var k=0;k<=n;k++){var aa=a0+sw*k/n;tk+='<path d="M'+P(aa,27.5)+'L'+P(aa,k%n===0?24.5:25.8)+'"/>'}
+   var arc='M'+P(a0,r)+'A'+r+' '+r+' 0 1 1 '+P(a0+sw,r),pa=a0+sw*pg.p;
+   return '<div class="hd-in"><div class="hd-txt"><small>'+stopK+'</small><h2>'+esc(c.name)+'</h2><span class="hd-stop">'+stop+'</span></div>'+
+    '<svg class="hd-gauge" viewBox="0 0 60 60" role="img" aria-label="'+lab+'"><path class="g-tr" d="'+arc+'"/><path class="g-v" d="'+arc+'" pathLength="100" style="stroke-dasharray:'+(pg.p*100).toFixed(1)+' 100"/><g class="g-tk">'+tk+'</g>'+
+    '<circle class="g-bug" cx="'+P(pa,r).split(" ")[0]+'" cy="'+P(pa,r).split(" ")[1]+'" r="3.4"/><text x="30" y="33.5">'+pg.done+'<tspan>/'+pg.total+'</tspan></text></svg></div>';
+  }
+  var legs=cat.units.map(function(u){var L=u.items.filter(function(it){return it.lid});if(!L.length)return "";
+   return '<span class="hd-leg" style="--n:'+L.length+'">'+L.map(function(it){return '<i class="'+(it.done?"s-done":it===cur?"s-cur":it.state==="soon"?"s-soon":"s-todo")+'"></i>'}).join("")+'</span>'}).join("");
+  return '<div class="hd-in"><div class="hd-row"><div class="hd-dest"><small>Destino</small><h2>'+esc(c.name)+'</h2></div><div class="hd-stop"><small>'+stopK+'</small><b>'+stop+'</b></div></div>'+
+   '<div class="hd-route" role="img" aria-label="'+lab+'">'+legs+'<em class="num">'+pg.done+'/'+pg.total+'</em></div></div>'}
+ /* ---------- pantallas anchas: la isla a tres zonas (trabajo 1) ----------
+    Izquierda: tu ruta por unidades y a dónde ir a estudiarla. Centro: la espiral. Derecha: lo que dice Rumbo y la siguiente
+    lección con su botón. En tableta vertical solo sale la de la derecha, abajo; en celular ninguna (todo está en la escena). */
+ function sides(id,cat,pg){
+  var c=byId[id],cur=null,ci=-1;cat.all.some(function(it,k){if(it.lid&&!it.done&&it.state!=="soon"){cur=it;ci=k;return true}});
+  var cu=cur?cat.units[cur.u]:null,left=0;cat.all.forEach(function(it){if(it.lid&&!it.done&&it.state!=="soon")left++});
+  var L='<aside class="pz-side pz-l" aria-label="Tu ruta"><small class="pz-k">Tu ruta</small><ol class="pz-units">'+cat.units.map(function(u,ui){var L2=u.items.filter(function(it){return it.lid}),p=L2.length?u.done/L2.length:0,f=u.items[0];
+    return '<li><button type="button" class="pz-u s-'+u.state+'" data-i="'+(f?f.k2:0)+'"'+(u.state==="soon"?" disabled":"")+'><span class="pz-un num">'+(u.state==="done"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':ui+1)+'</span><span class="pz-ut"><b>'+esc(u.t)+'</b><em class="num">'+(u.state==="soon"?"Pronto":u.done+" de "+L2.length)+'</em></span><i style="--v:'+p.toFixed(3)+'"></i></button></li>'}).join("")+'</ol>'+
+   '<div class="pz-acts">'+(typeof escSheet==="function"?'<button type="button" class="pz-act" data-a="esc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Dónde estudiarla</button>':'')+
+   (typeof suSheet==="function"?'<button type="button" class="pz-act" data-a="su"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.8-1.3-2.4-2-4.5-2-2.6 0-4.5 1.3-4.5 3.2 0 4.6 9 2.4 9 7 0 2-2 3.3-4.5 3.3-2.2 0-3.9-.8-4.7-2.3"/></svg>Cuánto se gana</button>':'')+'</div></aside>';
+  var say=pg.p>=1?"La terminaste completa. Ya sabes de "+c.name+" más que casi cualquiera de tu edad.":
+   pg.done===0?"Empieza por conocerla: en un par de minutos sabes de qué se trata "+c.name+".":
+   cu&&cu.done===0?"Llegaste a «"+cu.t+"». Una escala nueva: vamos con calma.":
+   "Vas muy bien. Te "+(left===1?"falta una lección":"faltan "+left+" lecciones")+" para llegar.";
+  var R='<aside class="pz-side pz-r" aria-label="Siguiente"><div class="pz-say"><span class="pz-rb" aria-hidden="true"></span><p>'+esc(say)+'</p></div>'+
+   (cur?'<div class="pz-next"><small class="pz-k">Siguiente lección</small><b>'+esc(cur.n)+'</b><em>'+esc(cu.t)+(cur.min?" · "+cur.min+" min":"")+'</em><button type="button" class="ui-btn is-block" id="pzNext" data-i="'+ci+'">'+(S.lp&&S.lp[id+":"+cur.lid]!=null?"Seguir":"Empezar")+'</button></div>':'')+'</aside>';
+  return L+R}
+ function sideBind(){var el=st.el;if(!el)return;
+  each(el.querySelectorAll(".pz-u"),function(b){b.onclick=function(){select(+b.getAttribute("data-i"),true)}});
+  each(el.querySelectorAll(".pz-act"),function(b){b.onclick=function(){if(b.getAttribute("data-a")==="esc")escSheet(st.id);else suSheet(st.id)}});
+  var n=el.querySelector("#pzNext");if(n)n.onclick=function(){var it=st.items[+n.getAttribute("data-i")];if(it)run(it)};
+  var rb=el.querySelector(".pz-rb");if(rb&&!rb.firstChild&&typeof rumboEl==="function"){rb.innerHTML=rumboEl();var r=rb.querySelector(".rb");if(r)r.setAttribute("data-mood","happy")}}
+ function hudSet(cat,pg){var h=st.el&&st.el.querySelector(".hd-in");if(h)h.outerHTML=hudIn(st.id,cat,pg);
+  var sl=st.el&&st.el.querySelector(".pz-l"),sr=st.el&&st.el.querySelector(".pz-r");if(sl&&sr){var t=document.createElement("div");t.innerHTML=sides(st.id,cat,pg);sl.replaceWith(t.firstChild);sr.replaceWith(t.firstChild);sideBind()}}
  function build(id){
   var c=byId[id],p=$("#plaza"),dark=!!(DMQ&&DMQ.matches),cat=catalog(id),pg=progOf(id);st.id=id;carCards(id,function(){});st.items=cat.all;st.units=cat.units;
   if(typeof artDefs==="function")artDefs();
@@ -115,12 +160,13 @@ var PATH=(function(){
   st.tower=typeof TORRE!=="undefined"&&TORRE.has(id);
   var cu=cat.units.filter(function(u){return u.state==="cur"})[0]||cat.units.filter(function(u){return u.state!=="done"})[0]||cat.units[cat.units.length-1],cui=cat.units.indexOf(cu);
   var h='<div class="lp rt2 rt4 '+(st.tower?"rt8":"rt7")+(dark?" lp-dark":"")+'" style="--c:'+col+';--cd:'+cd+';--ct:'+txt+'">'+
-   '<header class="rt2-head">'+NAV.btn("back","pzx","Volver al mapa")+''+
-   '<div class="rt2-t"><h2>'+esc(c.name)+'</h2>'+(st.tower?'<small class="rt8-unit">'+(pg.p>=1?"Carrera dominada":"Unidad "+(cui+1)+" · "+esc(cu.t))+'</small>':'')+'<div class="rt2-pg"><div class="rt2-bar"><i style="width:'+(pg.p*100).toFixed(1)+'%"></i></div><b class="num">'+pg.done+(st.tower?' de '+pg.total+' lecciones':'/'+pg.total)+'</b></div></div>'+(typeof escHas==="function"&&escHas(id)&&!(st.tower&&typeof PUERTAS!=="undefined")?'<button type="button" class="rt2-esc" id="lpEsc" aria-label="Dónde estudiar '+esc(c.name)+'">'+icon('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/>',"lp-ic")+'<span><b>Escuelas</b><small>'+escCount2(id)+'</small></span></button>':'')+'</header>'+
+   '<header class="rt2-head hd hd-'+HUD+'">'+NAV.btn("back","pzx","Volver al mapa")+''+
+   hudIn(id,cat,pg)+'</header>'+
    (st.tower?'<div class="rt4-stage tw-wrap" id="lpScroll"><div class="tw-host" id="lpCol"></div></div>':'<div class="rt4-stage" id="lpScroll"><div class="rt4-col" id="lpCol"></div></div>')+
-   '<div class="rt2-card" id="lpPop" aria-live="polite"></div>'+(typeof suBtn==="function"&&!(st.tower&&typeof PUERTAS!=="undefined")?suBtn(id):'')+'</div>';
+   (st.tower?sides(id,cat,pg):'')+'<div class="rt2-card" id="lpPop" aria-live="polite"></div>'+(typeof suBtn==="function"&&!(st.tower&&typeof PUERTAS!=="undefined")?suBtn(id):'')+'</div>';
   p.innerHTML=h;st.el=p.querySelector(".lp");st.sc=$("#lpScroll");
   if(st.tower)drawTower(id,cat,pg);else draw(id,cat,pg);
+  sideBind();
   $("#pzx").onclick=function(){leave();exitPlaza()};var eb=$("#lpEsc");if(eb)eb.onclick=function(){escSheet(id)};var sb=$("#lpSu");if(sb)sb.onclick=function(){suSheet(id)};
   if(!st.rz){st.rz=1;var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(function(){if(st.sc&&st.sc.isConnected)placeRumbo(curIndex(),false)},120)})}
   var ci=curIndex();placeRumbo(ci,false);select(ci,false);toCur(ci,false);
@@ -283,10 +329,7 @@ var PATH=(function(){
    if(g){var was=g.classList.contains("is-done");g.classList.toggle("is-done",p>=1);
     S.twf=S.twf||{};if(p>=1&&!was&&!S.twf[id+":"+ui]){S.twf[id+":"+ui]=1;save();g.classList.remove("flash");setTimeout(function(){g.classList.add("flash")},animate?700:0)}}});
   var r=-1;cat.all.forEach(function(it,j){if(it.done&&r===j-1)r=j});T.doneA=r<0?T.a0:cat.all[r].a+(cat.all[r+1]?(cat.all[r+1].a-cat.all[r].a)/2:0);
-  var bar=st.el.querySelector(".rt2-bar i");if(bar)bar.style.width=(pg.p*100).toFixed(1)+"%";
-  var nb=st.el.querySelector(".rt2-pg b");if(nb)nb.textContent=pg.done+" de "+pg.total+" lecciones";
-  var cu=cat.units.filter(function(u){return u.state==="cur"})[0]||cat.units.filter(function(u){return u.state!=="done"})[0]||cat.units[cat.units.length-1],ut=st.el.querySelector(".rt8-unit");
-  if(ut)ut.textContent=pg.p>=1?"Carrera dominada":"Unidad "+(cat.units.indexOf(cu)+1)+" · "+cu.t;
+  hudSet(cat,pg);
   if(pg.p>=1&&!(S.twm&&S.twm[id])){S.twm=S.twm||{};S.twm[id]=1;save();st.twMaster=true}
   var ci=curIndex();st.sel=ci;
   if(animate&&ci!==prev)towerRumbo(ci,true);else{towerRumbo(ci,false);towerSelect(ci)}}

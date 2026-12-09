@@ -317,3 +317,42 @@ Meta: entre 50 y 70 % menos objetos. Se cuentan antes y después en 5 carreras d
   - una pastilla tenue que se desliza (sin rebote, `--glide`);
   - el icono activo se rellena con un toque de terracota;
   - letras en Outfit.
+
+### Fase 3 · Encabezado de la carrera (hecha)
+Dos propuestas reales en `src/ruta.js` (`hudIn`) y `src/ruta.css` (sección «encabezado de la carrera»). Se cambian con `?hud=a` o `?hud=b`.
+
+- **A · Plan de vuelo (la recomendada, activa por defecto):**
+  - «DESTINO» y el nombre de la carrera a la izquierda.
+  - «ESCALA 2 DE 4» y la unidad a la derecha.
+  - Debajo, la ruta: un tramo por lección, agrupados por unidad, con los hechos en el color de la carrera y el actual marcado con un punto que respira suave (quieto con movimiento reducido). Los «pronto» van punteados, y al final la cuenta «4/9».
+- **B · Instrumento:**
+  - la escala arriba, el nombre y la unidad;
+  - a la derecha, un altímetro de 270° con una marca por lección, el arco del avance en el color de la carrera y un punto en la posición actual;
+  - «4/9» al centro.
+- **Por qué A:**
+  - Se lee como viaje (de dónde a dónde) sin explicación.
+  - Cada lección es visible, así que se entiende cuántas faltan y en qué unidad.
+  - Los dos textos (destino y escala) tienen jerarquía clara.
+  - B es más compacta y bonita, pero el altímetro no dice cuántas lecciones tiene cada unidad, y su número es chico en celular.
+- **Ambas comparten el lenguaje:**
+  - panel translúcido sobre el cielo, línea fina y sombra suave;
+  - sin contorno oscuro ni sombra dura;
+  - el color fuerte solo en el avance;
+  - el botón de regresar común.
+
+  Altura en celular: 64 px (antes ~66 con la barra suelta).
+- **La transición de elemento compartido** (el letrero de la isla del mapa se vuelve este panel) se hace en la fase 5, junto con la entrada por nubes a la carrera, porque las dos ocurren en el mismo momento y reemplazan al círculo de color.
+
+### Fase 4 · Usar todo el ancho (hecha)
+- **Isla de la carrera, desde 1024 px, en tres zonas sobre la escena,** que sigue de orilla a orilla:
+  - **Encabezado:** arriba, entre el riel y el panel derecho.
+  - **«Tu ruta»:** a la izquierda, cada unidad con su número (o palomita), su nombre, «2 de 3» y su barra. Tocarla lleva la espiral a esa unidad. Debajo, «Dónde estudiarla» y «Cuánto se gana».
+  - **Panel derecho:**
+    - lo que dice Rumbo según tu avance (empezar, escala nueva, cuántas faltan, terminada);
+    - la siguiente lección con su unidad, sus minutos y el botón.
+  - Paneles de 280 px (iPad horizontal) y 320 px (≥ 1280).
+- **Tableta vertical:** una fila abajo, sobre la barra, con Rumbo, lo que dice y la siguiente lección con su botón. El botón del globo de la espiral se esconde ahí para no repetir.
+- **Celular:** sin cambios de acomodo; ahí todo está en la escena.
+- **Pestañas:** las dos columnas arrancan en 1024 (antes 1080), igual que el riel.
+  - El selector de carreras pasa de 928 a 1200 px.
+  - Las subpantallas del Atlas, de 680 a 960 en ancho, con el texto limitado a 68 caracteres.

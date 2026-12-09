@@ -26,7 +26,7 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
  .at-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible;margin:0;padding:2px 0 var(--sp-2)}
  .at-row>*{width:auto!important;min-width:0}
 }
-@media (min-width:1080px){
+@media (min-width:1024px){
  /* dos columnas parejas; cada pestaña dice qué va en cada una para que ninguna quede con hueco */
  .vwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start;grid-auto-flow:row dense}
  .vwrap>*{grid-column:1 / -1;min-width:0}
@@ -63,7 +63,9 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
  #v-probar .vwrap>.vhead+.pb-cards{grid-row:4}
  #v-probar .vwrap>div.st:last-child{grid-column:2;grid-row:6}
 }
-@media (min-width:1080px){
+@media (min-width:1024px){
  .pf.vwrap>.es-yo{grid-column:1;grid-row:3}
  .pf.vwrap>.pf-aj{grid-row:2 / span 2}
 }
+/* subpantallas del Atlas (pasaporte, informe, test): más anchas para las cuadrículas, el texto corrido no pasa de ~68 caracteres */
+@media (min-width:1024px){.at-subin{max-width:960px}.at-subin p{max-width:68ch}}
