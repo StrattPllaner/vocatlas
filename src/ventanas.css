@@ -419,3 +419,18 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 /* la burbuja de Rumbo va por encima de él (antes su mano tapaba el inicio del texto en pantallas grandes) */
 .sc-say{z-index:4}
 @media (min-width:900px){.sc-say{margin-left:28px}}
+
+/* ================= tema oscuro: la letra siempre contrasta con su fondo =================
+   «Seleccionado» usa un solo par de colores (fondo + letra) en toda la app. De noche ya no es una pastilla crema:
+   es un azul brillante con letra crema. Las burbujas de Rumbo, de noche, son claras con letra oscura para que resalten. */
+.edo2-o button[aria-checked=true],.edo2-o button[aria-pressed=true]{background:var(--select);border-color:var(--select);color:var(--on-select)}
+@media (prefers-color-scheme:dark){
+ :root{--select:#2F7396;--on-select:#FFF8EC}
+ nav .ind{box-shadow:inset 0 0 0 1.5px rgba(143,201,232,.45),0 4px 14px rgba(0,0,0,.35)}
+ .cx2-vs{background:var(--select)!important;color:var(--on-select)!important;border-color:#0D2129!important}
+ .sc-say,.ch-say,.pt-say,.ui-toast{background:#FFF8EC!important;color:#14323F!important;border-color:rgba(20,50,63,.14)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+ .sc-say *,.ch-say *,.pt-say *,.ui-toast span{color:#14323F!important}
+ /* textos del color de cada carrera: más claros para que se lean sobre fondo oscuro */
+ .lc-eb{color:color-mix(in srgb,var(--c,#8FC9E8) 45%,#FFFFFF)!important}
+ .at-link{color:#8FC9E8!important}
+}

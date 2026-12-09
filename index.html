@@ -3612,6 +3612,89 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 /* la burbuja de Rumbo va por encima de él (antes su mano tapaba el inicio del texto en pantallas grandes) */
 .sc-say{z-index:4}
 @media (min-width:900px){.sc-say{margin-left:28px}}
+
+/* ================= tema oscuro: la letra siempre contrasta con su fondo =================
+   «Seleccionado» usa un solo par de colores (fondo + letra) en toda la app. De noche ya no es una pastilla crema:
+   es un azul brillante con letra crema. Las burbujas de Rumbo, de noche, son claras con letra oscura para que resalten. */
+.edo2-o button[aria-checked=true],.edo2-o button[aria-pressed=true]{background:var(--select);border-color:var(--select);color:var(--on-select)}
+@media (prefers-color-scheme:dark){
+ :root{--select:#2F7396;--on-select:#FFF8EC}
+ nav .ind{box-shadow:inset 0 0 0 1.5px rgba(143,201,232,.45),0 4px 14px rgba(0,0,0,.35)}
+ .cx2-vs{background:var(--select)!important;color:var(--on-select)!important;border-color:#0D2129!important}
+ .sc-say,.ch-say,.pt-say,.ui-toast{background:#FFF8EC!important;color:#14323F!important;border-color:rgba(20,50,63,.14)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+ .sc-say *,.ch-say *,.pt-say *,.ui-toast span{color:#14323F!important}
+ /* textos del color de cada carrera: más claros para que se lean sobre fondo oscuro */
+ .lc-eb{color:color-mix(in srgb,var(--c,#8FC9E8) 45%,#FFFFFF)!important}
+ .at-link{color:#8FC9E8!important}
+}
+/* ================= pasaporte ================= */
+/* página de datos: colores fijos de documento (azul marino y oro), igual de día y de noche */
+.pc{position:relative;margin:14px 0 18px;padding:14px 14px 12px;border-radius:20px;color:#F3E6C4;overflow:clip;isolation:isolate;
+ background:repeating-radial-gradient(circle at 85% 120%,rgba(242,193,78,.07) 0 1px,transparent 1px 9px),linear-gradient(150deg,#1F3F5E 0%,#162D47 60%,#1B3653 100%);
+ border:1.5px solid rgba(242,193,78,.5);box-shadow:0 18px 36px rgba(8,24,40,.32),inset 0 1px 0 rgba(255,255,255,.08)}
+.pc-hd{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.pc-em{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;padding:6px;background:rgba(242,193,78,.16);box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.55)}
+.pc-em svg{width:100%;height:100%;color:#F2C14E!important}
+.pc-tt b{display:block;font:900 15px/1.1 var(--ff);letter-spacing:.2em;text-transform:uppercase;color:#F2C14E}
+.pc-tt small{display:block;font:700 10.5px/1.3 var(--ff);letter-spacing:.04em;color:rgba(243,230,196,.85)}
+.pc-no{margin-left:auto;font:800 12.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#F7B6A0;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.2)}
+.pc-body{display:grid;grid-template-columns:clamp(78px,24%,104px) 1fr;gap:14px;align-items:start}
+.pc-ph{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#BFE3F5,#8FC9E8);box-shadow:inset 0 0 0 2px rgba(242,193,78,.5)}
+.pc-ph .rb{position:absolute;left:50%;bottom:-6%;width:112%;height:auto;translate:-50% 0}
+.pc-ph-t{position:absolute;left:0;right:0;bottom:0;padding:3px 0;text-align:center;font:900 8.5px/1.2 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#14323F;background:rgba(242,193,78,.9)}
+.pc-fs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;min-width:0}
+.pc-f{min-width:0}.pc-wide{grid-column:1/-1}
+.pc-f span{display:block;font:800 9.5px/1.2 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#F2C14E;margin-bottom:2px}
+.pc-f b{display:block;font:800 14.5px/1.25 var(--ff);color:#FFF6E2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.25em}
+.pc-wide b{font-size:clamp(18px,5vw,22px);letter-spacing:.01em}
+.pc-sm b{font:800 12.5px/1.25 ui-monospace,Menlo,monospace;color:rgba(255,246,226,.8)}
+.pc-f b.pc-e::before{content:"· · · ·";color:rgba(243,230,196,.3);letter-spacing:.2em}
+.pc-f b.pc-tick{animation:pcTick .12s ease-out}
+@keyframes pcTick{from{color:#F2C14E}}
+.pc-mrz{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22);font:700 clamp(9.5px,2.75vw,12.5px)/1.45 ui-monospace,Menlo,monospace;letter-spacing:.11em;color:rgba(243,230,196,.78);white-space:pre;overflow:hidden}
+/* brillo holográfico que cruza la página (solo se mueve con transform: no cuesta) */
+.pc-holo{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:inherit}
+.pc-holo::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.10) 35%,rgba(150,215,255,.18) 50%,rgba(255,190,235,.12) 62%,transparent);transform:translateX(0) skewX(-8deg);animation:pcHolo 6.5s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes pcHolo{0%,55%{transform:translateX(0) skewX(-8deg)}100%{transform:translateX(420%) skewX(-8deg)}}
+/* sellos: caen con golpe al completar cada dato */
+.pc-st{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 9px;border:2.5px solid currentColor;border-radius:10px;font:900 11px/1.05 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;opacity:0;scale:1.9;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(22,45,71,.9),inset 0 0 0 3.5px currentColor}
+.pc-st small{font-size:8px;letter-spacing:.12em;opacity:.85}
+.pc-st1{color:#6EE0A0;left:20px;top:150px;rotate:-14deg}
+.pc-st2{color:#8FD3FF;right:12px;top:46px;rotate:9deg}
+.pc-st3{color:#FFC861;left:4px;top:46px;rotate:-10deg;width:52px;height:52px;border-radius:50%;padding:0}
+.pc-st3 b{font-size:14px}
+.pc-big{color:#FF7A66;right:14px;bottom:12px;rotate:-6deg;padding:6px 12px;font-size:13px;border-radius:12px}
+.pc-st.on{opacity:.93;scale:1;animation:pcStamp .42s cubic-bezier(.2,1.6,.4,1)}
+.pc-quiet .pc-st.on{animation:none}
+@keyframes pcStamp{0%{opacity:0;scale:2.1}60%{opacity:1;scale:.92}100%{scale:1}}
+.pc-thump{animation:pcThump .38s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pcThump{30%{translate:0 3px;scale:.985}}
+@media (prefers-reduced-motion:reduce){.pc-holo::before,.pc-st.on,.pc-thump,.pc-f b.pc-tick{animation:none}}
+
+/* preguntas: tarjetas numeradas con los colores del tema */
+.pq{margin:0 0 12px;padding:16px;border-radius:20px;border:1px solid var(--line-2);background:var(--surface);min-inline-size:0;transition:border-color var(--t-fast,.2s)}
+.pq-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0}
+.pq-n{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 14px/1 var(--ff);background:var(--select);color:var(--on-select);transition:background-color .25s}
+.pq.done .pq-n{background:#2E9E62;color:#fff;font-size:0}
+.pq.done .pq-n::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.6px 2.6px;rotate:-45deg;translate:0 -1px}
+.pq-t{font:850 17px/1.25 var(--ff);color:var(--ink)}
+.pq-op{margin-left:auto;font:750 11.5px/1 var(--ff);font-style:normal;color:var(--ink-2);background:var(--sunken);padding:5px 9px;border-radius:99px}
+.pq-in{width:100%;height:54px;padding:0 16px;border-radius:14px;border:2px solid var(--line-2);background:var(--bg);color:var(--ink);font:800 20px/1 var(--ff)}
+.pq-in::placeholder{color:var(--ink-3);font-weight:650}
+.pq-in:focus{outline:none;border-color:var(--select);box-shadow:0 0 0 4px color-mix(in srgb,var(--select) 22%,transparent)}
+.pq .agerow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.pq .agerow .pq-in{width:96px;text-align:center}
+.pq .agerow .rc{flex:1;min-width:170px;min-height:54px}
+.pq-help{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.pq .err:empty{display:none}
+.pq .edo2-l{color:var(--ink-2)}
+.pq .edo2-n{color:var(--ink-2)}
+/* grado: cuadrícula de botones grandes */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;clear:both}
+.pg .pg-o{flex-direction:column;justify-content:center;gap:0;min-height:66px;padding:8px 6px;border-radius:14px;text-align:center;border:2px solid var(--line-2)}
+.pg .pg-o .tx{font:700 12.5px/1.2 var(--ff)}
+.pg .pg-o .tx b{display:block;font:900 19px/1.1 var(--ff)}
+.pg .pg-o.on{background:var(--select);color:var(--on-select);border-color:var(--select)}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -6246,16 +6329,13 @@ var STEPS={
   var ed=FL.mode==="edit",greeted=false,gi=-1;
   TLG.forEach(function(t,i){if(t[0]===S.grado)gi=i});
   return {
-   body:'<h2 class="fl-h fl-focus" tabindex="-1">'+(ed?'Tu pasaporte':'Saca tu pasaporte')+'</h2><p class="fl-p">Llénalo aquí mismo. Es un minuto.</p>'+
-    '<div class="pp2"><div class="pp2-top"><span class="pp2-em" aria-hidden="true">'+logo()+'</span><span><b>Pasaporte de exploración</b><small>Vocatlas · México</small></span><span class="pp2-no">Nº '+String(1000+(Date.now()%9000)).slice(0,4)+'</span></div><div class="pp2-page">'+
-    '<div class="fld"><label class="lbl" for="fNick">¿Cómo quieres que te llame?</label><input id="fNick" class="field" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" value="'+esc(S.nick)+'" aria-describedby="hNick eNick"><p class="help" id="hNick">Tu nombre o un apodo, como prefieras.</p><p class="err" id="eNick" aria-live="polite"></p></div>'+
-    '<fieldset class="fld"><legend class="lbl">¿En qué grado vas?</legend><div class="tl" id="tl" style="--f:'+(gi>0?gi/5:0)+'"><span class="tl-track" aria-hidden="true"><i></i></span>'+
-     TLG.map(function(t,i){return '<label class="tl-o'+(S.grado===t[0]?' on':'')+(gi>=0&&i<gi?' past':'')+'"><input type="radio" name="grado" value="'+t[0]+'"'+(S.grado===t[0]?' checked':'')+' aria-label="'+gradoName(t[0])+'"><span class="tl-d"></span><span class="tl-t" aria-hidden="true"><b>'+t[1]+'</b>'+t[2]+'</span></label>'}).join("")+
-     '</div><div class="otro">'+radioCard("grado","otro","Otro",S.grado==="otro")+'</div><p class="err" id="eGrado" aria-live="polite"></p></fieldset>'+
-    '<div class="fld"><span class="lbl" id="lEdo">Tu estado <em>Opcional</em></span>'+edoWidget("f","lEdo")+'<p class="help">Por ahora la app tiene escuelas de Morelos y Ciudad de México. Solo pedimos el estado.</p></div>'+
-    '<div class="fld"><label class="lbl" for="fAge">¿Cuántos años tienes? <em>Opcional</em></label><div class="agerow"><input id="fAge" class="field age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="done" value="'+(typeof S.edad==="number"?S.edad:"")+'"'+(S.edad==="no"?" disabled":"")+' aria-describedby="eAge"><label class="rc'+(S.edad==="no"?" on":"")+'"><input type="checkbox" id="fAgeNo"'+(S.edad==="no"?" checked":"")+'><span class="mk"></span><span class="tx">Prefiero no decirlo</span></label></div><p class="err" id="eAge" aria-live="polite"></p></div>'+
-    '<div class="pp2-stamps" aria-live="polite"><span class="pp2-st" id="stN">Nombre</span><span class="pp2-st" id="stG">Grado</span><span class="pp2-st" id="stE">Estado</span><span class="pp2-st pp2-big" id="stOK">Listo para zarpar</span></div></div></div>'+
-    '<p class="privline">'+LOCK+'<span>Todo esto, incluido tu estado, se guarda solo en este dispositivo. No lo mandamos a ningún lado y lo puedes cambiar desde la pestaña Yo.</span></p>',
+   body:'<h2 class="fl-h fl-focus" tabindex="-1">'+(ed?'Tu pasaporte':'Saca tu pasaporte')+'</h2><p class="fl-p">'+(ed?'Cambia lo que quieras: se actualiza al momento.':'Contesta y míralo llenarse. Es un minuto.')+'</p>'+
+    PAS.card()+
+    '<div class="pq" id="pqN"><div class="pq-h"><span class="pq-n">1</span><label class="pq-t" for="fNick">¿Cómo quieres que te llame?</label></div><input id="fNick" class="field pq-in" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Tu nombre o un apodo" value="'+esc(S.nick)+'" aria-describedby="eNick"><p class="err" id="eNick" aria-live="polite"></p></div>'+
+    '<div class="pq" id="pqG" role="group" aria-labelledby="lGr"><div class="pq-h"><span class="pq-n">2</span><span class="pq-t" id="lGr">¿En qué grado vas?</span></div>'+PAS.grados()+'<p class="err" id="eGrado" aria-live="polite"></p></div>'+
+    '<div class="pq" id="pqE"><div class="pq-h"><span class="pq-n">3</span><span class="pq-t" id="lEdo">¿Dónde vives?</span><em class="pq-op">Opcional</em></div>'+edoWidget("f","lEdo")+'<p class="pq-help">Por ahora hay escuelas de Morelos y Ciudad de México.</p></div>'+
+    '<div class="pq" id="pqA"><div class="pq-h"><span class="pq-n">4</span><label class="pq-t" for="fAge">¿Cuántos años tienes?</label><em class="pq-op">Opcional</em></div><div class="agerow"><input id="fAge" class="field age pq-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="done" placeholder="16" value="'+(typeof S.edad==="number"?S.edad:"")+'"'+(S.edad==="no"?" disabled":"")+' aria-describedby="eAge"><label class="rc'+(S.edad==="no"?" on":"")+'"><input type="checkbox" id="fAgeNo"'+(S.edad==="no"?" checked":"")+'><span class="mk"></span><span class="tx">Prefiero no decirlo</span></label></div><p class="err" id="eAge" aria-live="polite"></p></div>'+
+    '<p class="privline">'+LOCK+'<span>Todo se guarda solo en este dispositivo. No lo mandamos a ningún lado y lo puedes cambiar desde Yo.</span></p>',
    foot:'<p class="fl-need" id="fNeed" aria-live="polite"></p><button class="btn primary wide" id="fGo">Seguir'+IC.arrow+'</button>',
    say:ed?'Cambia lo que quieras.':(S.nick?'¡Hola, '+S.nick+'!':'¿Cómo te llamo?'),mood:"idle",act:ed?null:"look",
    bind:function(){
@@ -6267,7 +6347,7 @@ var STEPS={
      var miss=[],nOk=nickOk(S.nick),aBad=ageBad();
      if(!nOk)miss.push("tu apodo");if(!S.grado)miss.push("tu grado");
      var blocked=miss.length>0||aBad;
-     [["stN",nOk],["stG",!!S.grado],["stE",!!S.edo],["stOK",!miss.length&&!aBad]].forEach(function(q){var e=$("#"+q[0]);if(e&&e.classList.contains("on")!==q[1]){e.classList.toggle("on",q[1]);if(q[1]&&q[0]==="stOK"&&typeof mood==="function"&&SCNRB)mood(SCNRB,"happy","jump")}});
+     [["stN",nOk],["stG",!!S.grado],["stE",!!S.edo],["stOK",!miss.length&&!aBad]].forEach(function(q){var e=$("#"+q[0]);if(e&&e.classList.contains("on")!==q[1]){e.classList.toggle("on",q[1]);if(q[1]&&q[0]==="stOK"&&PAS.thump()&&typeof mood==="function"&&SCNRB)mood(SCNRB,"happy","jump")}});
      $("#fGo").setAttribute("aria-disabled",blocked?"true":"false");
      $("#fNeed").textContent=miss.length?"Para seguir, falta "+miss.join(" y ")+".":aBad?"Revisa tu edad para seguir.":"";
      if(show){
@@ -6279,30 +6359,27 @@ var STEPS={
      return !blocked;
     }
     nick.addEventListener("input",function(){
-     S.nick=nick.value.replace(/\s+/g," ").trim().slice(0,20);save();ppUpd();
+     S.nick=nick.value.replace(/\s+/g," ").trim().slice(0,20);save();ppUpd();PAS.upd();
      if($("#eNick").textContent&&nickOk(S.nick)){$("#eNick").textContent="";nick.classList.remove("bad")}
      need(false);
      clearTimeout(nT);nT=setTimeout(function(){if(nickOk(S.nick)){say("¡Mucho gusto, "+S.nick+"!","happy",greeted?null:"tilt");greeted=true}},550);
     });
     nick.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var r=body.querySelector('input[name="grado"]:checked')||body.querySelector('input[name="grado"]');r.focus()}});
     bindRadios(body,"grado",function(v){
-     S.grado=v;save();ppUpd();$("#eGrado").textContent="";need(false);
-     var i=-1;TLG.forEach(function(t,k){if(t[0]===v)i=k});
-     $("#tl").style.setProperty("--f",i>0?i/5:0);
-     each(body.querySelectorAll(".tl-o"),function(o,k){o.classList.toggle("past",i>=0&&k<i)});
+     S.grado=v;save();ppUpd();PAS.upd();$("#eGrado").textContent="";need(false);
      say(GMSG[v],"happy","tilt");
     });
     age.addEventListener("input",function(){
      var v=age.value.replace(/\D/g,"").slice(0,2);if(v!==age.value)age.value=v;
-     S.edad=v&&!ageBad()?+v:null;save();ppUpd();if($("#eAge").textContent)ageMsg();need(false);
+     S.edad=v&&!ageBad()?+v:null;save();ppUpd();PAS.upd();if($("#eAge").textContent)ageMsg();need(false);
     });
     age.addEventListener("blur",ageMsg);
     ageNo.addEventListener("change",function(){
      var on=ageNo.checked;ageNo.closest(".rc").classList.toggle("on",on);if(!RM())restart(ageNo.closest(".rc"),"pop");
      age.disabled=on;if(on)age.value="";
-     S.edad=on?"no":null;save();ppUpd();ageMsg();need(false);
+     S.edad=on?"no":null;save();ppUpd();PAS.upd();ageMsg();need(false);
     });
-    function onEdo(id,go){ppUpd();need(false);if(go)return;
+    function onEdo(id,go){ppUpd();PAS.upd();need(false);if(go)return;
      if(!edoOk(id))say("Por ahora tenemos escuelas de Morelos y CDMX.","idle");else say("¡Saludos hasta "+edoById(id).n+"!","happy","tilt");
     }
     bindEdo("f",onEdo);
@@ -13751,6 +13828,81 @@ var GLOBO=(function(){
   g.anim={t0:performance.now(),ms:1600,l0:g.lon,l1:g.lon+d,p0:g.lat,p1:p.lat-off(g,1.8),z0:g.z,z1:1.8};g.last=0;cancelAnimationFrame(g.raf);g.raf=0;loop(g)}
  function html(){return '<div class="glb" aria-hidden="true"><i class="glb-st"></i><canvas></canvas><div class="glb-pin" hidden><span class="glb-lab"><b></b><small></small></span><svg class="glb-dr" viewBox="0 0 30 40"><path d="M15 39C15 39 2 23.5 2 14a13 13 0 0 1 26 0c0 9.5-13 25-13 25Z" fill="#E8603C" stroke="#9C3A1F" stroke-width="1.6"/><circle cx="15" cy="14" r="5.4" fill="#FFF8EC"/></svg><i class="glb-sh"></i><i class="glb-rp"></i></div></div>'}
  return {mount:mount,go:go,html:html,PLACES:PLACES}})();
+
+/* ================= pasaporte =================
+   Arriba, la página de datos de un pasaporte de verdad que se llena sola mientras contestas: cada dato se escribe
+   letra por letra, abajo va la línea de máquina (P<MEX<ANA<<<) y cae un sello al completar cada cosa.
+   Abajo, las preguntas en tarjetas numeradas. La página de datos tiene colores fijos (es un documento);
+   las preguntas usan los colores del tema, así que se leen igual de día y de noche. */
+var PAS=(function(){
+ var GRID=[["sec3","3.º","secu"],["p1","1.º","prepa"],["p2","2.º","prepa"],["p3","3.º","prepa"],["fin","Egresé","de prepa"],["uni","Ya en","la uni"],["otro","Otro","grado"]];
+ var MES=["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+ var shown={},tw={},t0=0;
+ function plain(v){return String(v||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[^A-Z0-9 ]/g,"").trim()}
+ function num(){var s=plain(S.nick)||"VOCATLAS",h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return "VA"+String(1000+h).slice(-4)}
+ function fecha(){var d=new Date();return ("0"+d.getDate()).slice(-2)+" "+MES[d.getMonth()]+" "+d.getFullYear()}
+ function vals(){
+  var g="";for(var i=0;i<GRID.length;i++)if(GRID[i][0]===S.grado)g=(GRID[i][1]+" "+GRID[i][2]).replace("Otro grado","Otro");
+  var e=typeof edoName==="function"&&edoName()?edoName():(S.edo&&S.edo!==null&&S.edo===EDO_NONE?"Otro estado":"");
+  var a=typeof S.edad==="number"?S.edad+" años":S.edad==="no"?"Sin decir":"";
+  return {pcN:(S.nick||"").trim(),pcG:g,pcE:e,pcA:a};
+ }
+ function mrz(){
+  var n=plain(S.nick).replace(/ +/g,"<");if(!n)n="";
+  var l1=("P<MEX"+n+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0,30);
+  var g=(S.grado||"").toUpperCase().slice(0,4),a=typeof S.edad==="number"?("0"+S.edad).slice(-2):"<<";
+  var l2=(num()+"<"+(g+"<<<<").slice(0,4)+a+"MEX"+(S.edo&&S.edo!==EDO_NONE?S.edo:"<<<")+"<<<<<<<<<<<<<<<<<<<<").slice(0,30);
+  return l1+"\n"+l2;
+ }
+ function card(){
+  var v=vals();
+  function row(id,lab,cls){return '<div class="pc-f'+(cls?' '+cls:'')+'"><span>'+lab+'</span><b id="'+id+'" class="'+(v[id]?'':'pc-e')+'">'+(v[id]?esc(v[id]):'')+'</b></div>'}
+  Object.keys(v).forEach(function(k){shown[k]=v[k]});t0=Date.now();
+  setTimeout(function(){var c=document.getElementById("pcCard");if(c)c.classList.remove("pc-quiet")},700);
+  return '<div class="pc pc-quiet" id="pcCard" aria-hidden="true">'+
+   '<div class="pc-hd"><span class="pc-em">'+(typeof logo==="function"?logo():'')+'</span><span class="pc-tt"><b>Pasaporte</b><small>Estados Unidos Mexicanos · Vocatlas</small></span><span class="pc-no" id="pcNo">'+num()+'</span></div>'+
+   '<div class="pc-body">'+
+    '<div class="pc-ph"><i class="pc-ph-bg"></i>'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'<span class="pc-ph-t">Explorador</span></div>'+
+    '<div class="pc-fs">'+row("pcN","Nombre","pc-wide")+row("pcG","Grado")+row("pcE","Estado")+row("pcA","Edad")+
+     '<div class="pc-f pc-sm"><span>Expedición</span><b>'+fecha()+'</b></div></div>'+
+   '</div>'+
+   '<pre class="pc-mrz" id="pcMrz">'+esc(mrz())+'</pre>'+
+   '<i class="pc-holo"></i>'+
+   '<span class="pc-st pc-st1" id="stN"><b>Nombre</b><small>registrado</small></span>'+
+   '<span class="pc-st pc-st2" id="stG"><b>Grado</b><small>verificado</small></span>'+
+   '<span class="pc-st pc-st3" id="stE"><b>MX</b><small>estado</small></span>'+
+   '<span class="pc-st pc-big" id="stOK"><b>Listo para zarpar</b></span>'+
+  '</div>';
+ }
+ /* escribe el texto letra por letra (solo lo que cambió) */
+ function type(id,txt){
+  var el=document.getElementById(id);if(!el)return;clearTimeout(tw[id]);
+  var rm=typeof RM==="function"&&RM(),old=el.textContent;
+  el.classList.toggle("pc-e",!txt);
+  if(rm||!txt){el.textContent=txt;return}
+  (function step(cur){
+   /* primero borra lo que ya no coincide; luego escribe lo que falta */
+   if(txt.indexOf(cur)!==0){cur=cur.slice(0,-1);el.textContent=cur;tw[id]=setTimeout(function(){step(cur)},14);return}
+   if(cur.length<txt.length){cur=txt.slice(0,cur.length+1);el.textContent=cur;el.classList.remove("pc-tick");void el.offsetWidth;el.classList.add("pc-tick");tw[id]=setTimeout(function(){step(cur)},38);return}
+  })(old);
+ }
+ function upd(){
+  var v=vals();Object.keys(v).forEach(function(k){if(shown[k]!==v[k]){shown[k]=v[k];type(k,v[k])}});
+  var m=document.getElementById("pcMrz");if(m)m.textContent=mrz();
+  var no=document.getElementById("pcNo");if(no)no.textContent=num();
+  [["pqN",!!v.pcN&&nickOk(S.nick)],["pqG",!!S.grado],["pqE",!!S.edo],["pqA",S.edad!=null]].forEach(function(q){var e=document.getElementById(q[0]);if(e)e.classList.toggle("done",q[1])});
+ }
+ function grados(){
+  return '<div class="pg" role="radiogroup" aria-labelledby="lGr">'+GRID.map(function(t){
+   return radioCard("grado",t[0],'<b>'+t[1]+'</b>'+t[2],S.grado===t[0],{cls:"pg-o",viz:" "});
+  }).join("")+'</div>';
+ }
+ /* cuando cae el sello grande, la página de datos da un golpecito */
+ function thump(){if(Date.now()-t0<600)return false;/* al abrir con datos ya puestos, los sellos aparecen sin golpe ni sonido */
+  var c=document.getElementById("pcCard");if(typeof sfx==="function")try{sfx("ok")}catch(_){}
+  if(!c||(typeof RM==="function"&&RM()))return true;c.classList.remove("pc-thump");void c.offsetWidth;c.classList.add("pc-thump");return true}
+ return {card:card,upd:upd,grados:grados,thump:thump};
+})();
 
 /* ================= Cuenta: inicio de sesión, Premium por correo y avance en la nube =================
    - Se entra con correo y contraseña (REST de Identity Toolkit) o con Google (SDK de Firebase, se descarga solo al tocarlo).
