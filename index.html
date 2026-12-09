@@ -173,6 +173,13 @@ nav button:active svg{transform:scale(.84)}
 /* ================= mapa ================= */
 #mapbox{position:absolute;inset:0;touch-action:none;overflow:hidden;cursor:grab;background:var(--sea-bg);-webkit-user-select:none;user-select:none}
 #mapbox:active{cursor:grabbing}
+/* entrada al mapa: nubes cercanas que se abren más rápido que el mar (paralaje) mientras la cámara baja a la isla de Rumbo */
+.camcl{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.camcl i{position:absolute;display:block;height:64px;border-radius:99px;background:#fff;box-shadow:44px -26px 0 8px #fff,96px -4px 0 2px #fff,-30px 10px 0 -6px #fff;opacity:.96;
+ animation:camCl var(--cd,1.9s) cubic-bezier(.55,0,.35,1) forwards}
+.camcl.out i{animation-duration:.22s}
+@keyframes camCl{to{transform:translate3d(var(--x),var(--y),0) scale(1.9);opacity:0}}
+@media (prefers-color-scheme:dark){.camcl i{background:#C9D6E6;box-shadow:44px -26px 0 8px #C9D6E6,96px -4px 0 2px #C9D6E6,-30px 10px 0 -6px #C9D6E6;opacity:.55}}
 #mapwrap{position:absolute;inset:0}
 #mapwrap.mreveal{animation:mapIn var(--t-long) var(--spring) both}
 #map{position:absolute;display:block;will-change:transform;transform:translate3d(0,0,0)}
@@ -5368,6 +5375,33 @@ function startFrame(){
  return framing(n[0],n[1]-20,s);
 }
 function centerStart(){var f=startFrame();view.s=f.s;view.tx=f.tx;view.ty=f.ty;sizeSvg();commit();apply()}
+/* entrada de cine: la cámara empieza viendo todo el archipiélago y baja en arco hasta la isla de Rumbo (1.7 s, arranque
+   y frenado suaves). Unas nubes cercanas se abren más rápido que el mar. Al llegar, Rumbo salta. Un toque, la rueda
+   o una tecla la cortan al instante y la cámara se queda donde iba. Con movimiento reducido no hay viaje. */
+var CAMI=null;
+function camIntro(){
+ if(RM()||!ISOW)return;
+ var f={s:view.s,tx:view.tx,ty:view.ty},w=fitAll();bsz();var vw=BW,vh=BH;
+ if(!vw||w.s>=f.s*.9)return;
+ var s0=w.s,s1=f.s,c0=[(vw/2-w.tx)/s0,(vh/2-w.ty)/s0],c1=[(vw/2-f.tx)/s1,(vh/2-f.ty)/s1],dx=c1[0]-c0[0],dy=c1[1]-c0[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,arc=Math.min(140,L*.16);
+ view.s=s0;view.tx=w.tx;view.ty=w.ty;apply();
+ var cl=document.createElement("div");cl.className="camcl";cl.setAttribute("aria-hidden","true");
+ [[-.1,.16,150,-1,-.6,1.7],[.62,.08,190,1,-.5,1.9],[.08,.7,170,-1,.7,1.8],[.66,.74,210,1,.6,2],[.3,.42,120,-.3,-1,1.6]].forEach(function(q){var i=document.createElement("i");
+  i.style.cssText="left:"+(q[0]*vw)+"px;top:"+(q[1]*vh)+"px;width:"+q[2]+"px;--x:"+(q[3]*vw*.75)+"px;--y:"+(q[4]*vh*.45)+"px;--cd:"+q[5]+"s";cl.appendChild(i)});
+ box.appendChild(cl);
+ var t0=performance.now()+220,dur=1700,me={cl:cl};CAMI=me;
+ function end(cut){if(CAMI!==me)return;CAMI=null;box.removeEventListener("pointerdown",cutI,true);removeEventListener("keydown",cutI,true);box.removeEventListener("wheel",cutI,true);
+  if(cut){stopAnim();cl.classList.add("out")}setTimeout(function(){cl.remove()},cut?260:500)}
+ function cutI(){end(true)}
+ box.addEventListener("pointerdown",cutI,true);addEventListener("keydown",cutI,true);box.addEventListener("wheel",cutI,true);
+ loop(function(dt,now){if(CAMI!==me)return false;
+  var t=Math.max(0,Math.min(1,(now-t0)/dur)),e=ease(t),s=Math.exp(Math.log(s0)+(Math.log(s1)-Math.log(s0))*e),a=Math.sin(Math.PI*e)*arc;
+  /* el centro avanza al paso del acercamiento (no antes), así la isla de destino no se sale de cuadro */
+  var cx=c0[0]+dx*e+nx*a,cy=c0[1]+dy*e+ny*a;
+  view.s=s;view.tx=vw/2-cx*s;view.ty=vh/2-cy*s;apply();
+  if(t>=1){end(false);if(RB.rb)setTimeout(function(){if(curView==="map")mood(RB.rb,"happy","jump")},80);return false}
+ });
+}
 
 /* ---------- Rumbo camina ----------
    Velocidad constante con arranque y frenado suaves. Si tocas otro destino a medio camino,
@@ -6663,7 +6697,7 @@ function enterApp(fromDive,emerge){
  $("#hint").classList.toggle("hide",!!emerge);
  fontsReady(function(){
   if(!pre)buildMap();refreshMap();centerStart();idleLook();ambSync();
-  if(emerge)emergeMap();
+  if(emerge)emergeMap();else camIntro();
   if(emerge)return;
   void mw.getBoundingClientRect();mw.classList.add("mreveal");box.classList.add("mreveal");
   sk.classList.add("gone");

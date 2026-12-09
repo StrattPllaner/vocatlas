@@ -228,4 +228,24 @@ El ambiente (`.amb-m`) se sigue repintando lo mismo, porque lo hace en las pausa
 - Rebote, probado con toque real: con el dedo puesto llega a +54 px, a los 120 ms va a mitad de camino y a los 620 ms está en el límite con el modo gesto apagado.
 - `ambiente.mjs`, `rendimiento.mjs` y `flow.mjs` ya fallaban antes de este cambio (probado con la versión anterior): esperan los botones `#zin`/`#zout` o `#addCar`, que hoy no están visibles. Queda pendiente ponerlos al día.
 
+### Fase 4 · Entrada de cine al mapa (hecha)
+
+- `camIntro()` en `index.html` se llama desde `enterApp()` cuando no se viene de una lección. Al volver de una lección se queda la salida corta de siempre (`emergeMap()`).
+- **Recorrido de la cámara:**
+  - empieza en `fitAll()`, con todo el archipiélago a la vista;
+  - viaja a `startFrame()`, la isla de Rumbo, en 1.7 s, con 0.22 s de espera antes de salir;
+  - la curva de velocidad es suave al arrancar y al frenar (`ease`);
+  - la escala se interpola en logaritmo, así el acercamiento se siente parejo;
+  - el centro hace un arco de hasta 140 px, de lado a la dirección del viaje.
+- **Paralaje:** cinco nubes cercanas, de la misma forma plana que las del pasaporte, se abren hacia afuera y crecen más rápido que el mar, y se desvanecen al terminar.
+  - En modo oscuro son gris azulado y más transparentes.
+  - No son vidrio ni degradado.
+- **Llegada:** Rumbo salta al llegar (`mood(RB.rb,"happy","jump")`).
+- **Corte:** un toque, la rueda o una tecla cortan el viaje al instante y las nubes se van en 0.22 s. Probado con un toque real:
+  - la escala se queda donde iba (0.334 y sin cambio después);
+  - si el toque cae en un letrero de carrera, la cámara va a esa carrera, como haría siempre.
+- **Movimiento reducido:** arranca directo en la isla (escala 0.82, sin nubes).
+- El redibujado final del mapa se hace una sola vez, a la escala de llegada: durante el viaje solo cambia la transformación.
+- **Por qué no hay límite de una vez por sesión:** `enterApp()` solo corre al entrar al mapa desde fuera (al abrir la app, desde el pasaporte o desde el selector de carreras), no al cambiar de pestaña dentro de la app. Ese es justo el caso pedido.
+
 (las demás fases se anotan abajo al cerrarse)
