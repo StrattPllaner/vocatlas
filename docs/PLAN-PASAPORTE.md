@@ -181,4 +181,17 @@ Nada de eso se siente físico: no hay pasaporte que crezca, no hay transición e
 - **Arreglo:** la boca de habla del modelo U no tenía `cx` y se escalaba alrededor de x = 50 en vez de 114, así que se corría de lado al hablar con VOZ.
 - **Revisado modelo por modelo** (U, T, S, P, O, R) en tres momentos de una frase: la boca queda dentro de la cara en todos.
 
+### Fase 2 · Brazos en reposo (hecha)
+
+- **Modelo U (manos flotantes):**
+  - las manos descansan junto a la cadera, con los dedos sueltos hacia el muslo;
+  - la pose de mano «relajada» ahora dobla un poco cada dedo, cada uno distinto;
+  - las dos manos quedan asimétricas: la izquierda a 154° y la derecha a 163°, a distinta altura.
+
+  Antes estaban giradas unos 200°, con los dedos rectos hacia abajo y hacia afuera.
+- **Balanceo de reposo** atado a la respiración del cuerpo (ciclo de 3.4 s). La mano izquierda y la derecha tienen retraso y amplitud distintos, y la derecha suma un vaivén lento propio. Antes era un vaivén de 2.4 s ajeno a la respiración.
+- **Modelos con brazo** (S sin manos, P, O, R): reposo abierto 13° la izquierda y 11° la derecha, también respirando. Antes caían rectos. Con movimiento reducido se quedan en ese ángulo, quietos.
+- Caminar, festejar, saludar y hablar suman sobre la pose nueva (revisado en captura).
+- **Uniones:** se revisaron 480 cuadros (U, S, P, O y R, en reposo, caminando, festejando y saludando). Hombros y manos no tienen ninguna falla. Quedan dos fallas que ya existían antes de este cambio (98 contra 99 con la versión anterior): la orejera derecha del modelo S y la cabeza del R al festejar. Ninguno de los dos se usa en la app.
+
 (las demás fases se anotan abajo al cerrarse)
