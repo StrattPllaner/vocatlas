@@ -395,3 +395,24 @@ Dos propuestas reales en `src/ruta.js` (`hudIn`) y `src/ruta.css` (sección «en
   3. Las pestañas iban con `display:none` y había que recalcular y acomodar todo al volver. Ahora las de atrás siguen armadas con `content-visibility:hidden` (además conservan su desplazamiento). Se arman de antemano en ratos libres con el mapa quieto (`prewarm`).
   - Los avisos usaban `body:has(#app[data-v=map])`; ahora `body.on-map`.
   - Regresar al mapa todavía cuesta ~100 ms con CPU 4× (volver a pintar el mapa); queda como pendiente.
+
+### Fase 6 · Islas de carrera menos saturadas (hecha)
+- **`ground()` en `src/torre.js` reescrito:**
+  - **Manchas:** de 60 chicas a 9 posibles, grandes (radio 62–124) y suaves (opacidad .42; tierra .24).
+  - **Arboledas:** centros por disco de Poisson determinista (semilla de la carrera, como antes; la misma carrera da la misma isla), separados al menos 175. Cada una con 3 a 7 árboles a 24–64 del centro, de una especie principal por bioma (redondo, pino o palmera) y a veces un arbusto de orilla. Tamaños 1.0–1.28 en el árbol central y un poco menores alrededor.
+  - **Libre:** un radio de ~195 alrededor del edificio y del arranque de la espiral.
+  - **Placita:** frente al edificio, un farol en cada punta y dos bancas; un letrero, caja o cono solo si el bioma lo trae. Ya no hay bancas ni faroles sueltos en el pasto.
+  - **Orilla:** de 1 a 4 grupitos de 2 o 3 palmeras y rocas sobre la arena, según el tamaño de la pantalla.
+- **Objetos sobre el suelo, antes → después** (`.tw-ground > g`):
+
+  | Carrera (bioma) | 1440 × 900 | 820 × 1180 | 390 × 844 |
+  |---|---|---|---|
+  | Medicina (jardín) | 96 → 37 | 55 → 26 | 27 → 17 |
+  | Mecatrónica (industria) | 96 → 39 | 55 → 28 | 27 → 13 |
+  | Computación (vidrio) | 96 → 40 | — | 27 → 16 |
+  | Derecho (ciudad) | 96 → 39 | — | — |
+  | Arquitectura (barrio) | 96 → 35 | — | 27 → 12 |
+
+  Es 58–64 % menos en computadora, ~50 % en iPad y 37–56 % en celular (ahí la placita y la orilla pesan más). Las celdas con «—» no se midieron.
+- **Antes y después** de las cinco carreras en `docs/capturas/arboles-antes-despues.png`: arriba antes, abajo después.
+- **El mapa de islas** no se tocó: cada isla trae de 2 a 5 árboles ya agrupados junto a su edificio, y no está saturada.

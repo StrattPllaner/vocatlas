@@ -138,14 +138,14 @@ var TORRE=(function(I){
   var B=E.BIOME[bio]||E.BIOME.ciudad,want=Math.round(vw*vh/9500),N=0,CLR=170;
   function inP(x,y,ex){var r=Math.hypot(x,y),t=Math.atan2(y,x);return r<rad(t,ex)}
   function put(x,y,kind,o){var top=inP(x,y,-6),q2=P(x,y,top?0:-Z);objs.push({k:x+y,s:'<g transform="translate('+f1(q2[0])+' '+f1(q2[1])+')">'+E.one(kind,o)+'</g>'});N++}
-  var TR=B.tree==="pine"?"treePine":B.tree==="palm"?"palm":"treeRound",TR2=B.deco.indexOf("bush")>=0?"bush":null,G=[],goal=Math.max(12,Math.round(want*.36));
+  var TR=B.tree==="pine"?"treePine":B.tree==="palm"?"palm":"treeRound",TR2=B.deco.indexOf("bush")>=0?"bush":null,G=[],goal=Math.max(5,Math.round(want*.27));
   for(var tr=0;tr<500&&N<goal;tr++){var a2=rnd()*Math.PI*2,r2=Math.sqrt(rnd())*need,cx=Math.cos(a2)*r2,cy=Math.sin(a2)*r2;
-   if(Math.hypot(cx,cy)<CLR+55||!inP(cx,cy,-55)||!vis(cx,cy,30))continue;
-   if(G.some(function(g){return Math.hypot(g[0]-cx,g[1]-cy)<195}))continue;
+   if(Math.hypot(cx,cy)<CLR+25||!inP(cx,cy,-55)||!vis(cx,cy,30))continue;
+   if(G.some(function(g){return Math.hypot(g[0]-cx,g[1]-cy)<175}))continue;
    G.push([cx,cy]);var n=3+Math.floor(rnd()*5),pts=[];
-   for(var j=0;j<n*8&&pts.length<n;j++){var aa=rnd()*Math.PI*2,rr=pts.length?20+rnd()*38:0,px=cx+Math.cos(aa)*rr,py=cy+Math.sin(aa)*rr;
-    if(pts.some(function(q){return Math.hypot(q[0]-px,q[1]-py)<21})||!inP(px,py,-8))continue;pts.push([px,py])}
-   var big=.8+rnd()*.25;
+   for(var j=0;j<n*8&&pts.length<n;j++){var aa=rnd()*Math.PI*2,rr=pts.length?24+rnd()*40:0,px=cx+Math.cos(aa)*rr,py=cy+Math.sin(aa)*rr;
+    if(pts.some(function(q){return Math.hypot(q[0]-px,q[1]-py)<25})||!inP(px,py,-8))continue;pts.push([px,py])}
+   var big=1+rnd()*.28;
    pts.forEach(function(q,j){var edge=j===pts.length-1&&j>1&&TR2&&rnd()<.6;put(q[0],q[1],edge?TR2:TR,{d:2,k:edge?.9:big*(j?.8+rnd()*.2:1),ph:rnd()*3,flip:rnd()<.5})});
    if(B.deco.indexOf("flowers")>=0&&rnd()<.45)put(cx+44,cy+34,"flowers",{d:2,k:1,ph:0,flip:false})}
   /* la placita: frente al edificio (hacia quien mira), un farol en cada punta y bancas en medio; un letrero o caja si el bioma lo trae */
@@ -153,7 +153,7 @@ var TORRE=(function(I){
   [[-.5,"lamp"],[-.18,"bench"],[.18,"bench"],[.5,"lamp"]].forEach(function(q){if(B.deco.indexOf(q[1])<0&&q[1]==="bench")return;put(Math.cos(F+q[0])*pr,Math.sin(F+q[0])*pr,q[1],{d:2,k:1,ph:0,flip:q[0]>0})});
   if(extra)put(Math.cos(F+.85)*pr,Math.sin(F+.85)*pr,extra,{d:2,k:1,ph:0,flip:false});
   /* la orilla: grupitos de dos o tres palmeras y rocas sobre la arena */
-  for(var s3=0,t3=0;s3<4&&t3<120;t3++){var a3=rnd()*Math.PI*2,r3=rad(a3,9),x3=Math.cos(a3)*r3,y3=Math.sin(a3)*r3;if(!vis(x3,y3,20))continue;s3++;
+  for(var s3=0,t3=0,S3=want<50?1:want<100?3:4;s3<S3&&t3<120;t3++){var a3=rnd()*Math.PI*2,r3=rad(a3,9),x3=Math.cos(a3)*r3,y3=Math.sin(a3)*r3;if(!vis(x3,y3,20))continue;s3++;
    for(var m=0,mm=2+Math.floor(rnd()*2);m<mm;m++){var b3=a3+(m-.5)*.05,q3=rad(b3,6+rnd()*8);put(Math.cos(b3)*q3,Math.sin(b3)*q3,rnd()<.55?"palm":"rock",{d:2,k:.85,ph:rnd()*3,flip:rnd()<.5})}}
   objs.sort(function(a,b){return a.k-b.k});h+=objs.map(function(o){return o.s}).join("");
   return '<svg class="tw-ground" viewBox="'+f1(vx)+' '+f1(vy)+' '+f1(vw)+' '+f1(vh)+'" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+h+'</svg>'}
