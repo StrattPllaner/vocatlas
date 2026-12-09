@@ -535,7 +535,7 @@ var RUMBO=(function(){
   s+='<g class="rk-fthink" opacity="0"><path d="M54 34Q78 18 102 30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M136 46Q158 44 182 30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M100 146Q116 138 134 136Q138 135.4 140 138" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g>';
   s+='<ellipse class="rk-fO" cx="114" cy="140" rx="8" ry="10" fill="currentColor" opacity="0"/>';
   /* boca hablando: misma tinta que la cara, abierta en D con lengua; se abre y cierra desde arriba */
-  s+='<g data-p="talk" class="rk-mouth" cy="133"><path d="M91 133Q114 126.5 137 133Q136 158 114 159.5Q92 158 91 133Z" fill="currentColor" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><path d="M101 151Q114 142 127 151Q122 157.6 114 157.8Q106 157.6 101 151Z" fill="#E86A6A"/></g>';
+  s+='<g data-p="talk" class="rk-mouth" cx="114" cy="133"><path d="M91 133Q114 126.5 137 133Q136 158 114 159.5Q92 158 91 133Z" fill="currentColor" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><path d="M101 151Q114 142 127 151Q122 157.6 114 157.8Q106 157.6 101 151Z" fill="#E86A6A"/></g>';
   s+='</g>';
   s+='<g data-p="sleep"><g class="rk-zz"><text x="70" y="36" font-size="7" font-weight="900" fill="'+col+'" opacity=".55">z</text><text x="75" y="29" font-size="5" font-weight="900" fill="'+col+'" opacity=".4">z</text></g></g>';
   return s}
@@ -736,6 +736,10 @@ var RUMBO=(function(){
    var A=st.act,ovm=null;
    if(A){var pa=A.t/A.d;ovm=A.k==="yes"||A.k==="cheer"?"joy":A.k==="wave"?"happy":A.k==="oops"?(pa<.45?"sad":"sadhope"):A.k==="yawn"?(pa>.12&&pa<.8?"yawn":null):A.k==="look"||A.k==="compass"?"curious":A.k==="stretch"?(pa>.15&&pa<.7?"yawn":"happy"):A.k==="bounce"||A.k==="tap"||A.k==="shuffle"||A.k==="turn"||A.k==="nod"?"happy":A.k==="peek"?"curious":null;if(ovm)st.ov={m:ovm,until:t+.35}}
    var mood=st.ov&&t<st.ov.until?st.ov.m:dm;if(!EP[mood])mood=EP[dm]?dm:"idle";
+   /* hablando: va encima del ánimo. La boca sigue el horario del texto (o la forma que mande VOZ) y ojos y cejas siguen el ánimo */
+   var TK=wr.__talk,tk=0,tko=0,tkw=1;if(TK){var tel=(now-TK.t0)/1000;if(tel<0){TK=null}else if(tel>=TK.d+.12){wr.__talk=null;TK=null;cls.remove("talking")}
+    else{tk=Math.min(1,tel/.12,(TK.d+.12-tel)/.16);while(TK.i<TK.s.length-1&&TK.s[TK.i+1].t<=tel)TK.i++;var sg=TK.s[TK.i];if(sg&&tel>=sg.t){tko=sg.o;tkw=sg.w}if(tel>TK.d)tko=0}}
+   var talking=!!TK||mood==="talk"||!!wr.__vis;
    if(st.mood!==mood){if(st.mood!==null&&mood!=="sleep"&&mood!=="joy")blink(st);st.mood=mood}
    /* mezcla suave entre estados (≈200 ms) */
    var a=1-Math.exp(-dt/.07);["idle","walk","cheer"].forEach(function(k){st.w[k]+=((k===loop?1:0)-st.w[k])*a});
@@ -800,6 +804,7 @@ var RUMBO=(function(){
     B.sy=cl(B.sy,.9,1.1);
    }
    /* inclinación con resorte: al detenerse se pasa un poco y se asienta */
+   if(TK&&!rm){B.r+=tk*(1.1*Math.sin(t*2.1)+.45*Math.sin(t*3.7+1));st.nod+=tk*.85*(st.mv?st.mv[1]:0);B.y+=-.25*tk*Math.sin(t*4.3)}
    B.r+=rm?0:spring(st.sp.lean,lean,dt,70,7,8);
    /* aplastar y estirar conservando el volumen */
    B.sx=1/B.sy;
@@ -854,6 +859,7 @@ var RUMBO=(function(){
      var hgL=PL==="relajada"?1:0,hgR=PR==="relajada"?1:0,sw=12*((st.wf?st.wf[1]:0)-(st.wf?st.wf[0]:0));
      hl.r+=hgL*(196+sw);hl.y-=hgL*7.5;hl.x+=hgL*1.4;hr.r-=hgR*(202-sw);hr.y-=hgR*6.5;hr.x-=hgR*1.8;
      var QL=HPOSE[PL]||{},QR=HPOSE[PR]||{},hvw=wr.getAttribute("data-hview"),vf=function(Q){return hvw==="dorso"?-1:hvw==="palma"?1:(Q.v||1)};hl.r-=(QL.r||0)*vf(QL);hr.r+=(QR.r||0)*vf(QR)}
+    var tg3=mood==="talk"?1:TK&&TK.n>34?tk*.7:0;if(tg3>0&&mood!=="talk"&&!cls.contains("drive")&&!rm){hr.x+=-2.2*tg3;hr.y+=(-7-3*Math.sin(t*4.1))*tg3;hr.r+=(-22+14*Math.sin(t*2.7))*tg3;hl.r+=5*Math.sin(t*2.3)*tg3}
     if(mood==="talk"&&!cls.contains("drive")&&!rm){hr.x+=-3;hr.y+=-10-4*Math.sin(t*4.6);hr.r+=-30+18*Math.sin(t*3.1);hl.y+=-4*Math.max(0,Math.sin(t*3.7+1));hl.r+=8*Math.sin(t*2.9)}
     if(cls.contains("drive")&&!rm){var stg=spring(st.sp.steer,(cls.contains("fast")?20:12)*Math.sin(t*2*Math.PI/1.9)+4*Math.sin(t*2*Math.PI/.73),dt,90,9,40),ra=stg*Math.PI/180,WX=50,WY=77,WR=9.4;
      /* agarre: izquierda a las 9 y derecha a las 3 del volante, giradas con él; puños hacia adentro */
@@ -951,6 +957,7 @@ var RUMBO=(function(){
      setA(E2.o,"opacity",f(c.op*(shut>.85?0:1)),E2.last,"oo");
      var tr="translate("+f(gx*.5)+" "+f(gy*.5)+")";setA(E2.up,"transform",tr,E2.last,"ut");setA(E2.dn,"transform",tr,E2.last,"dt");setA(E2.ln,"transform",tr,E2.last,"lt");
      setA(E2.up,"opacity",f(c.up),E2.last,"u");setA(E2.dn,"opacity",f(c.dn),E2.last,"d");setA(E2.ln,"opacity",f(c.op*(shut>.5?(shut-.5)*2:0)),E2.last,"l")});
+    if(talking&&!rm&&mood!=="talk"){FM=Mm({ssx:FM.ssx,ssy:FM.ssy,sop:0,ch:0,O:0})}
     var m=FP.m;for(var q2 in m)m[q2]+=(FM[q2]-m[q2])*ea;
     T(FP.s,{sx:m.ssx,sy:Math.abs(m.ssy)<.06?(m.ssy<0?-.06:.06):m.ssy});setA(FP.s,"opacity",f(m.sop),FP.last,"so");
     setA(FP.c,"opacity",f(m.ch),FP.last,"co");setA(FP.O,"opacity",f(m.O),FP.last,"Oo");
@@ -958,19 +965,42 @@ var RUMBO=(function(){
     /* pecas: se ocultan cuando Rumbo se ve muy chico */
     if(t-FP.smT>1){FP.smT=t;var wpx=svg.getBoundingClientRect().width;FP.ff.style.display=wpx>0&&wpx<60?"none":""}
    }
-   st.brw.forEach(function(bw2,i){var tb=tgB[i];bw2.dy+=(tb[0]-bw2.dy)*ea;bw2.a+=(tb[1]-bw2.a)*ea;var e2=st.eyes[i],lift2=bl*.5;
+   var bwt=TK&&!rm?-.7*tk*(st.mv?st.mv[1]:0):0;
+   st.brw.forEach(function(bw2,i){var tb=tgB[i];bw2.dy+=(tb[0]+bwt-bw2.dy)*ea;bw2.a+=(tb[1]-bw2.a)*ea;var e2=st.eyes[i],lift2=bl*.5;
     bw2.e.setAttribute("transform","translate("+f(e2.cx+st.gz[0]*.15)+" "+f(e2.cy-e2.ry-3.4*st.bk+bw2.dy*st.bk+lift2)+") rotate("+f(bw2.a*(st.bk>1?1.3:1))+") scale("+st.bk+")")});
    /* bocas con fundido corto */
    var fa=rm?1:1-Math.exp(-dt/.05);
-   st.dp.forEach(function(d){var tgt=d.w.indexOf(mood)>-1?1:0;if(d.o<0)d.o=tgt;else d.o+=(tgt-d.o)*fa;var v=Math.round(d.o*100)/100;if(v!==d.last){d.e.style.opacity=v;d.last=v}});
+   var mk=talking&&!rm?"talk":mood;
+   st.dp.forEach(function(d){var tgt=d.w.indexOf(mk)>-1?1:0;if(d.o<0)d.o=tgt;else d.o+=(tgt-d.o)*fa;var v=Math.round(d.o*100)/100;if(v!==d.last){d.e.style.opacity=v;d.last=v}});
    /* al hablar: si VOZ manda forma de boca (wr.__vis = [ancho, alto]) se usa; si no, abre y cierra con un ritmo */
-   if(g.mouth&&mood==="talk"){var V=wr.__vis,mx=+(g.mouth.getAttribute("cx")||50),my=+g.mouth.getAttribute("cy");st.mv=st.mv||[1,.5];var tg2=V||[1,.35+.65*(.5+.5*Math.sin(t*2*Math.PI*3.6))];
-    st.mv[0]+=(tg2[0]-st.mv[0])*Math.min(1,dt*28);st.mv[1]+=(tg2[1]-st.mv[1])*Math.min(1,dt*28);
+   /* boca hablando: forma de VOZ (wr.__vis = [ancho, alto]) si la hay; si no, el horario del texto (RUMBO.talk);
+      y si solo hay ánimo «talk» sin texto, sílabas al azar con ritmo variable (nunca un metrónomo) */
+   if(g.mouth&&talking&&!rm){var V=wr.__vis,mx=+(g.mouth.getAttribute("cx")||50),my=+g.mouth.getAttribute("cy");st.mv=st.mv||[1,.3];var tg2;
+    if(V)tg2=V;else if(TK)tg2=[tkw,.14+.86*tko*tk];else{st.syT=(st.syT||0)-dt;if(st.syT<=0){var cz=Math.random()<.22;st.sy=[.82+Math.random()*.36,cz?.14:.3+Math.random()*.7];st.syT=cz?rnd(.05,.09):rnd(.08,.17)}tg2=st.sy}
+    var mk2=Math.min(1,dt*30);st.mv[0]+=(tg2[0]-st.mv[0])*mk2;st.mv[1]+=(tg2[1]-st.mv[1])*mk2;
     g.mouth.setAttribute("transform","translate("+mx+" "+my+") scale("+f(st.mv[0])+" "+f(st.mv[1])+") translate("+(-mx)+" "+(-my)+")")}
    if(g.zz){var z=(t%2.4)/2.4;g.zz.setAttribute("transform","translate("+f(z*2)+" "+f(2-z*6)+")");g.zz.style.opacity=mood==="sleep"?f(Math.sin(Math.PI*z)):0}
   }
   return {go:go};
  })();
+ /* ---------- hablar: horario de boca a partir del texto ----------
+    Vocales abren distinto (a > o > e > i > u; la o y la u más angostas), las consonantes casi cierran, m, b y p cierran,
+    y comas y puntos son pausas con la boca cerrada. Duración ≈ tiempo de lectura (entre 0.9 y 7 s). */
+ function plan(text,cps){var per=1/(cps||15),s=[],t=0,src=String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),r=0;
+  function seed(){r=(r*9301+49297)%233280;return r/233280}
+  r=src.length*7;
+  for(var i=0;i<src.length;i++){var c=src[i],o=.25,w=1,d=per;
+   if(c===" "||c==="\n"){o=.16;d=per*.55}else if(/[,;:]/.test(c)){o=0;d=.2}else if(/[.!?…]/.test(c)){o=0;d=.36}
+   else if(c==="a"){o=.95;w=1.06}else if(c==="e"){o=.7;w=1.14}else if(c==="i"||c==="y"&&!/[aeiou]/.test(src[i+1]||"")){o=.48;w=1.2}else if(c==="o"){o=.84;w=.78}else if(c==="u"){o=.52;w=.68}
+   else if(/[mbp]/.test(c)){o=0;w=.96}else if(/[fv]/.test(c)){o=.14;w=1.06}else if(/[a-zñ0-9]/.test(c)){o=.24+.12*seed()}else{o=.1;d=per*.4}
+   if(o>.3)o*=.86+.28*seed();
+   s.push({t:t,o:o,w:w});t+=d}
+  var D=t;if(D>7){var k=7/D;s.forEach(function(x){x.t*=k});D=7}if(D<.9){D=.9}
+  s.push({t:D,o:0,w:1});return {s:s,d:D,i:0}}
+ function rbOf(el){if(!el)return null;if(el.classList&&el.classList.contains("rb"))return el;return el.querySelector?el.querySelector(".rb"):null}
+ function talk(el,text,o){var rb=rbOf(el);if(!rb)return 0;o=o||{};var P=plan(text,o.cps);if(o.d)(function(){var k=o.d/P.d;P.s.forEach(function(x){x.t*=k});P.d=o.d})();
+  P.t0=performance.now()+(o.delay||0);P.n=String(text||"").length;rb.__talk=P;rb.classList.add("talking");if(MOT)MOT.go();return P.d}
+ function stopTalk(el){var rb=rbOf(el);if(rb&&rb.__talk){rb.__talk.d=Math.min(rb.__talk.d,(performance.now()-rb.__talk.t0)/1000)}}
  var NAMES={U:"U · Manos con articulaciones",T:"T · Cara de la referencia",S:"S · Libro simplificado",P:"P · Original con brújula",O:"O · Original mejorado",R:"R · Boceto",v1:"Actual (v1)",A:"A · Globo",B:"B · Brújula",C:"C · Híbrido"};
  var cur=null;try{cur=localStorage.getItem("vocatlas_rumbo");
   /* noviembre: Rumbo final (modelo U) en toda la app; se reinicia una vez la elección guardada antes */
@@ -978,7 +1008,7 @@ var RUMBO=(function(){
  function pick(m){if(m){cur=m;try{localStorage.setItem("vocatlas_rumbo",m)}catch(e){}}return cur||"U"}
  function svg(m,ek,fx,sk){m=m||pick();return m==="v1"?rumboSVG():build(m,ek,fx,sk)}
  function skin(k){if(k!==undefined)skinCur=SKINS[k]?k:null;return skinCur}
- return {skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
+ return {talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
 /* Rumbo en 3D en toda la app (vendor/3d/rumbo3d.js). Si el navegador no tiene WebGL, se queda el dibujo plano. */
 /* diciembre: apagado. En teléfono trababa la app (cada Rumbo se calculaba dos veces y se copiaba de WebGL a un lienzo en

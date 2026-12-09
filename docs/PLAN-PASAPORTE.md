@@ -157,4 +157,28 @@ Nada de eso se siente físico: no hay pasaporte que crezca, no hay transición e
 
 ## Bitácora
 
-(se llena al cerrar cada fase)
+### Fase 1 · Rumbo habla (hecha)
+
+- **`RUMBO.talk(rb, texto, {cps, d, delay})` y `RUMBO.stopTalk(rb)`** (`src/rumbo.js`).
+  - Arma un horario de boca con el texto: cada vocal abre distinto, m, b y p cierran, y comas y puntos hacen pausa.
+  - Dura lo que tarda leerse, entre 0.9 y 7 s.
+  - El motor lo pinta encima del ánimo. Mientras habla:
+    - se ve la boca de habla y se apagan la sonrisa y las mejillas del modelo U;
+    - ojos y cejas siguen el ánimo;
+    - las cejas suben en las vocales abiertas;
+    - la cabeza se ladea y asiente un poco.
+
+    En frases largas, la mano derecha acompaña con un gesto suave.
+  - Si VOZ manda formas de boca (`__vis`), esas mandan.
+  - Con el ánimo `talk` y sin texto, las sílabas tienen ritmo y apertura al azar: ya no es un metrónomo.
+- **`src/habla.js`:** un `MutationObserver` hace hablar al Rumbo más cercano cada vez que cambia el texto de un globo:
+  - `.hb-say`, `.sc-say`, `.ch-say`, `.pt-say`, `.ex-say`;
+  - `#btSay`, `#mkSay`;
+  - los mensajes de Rumbo en el chat de lecciones (`.lc-msg.is-rb`);
+  - `.ui-toast`.
+
+  VOZ llama a `RUMBO.talk` por su cuenta y ya no cambia el ánimo a `talk`.
+- **Arreglo:** la boca de habla del modelo U no tenía `cx` y se escalaba alrededor de x = 50 en vez de 114, así que se corría de lado al hablar con VOZ.
+- **Revisado modelo por modelo** (U, T, S, P, O, R) en tres momentos de una frase: la boca queda dentro de la cara en todos.
+
+(las demás fases se anotan abajo al cerrarse)

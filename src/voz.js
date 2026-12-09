@@ -35,9 +35,9 @@ var VOZ=(function(){
   b.textContent=text;b.classList.toggle("is-hidden",!!P.hideText&&!P.mute);b.classList.add("on");return b}
  /* habla una línea {id,dice}. rb: el elemento .rb de Rumbo; host: donde va el globo. Devuelve una promesa que se cumple al terminar */
  function say(line,rb,host,opt){opt=opt||{};stop();var tok={};cur=tok;var text=line.dice||line.text||"";LOG.push({id:line.id,t:text,at:Date.now()});
-  bubble(host,text);if(rb){rb.setAttribute("data-mood","talk")}
+  bubble(host,text);if(rb){if(typeof RUMBO!=="undefined"&&RUMBO.talk)RUMBO.talk(rb,text,{d:estDur(text)/1000});else rb.setAttribute("data-mood","talk")}
   return new Promise(function(res){
-   function done(){if(cur!==tok)return;cur=null;if(rb){rb.__vis=null;rb.setAttribute("data-mood","happy")}res()}
+   function done(){if(cur!==tok)return;cur=null;if(rb){rb.__vis=null;if(typeof RUMBO!=="undefined"&&RUMBO.stopTalk)RUMBO.stopTalk(rb);rb.setAttribute("data-mood","happy")}res()}
    tok.done=done;
    /* sin sonido: la boca sigue el ritmo de lectura y el texto se queda en el globo */
    function silent(){var words=text.split(/\s+/),t=0,per=estDur(text)/Math.max(1,words.length);words.forEach(function(w,i){setTimeout(function(){if(cur===tok)playWord(rb,w,per*.85,tok)},t);t+=per});tok.tm=setTimeout(done,t+200)}
