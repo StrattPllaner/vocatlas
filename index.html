@@ -4213,6 +4213,24 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 .cg-fly{position:fixed;z-index:180;pointer-events:none;transform-origin:50% 50%;will-change:transform;display:flex;align-items:center;justify-content:center}
 .cg-fly .ml{position:static!important;transform:none!important;margin:0!important}
 .cg-fly.is-hd{justify-content:flex-start;font:700 19px/1.12 var(--ff);color:#14323F;white-space:nowrap}
+
+/* ---------- nubes de verdad (cg-puffs): bolas difuminadas de la orilla, enormes, que se apartan desde el centro ---------- */
+.cg-puffs .cg-base{position:absolute;inset:-10%;background:radial-gradient(60% 50% at 50% 45%,#F4F8FB 0,#DCEAF4 60%,#C6DDEE 100%)}
+.cg-p{position:absolute;display:block;background:center/contain no-repeat;will-change:transform,opacity;transform:rotate(var(--r)) scale(var(--s));filter:brightness(1.07)}
+.cg-pf{filter:blur(4px) brightness(1.07)}
+/* abrir: 420 ms tapado del todo (se ven las nubes), luego cada una se va hacia afuera */
+.cg-puffs.go .cg-base{animation:cgFade .7s .62s cubic-bezier(.4,0,.2,1) both}
+.cg-puffs.go .cg-p{animation:cgPuff 2.1s calc(.42s + var(--w)) cubic-bezier(.45,0,.25,1) both}
+.cg-puffs.go .cg-pf{animation-duration:1.7s}
+@keyframes cgPuff{60%{opacity:1}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r)) scale(calc(var(--s) * 1.7));opacity:0}}
+.cg-puffs.go.fast .cg-base{animation-duration:.55s;animation-delay:.1s}
+.cg-puffs.go.fast .cg-p{animation-duration:1.05s;animation-delay:calc(.04s + var(--w) * .5)}
+/* cerrar: llegan desde afuera hasta tapar */
+.cg-puffs.shut .cg-base{opacity:0}
+.cg-puffs.shut .cg-p{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r)) scale(calc(var(--s) * 1.7));opacity:0}
+.cg-puffs.closing .cg-p{transition:transform .48s cubic-bezier(.4,0,.3,1),opacity .3s ease}
+.cg-puffs.closing .cg-base{transition:opacity .3s ease .2s}
+@media (prefers-color-scheme:dark){.cg-puffs .cg-base{background:radial-gradient(60% 50% at 50% 45%,#4A6684 0,#3A5674 60%,#2C4762 100%)}.cg-p,.cg-pf{filter:none}.cg-pf{filter:blur(4px)}}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -5626,7 +5644,8 @@ function camIntro(){
  view.s=s0;view.tx=w.tx;view.ty=w.ty;apply();
  /* las nubes de la orilla tapan y se abren hacia los lados mientras la cámara avanza (src/nubes.js) */
  var gate=NUBES.open(box);
- var t0=performance.now()+120,dur=1750,me={g:gate};CAMI=me;
+ /* la cámara arranca cuando las nubes empiezan a abrirse (las nubes se ven quietas un momento) */
+ var t0=performance.now()+(gate.el&&gate.el.classList.contains("cg-puffs")?420:120),dur=1900,me={g:gate};CAMI=me;
  function end(cut){if(CAMI!==me)return;CAMI=null;box.removeEventListener("pointerdown",cutI,true);removeEventListener("keydown",cutI,true);box.removeEventListener("wheel",cutI,true);
   if(cut){stopAnim();gate.cut();view.s=s1;view.tx=f.tx;view.ty=f.ty;apply()}}
  function cutI(){end(true)}
@@ -8308,18 +8327,31 @@ var NUBES=(function(){
   ["--cwv","--cwr","--csw","--cin"].forEach(function(k){var v=cw.style.getPropertyValue(k).trim();if(v)o[k]=v});
   o["--fog"]=typeof TEMA!=="undefined"&&TEMA.dark&&TEMA.dark()?"#3A5674":"#E6EFF6";o.ok=cw.classList.contains("ok")&&!!o["--cwv"];return o}
  function next(f){requestAnimationFrame(function(){requestAnimationFrame(f)})}
+ /* nubes de verdad: las mismas bolas difuminadas de la orilla (SPR.edgeU), muy grandes, tapando toda la pantalla.
+    Cada una sabe hacia dónde se va (desde el centro hacia afuera), qué tan lejos, a qué escala y con qué retraso:
+    las del centro se apartan primero y por el hueco aparece la isla. Una capa de enfrente, más grande, se va más rápido. */
+ function rnd(r){return function(){r=(r*16807)%2147483647;return (r-1)/2147483646}}
+ function puffs(g,host){var U=(typeof SPR!=="undefined"&&SPR.edgeU)||[];if(!U.length)return false;
+  var b=host.getBoundingClientRect(),W=b.width||innerWidth,H=b.height||innerHeight,M=Math.max(W,H),r=rnd(7919),h='<b class="cg-base"></b>';
+  function one(x,y,sz,front){var dx=x-W/2,dy=y-H/2,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;if(L<M*.08){var a=r()*Math.PI*2;ux=Math.cos(a);uy=Math.sin(a)}
+   var far=M*(front?1.05:.8)*(.85+r()*.35),dl=Math.min(1,L/(M*.62));
+   return '<i class="cg-p'+(front?' cg-pf':'')+'" style="left:'+(x-sz/2).toFixed(0)+'px;top:'+(y-sz*.3).toFixed(0)+'px;width:'+sz.toFixed(0)+'px;height:'+(sz*.6).toFixed(0)+'px;background-image:url(\''+U[Math.floor(r()*U.length)]+'\');--dx:'+(ux*far).toFixed(0)+'px;--dy:'+(uy*far).toFixed(0)+'px;--s:'+(front?1.25:1)+';--w:'+(dl*(front?.06:.14)).toFixed(3)+'s;--r:'+((r()-.5)*10).toFixed(1)+'deg"></i>'}
+  var cols=W>H?5:3,rows=W>H?3:5,cw=W/cols,ch=H/rows,sz=Math.max(cw,ch)*2.1;
+  for(var y=0;y<rows;y++)for(var x=0;x<cols;x++)h+=one((x+.5)*cw+(r()-.5)*cw*.5,(y+.5)*ch+(r()-.5)*ch*.5,sz*(.9+r()*.3));
+  for(var j=0;j<6;j++){var a2=j/6*Math.PI*2+r()*.5;h+=one(W/2+Math.cos(a2)*W*.38,H/2+Math.sin(a2)*H*.36,sz*1.5,true)}
+  g.innerHTML=h;g.classList.add("cg-puffs");return true}
  function make(host,fixed){var g=document.createElement("div");g.className="cgate"+(fixed?" is-fixed":"");g.setAttribute("aria-hidden","true");
   var v=vars();for(var k in v)if(k.charAt(0)==="-")g.style.setProperty(k,v[k]);if(!v.ok)g.classList.add("no-art");
-  g.innerHTML='<b class="cg-fog"></b><i class="cg-l cg-m"></i><i class="cg-r cg-m"></i><i class="cg-l cg-f"></i><i class="cg-r cg-f"></i><b class="cg-sun"></b>';
+  if(!puffs(g,fixed?document.documentElement:host))g.innerHTML='<b class="cg-fog"></b><i class="cg-l cg-m"></i><i class="cg-r cg-m"></i><i class="cg-l cg-f"></i><i class="cg-r cg-f"></i><b class="cg-sun"></b>';
   host.appendChild(g);return g}
  function open(host,opt){opt=opt||{};var g=make(host,opt.fixed),t;g.classList.add("go");
   function fin(){clearTimeout(t);if(g.parentNode)g.remove();if(opt.done){var d=opt.done;opt.done=null;d()}}
-  t=setTimeout(fin,1750);
+  t=setTimeout(fin,g.classList.contains("cg-puffs")?2700:1750);
   return {el:g,cut:function(){if(!g.parentNode)return;g.classList.add("out");clearTimeout(t);t=setTimeout(fin,240)}}}
- function through(mid,done,opt){opt=opt||{};var g=make(document.body,true);g.classList.add("shut");next(function(){g.classList.add("closing");g.classList.remove("shut")});
+ function through(mid,done,opt){opt=opt||{};var g=make(document.body,true);var pf=g.classList.contains("cg-puffs");g.classList.add("shut");next(function(){g.classList.add("closing");g.classList.remove("shut")});
   setTimeout(function(){window.__cgTapa=1;try{mid&&mid()}catch(e){console.error(e)}
    requestAnimationFrame(function(){g.classList.remove("closing");g.classList.add("go","fast");setTimeout(function(){window.__cgTapa=0},40)});
-   setTimeout(function(){g.remove();done&&done()},1150)},opt.closeMs||460)}
+   setTimeout(function(){g.remove();done&&done()},pf?1300:1150)},opt.closeMs||(pf?540:460))}
  /* FLIP: una copia del letrero viaja del rectángulo «from» al «to» por encima de las nubes */
  function fly(src,to,opt){opt=opt||{};if(!src||!to||!src.width||!to.width)return null;
   var c=document.createElement("div");c.className="cg-fly"+(opt.cls?" "+opt.cls:"");c.innerHTML=opt.html||"";
@@ -13269,7 +13301,7 @@ function edgeArts(night){
    Hay una tira horizontal (arriba y abajo) y una vertical (a los lados) */
 function edgeStrips(night){
  var cw=$("#cwall");if(!cw||!window.URL)return;edgeArts(night);cw.classList.remove("ok");var g=++SPR.egen||(SPR.egen=1),ks=Object.keys(EDGEART),got={},left=ks.length;
- ks.forEach(function(k){sprMake(EDGEART[k],false,function(o){got[k]=o;if(--left===0&&g===SPR.egen)compose()})});
+ ks.forEach(function(k){sprMake(EDGEART[k],false,function(o){got[k]=o;if(--left===0&&g===SPR.egen){/* la compuerta de nubes (nubes.js) usa estas mismas bolas difuminadas */SPR.edgeU=ks.map(function(q){return got[q]&&got[q].u}).filter(Boolean);compose()}})});
  function load(o,cb){var im=new Image();im.onload=function(){cb(im)};im.onerror=function(){cb(null)};im.src=o.u}
  function compose(){var ims={},n=ks.length;ks.forEach(function(k){if(!got[k]){if(--n===0)draw(ims);return}load(got[k],function(im){ims[k]=im;if(--n===0)draw(ims)})})}
  function draw(ims){if(g!==SPR.egen)return;var r=rng(hash("tira"+(night?1:0))),D=2,list=ks.filter(function(k){return ims[k]});if(!list.length)return;

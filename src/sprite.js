@@ -86,7 +86,7 @@ function edgeArts(night){
    Hay una tira horizontal (arriba y abajo) y una vertical (a los lados) */
 function edgeStrips(night){
  var cw=$("#cwall");if(!cw||!window.URL)return;edgeArts(night);cw.classList.remove("ok");var g=++SPR.egen||(SPR.egen=1),ks=Object.keys(EDGEART),got={},left=ks.length;
- ks.forEach(function(k){sprMake(EDGEART[k],false,function(o){got[k]=o;if(--left===0&&g===SPR.egen)compose()})});
+ ks.forEach(function(k){sprMake(EDGEART[k],false,function(o){got[k]=o;if(--left===0&&g===SPR.egen){/* la compuerta de nubes (nubes.js) usa estas mismas bolas difuminadas */SPR.edgeU=ks.map(function(q){return got[q]&&got[q].u}).filter(Boolean);compose()}})});
  function load(o,cb){var im=new Image();im.onload=function(){cb(im)};im.onerror=function(){cb(null)};im.src=o.u}
  function compose(){var ims={},n=ks.length;ks.forEach(function(k){if(!got[k]){if(--n===0)draw(ims);return}load(got[k],function(im){ims[k]=im;if(--n===0)draw(ims)})})}
  function draw(ims){if(g!==SPR.egen)return;var r=rng(hash("tira"+(night?1:0))),D=2,list=ks.filter(function(k){return ims[k]});if(!list.length)return;
