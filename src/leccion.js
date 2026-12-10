@@ -15,7 +15,8 @@ var LEC=(function(){
    if(typeof FX!=="undefined"){FX.burst(c,["#F6B53D","#E8603C","#FFFFFF"],8+Math.min(10,L.cb*2),.55);FX.buzz(8)}}
   else c.classList.remove("on","hot")}
  function fb(kind,html){combo(kind);var f=L.el.querySelector(".lc-fb");f.className="lc-fb on is-"+kind;f.innerHTML='<span class="lc-fbi">'+ico(kind==="ok"?"check":kind==="no"?"x":"bulb")+'</span><div>'+html+'</div>';
-  if(typeof sfx==="function")sfx(kind==="ok"?"ok":kind==="no"?"no":"tap");
+  /* el acierto suena más agudo mientras más larga la racha: se siente que va subiendo */
+  if(typeof sfx==="function"){if(kind==="ok"){sfx("ok");if(L.cb>=2)setTimeout(function(){sfx("coin",{p:1+Math.min(8,L.cb)*.07})},140)}else sfx(kind==="no"?"no":"tap")}
   var bd=L.el.querySelector(".lc-buddy");if(bd){bd.classList.remove("is-q");var brb=bd.querySelector(".rb");if(brb&&typeof mood==="function")mood(brb,kind==="ok"?"happy":kind==="no"?"think":"happy",kind==="ok"?"jump":kind==="no"?"shake":"tilt")}
   var b=L.el.querySelector(".lc-body");setTimeout(function(){b.scrollTo({top:b.scrollHeight,behavior:RM()?"auto":"smooth"})},60)}
  function main(label,on){var b=L.el.querySelector("#lcGo");b.textContent=label;b.setAttribute("aria-disabled",on?"false":"true");b.disabled=!on}

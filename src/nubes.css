@@ -51,9 +51,9 @@
 .cg-p{position:absolute;display:block;background:center/contain no-repeat;will-change:transform,opacity;transform:rotate(var(--r)) scale(var(--s));filter:brightness(1.07)}
 .cg-pf{filter:blur(4px) brightness(1.07)}
 /* abrir: 420 ms tapado del todo (se ven las nubes), luego cada una se va hacia afuera */
-.cg-puffs.go .cg-base{animation:cgFade .7s .62s cubic-bezier(.4,0,.2,1) both}
-.cg-puffs.go .cg-p{animation:cgPuff 2.1s calc(.42s + var(--w)) cubic-bezier(.45,0,.25,1) both}
-.cg-puffs.go .cg-pf{animation-duration:1.7s}
+.cg-puffs.go .cg-base{animation:cgFade 1s .9s cubic-bezier(.4,0,.2,1) both}
+.cg-puffs.go .cg-p{animation:cgPuff 2.6s calc(.5s + var(--w)) cubic-bezier(.45,0,.25,1) both}
+.cg-puffs.go .cg-pf{animation-duration:2.1s}
 @keyframes cgPuff{60%{opacity:1}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r)) scale(calc(var(--s) * 1.7));opacity:0}}
 .cg-puffs.go.fast .cg-base{animation-duration:.55s;animation-delay:.1s}
 .cg-puffs.go.fast .cg-p{animation-duration:1.05s;animation-delay:calc(.04s + var(--w) * .5)}

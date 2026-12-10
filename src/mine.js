@@ -338,14 +338,19 @@ function renderAtlas(){
  h+='<div id="clRate"></div></div>';
  /* 3. columna derecha: las gráficas de lo que te late y tu brújula */
  h+='<div class="at-c2"><div id="clCharts"></div>';
- /* 4. tu brújula */
- h+='<section class="at-sec at-in at-bru" style="--i:4"><div class="at-sh"><h3>Tu brújula</h3></div>';
- if(!top.length)h+='<div class="at-empty">'+rumboEl()+'<div><b>Todavía no apunta a ningún lado</b><p>Haz el mini reto de una carrera y di qué te pareció. Con eso empieza a moverse.</p></div></div>';
- else{
-  h+='<ol class="at-top">'+top.map(function(c,i){return '<li><button type="button" class="at-tp" data-id="'+c.id+'" style="--c:'+c.color+';--ct:'+(lum(c.color)>.62?"#14323F":"#FFFFFF")+'"><span class="at-rk">'+(i+1)+'</span>'+(SIMB.has(c.id)?'<span class="at-tsy">'+SIMB.icon(c.id,"a",40)+'</span>':'')+'<span class="at-tpt"><b>'+esc(c.name)+'</b><span>'+esc(whyOf(c.id))+'</span></span><span class="at-sc num">'+scoreOf(c.id)+'<i>%</i></span></button></li>'}).join("")+'</ol>';
-  if(top.length<3)h+='<p class="at-note">Te falta'+(3-top.length===1?" probar 1 carrera":" probar "+(3-top.length)+" carreras")+' para tener tu top 3.</p>';
- }
- h+='</section>';
+ /* 4. tu brújula: una brújula de verdad cuya aguja apunta a tu carrera n.º 1, con el podio de tus tres mejores */
+ var b1=top[0],ang=b1?(AREA_ORDER_FLOW.indexOf(b1.area)*72+18):0;
+ h+='<section class="at-sec at-in at-bru" style="--i:4"><div class="at-sh"><h3>Tu brújula</h3></div><div class="bru'+(b1?'':' is-empty')+'"'+(b1?' style="--c:'+b1.color+'"':'')+'>'+
+  '<div class="bru-dial" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="56" class="bru-r0"/><circle r="47" class="bru-r1"/>'+
+   [0,45,90,135,180,225,270,315].map(function(d){return '<path d="M0 -47V'+(d%90?'-41':'-37')+'" transform="rotate('+d+')" class="bru-tk"/>'}).join("")+
+   [["N",0],["E",90],["S",180],["O",270]].map(function(x){var r=x[1]*Math.PI/180;return '<text x="'+(Math.sin(r)*29).toFixed(1)+'" y="'+(-Math.cos(r)*29+4).toFixed(1)+'" class="bru-l">'+x[0]+'</text>'}).join("")+
+   '<g class="bru-nd" style="--a:'+ang+'deg"><path d="M0 -40L7 0H-7Z" class="bru-n1"/><path d="M0 40L7 0H-7Z" class="bru-n2"/></g><circle r="7" class="bru-hub"/></svg></div>'+
+  '<div class="bru-t">'+(b1?'<small>Apunta hacia</small><b>'+esc(b1.name)+'</b><p>'+esc(whyOf(b1.id))+(top.length<3?' Prueba '+(3-top.length)+' más para completar tu podio.':'')+'</p>':
+   '<b>Todavía no apunta a ningún lado</b><p>Haz el reto de una carrera y di qué te pareció. La aguja se mueve con cada reto.</p><button type="button" class="bru-go" id="atBruGo">Hacer mi primer reto'+ico("next")+'</button>')+'</div></div>';
+ /* el podio: 2.º, 1.º y 3.º; los lugares vacíos esperan con un signo de interrogación */
+ var pod=[top[1],top[0],top[2]],pl=[2,1,3];
+ h+='<div class="bru-pod">'+pod.map(function(c,i){return c?'<button type="button" class="at-tp bru-p p'+pl[i]+'" data-id="'+c.id+'" style="--c:'+c.color+'"><span class="bru-sy">'+(SIMB.has(c.id)?SIMB.icon(c.id,"a",48):'')+'</span><b>'+esc(shortName(c))+'</b><span class="bru-st"><em>'+pl[i]+'</em><span class="num">'+scoreOf(c.id)+'%</span></span></button>':
+  '<div class="bru-p p'+pl[i]+' is-q"><span class="bru-sy">?</span><b>Por descubrir</b><span class="bru-st"><em>'+pl[i]+'</em></span></div>'}).join("")+'</div></section>';
  h+='</div>';
  /* 3. tus carreras */
  h+='<section class="at-sec at-in at-cars" style="--i:5"><div class="at-sh"><h3>Tus carreras <span class="pf-count num">'+cs.length+'</span></h3><button type="button" class="at-link" id="atEdit">Editar</button></div><div class="at-row">'+
@@ -372,6 +377,7 @@ function renderAtlas(){
  each(v.querySelectorAll(".at-cc[data-id],.at-tp"),function(b){b.onclick=function(){openCareer(b.getAttribute("data-id"))}});
  ["atAdd","atAddMain","atEdit"].forEach(function(k){var b=$("#"+k);if(b)b.onclick=function(){openPicker("edit")}});
  $("#atPass").onclick=openPassport;$("#atRep").onclick=openReport;
+ var bg=$("#atBruGo");if(bg)bg.onclick=function(){showView("probar")};
  if(typeof dragRail==="function")dragRail(v.querySelector(".at-row"));
 }
 function atSub(title,body,cls){

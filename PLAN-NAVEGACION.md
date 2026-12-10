@@ -5,3 +5,11 @@
 - **Atlas**: en lugar de 23 tarjetas para calificar y una lista de 23 barras, una **carta a la vez** con 5 caritas (Nada → ¡Me encanta!) que sale volando y entra la siguiente; «Saltar por ahora»; racha de días calificando. Dos gráficas: **Te late / No tanto** (3 y 3) y una **dona por área**. Escritorio: izquierda seguir + carta, derecha gráficas + brújula, abajo la tira de tus carreras (ya no cuadrícula).
 - **Probar**: los círculos punteados se cambiaron por un medidor «5 de 23 probadas · siguiente meta 10»; la baraja es una tira de 8 cartas que se desliza, con «Ver todas» en subpantalla.
 - Estilos nuevos en `src/vitrina.css` (último del build). `dragRail()` (perfil.js) da arrastre con mouse a cualquier tira.
+
+## Registro, sonidos y nubes al arrancar (v99)
+- **Calificar sin recargar**: la carta se desliza a un lado y la de atrás ya está lista (baraja de 3); la barra, la semana y las gráficas se actualizan en su lugar (`advance`, `status`, `charts` en claridad.js). Se puede calificar todo muy rápido.
+- **Registro visible**: cada carta dice qué contestaste la última vez («ayer: Me late»); al calificar sale «Guardado · subió desde ayer»; abajo, la semana (un anillo por día) y el total de calificaciones guardadas; «Ver bitácora» abre el mes en cuadritos y «Lo que cambió» (primera contra última vez).
+- **Brújula**: una brújula dibujada cuya aguja gira y se asienta apuntando a tu n.º 1, con podio 2-1-3; vacía, la aguja da vueltas perdida, hay lugares con «?» y un botón «Hacer mi primer reto».
+- **Yo**: los cuatro números van dentro de la portada (abajo en celular, a la derecha en computadora). Interruptor de «Sonidos» en Ajustes.
+- **Sonidos**: sintetizador nuevo (WebAudio, sin archivos) con eco corto: tap, tab, toggle, pop, coin (sube de tono con la calificación y con la racha de aciertos), swipe, whoosh, tick (cada gancho del armario), up (rangos). Encendido por defecto; quien lo apagó lo sigue teniendo apagado. Todo botón suena con un clic suave salvo que ya haga su propio sonido.
+- **Nubes al arrancar**: antes se abrían detrás de la pantalla de carga y sin sus imágenes (solo se veía un velo). Ahora `NUBES.open(box,{hold:true})` tapa, espera a que se vaya la pantalla de carga y a que sprite.js hornee las nubes (`gate.upgrade()`), las decodifica (`gate.ready`), se ven ~1 s y luego se abren en ~2.6 s junto con la cámara.

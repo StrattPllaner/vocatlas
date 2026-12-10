@@ -23,16 +23,39 @@ var CLAR=(function(){
   q.sort(function(a,b){return SKIP.indexOf(a.id)-SKIP.indexOf(b.id)});return q}
  function sym(c,s){return typeof SIMB!=="undefined"&&SIMB.has(c.id)?SIMB.icon(c.id,"a",s):'<span class="cl-ini" style="background:'+c.color+'">'+esc(c.name.charAt(0))+'</span>'}
 
- /* ---------- la carta del día ---------- */
- function rateHTML(){var cs=MC();if(!cs.length)return "";var q=cola(),n=cs.length-q.length,all=!q.length,c=q[0],rc=racha();
+ /* ---------- la carta del día: una carta a la vez, se desliza a un lado y la siguiente ya está lista ---------- */
+ function dkey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+ /* lo que dijiste la última vez de esa carrera (antes de hoy): así se nota que todo queda registrado */
+ function prev(id){var D=S.dia||{},h=hoy(),ks=Object.keys(D).filter(function(k){return k<h&&D[k][id]}).sort();if(!ks.length)return null;var k=ks[ks.length-1];
+  var dd=Math.round((new Date(h+"T12:00:00")-new Date(k+"T12:00:00"))/864e5);return {v:D[k][id],d:dd}}
+ function hace(d){return d===1?"ayer":d<7?"hace "+d+" días":d<14?"hace una semana":"hace "+Math.round(d/7)+" semanas"}
+ function total(){var D=S.dia||{},n=0;for(var k in D)n+=Object.keys(D[k]).length;return n}
+ function cardHTML(c,cls){var pv=prev(c.id);
+  return '<div class="cl-card2'+(cls?" "+cls:"")+'" style="--c:'+c.color+'" data-id="'+c.id+'"><span class="cl-sym">'+sym(c,96)+'</span><b class="cl-nm">'+esc(c.name)+'</b><small>'+esc(AREAS[c.area].n)+'</small>'+
+   '<span class="cl-pv">'+(pv?'La última vez, '+hace(pv.d)+': <i class="cl-mf">'+face(pv.v)+'</i><b>'+LAB[pv.v]+'</b>':'Primera vez que la calificas')+'</span>'+
+   '<div class="cl-faces" role="radiogroup" aria-label="Qué tanto te late '+esc(c.name)+'">'+[1,2,3,4,5].map(function(k){return '<button type="button" role="radio" aria-checked="false" data-n="'+k+'" style="--fc:'+COL[k]+';--k:'+k+'" aria-label="'+LAB[k]+'">'+face(k)+'<span>'+LAB[k]+'</span></button>'}).join("")+'</div>'+
+   '<button type="button" class="cl-skip">Saltar por ahora</button></div>'}
+ function doneHTML(){return '<div class="cl-card2 is-done"><span class="cl-done-rb">'+(typeof rumboEl==="function"?rumboEl("cheer"):'')+'</span><b>¡Calificaste todas!</b><p>Quedó guardado en tu bitácora. Vuelve mañana: así ves si lo que te late cambia con los días.</p></div>'}
+ /* la semana: un punto por día; se llena según cuántas carreras calificaste ese día */
+ function weekHTML(){var D=S.dia||{},cs=MC().length||1,d=new Date(),o=[],L="DLMMJVS";d.setDate(d.getDate()-6);
+  for(var i=0;i<7;i++){var k=dkey(d),n=D[k]?Object.keys(D[k]).length:0;o.push('<span class="cl-wd'+(i===6?' is-hoy':'')+(n?' on':'')+'" style="--f:'+Math.min(1,n/cs).toFixed(2)+'" title="'+n+' calificadas"><i></i><small>'+(i===6?'Hoy':L[d.getDay()])+'</small></span>');d.setDate(d.getDate()+1)}
+  return o.join("")}
+ function logHTML(){var n=total(),ks=Object.keys(S.dia||{}).filter(function(k){return Object.keys(S.dia[k]).length}).sort();
+  return '<div class="cl-log"><div class="cl-week">'+weekHTML()+'</div><div class="cl-lt"><b class="num">'+n+'</b><span>'+(n===1?'calificación guardada':'calificaciones guardadas')+(ks.length?' desde el '+new Date(ks[0]+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}):'')+'</span><button type="button" class="at-link cl-bit">Ver bitácora</button></div></div>'}
+ function rateHTML(){var cs=MC();if(!cs.length)return "";var q=cola(),n=cs.length-q.length,all=!q.length,rc=racha();
   var h='<section class="cl-rate at-in" style="--i:2"><div class="at-sh"><h3>¿Qué tanto te late hoy?</h3>'+(rc>1?'<span class="cl-rc" title="Días seguidos calificando">'+rc+' días seguidos</span>':'')+'</div>'+
    '<div class="cl-day'+(all?' is-all':'')+'"><div class="cl-dbar"><i style="--v:'+(n/cs.length).toFixed(3)+'"></i></div><span>'+(all?'¡Día completo!':'<b>'+n+'</b> de '+cs.length)+'</span></div><div class="cl-deck">';
-  if(all)return h+'<div class="cl-card2 is-done"><span class="cl-done-rb">'+(typeof rumboEl==="function"?rumboEl("cheer"):'')+'</span><b>¡Calificaste todas!</b><p>Vuelve mañana: así ves si lo que te late cambia con los días.</p></div></div></section>';
-  if(q.length>2)h+='<i class="cl-ghost g2" style="--c:'+q[2].color+'"></i>';
-  if(q.length>1)h+='<i class="cl-ghost g1" style="--c:'+q[1].color+'"></i>';
-  return h+'<div class="cl-card2" style="--c:'+c.color+'" data-id="'+c.id+'"><span class="cl-sym">'+sym(c,96)+'</span><b class="cl-nm">'+esc(c.name)+'</b><small>'+esc(AREAS[c.area].n)+'</small>'+
-   '<div class="cl-faces" role="radiogroup" aria-label="Qué tanto te late '+esc(c.name)+'">'+[1,2,3,4,5].map(function(k){return '<button type="button" role="radio" aria-checked="false" data-n="'+k+'" style="--fc:'+COL[k]+';--k:'+k+'" aria-label="'+LAB[k]+'">'+face(k)+'<span>'+LAB[k]+'</span></button>'}).join("")+'</div>'+
-   (q.length>1?'<button type="button" class="cl-skip">Saltar por ahora</button>':'')+'</div></div></section>'}
+  if(all)h+=doneHTML();else{q.slice(0,3).reverse().forEach(function(c,i,A){h+=cardHTML(c,A.length-1-i?"is-back b"+(A.length-1-i):"")})}
+  return h+'</div>'+logHTML()+'</section>'}
+ /* bitácora: el mes en cuadritos (más color = más calificaste) y lo que cambió entre la primera y la última vez */
+ function openLog(){var D=S.dia||{},d=new Date(),cells=[],cs=MC().length||1;d.setDate(d.getDate()-27);var pad=(d.getDay()+6)%7;for(var z=0;z<pad;z++)cells.push('<i class="cl-hm-e"></i>');
+  for(var i=0;i<28;i++){var k=dkey(d),n=D[k]?Object.keys(D[k]).length:0;cells.push('<i class="'+(n?'on':'')+(i===27?' is-hoy':'')+'" style="--f:'+Math.min(1,n/cs).toFixed(2)+'" title="'+d.toLocaleDateString("es-MX",{day:"numeric",month:"short"})+': '+n+'"></i>');d.setDate(d.getDate()+1)}
+  var ch=[];MC().forEach(function(c){var ks=Object.keys(D).filter(function(k){return D[k][c.id]}).sort();if(ks.length<2)return;var a=D[ks[0]][c.id],b=D[ks[ks.length-1]][c.id];if(a!==b)ch.push({c:c,a:a,b:b,d:b-a})});
+  ch.sort(function(x,y){return Math.abs(y.d)-Math.abs(x.d)});
+  var h='<p class="at-lead">Todo lo que calificas queda guardado aquí, día por día. Llevas <b>'+total()+'</b> calificaciones y una racha de <b>'+racha()+'</b> '+(racha()===1?'día':'días')+'.</p>'+
+   '<h3 class="cl-bh">Tus últimas 4 semanas</h3><div class="cl-hm"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>'+cells.join("")+'</div>'+
+   '<h3 class="cl-bh">Lo que cambió</h3>'+(ch.length?'<ul class="cl-ch">'+ch.slice(0,6).map(function(x){return '<li style="--c:'+x.c.color+'"><span class="cl-ic">'+sym(x.c,30)+'</span><b>'+esc(x.c.short||shortName(x.c))+'</b><i class="cl-mf">'+face(x.a)+'</i><span class="cl-arr '+(x.d>0?'up':'dn')+'">'+(x.d>0?'↑':'↓')+'</span><i class="cl-mf">'+face(x.b)+'</i></li>'}).join("")+'</ul>':'<p class="cl-lean">Cuando califiques la misma carrera en días distintos, aquí verás cuáles te laten más y cuáles menos que antes.</p>');
+  atSub("Tu bitácora",h,"cl-sub");if(typeof sfx==="function")sfx("pop")}
 
  /* ---------- las gráficas: pocas y de un vistazo ---------- */
  function chartsHTML(){var cs=MC();if(!cs.length)return "";
@@ -55,18 +78,37 @@ var CLAR=(function(){
 
  function fill(v){var a=v.querySelector("#clRate"),b=v.querySelector("#clCharts");if(a)a.innerHTML=rateHTML();if(b)b.innerHTML=chartsHTML();bind(v)}
  function inject(){var v=$("#v-atlas");if(!v||!v.querySelector("#clRate"))return;fill(v);var rb=v.querySelector(".cl-done-rb .rb");if(rb&&typeof wireRumbo==="function")wireRumbo(rb)}
- function bind(v){var card=v.querySelector(".cl-card2[data-id]");if(!card)return;var id=card.getAttribute("data-id"),busy=false;
-  each(card.querySelectorAll(".cl-faces button"),function(b){b.onclick=function(){if(busy)return;busy=true;var n=+b.getAttribute("data-n"),k=hoy(),c=byId[id];
+ /* después de calificar no se vuelve a dibujar la sección: la carta se va de lado, la de atrás pasa al frente y se pone
+    una nueva al fondo; la barra, la semana y las gráficas se actualizan en su lugar, sin volver a animarse */
+ var chT=0;
+ function charts(v){clearTimeout(chT);chT=setTimeout(function(){var b=v.querySelector("#clCharts");if(!b)return;b.innerHTML=chartsHTML();b.classList.add("is-quiet")},420)}
+ function status(v){var cs=MC(),q=cola(),n=cs.length-q.length,all=!q.length,r=v.querySelector(".cl-rate");if(!r)return;
+  var d=r.querySelector(".cl-day");d.classList.toggle("is-all",all);d.querySelector(".cl-dbar i").style.setProperty("--v",(n/cs.length).toFixed(3));d.querySelector("span").innerHTML=all?'¡Día completo!':'<b>'+n+'</b> de '+cs.length;
+  var w=r.querySelector(".cl-week");if(w)w.innerHTML=weekHTML();var lt=r.querySelector(".cl-lt b");if(lt)lt.textContent=total();
+  var rc=racha(),rp=r.querySelector(".cl-rc");if(rc>1){if(!rp){rp=document.createElement("span");rp.className="cl-rc";r.querySelector(".at-sh").appendChild(rp)}rp.textContent=rc+" días seguidos"}}
+ function chip(deck,txt,up){var c=document.createElement("span");c.className="cl-saved"+(up===1?" up":up===-1?" dn":"");c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'+txt;deck.appendChild(c);setTimeout(function(){c.remove()},RM()?1400:1500)}
+ function advance(v,card,dir){var deck=card.parentNode;card.classList.remove("is-back","b1","b2");card.style.setProperty("--fx",dir);card.classList.add("is-out");if(!dir)card.classList.add("is-skip");card.setAttribute("aria-hidden","true");
+  setTimeout(function(){card.remove()},RM()?0:420);
+  var q=cola();
+  /* las de atrás suben un lugar y al fondo entra la que sigue */
+  var backs=[].slice.call(deck.querySelectorAll(".cl-card2.is-back"));
+  backs.forEach(function(b){if(b.classList.contains("b1")){b.classList.remove("is-back","b1");b.classList.add("is-in")}else{b.classList.remove("b2");b.classList.add("b1")}});
+  var shown=[].slice.call(deck.querySelectorAll(".cl-card2:not(.is-out)")).map(function(x){return x.getAttribute("data-id")}),nx=q.filter(function(c){return shown.indexOf(c.id)<0})[0];
+  if(nx&&shown.length<3){var t=document.createElement("div");t.innerHTML=cardHTML(nx,"is-back b"+(shown.length));deck.insertBefore(t.firstChild,deck.firstChild)}
+  if(!q.length&&!deck.querySelector(".cl-card2:not(.is-out)")){var t2=document.createElement("div");t2.innerHTML=doneHTML();var dn=t2.firstChild;dn.classList.add("is-in");deck.appendChild(dn);
+   var rb=dn.querySelector(".rb");if(rb&&typeof wireRumbo==="function"){wireRumbo(rb);if(typeof mood==="function")mood(rb,"happy","jump")}
+   var dd=v.querySelector(".cl-day");if(typeof FX!=="undefined"){FX.rain(FX.PARTY,60);FX.buzz([20,30,20]);if(dd)FX.bump(dd,"cl-win")}if(typeof sfx==="function")setTimeout(function(){sfx("win")},180)}
+  status(v);charts(v);bindTop(v)}
+ function bindTop(v){var card=v.querySelector(".cl-card2[data-id]:not(.is-back):not(.is-out)");if(!card||card._b)return;card._b=1;var id=card.getAttribute("data-id"),q=cola();
+  var sk=card.querySelector(".cl-skip");if(sk&&q.length<2)sk.hidden=true;
+  each(card.querySelectorAll(".cl-faces button"),function(b){b.onclick=function(){if(card.classList.contains("is-out"))return;var n=+b.getAttribute("data-n"),k=hoy(),c=byId[id],pv=prev(id);
    S.dia=S.dia||{};S.dia[k]=S.dia[k]||{};S.dia[k][id]=n;save();SKIP=SKIP.filter(function(x){return x!==id});
    b.setAttribute("aria-checked","true");b.classList.add("on");
-   var last=!cola().length;
    if(typeof FX!=="undefined"){FX.burst(b,[COL[n],c?c.color:"#F6B53D","#FFFFFF"],6+n*3,.6+n*.08);FX.buzz(6+n*2)}
-   if(typeof sfx==="function")sfx(n>=4?"ok":"pop");
-   function next(){fill(v);var nc=v.querySelector(".cl-card2");if(nc&&!RM())nc.classList.add("is-in");
-    if(last){var dd=v.querySelector(".cl-day");if(typeof FX!=="undefined"){FX.rain(FX.PARTY,60);FX.buzz([20,30,20]);if(dd)FX.bump(dd,"cl-win")}if(typeof sfx==="function")setTimeout(function(){sfx("win")},200);var rb=v.querySelector(".cl-done-rb .rb");if(rb&&typeof wireRumbo==="function"){wireRumbo(rb);if(typeof mood==="function")mood(rb,"happy","jump")}}}
-   if(RM()){next();return}
-   card.style.setProperty("--fx",n>=3?"1":"-1");card.classList.add("is-out");setTimeout(next,380)}});
-  var sk=card.querySelector(".cl-skip");if(sk)sk.onclick=function(){if(busy)return;busy=true;SKIP=SKIP.filter(function(x){return x!==id}).concat([id]);
-   if(RM()){fill(v);return}card.style.setProperty("--fx","0");card.classList.add("is-out","is-skip");setTimeout(function(){fill(v);var nc=v.querySelector(".cl-card2");if(nc)nc.classList.add("is-in")},300)}}
+   if(typeof sfx==="function"){sfx("coin",{p:.75+n*.12});setTimeout(function(){sfx("swipe")},90)}
+   chip(card.parentNode,pv?(pv.v===n?'Guardado · igual que '+hace(pv.d):'Guardado · '+(n>pv.v?'subió':'bajó')+' desde '+hace(pv.d)):'Guardado en tu bitácora',pv?(n>pv.v?1:n<pv.v?-1:0):0);
+   advance(v,card,n>=3?1:-1)}});
+  if(sk)sk.onclick=function(){if(card.classList.contains("is-out"))return;SKIP=SKIP.filter(function(x){return x!==id}).concat([id]);if(typeof sfx==="function")sfx("swipe");advance(v,card,0)}}
+ function bind(v){bindTop(v);var bt=v.querySelector(".cl-bit");if(bt)bt.onclick=openLog}
  return {inject:inject,score:score}})();
 (function(){var _ra=renderAtlas;renderAtlas=function(){_ra();try{CLAR.inject()}catch(e){if(window.console)console.error(e)}}})();

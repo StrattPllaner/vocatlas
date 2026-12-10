@@ -31,10 +31,15 @@ var NUBES=(function(){
   var v=vars();for(var k in v)if(k.charAt(0)==="-")g.style.setProperty(k,v[k]);if(!v.ok)g.classList.add("no-art");
   if(!puffs(g,fixed?document.documentElement:host))g.innerHTML='<b class="cg-fog"></b><i class="cg-l cg-m"></i><i class="cg-r cg-m"></i><i class="cg-l cg-f"></i><i class="cg-r cg-f"></i><b class="cg-sun"></b>';
   host.appendChild(g);return g}
- function open(host,opt){opt=opt||{};var g=make(host,opt.fixed),t;g.classList.add("go");
+ /* opt.hold: las nubes se quedan tapando hasta que se llame go() (al arrancar la app: primero se arma el mapa, se
+    decodifican las nubes y se va la pantalla de carga; si no, se abrían a escondidas y solo se veía un velo pálido) */
+ function open(host,opt){opt=opt||{};var g=make(host,opt.fixed),t,gone=false;
   function fin(){clearTimeout(t);if(g.parentNode)g.remove();if(opt.done){var d=opt.done;opt.done=null;d()}}
-  t=setTimeout(fin,g.classList.contains("cg-puffs")?2700:1750);
-  return {el:g,cut:function(){if(!g.parentNode)return;g.classList.add("out");clearTimeout(t);t=setTimeout(fin,240)}}}
+  function go(){if(gone||!g.parentNode)return;gone=true;g.classList.add("go");t=setTimeout(fin,g.classList.contains("cg-puffs")?3000:1750)}
+  if(!opt.hold)go();
+  return {el:g,go:go,upgrade:function(){if(g.classList.contains("cg-puffs"))return true;if(gone)return false;var ok=puffs(g,opt.fixed?document.documentElement:host);if(ok)g.classList.remove("no-art");return ok},ready:function(cb){var u=[];[].forEach.call(g.querySelectorAll(".cg-p"),function(i){var m=/url\(["']?([^"')]+)/.exec(i.style.backgroundImage);if(m&&u.indexOf(m[1])<0)u.push(m[1])});
+    Promise.all(u.map(function(x){var im=new Image();im.src=x;return im.decode?im.decode().catch(function(){}):Promise.resolve()})).then(cb,cb)},
+   cut:function(){if(!g.parentNode)return;gone=true;g.classList.add("go","out");clearTimeout(t);t=setTimeout(fin,240)}}}
  function through(mid,done,opt){opt=opt||{};var g=make(document.body,true);var pf=g.classList.contains("cg-puffs");g.classList.add("shut");next(function(){g.classList.add("closing");g.classList.remove("shut")});
   setTimeout(function(){window.__cgTapa=1;try{mid&&mid()}catch(e){console.error(e)}
    requestAnimationFrame(function(){g.classList.remove("closing");g.classList.add("go","fast");setTimeout(function(){window.__cgTapa=0},40)});
