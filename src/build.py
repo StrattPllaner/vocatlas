@@ -41,7 +41,7 @@ _fc=json.load(open(os.path.join(src,'..','familia','config.json')))
 _cfg={k:_fc.get(k,'') for k in ('apiKey','projectId','authDomain','appId')} if _fc.get('loginActivo') else {k:'' for k in ('apiKey','projectId','authDomain','appId')}
 js+=open(src+'cuenta.js').read().replace('var CTA_CFG={apiKey:"",projectId:"",authDomain:"",appId:""};','var CTA_CFG='+json.dumps(_cfg)+';')+'\n'
 js+=open(src+'familia.js').read()+'\n'
-css=open(src+'iso.css').read()+open(src+'mine.css').read()+open(src+'perfil.css').read()+open(src+'ruta.css').read()+open(src+'intereses.css').read()+open(src+'comparar.css').read()+open(src+'ancho.css').read()+open(src+'simbolos.css').read()+open(src+'sueldo.css').read()+open(src+'puertas.css').read()+open(src+'ventanas.css').read()+open(src+'pasaporte.css').read()+open(src+'explica.css').read()+open(src+'familia.css').read()+open(src+'cuenta.css').read()+open(src+'nav.css').read()+open(src+'nubes.css').read()
+css=open(src+'iso.css').read()+open(src+'mine.css').read()+open(src+'perfil.css').read()+open(src+'ruta.css').read()+open(src+'intereses.css').read()+open(src+'comparar.css').read()+open(src+'ancho.css').read()+open(src+'simbolos.css').read()+open(src+'sueldo.css').read()+open(src+'puertas.css').read()+open(src+'ventanas.css').read()+open(src+'pasaporte.css').read()+open(src+'explica.css').read()+open(src+'familia.css').read()+open(src+'cuenta.css').read()+open(src+'nav.css').read()+open(src+'nubes.css').read()+open(src+'probar.css').read()
 def put(s,a,b,body,anchor,before=True):
     if a in s:
         i=s.index(a);j=s.index(b,i)+len(b);return s[:i]+a+'\n'+body+b+s[j:]

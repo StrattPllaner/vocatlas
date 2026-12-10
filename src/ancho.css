@@ -54,15 +54,15 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
  .cx.vwrap>.cx-duel{max-width:none;column-gap:20px}
  .cx.vwrap>.cx-card,.cx.vwrap>.cx-final{break-inside:avoid;margin:0 0 16px}
  .cx-final{padding:20px;border-radius:24px;background:var(--c-surface);border:var(--bw,2px) solid var(--c-line);border-bottom-width:calc(var(--bw,2px) + 4px)}
- /* Probar: izquierda el reto y el test; derecha la lista */
- #v-probar .vwrap>h3.sec:nth-of-type(1){grid-column:1;grid-row:2}
- #v-probar .vwrap>.hero{grid-column:1;grid-row:3}
- #v-probar .vwrap>.pb-cards{grid-column:1;grid-row:4;margin-top:16px;display:grid;grid-template-columns:1fr}
- #v-probar .vwrap>.pb-cards>*{width:auto;max-width:none}
- #v-probar .vwrap>h3.sec:nth-of-type(2){grid-column:2;grid-row:2}
- #v-probar .vwrap>.group{grid-column:2;grid-row:3 / span 3}
- #v-probar .vwrap>.vhead+.pb-cards{grid-row:4}
- #v-probar .vwrap>div.st:last-child{grid-column:2;grid-row:6}
+ /* Probar: arriba la pista; izquierda el test y el siguiente reto; derecha la baraja */
+ #v-probar .pb2.vwrap>.pb-head{grid-column:1 / -1;grid-row:1}
+ #v-probar .pb2.vwrap>.pb-cards{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr}
+ #v-probar .pb2.vwrap>.pb2-hero{grid-column:1;grid-row:2;margin-bottom:22px}
+ #v-probar .pb2.vwrap>.pb-cards>*{width:auto;max-width:none}
+ #v-probar .pb2.vwrap>.pb-next{grid-column:1;grid-row:3;grid-template-columns:1fr}
+ #v-probar .pb2.vwrap>.pb-next .pb-nx-art{min-height:190px}
+ #v-probar .pb2.vwrap>.pb-deck-s{grid-column:2;grid-row:2 / span 3}
+ #v-probar .pb2 .pb-deck{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:1024px){
  .pf.vwrap>.es-yo{grid-column:1;grid-row:5}
