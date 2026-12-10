@@ -349,3 +349,65 @@ El ambiente (`.amb-m`) se sigue repintando lo mismo, porque lo hace en las pausa
 
 - `qa/mapa-personal/ambiente.mjs`, `rendimiento.mjs` y `flow.mjs` buscan botones que ya no están visibles (`#zin`, `#addCar`). Ya fallaban antes de este trabajo.
 - El mapa de México se ve con los colores de las islas, pero no tiene relieve ni árboles. Podría sumarse si se quiere más ilustración.
+
+---
+
+## Remodelación completa del pasaporte (9 de diciembre de 2026, v91)
+
+**Por qué.** El usuario dijo que el pasaporte se seguía viendo horrible y pidió una remodelación completa.
+
+**Problemas de la versión anterior:**
+- **En celular, demasiadas capas antes de la pregunta:** logo y pasos, franja de cielo, cinco pestañas, la hoja con su encabezado y un campo vacío, y hasta entonces la pregunta.
+- **Boletos de siete colores con muescas:** se veían infantiles.
+- **En computadora, una columnita en medio de la nada.**
+
+**La versión nueva** (`src/pasaporte.js` y `src/pasaporte.css`) sigue la línea premium del brief de navegación: bordes finos, sombras suaves, letra sobria y un solo color de acento.
+
+- **Una pregunta por pantalla:**
+  - arriba, cinco segmentos finos de avance (cada uno lleva a su pregunta) y Rumbo chico, en un círculo, con su frase (`.hb-say`, así `say()` y su boca siguen funcionando);
+  - debajo, la pregunta en grande (28–44 px) con una línea de ayuda.
+- **Controles por pregunta:**
+
+  | Pregunta | Control |
+  |---|---|
+  | Apodo | Un campo grande, sin caja, con una sola línea debajo |
+  | Grado | Tres tarjetas grandes para 1.º, 2.º y 3.º de prepa; abajo, una lista para los demás casos |
+  | Edad | Una cuadrícula de números, de 12 a 22+, y «Prefiero no decirlo». Reemplaza la rueda |
+  | Estado | Dos tarjetas (Morelos y CDMX, los que tienen escuelas), un buscador para los demás y el mapa en tonos arena, con tu estado en terracota |
+  | Estudiar | Dos tarjetas que se marcan |
+
+  Al elegir, se pasa sola a la siguiente pregunta.
+- **La tarjeta del pasaporte:** un documento azul tinta con:
+  - foto de Rumbo, nombre y datos;
+  - dos líneas «de máquina» al pie, como un pasaporte real;
+  - un borde fino.
+
+  Dónde aparece:
+  - en pantallas de 900 px o más, a la derecha, y se llena mientras contestas;
+  - en celular, en el resumen;
+  - en los dos casos, cada dato es un botón que lleva a su pregunta.
+- **Cierre:** cae un solo sello, «Listo para zarpar», sobre la tarjeta, con una salpicadura chica y vibración, y se pasa a la meta. Sin tapa que se cierra ni pasaporte que sale volando.
+- **Se quitó:**
+  - la franja de cielo en este paso (la meta la conserva);
+  - las pestañas;
+  - la hoja con lomo que giraba en 3D;
+  - los boletos;
+  - la rueda;
+  - los letreros con línea guía y el pin y Rumbo navegando en el mapa;
+  - el brillo y el saltito del botón.
+- **No cambia:**
+  - los campos guardados (`S.nick`, `S.grado`, `S.edad`, `S.edo`, `S.edoGo`);
+  - que apodo y grado sean obligatorios;
+  - el modo «editar» desde Yo;
+  - «Sin animaciones»;
+  - el movimiento reducido (sin deslizamientos ni sello animado);
+  - la meta.
+- **Revisado:**
+  - celular y computadora, claro y oscuro;
+  - usuario nuevo y usuario con datos;
+  - otro estado (Jalisco) desde el buscador;
+  - movimiento reducido de principio a fin;
+  - `navegacion.mjs` en 390 y en computadora.
+- **Arreglos encontrados al probar:**
+  - las líneas de máquina usan `<`, así que había que escaparlas;
+  - al salir del resumen, la tarjeta se borraba con el escenario: ahora vuelve antes a su lugar.
