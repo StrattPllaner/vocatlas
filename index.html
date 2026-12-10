@@ -1851,23 +1851,6 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
 .pf{--pf-sh1:rgba(166,230,236,.45);--pf-sh2:#A6E6EC;--pf-sand:#F5DFA2;--pf-cliff:#D9B56F;--pf-grass:#8FD46B;--pf-grass2:#74BD55}
 @media (prefers-color-scheme:dark){.pf{--pf-sh1:rgba(60,120,160,.4);--pf-sh2:#3A7598;--pf-sand:#B5A070;--pf-cliff:#8F7748;--pf-grass:#5F9A4C;--pf-grass2:#4F8640}}
 .pf.is-still .at-in{animation:none}
-.pf-hero{margin-bottom:var(--sp-6);border-radius:var(--r-5);background:var(--c-surface);border:var(--bw) solid var(--c-line);border-bottom-width:calc(var(--bw) + var(--depth));overflow:hidden}
-.pf-stage{position:relative;height:208px;background:var(--sea-bg);display:grid;place-items:end center;overflow:hidden}
-.pf-isle{position:absolute;left:50%;bottom:6px;width:280px;height:105px;transform:translateX(-50%)}
-.pf-stage .rb{position:relative;width:150px;height:150px;margin-bottom:38px}
-.pf-edit{position:absolute;right:var(--sp-3);top:var(--sp-3);display:inline-flex;align-items:center;gap:6px;min-height:var(--touch);padding:0 var(--sp-4) 0 var(--sp-3);border-radius:var(--r-full);border:0;background:rgba(255,255,255,.92);color:#14323F;font:var(--fw-sb) var(--fs-sm)/1 var(--ff);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pf-edit .ui-ico{width:18px;height:18px}
-.pf-edit:active{transform:scale(.96)}
-.pf-edit:focus-visible,.pf-sk:focus-visible,.pf-row:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
-.pf-id{padding:var(--sp-4) var(--sp-5) 0;text-align:center}
-.pf-id h2{margin:0 0 2px;font:var(--fw-b) var(--fs-2xl)/var(--lh-tight) var(--ff);letter-spacing:-.01em;color:var(--c-ink);overflow-wrap:anywhere}
-.pf-id p{margin:0;font:var(--fw-m) var(--fs-sm)/var(--lh-body) var(--ff);color:var(--c-ink-2)}
-.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:var(--sp-4) var(--sp-3) var(--sp-4)}
-.pf-stats>div{display:grid;justify-items:center;gap:4px;padding:0 var(--sp-2);text-align:center}
-.pf-stats>div+div{border-left:var(--bw) solid var(--c-line)}
-.pf-stats b{font:var(--fw-b) var(--fs-xl)/1 var(--ff);color:var(--c-ink)}
-.pf-stats b i{font-style:normal;font-size:.62em;color:var(--c-ink-2);margin-left:1px}
-.pf-stats span{font:var(--fw-m) var(--fs-xs)/1.25 var(--ff);color:var(--c-ink-2)}
 .pf-count{margin-left:6px;padding:3px 9px;border-radius:var(--r-full);background:var(--c-sunken);font:var(--fw-b) var(--fs-xs)/1 var(--ff);color:var(--c-ink-2);vertical-align:middle}
 .pf-lead{margin:calc(-1*var(--sp-1)) 0 var(--sp-3);font:var(--fw-r) var(--fs-sm)/var(--lh-body) var(--ff);color:var(--c-ink-2)}
 /* colección */
@@ -1921,8 +1904,7 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
 .pf-soon h3{margin:0 0 2px;font:var(--fw-sb) var(--fs-md)/1.25 var(--ff);color:var(--c-ink)}
 .pf-soon p{margin:0;font:var(--fw-r) var(--fs-sm)/var(--lh-body) var(--ff);color:var(--c-ink-2)}
 .pf-priv{margin-top:var(--sp-3);padding:0 var(--sp-4);border-radius:var(--r-4);border:var(--bw) solid var(--c-line);background:var(--c-surface);font-family:var(--ff)}
-.pf-tag{display:inline-block;margin:2px 0 6px;padding:5px 12px;border-radius:var(--r-full);background:var(--c-info-bg);color:var(--c-info-ink);font:var(--fw-sb) var(--fs-xs)/1 var(--ff)}
-@media (min-width:700px){.pf-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.pf-sub .pf-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.pf-stage{height:236px}.pf-stage .rb{width:170px;height:170px}}
+@media (min-width:700px){.pf-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.pf-sub .pf-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
 /* dónde estudiar */
 .es-sheet{max-height:86vh;overflow:auto}
 .es-lead{margin:2px 0 12px;color:var(--c-ink-2);font:var(--fw-m) var(--fs-sm)/1.4 var(--ff)}
@@ -1941,6 +1923,98 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
 .es-more a{color:var(--c-info-edge)}
 .es-site{display:inline-block;margin-top:4px;font:750 13.5px var(--ff)}
 .es-note{margin:14px 0 4px;font:var(--fw-m) 12.5px/1.4 var(--ff);color:var(--c-ink-3)}
+
+/* ================= Yo v2 (dic 2026): portada con rango, números de colores, pasaporte mini, vitrina y misión ================= */
+.pf-cov{position:relative;margin:calc(-1*var(--sp-2)) 0 var(--sp-4);border-radius:28px;overflow:hidden;color:#14323F;isolation:isolate;
+ background:linear-gradient(180deg,#8FCBEA 0%,#BFE3F4 55%,#E6F4FA 100%);box-shadow:0 24px 50px -26px rgba(20,80,120,.55)}
+.pf-sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pf-sun{position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#FFF4C9 0,rgba(255,236,170,.6) 35%,transparent 70%)}
+.pf-cl{position:absolute;height:28px;border-radius:99px;background:#fff;opacity:.85;filter:blur(.4px)}
+.pf-cl::before,.pf-cl::after{content:"";position:absolute;bottom:8px;border-radius:50%;background:#fff}
+.pf-cl::before{left:14%;width:46%;aspect-ratio:1}.pf-cl::after{left:44%;width:34%;aspect-ratio:1}
+.pf-cl1{left:6%;top:26px;width:96px;animation:pfDrift 26s linear infinite alternate}
+.pf-cl2{left:58%;top:70px;width:70px;opacity:.6;animation:pfDrift 32s linear infinite alternate-reverse}
+@keyframes pfDrift{to{translate:46px 0}}
+.pf-sea{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#7CC7E6,#5FB3DD);border-top:2px solid rgba(255,255,255,.55)}
+.pf-me{display:grid;grid-template-columns:150px 1fr;align-items:end;gap:6px;padding:18px 18px 0}
+.pf-stage{position:relative;height:178px;display:grid;place-items:end center}
+.pf-isle{position:absolute;left:50%;bottom:-6px;width:190px;height:72px;transform:translateX(-50%)}
+.pf-stage .rb{position:relative;width:132px;height:132px;margin-bottom:24px}
+.pf-id{padding-bottom:22px;min-width:0}
+.pf-rk{display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 7px;border-radius:99px;background:#14323F;color:#FFE6A3;font:800 11.5px/1 var(--ff);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 14px -6px rgba(20,50,63,.6)}
+.pf-rk .ui-ico{width:15px;height:15px;color:#F6B53D;fill:#F6B53D}
+.pf-id h2{margin:8px 0 2px;font:800 clamp(26px,7.5vw,36px)/1.02 var(--ff);letter-spacing:-.02em;color:#14323F;overflow-wrap:anywhere}
+.pf-id>p{margin:0 0 10px;font:600 13.5px/1.2 var(--ff);color:#2B5466}
+.pf-xp{display:grid;gap:6px}
+.pf-xpb{height:12px;border-radius:99px;background:rgba(255,255,255,.65);box-shadow:inset 0 1px 2px rgba(20,50,63,.18);overflow:hidden}
+.pf-xpb i{display:block;height:100%;width:calc(var(--v,0) * 100%);min-width:12px;border-radius:99px;background:linear-gradient(90deg,#F6B53D,#E8603C);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.35);transition:width 1.1s cubic-bezier(.3,1.2,.4,1) .25s}
+.pf-xp>span{font:600 12.5px/1.3 var(--ff);color:#2B5466}.pf-xp b{color:#14323F}
+/* números */
+.pf-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:var(--sp-4)}
+.pf-n{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:104px;padding:12px 4px;border-radius:20px;background:var(--nb);color:var(--nk);text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+.pf-n-cl{--nb:#FFE9DF;--nk:#B8452A}.pf-n-ln{--nb:#E1F3E8;--nk:#1F7547}.pf-n-cr{--nb:#E2EFFA;--nk:#225F8F}.pf-n-st{--nb:#FBEFD2;--nk:#8F6206}
+.pf-n b{font:800 22px/1 var(--ff);color:var(--nk)}
+.pf-n b i{font-style:normal;font-size:.6em;opacity:.7;margin-left:1px}
+.pf-n small{font:700 11px/1.1 var(--ff);letter-spacing:.02em;color:var(--nk);opacity:.8}
+.pf-ni{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--nk);color:#fff;margin-bottom:3px}
+.pf-ni .ui-ico{width:18px;height:18px}
+.pf-n-cl svg{width:52px;height:52px;rotate:-90deg;margin-bottom:2px}
+.pf-n-cl .tr{fill:none;stroke:rgba(184,69,42,.16);stroke-width:7}
+.pf-n-cl .fg{fill:none;stroke:#E8603C;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,1,.4,1) .2s}
+.pf-n-cl b{position:absolute;left:50%;top:calc(50% - 10px);translate:-50% -50%;font-size:16px}
+/* pasaporte mini */
+.pf-pas{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:10px 12px;width:100%;margin-bottom:var(--sp-6);padding:16px 18px;border:0;border-radius:22px;text-align:left;cursor:pointer;color:#F6EFE2;font-family:var(--ff);
+ background:radial-gradient(120% 120% at 100% 0%,rgba(143,201,232,.2),transparent 55%),linear-gradient(150deg,#1E4658,#14323F 65%);box-shadow:0 18px 36px -20px rgba(20,50,63,.7);transition:transform .15s}
+.pf-pas:active{transform:scale(.985)}
+.pf-pas:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
+.pf-pas-l{display:grid;gap:3px;min-width:0}
+.pf-pas-l small{font:700 10px/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:#E9C46A}
+.pf-pas-l b{font:800 20px/1.1 var(--ff);overflow-wrap:anywhere}
+.pf-pas-l>span{font:500 13px/1.3 var(--ff);color:rgba(246,239,226,.7)}
+.pf-pas-s{grid-column:1/-1;grid-row:2;display:flex;gap:8px}
+.pf-pas-s i{width:26px;height:26px;border-radius:50%;border:1.5px dashed rgba(246,239,226,.3)}
+.pf-pas-s i.on{border:0;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.08),0 4px 8px -3px var(--c)}
+.pf-pas-go{grid-column:2;grid-row:1;align-self:start;display:inline-flex;align-items:center;gap:4px;padding:8px 10px 8px 14px;border-radius:99px;background:#E8603C;color:#fff;font:700 13px/1 var(--ff)}
+.pf-pas-go .ui-ico{width:16px;height:16px}
+/* vitrina de Rumbos: sin bordes gruesos, con aire */
+.pf-sk{border:0;border-bottom-width:0;background:var(--c-surface);box-shadow:0 1px 0 var(--c-line),0 10px 22px -16px rgba(20,50,63,.45);border-radius:20px;transition:transform .15s}
+.pf-sk-rb{position:relative;border-radius:50%;background:radial-gradient(circle at 50% 60%,#DDF0FA 0,#DDF0FA 55%,transparent 56%)}
+.pf-sk.is-use{background:var(--c-surface);box-shadow:0 0 0 2.5px #E8603C,0 12px 24px -14px rgba(232,96,60,.6)}
+.pf-sk.is-use small{color:#B8452A}
+.pf-sk.is-off{background:var(--c-sunken);box-shadow:none;border-bottom-width:0}
+.pf-sk.is-off .pf-sk-rb{background:none}
+.pf-bdg.is-use{background:#E8603C;border-color:#E8603C}
+.pf-colbar{height:8px;margin-top:var(--sp-3);border-radius:99px;background:var(--c-sunken);overflow:hidden}
+.pf-colbar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:99px;background:linear-gradient(90deg,#2F86C6,#8A5CC7)}
+/* misión */
+.pf-goal{display:flex;gap:14px;margin-bottom:var(--sp-6);padding:18px;border-radius:22px;background:linear-gradient(140deg,#FFF3D6,#FFE3D3);box-shadow:inset 0 0 0 1px rgba(201,138,11,.18)}
+.pf-goal-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#E8603C;color:#fff;box-shadow:0 3px 0 #B8452A;rotate:-6deg}
+.pf-goal-ic .ui-ico{width:24px;height:24px}
+.pf-goal-t{flex:1;min-width:0}
+.pf-eb{font:800 10.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#B8452A;margin-bottom:6px}
+.pf-goal h3{color:#14323F}.pf-goal p{color:#5A4A3A}
+.pf-goal-go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:0 16px 0 18px;border:0;border-radius:14px;background:#14323F;color:#FFFBF2;font:700 14.5px/1 var(--ff);cursor:pointer;box-shadow:0 3px 0 #0B1F28}
+.pf-goal-go:active{transform:translateY(2px);box-shadow:0 1px 0 #0B1F28}
+.pf-goal-go .ui-ico{width:17px;height:17px}
+@media (min-width:700px){.pf-me{grid-template-columns:200px 1fr;padding:24px 28px 0}.pf-stage{height:210px}.pf-stage .rb{width:160px;height:160px}.pf-isle{width:230px;height:86px}.pf-n{min-height:120px}.pf-n b{font-size:26px}}
+@media (max-width:370px){.pf-me{grid-template-columns:118px 1fr;padding:14px 12px 0}.pf-stage .rb{width:108px;height:108px}.pf-isle{width:150px}.pf-nums{gap:6px}.pf-n small{font-size:10px}}
+@media (prefers-color-scheme:dark){
+ .pf-cov{background:linear-gradient(180deg,#1E3F5A 0%,#2A5574 55%,#335F7E 100%);color:#F6EFE2;box-shadow:0 24px 50px -26px rgba(0,0,0,.7)}
+ .pf-sun{background:radial-gradient(circle,rgba(246,239,226,.5) 0,rgba(200,220,240,.15) 35%,transparent 70%)}
+ .pf-cl,.pf-cl::before,.pf-cl::after{background:#8BA8C0}.pf-cl{opacity:.35}
+ .pf-sea{background:linear-gradient(180deg,#24577A,#1B4A68);border-top-color:rgba(255,255,255,.15)}
+ .pf-id h2{color:#F6EFE2}.pf-id>p,.pf-xp>span{color:#B9CCD6}.pf-xp b{color:#F6EFE2}
+ .pf-rk{background:#F6EFE2;color:#14323F}
+ .pf-xpb{background:rgba(0,0,0,.25)}
+ .pf-n-cl{--nb:#3A2620;--nk:#FF9A7E}.pf-n-ln{--nb:#1D3A2A;--nk:#7FD3A0}.pf-n-cr{--nb:#1C3346;--nk:#8FC4EC}.pf-n-st{--nb:#3A3018;--nk:#F2C55C}
+ .pf-ni{color:#14323F}
+ .pf-n-cl .tr{stroke:rgba(255,154,126,.18)}
+ .pf-sk-rb{background:radial-gradient(circle at 50% 60%,#24465A 0,#24465A 55%,transparent 56%)}
+ .pf-goal{background:linear-gradient(140deg,#3A3018,#3A2620);box-shadow:inset 0 0 0 1px rgba(242,197,92,.15)}
+ .pf-goal h3{color:#F6EFE2}.pf-goal p{color:#D6C8B6}.pf-eb{color:#FF9A7E}
+ .pf-goal-go{background:#F6EFE2;color:#14323F;box-shadow:0 3px 0 #9DB1B9}
+}
+@media (prefers-reduced-motion:reduce){.pf-cl1,.pf-cl2{animation:none}.pf-xpb i,.pf-n-cl .fg{transition:none}}
 /* ================= ruta de lecciones: viaje entre islas ================= */
 #plaza .lp.rt2{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;color:#14323F;font-family:var(--ff,inherit);
  --rt-sh1:rgba(255,255,255,.18);--rt-sh2:#7FD0E6;background:var(--sea-bg,#2E9BD6)}
@@ -3069,17 +3143,16 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
  /* dos columnas parejas; cada pestaña dice qué va en cada una para que ninguna quede con hueco */
  .vwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start;grid-auto-flow:row dense}
  .vwrap>*{grid-column:1 / -1;min-width:0}
- /* Yo: la tarjeta de Rumbo se acuesta arriba (Rumbo a la izquierda, tus datos a la derecha); abajo dos columnas */
- .pf.vwrap>.pf-hero{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(220px,42%) 1fr;grid-template-rows:1fr auto;align-items:end;margin-bottom:24px}
- .pf-hero .pf-stage{grid-row:1 / span 2;height:100%;min-height:250px}
- .pf-hero .pf-id{text-align:left;padding:0 24px;align-self:end}
- .pf-hero .pf-id h2{font-size:36px}
- .pf-hero .pf-stats{margin:16px 20px 22px;grid-template-columns:repeat(3,auto);justify-content:start}
- .pf-hero .pf-stats>div{justify-items:start;padding:0 14px}.pf-hero .pf-stats>div:first-child{padding-left:0}
- /* la meta va junto a la tarjeta, a la misma altura */
- .pf.vwrap>.pf-goal{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin-bottom:24px}
- .pf.vwrap>.at-sec:nth-of-type(2){grid-column:1;grid-row:2}
- .pf.vwrap>.pf-aj{grid-column:2;grid-row:2}
+ /* Yo: la portada a todo lo ancho; abajo números + pasaporte a la izquierda y la misión a la derecha; luego colección y ajustes */
+ .pf.vwrap>.pf-cov{grid-column:1 / -1;grid-row:1;margin-bottom:22px}
+ .pf.vwrap>.pf-cov .pf-me{grid-template-columns:240px 1fr;padding:26px 40px 0}
+ .pf.vwrap>.pf-cov .pf-stage{height:230px}.pf.vwrap>.pf-cov .pf-stage .rb{width:176px;height:176px}.pf.vwrap>.pf-cov .pf-isle{width:250px;height:94px}
+ .pf.vwrap>.pf-cov .pf-id{padding-bottom:34px;max-width:520px}.pf.vwrap>.pf-cov .pf-id h2{font-size:44px}
+ .pf.vwrap>.pf-nums{grid-column:1;grid-row:2}
+ .pf.vwrap>.pf-pas{grid-column:1;grid-row:3}
+ .pf.vwrap>.pf-goal{grid-column:2;grid-row:2 / span 2;align-self:stretch;align-items:center;margin-bottom:24px;padding:26px}
+ .pf.vwrap>.pf-col{grid-column:1;grid-row:4}
+ .pf.vwrap>.pf-aj{grid-column:2;grid-row:4 / span 3}
  .pf.vwrap .pf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  /* Atlas: arriba el saludo; izquierda seguir + brújula + pasaporte; derecha tus carreras */
  .at:not(.pf).vwrap>.at-next{grid-column:1;grid-row:2}
@@ -3103,8 +3176,7 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
  #v-probar .vwrap>div.st:last-child{grid-column:2;grid-row:6}
 }
 @media (min-width:1024px){
- .pf.vwrap>.es-yo{grid-column:1;grid-row:3}
- .pf.vwrap>.pf-aj{grid-row:2 / span 2}
+ .pf.vwrap>.es-yo{grid-column:1;grid-row:5}
 }
 /* subpantallas del Atlas (pasaporte, informe, test): más anchas para las cuadrículas, el texto corrido no pasa de ~68 caracteres */
 @media (min-width:1024px){.at-subin{max-width:960px}.at-subin p{max-width:68ch}}
@@ -14499,23 +14571,43 @@ function pfIsle(){
   '<ellipse cx="120" cy="50" rx="86" ry="25" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="12 9" stroke-linecap="round" opacity=".7"/>'+
   '<ellipse cx="120" cy="47" rx="80" ry="22" fill="var(--pf-cliff)"/><ellipse cx="120" cy="43" rx="80" ry="22" fill="var(--pf-sand)"/><ellipse cx="120" cy="41" rx="64" ry="16.5" fill="var(--pf-grass2)"/><ellipse cx="120" cy="39.6" rx="64" ry="16.5" fill="var(--pf-grass)"/></svg>';
 }
+/* rangos de explorador: suben con las lecciones que terminas (no inventan puntos) */
+var PF_RANKS=[[0,"Grumete"],[3,"Marinero"],[10,"Navegante"],[25,"Capitán"],[50,"Almirante"]];
+function pfLessons(){var n=0;MC().forEach(function(c){n+=progOf(c.id).done});return n}
+function pfRank(n){var r=0;for(var i=0;i<PF_RANKS.length;i++)if(n>=PF_RANKS[i][0])r=i;var nx=PF_RANKS[r+1];return {i:r,n:PF_RANKS[r][1],next:nx?nx[1]:"",left:nx?nx[0]-n:0,p:nx?(n-PF_RANKS[r][0])/(nx[0]-PF_RANKS[r][0]):1}}
+/* los números del perfil cuentan hacia arriba al abrir la pestaña */
+function pfCount(root){if(RM())return;[].forEach.call(root.querySelectorAll("[data-to]"),function(el){var to=+el.getAttribute("data-to"),t0=performance.now(),D=700+Math.min(600,to*20);if(!to)return;el.textContent="0";
+ (function f(now){var t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,3);el.textContent=Math.round(to*e);if(t<1)requestAnimationFrame(f)})(t0)})}
 function renderYo(keep){
  var v=$("#v-yo"),sc=keep?v.scrollTop:0,NP=S.pick.length,Y=yoMeta(),en=edoName(),nt=S.interests.length+S.custom.length;
- var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length;
- var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
+ var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN);
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
- /* 1. quién eres: Rumbo con su ropa, tu nombre y tus números */
- h+='<section class="pf-hero at-in" style="--i:0"><div class="pf-stage">'+pfIsle()+rumboEl()+'<button type="button" class="pf-edit" id="edPerf" aria-label="Editar mi perfil y mi meta">'+ico("user")+'<span>Editar</span></button></div>'+
-  '<div class="pf-id"><h2>'+(S.nick?esc(S.nick):"Tu perfil")+'</h2><span class="pf-tag">'+esc(skinName(S.skin||""))+'</span>'+(who.length?'<p>'+esc(who.join(" · "))+'</p>':'')+'</div>'+
-  '<div class="pf-stats"><div><b class="num">'+clarity()+'<i>%</i></b><span>claridad</span></div><div><b class="num">'+Y.done+'<i>/'+NP+'</i></b><span>carrera'+(NP===1?"":"s")+' probada'+(NP===1?"":"s")+'</span></div><div><b class="num">'+stamps+'</b><span>sello'+(stamps===1?"":"s")+'</span></div></div></section>';
- /* 2. colección */
- h+='<section class="at-sec at-in" style="--i:1"><div class="at-sh"><h3>Tus Rumbos <span class="pf-count num">'+won+'/'+tot+'</span></h3><button type="button" class="at-link" id="pfAll">Ver todos</button></div>'+
-  '<p class="pf-lead">Se ganan al terminar «Pruébala». Toca uno para ponértelo.</p>'+skGrid(skinOrder().slice(0,6))+'</section>';
+ /* 1. portada: cielo, Rumbo en su isla, tu nombre y tu rango */
+ h+='<section class="pf-cov at-in" style="--i:0"><div class="pf-sky" aria-hidden="true"><i class="pf-sun"></i><i class="pf-cl pf-cl1"></i><i class="pf-cl pf-cl2"></i><i class="pf-sea"></i></div>'+
+  '<div class="pf-me"><div class="pf-stage">'+pfIsle()+rumboEl()+'</div>'+
+  '<div class="pf-id"><span class="pf-rk" style="--rk:'+RK.i+'">'+ico("starF")+'<span>'+RK.n+'</span></span><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
+   '<p>'+esc(skinName(S.skin||""))+'</p>'+
+   '<div class="pf-xp"><div class="pf-xpb"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><span>'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</span></div></div></div></section>';
+ /* 2. tus números, de colores */
+ var R=2*Math.PI*26;
+ h+='<section class="pf-nums at-in" style="--i:1">'+
+  '<div class="pf-n pf-n-cl"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="tr"/><circle cx="32" cy="32" r="26" class="fg" style="stroke-dasharray:'+R.toFixed(1)+';stroke-dashoffset:'+(keep?R*(1-cl/100):R).toFixed(1)+'" data-off="'+(R*(1-cl/100)).toFixed(1)+'"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span><i>%</i></b><small>claridad</small></div>'+
+  '<div class="pf-n pf-n-ln"><span class="pf-ni">'+ico("check")+'</span><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?"ón":"ones")+'</small></div>'+
+  '<div class="pf-n pf-n-cr"><span class="pf-ni">'+ico("map")+'</span><b class="num"><span data-to="'+Y.done+'">'+Y.done+'</span><i>/'+NP+'</i></b><small>probada'+(Y.done===1?"":"s")+'</small></div>'+
+  '<div class="pf-n pf-n-st"><span class="pf-ni">'+ico("starF")+'</span><b class="num" data-to="'+stamps+'">'+stamps+'</b><small>sello'+(stamps===1?"":"s")+'</small></div></section>';
+ /* 3. tu pasaporte, en chiquito: tocarlo lo abre para cambiar lo que quieras */
+ var ps=[["Nombre",!!S.nick],["Estado",!!S.edo],["Grado",!!S.grado],["Edad",S.edad!=null&&S.edad!==""],["Estudiar",(S.edoGo||[]).length>0]],pd=ps.filter(function(x){return x[1]}).length;
+ var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
+ h+='<button type="button" class="pf-pas at-in" style="--i:2" id="edPerf" aria-label="Abrir mi pasaporte para editarlo"><span class="pf-pas-l"><small>Pasaporte de explorador</small><b>'+(S.nick?esc(S.nick):"Sin nombre")+'</b><span>'+(who.length?esc(who.join(" · ")):"Toca para llenarlo")+'</span></span>'+
+  '<span class="pf-pas-s" aria-label="'+pd+' de 5 sellos">'+ps.map(function(x,i){return '<i class="'+(x[1]?"on":"")+'" style="--c:'+["#E8603C","#2F86C6","#2E9E62","#C98A0B","#8A5CC7"][i]+'" title="'+x[0]+'"></i>'}).join("")+'</span><span class="pf-pas-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
+ /* 4. colección */
+ h+='<section class="at-sec at-in pf-col" style="--i:3"><div class="at-sh"><h3>Tus Rumbos <span class="pf-count num">'+won+'/'+tot+'</span></h3><button type="button" class="at-link" id="pfAll">Ver todos</button></div>'+
+  '<p class="pf-lead">Se ganan al terminar «Pruébala». Toca uno para ponértelo.</p>'+skGrid(skinOrder().slice(0,6))+'<div class="pf-colbar" role="img" aria-label="'+won+' de '+tot+' Rumbos"><i style="--v:'+(won/tot).toFixed(3)+'"></i></div></section>';
  /* 3. meta */
- h+='<section class="ui-card pf-goal at-in" style="--i:2"><div class="at-eb">Tu siguiente meta</div>'+Y.meta+'<div class="ui-prog is-gold" style="--v:'+(keep?Y.pr.toFixed(3):0)+'" data-v="'+Y.pr.toFixed(3)+'"><i></i></div></section>';
+ h+='<section class="pf-goal at-in" style="--i:4"><span class="pf-goal-ic" aria-hidden="true">'+ico("flag")+'</span><div class="pf-goal-t"><div class="pf-eb">Tu siguiente misión</div>'+Y.meta+'<div class="ui-prog is-gold" style="--v:'+(keep?Y.pr.toFixed(3):0)+'" data-v="'+Y.pr.toFixed(3)+'"><i></i></div>'+(Y.pr<1?'<button type="button" class="pf-goal-go" id="pfGoMap">Ir al mapa'+ico("next")+'</button>':'')+'</div></section>';
  /* 4. ajustes */
- h+='<section class="at-sec at-in pf-aj" style="--i:3"><div class="at-sh"><h3>Ajustes</h3></div><div class="ui-card pf-list">'+
+ h+='<section class="at-sec at-in pf-aj" style="--i:5"><div class="at-sh"><h3>Ajustes</h3></div><div class="ui-card pf-list">'+
   row("edPick","map","Mis carreras",NP+" elegida"+(NP===1?"":"s")+" en tu mapa")+
   row("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"))+
   row("fmOpen","heart","Mi familia",FAM.sub())+
@@ -14529,7 +14621,8 @@ function renderYo(keep){
   '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'+'</section></div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
- if(!keep)requestAnimationFrame(function(){requestAnimationFrame(function(){var p=v.querySelector(".pf-goal .ui-prog");if(p)p.style.setProperty("--v",p.getAttribute("data-v"))})});
+ if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var p=v.querySelector(".pf-goal .ui-prog");if(p)p.style.setProperty("--v",p.getAttribute("data-v"));
+  var x=v.querySelector(".pf-xpb i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"));var r=v.querySelector(".pf-n-cl .fg");if(r)r.style.strokeDashoffset=r.getAttribute("data-off")})})}
  skBind(v);escBind(v);
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
  $("#edPerf").onclick=$("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
@@ -14539,6 +14632,7 @@ function renderYo(keep){
  if($("#ctPrem"))$("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  $("#chg").onclick=function(){appToQuiz()};
  $("#pfAll").onclick=openSkins;
+ if($("#pfGoMap"))$("#pfGoMap").onclick=function(){showView("map")};
  [].forEach.call(v.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();renderYo(true)}});
 }
 
