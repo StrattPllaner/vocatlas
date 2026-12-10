@@ -11,3 +11,4 @@ Cada script recibe la carpeta donde deja las capturas: `node matrix.mjs <carpeta
 - `perfil.mjs <tamaño> [d]`: pestaña Yo, colección de Rumbos, hoja de un Rumbo ganado y de uno por ganar, y el mapa con el Rumbo puesto. Capturas en `$OUT`.
 - `skins.mjs "medicina,cine" 290 nombre`: lámina con los Rumbos animados que se pidan (sin lista, todos).
 - `tema.mjs`: elegir Día o Noche desde el perfil con el sistema en el tema contrario; revisa fondo, mapa y que se conserve al recargar.
+- `navegacion.mjs [carpeta]`: recorre la app solo con la barra de secciones, el botón de regresar y el atrás del navegador en los cuatro tamaños (barra → cada pestaña, desplazamiento conservado, isla guardada al cambiar de sección, lección sin barra, X que cierra, atrás que cierra la isla, el test y el pasaporte, primer atrás en el mapa que no sale). `DARK=1` para oscuro, `ONLY=m390,desk` para algunos tamaños. Sale con 1 si algo falla.

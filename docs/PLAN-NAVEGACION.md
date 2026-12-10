@@ -416,3 +416,56 @@ Dos propuestas reales en `src/ruta.js` (`hudIn`) y `src/ruta.css` (sección «en
   Es 58–64 % menos en computadora, ~50 % en iPad y 37–56 % en celular (ahí la placita y la orilla pesan más). Las celdas con «—» no se midieron.
 - **Antes y después** de las cinco carreras en `docs/capturas/arboles-antes-despues.png`: arriba antes, abajo después.
 - **El mapa de islas** no se tocó: cada isla trae de 2 a 5 árboles ya agrupados junto a su edificio, y no está saturada.
+
+### Fase 7 · Verificación (hecha)
+- **Prueba nueva:** `qa/mapa-personal/navegacion.mjs`, 24 revisiones por tamaño. Recorre la app solo con la barra, el botón de regresar y el atrás del navegador.
+  - Pasa en los cuatro tamaños de `lib.mjs` (360, 390, iPad, computadora) en claro, y en 390 y computadora en oscuro.
+  - **Encontró un error:** en computadora el riel tapaba el botón de regresar de las subpantallas del Atlas (`.at-sub`). Arreglado: con riel, la subpantalla empieza a su derecha.
+  - No toma en cuenta el aviso de three.js cuando Chrome sin pantalla no tiene WebGL. La app ya lo maneja: los dos usos de WebGL están en `try` y caen a la imagen fija.
+- **Movimiento reducido** (Android, iPad, computadora): al entrar y salir de una carrera no aparecen ni nubes ni círculo. El cambio es directo y sin errores.
+- **Usuario con avance guardado** (medicina 4/9, computación 2/9, derecho 1/9): mapa, isla, Atlas y Yo, revisados en 360 × 740, 390 × 844, 820 × 1180, 1180 × 820 y 1440 × 900, claro y oscuro. Sin errores en consola y nada tapado ni cortado.
+- **Pruebas que ya existían:**
+  - `tema.mjs`: pasa.
+  - `v3.mjs`: falla, pero ya fallaba antes de este encargo. Espera `.lp-n.s-cur`, que tampoco existe en la versión anterior. Queda pendiente actualizarla.
+  - `flow.mjs` y `ambiente.mjs`: ya fallaban antes con `#zin` y `#addCar`.
+- **Cambio de pestaña, segunda vuelta.** Medido con `probe`, CPU 4×.
+  - **Antes de esta vuelta:** el código costaba 40–75 ms por cambio.
+  - **Ahora:** 6–10 ms. Tres cambios:
+    1. El deslizamiento quita su clase al terminar, así que ya no hay que forzar un acomodo (`void offsetWidth`) en cada cambio. Solo se fuerza si se interrumpió uno a medias.
+    2. `prewarm` arma las pestañas en ratos libres. Se vuelve a pedir cada vez que regresas al mapa o sales de una carrera, porque el avance cambia y las deja viejas. Espera si el mapa se mueve, si hay una carrera abierta o si acabas de cambiar de pestaña.
+    3. Los datos regionales de `toLocaleString("es-MX")` se cargan en un rato libre. Antes costaban ~40 ms en la primera visita a Comparar.
+  - **Lo que queda:** pintar la pestaña que aparece, con un peor cuadro de 67–100 ms con CPU 4× (≈ 17–25 ms en un teléfono real). Antes de todo el encargo eran 188–500 ms.
+
+## Resumen final
+
+| Trabajo | Estado | Dónde |
+|---|---|---|
+| 1. Pantalla completa y adaptable | Hecho | Tokens de corte (600 / 1024 / 1440), mapas de orilla a orilla, riel desde 1024, dos columnas en Atlas, Yo y Comparar, tres zonas en la isla de carrera en pantallas anchas, textos de 60–75 caracteres (`ch`) |
+| 2. Encabezado de carrera | Hecho | Dos propuestas: **A** (plan de vuelo: destino, escala y tramos) y **B** (instrumento). Se recomienda y queda activa la **A**; `?hud=b` muestra la otra. Cambio de pantalla con elemento compartido por FLIP (por qué no View Transitions: fase 5) |
+| 3. Un solo botón de regresar | Hecho | `NAV.btn` de 48 px en `#kit`. La X solo cierra. Pila propia. El atrás del navegador y el de Android nunca sacan de la app por accidente: en el mapa, el primero avisa. Deslizar desde la orilla izquierda en iPhone instalado |
+| 4. Barra de secciones | Hecho | Abajo en celular y riel en pantallas anchas, cinco secciones. Se esconde en lección, reto, test, pasaporte y pantallas a pantalla completa. Cada sección guarda su estado (isla abierta, desplazamiento). Respeta las zonas seguras |
+| 5. Entrada por las nubes | Hecho | `src/nubes.js` y `src/nubes.css`, 1.9 s, se puede saltar, solo `transform` y `opacity`, nada con movimiento reducido. El paso a la carrera usa el mismo lenguaje |
+| 6. Isla de carrera menos cargada | Hecho | 58–64 % menos objetos en computadora, ~50 % en iPad y 37–56 % en celular. Arboledas por Poisson, placita, manchas grandes, resultado siempre igual |
+| 7. Verificación | Hecho | Esta sección |
+
+**Rendimiento** (Chrome real, 360 × 740, CPU 4×; «antes» = commit ef7f386, peor cuadro con algo moviéndose):
+
+| Transición | Antes | Ahora |
+|---|---|---|
+| Entrada al mapa | 33 ms (59.6 fps) | 33–50 ms (59 fps) |
+| Mapa → carrera | 583 ms | 50 ms |
+| Carrera → mapa | 300 ms | 33 ms |
+| Cambio de pestaña | 188–500 ms | 67–100 ms (cuesta pintar la pestaña nueva) |
+
+**Pendiente, para otra vuelta:**
+- **Pantallas que todavía no llevan el estilo nuevo:**
+  - meta y pasaporte del perfil (siguen con bordes gruesos);
+  - lecciones;
+  - el test de intereses;
+  - las tarjetas de Probar y Comparar;
+  - la pantalla de carga.
+- **Mapa:**
+  - regresar al mapa cuesta ~100 ms con CPU 4×, porque hay que volver a pintarlo;
+  - el horneado de imágenes del mapa (SVG → PNG, ~120 ms por imagen con CPU 4×), que ya existía, puede tirar un cuadro si se cambia de pestaña desde código sin tocar la pantalla. Con toques reales espera.
+- **Pruebas:** actualizar `v3.mjs`, `flow.mjs` y `ambiente.mjs` a los selectores actuales.
+- **Deslizar desde la orilla:** se probó solo con `?swipe=1` en el emulador, falta probarlo en un iPhone real instalado.

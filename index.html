@@ -3058,6 +3058,8 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
  .vwrap{max-width:none}
  /* mapa: los controles de la izquierda se hacen a un lado del riel */
  .clar{left:calc(118px + var(--sal))}
+ /* las subpantallas de una sección (pasaporte de sellos, Mis carreras…) empiezan junto al riel: si no, el riel tapa su botón de regresar */
+ .at-sub{left:calc(116px + var(--sal))}
  .pf-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
  /* las tiras que se deslizan de lado se vuelven cuadrícula: nada queda cortado en la orilla */
  .at-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible;margin:0;padding:2px 0 var(--sp-2)}
@@ -6131,7 +6133,7 @@ function plazaReact(id){
  });
 }
 /* pre: lo que la isla hace al irse (ruta.leave). Con nubes corre ya tapado: quitar body.lp-open recalcula toda la página (~170 ms con el procesador 4× más lento) */
-function exitPlaza(pre){
+function exitPlaza(pre){if(prewarm.kick)prewarm.kick(1800);
  var id=plazaId,c=byId[id],p=$("#plaza");if(!id){if(pre)pre();return}NAV.drop("plaza");
  var lazy=typeof NUBES!=="undefined"&&!RM(),pre0=pre;pre=function(){if(pre0)pre0();if(typeof PATH!=="undefined")PATH.leave()};if(!lazy){pre();pre=null}
  closePzCard();cancelAnimationFrame(PZ.raf);
@@ -6256,16 +6258,22 @@ var ORDER=["map","probar","comparar","atlas","yo"],curView="map",outT;
 var VSIG=null;
 /* las pestañas se arman de antemano, una por turno y en ratos libres (con el mapa quieto): la primera visita ya no se traba */
 function prewarm(){
- var q=["atlas","probar","yo","comparar"],ric=window.requestIdleCallback||function(f){return setTimeout(function(){f({timeRemaining:function(){return 50}})},200)};
- function step(){if(!q.length)return;ric(function(){
-  if(typeof MVON!=="undefined"&&MVON||!$("#app").classList.contains("on")||document.body.classList.contains("lp-open")){setTimeout(step,1200);return}
+ var ric=window.requestIdleCallback||function(f){return setTimeout(function(){f({timeRemaining:function(){return 50}})},200)},q=[],run=false;
+ function sigOf(){try{return JSON.stringify(S)+"|"+(TEMA&&TEMA.get())}catch(e){return null}}
+ function step(){if(!q.length){run=false;return}run=true;ric(function(){
+  /* nunca mientras el mapa se mueve, hay una carrera abierta o la persona acaba de cambiar de pestaña (un armado a medio cambio tira cuadros) */
+  if(typeof MVON!=="undefined"&&MVON||!$("#app").classList.contains("on")||document.body.classList.contains("lp-open")||performance.now()-(showView.at||0)<2500){setTimeout(step,1200);return}
   var v=q.shift();if(v===curView){step();return}
-  var sig;try{sig=JSON.stringify(S)+"|"+(TEMA&&TEMA.get())}catch(e){step();return}
+  var sig=sigOf();if(sig==null){step();return}
   VSIG=VSIG||{};if(VSIG[v]!==sig||!document.querySelector("#v-"+v+">*")){VSIG[v]=sig;try{({probar:renderProbar,atlas:renderAtlas,comparar:renderComparar,yo:renderYo})[v]()}catch(e){VSIG[v]=null}}
   setTimeout(step,400)},{timeout:4000})}
- setTimeout(step,3500);
+ /* se vuelve a pedir cada vez que se regresa al mapa (al salir de una carrera o de una pestaña): el avance cambia S y las pestañas quedan viejas */
+ prewarm.kick=function(wait){q=["atlas","probar","yo","comparar"];if(!run){run=true;setTimeout(step,wait||900)}};
+ /* los datos regionales (toLocaleString "es-MX", que usan Comparar, sueldos y lecciones) se cargan la primera vez: ~40 ms con CPU lenta. Se hace en un rato libre */
+ ric(function(){try{(1234.5).toLocaleString("es-MX")}catch(e){}},{timeout:3000});
+ prewarm.kick(3500);
 }
-function showView(v,instant){
+function showView(v,instant){showView.at=performance.now();
  if(v!=="map"&&RB.plan){var tg=RB.target;stopWalk();RB.at=tg;S.at=tg;save();var nn=NODES[tg];RB.x=nn[0];RB.y=nn[1];selTerr(null)}
  var prev=curView,from=ORDER.indexOf(prev),to=ORDER.indexOf(v),changed=prev!==v;
  /* cada pestaña solo se vuelve a armar si algo cambió desde la última vez (armarla siempre trababa el cambio) */
@@ -6280,8 +6288,11 @@ function showView(v,instant){
   /* el mapa siempre está armado (display:block); cambiarle clases invalidaba el estilo de sus miles de nodos */
   if(s.id==="v-map")return;
   var name=s.id.slice(2);
+  /* el deslizamiento quita su clase al terminar (abajo); solo si se interrumpió hay que forzar un acomodo para reiniciarlo */
+  var had=s.classList.contains("in-r")||s.classList.contains("in-l");
   s.classList.remove("in-r","in-l","out");
-  if(name===v){s.classList.add("on");if(changed&&!instant){void s.offsetWidth;s.classList.add(to>from?"in-r":"in-l")}}
+  if(!s.vtEnd){s.vtEnd=1;s.addEventListener("animationend",function(e){if(e.target===s)s.classList.remove("in-r","in-l")})}
+  if(name===v){s.classList.add("on");if(changed&&!instant){if(had)void s.offsetWidth;s.classList.add(to>from?"in-r":"in-l")}}
   else if(name===prev&&changed&&!instant){s.classList.remove("on");s.classList.add("out")}
   else s.classList.remove("on");
  });
@@ -6290,7 +6301,7 @@ function showView(v,instant){
  $("#ind").style.setProperty("--i",to);
  curView=v;$("#app").setAttribute("data-v",v);NAV.sync();ambSync();
  /* el mapa con otra pestaña al frente: content-visibility (no se pinta ni anima y vuelve al instante); se aplica al terminar el deslizamiento */
- var vm=$("#v-map");clearTimeout(showView.cvT);if(v==="map")vm.classList.remove("cv-off");else showView.cvT=setTimeout(function(){if(curView!=="map")vm.classList.add("cv-off")},instant?0:340);window.__view=v==="map"?null:$("#v-"+v);
+ var vm=$("#v-map");clearTimeout(showView.cvT);if(v==="map"){vm.classList.remove("cv-off");if(prewarm.kick)prewarm.kick()}else showView.cvT=setTimeout(function(){if(curView!=="map")vm.classList.add("cv-off")},instant?0:340);window.__view=v==="map"?null:$("#v-"+v);
  if(v==="map"){
   apply();
   if(pendingWave){

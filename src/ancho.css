@@ -21,6 +21,8 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
  .vwrap{max-width:none}
  /* mapa: los controles de la izquierda se hacen a un lado del riel */
  .clar{left:calc(118px + var(--sal))}
+ /* las subpantallas de una sección (pasaporte de sellos, Mis carreras…) empiezan junto al riel: si no, el riel tapa su botón de regresar */
+ .at-sub{left:calc(116px + var(--sal))}
  .pf-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
  /* las tiras que se deslizan de lado se vuelven cuadrícula: nada queda cortado en la orilla */
  .at-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible;margin:0;padding:2px 0 var(--sp-2)}
