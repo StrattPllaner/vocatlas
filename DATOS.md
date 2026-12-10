@@ -258,3 +258,9 @@ python3 datos/geo/estados_svg.py mx-9%.json
 **Islas:** se quitaron las de menos de 150 km², para que el mapa pese poco.
 
 **Escuelas:** el mapa solo dibuja; no agrega datos. Las escuelas siguen siendo solo de Morelos y CDMX (`edoOk`). Para otro estado, Rumbo dice que todavía no hay.
+
+**Países vecinos** (`datos/geo/vecinos.json`, el mapa gigante del pasaporte): Estados Unidos, Centroamérica y el Caribe alrededor de México.
+
+- **Fuente:** Natural Earth, *Admin 0 – Countries*, escala 1:50m, versión 5.1.1 (`ne_50m_admin_0_countries.geojson`, del repositorio `nvkelso/natural-earth-vector`). Dominio público.
+- **Cómo se generó:** `python3 datos/geo/vecinos_svg.py ne_50m_admin_0_countries.geojson`. El script proyecta con la misma cónica de Lambert que los estados y ajusta la escala a la caja de `mexico-estados.json`, así que países y estados embonan sin hueco. Recorta a una ventana alrededor de México, simplifica (Douglas-Peucker, 1.1 unidades) y quita islas diminutas. Pesa 17 KB; `build.py` lo copia a `CAT.mxv`.
+- **Solo dibuja:** tocar otro país no guarda nada; para vivir fuera de México está el botón «Vivo fuera de México».

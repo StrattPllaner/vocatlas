@@ -28,6 +28,7 @@ for f in sorted(glob.glob(D+'carreras/*.json')):
     cat['car'][c['id']]=c
 # mapa de México para el pasaporte (Natural Earth, dominio público; ver DATOS.md)
 cat['mx']=json.load(open(D+'geo/mexico-estados.json'))
+cat['mxv']=json.load(open(D+'geo/vecinos.json'))
 cat['sym']=sorted(f[:-5] for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','media','sym')) if f.endswith('.webp'))
 import hashlib
 _v3=hashlib.sha1(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','vendor','3d',f),'rb').read() for f in sorted(os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','vendor','3d'))) if f.endswith('.js'))).hexdigest()[:10]

@@ -29,25 +29,29 @@ var FX=(function(){
  var PARTY=["#E8603C","#F6B53D","#2F86C6","#2E9E62","#FFFFFF","#E25C9B"];
  return {burst:burst,rain:rain,rise:rise,buzz:buzz,bump:bump,PARTY:PARTY,mid:mid};
 })();
-
-
-/* ================= el pasaporte (v2026-12, remodelación completa) =================
-   Una pregunta por pantalla, con mucho aire: arriba el avance y Rumbo con una frase; al centro la pregunta en grande
-   y controles sobrios. El pasaporte es una tarjeta de documento que se llena mientras contestas: a un lado en pantallas
-   anchas y como cierre en el celular. Al final cae un solo sello, «Listo para zarpar», y se pasa a la meta.
+/* ================= el pasaporte como viaje (v3, dic 2026) =================
+   No es un formulario: cada pregunta es su propia escena y se puede ir a cualquiera desde la fila de sellos de arriba.
+   · Portada: escribes tu nombre y aparece en dorado sobre la tapa del pasaporte.
+   · Mapa gigante: México con Estados Unidos, Centroamérica y el Caribe (Natural Earth). Se arrastra y se pellizca;
+     al tocar tu estado la cámara vuela, el estado se levanta, cae el pin y llega la avioneta de Rumbo.
+   · Grado: un camino de paradas; Rumbo salta a la tuya.
+   · Edad: una cinta de números grandes.
+   · Estudiar: el mismo mapa, cerca del centro; plantas tu bandera en Morelos o la CDMX.
+   Cada respuesta gana un sello que vuela a su lugar arriba (sonido, vibración, chispas). Entre escenas pasan nubes.
+   Al final el pasaporte se abre con todos los sellos y cae «Listo para zarpar».
    Guarda en los mismos campos de siempre: S.nick, S.grado, S.edad, S.edo y S.edoGo (solo MOR y CMX). */
 var PAS=(function(){
- var PG=[
-  {k:"n",t:"Apodo",q:"¿Cómo te llamo?",h:"Puede ser tu nombre o un apodo. Así te va a decir Rumbo.",req:1},
-  {k:"g",t:"Grado",q:"¿En qué grado vas?",h:"Con esto te propongo una meta a tu medida.",req:1},
-  {k:"a",t:"Edad",q:"¿Cuántos años tienes?",h:"Es opcional y no se comparte con nadie."},
-  {k:"e",t:"Estado",q:"¿En qué estado vives?",h:"Para mostrarte escuelas cerca de ti."},
-  {k:"v",t:"Estudiar",q:"¿Dónde te gustaría estudiar?",h:"Por ahora tenemos escuelas de estos dos. Puedes elegir los dos."}
+ var SC=[
+  {k:"n",t:"Nombre",c:"#E8603C",req:1,ic:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>'},
+  {k:"e",t:"Estado",c:"#2F86C6",ic:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'},
+  {k:"g",t:"Grado",c:"#2E9E62",req:1,ic:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.4 2.2 3 5 3s5-1.6 5-3v-4"/>'},
+  {k:"a",t:"Edad",c:"#C98A0B",ic:'<rect x="5" y="11" width="14" height="8" rx="2"/><path d="M12 11V8"/><path d="M12 4.5c.9 1 .9 2 0 2.6-.9-.6-.9-1.6 0-2.6z"/>'},
+  {k:"v",t:"Estudiar",c:"#8A5CC7",ic:'<path d="M6 21V4"/><path d="M6 5h11l-3 4 3 4H6"/>'}
  ];
- var PREPA=[["p1","1.º"],["p2","2.º"],["p3","3.º"]];
- var OTROS=[["sec3","3.º de secundaria"],["fin","Ya terminé la prepa"],["uni","Ya estoy en la universidad"],["otro","Otro"]];
+ var GRADES=[["sec3","3.º de secu","Secundaria"],["p1","1.º de prepa","Prepa"],["p2","2.º de prepa","Prepa"],["p3","3.º de prepa","Prepa"],["fin","Terminé la prepa","Después"],["uni","Ya en la uni","Universidad"]];
  var AGES=[12,13,14,15,16,17,18,19,20,21,22];
- var cur=-1,ed=false,busy=false,closing=false,MX=null;
+ var FLAG={MOR:"#E8603C",CMX:"#2F86C6"};
+ var cur=-1,ed=false,busy=false,closing=false,MP=null,wiping=false;
  function $p(s){return document.querySelector(s)}
  function off(){try{return localStorage.getItem("vocatlas_pas_fx")==="0"}catch(e){return false}}
  function rm(){return (typeof RM==="function"&&RM())||off()}
@@ -58,10 +62,10 @@ var PAS=(function(){
  function edadTxt(){return typeof S.edad==="number"?(S.edad>=22?"22 o más":S.edad+" años"):S.edad==="no"?"Prefiero no decirlo":""}
  function gradoTxt(){return S.grado==="otro"?"Otro grado":S.grado?gradoName(S.grado):""}
  function goTxt(){return (S.edoGo||[]).filter(edoOk).map(function(id){return id==="CMX"?"CDMX":"Morelos"}).join(" y ")}
- function done(i){var k=PG[i].k;return k==="n"?!!nk():k==="g"?!!S.grado:k==="a"?S.edad!=null&&S.edad!=="":k==="e"?!!S.edo:(S.edoGo||[]).length>0}
- function ready(){return done(0)&&done(1)}
- function nextOpen(from){for(var i=from+1;i<PG.length;i++)if(!done(i))return i;for(var j=0;j<PG.length;j++)if(!done(j)&&PG[j].req)return j;return PG.length}
- var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg>';
+ function done(i){var k=SC[i].k;return k==="n"?!!nk():k==="g"?!!S.grado:k==="a"?S.edad!=null&&S.edad!=="":k==="e"?!!S.edo:(S.edoGo||[]).length>0}
+ function ready(){return done(0)&&done(2)}
+ function nextOpen(from){for(var i=from+1;i<SC.length;i++)if(!done(i))return i;for(var j=0;j<SC.length;j++)if(!done(j)&&SC[j].req)return j;return SC.length}
+ function ico(i){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+SC[i].ic+'</svg>'}
 
  /* franja de cielo con Rumbo platicando: la sigue usando la meta */
  function hero(t){return '<div class="hb" aria-live="polite"><i class="hb-cl hb-c1"></i><i class="hb-cl hb-c2"></i><i class="hb-cl hb-c3"></i><i class="hb-sea"></i>'+
@@ -69,191 +73,273 @@ var PAS=(function(){
  function wire(){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}}
  function rbm(m,a){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof mood==="function")try{mood(rb,m,a)}catch(e){}}
 
- /* ---------- armazón ---------- */
- function prog(){return PG.map(function(x,i){var d=done(i);return '<button type="button" class="ps-seg'+(d?' is-done':'')+(i===cur?' is-cur':'')+'" data-p="'+i+'" aria-label="'+x.t+(d?', contestada':x.req?', falta':', opcional')+'"'+(i===cur?' aria-current="step"':'')+'><i></i></button>'}).join("")}
+ /* ---------- armazón: escena a pantalla completa + fila de sellos + Rumbo ---------- */
+ function dock(){return SC.map(function(x,i){var d=done(i);return '<button type="button" class="pv-slot'+(d?' got':'')+(i===cur?' cur':'')+'" data-i="'+i+'" style="--c:'+x.c+'" aria-label="'+x.t+(d?', listo':x.req?', falta':', opcional')+'"'+(i===cur?' aria-current="step"':'')+'>'+ico(i)+'<span>'+x.t+'</span></button>'}).join("")+
+  '<button type="button" class="pv-slot pv-end'+(cur>=SC.length?' cur':'')+(ready()?' got':'')+'" data-i="'+SC.length+'" aria-label="Ver mi pasaporte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10.5" r="3.2"/><path d="M9 16.5h6"/></svg><span>Pasaporte</span></button>'}
  function shell(edit){
   ed=!!edit;cur=-1;closing=false;
-  var hi=ed?'Cambia lo que quieras.':nk()?'¡Hola otra vez, '+esc(nk())+'!':'¡Hola! Soy Rumbo. Armemos tu pasaporte.';
-  return '<div class="ps" id="ps">'+
-   '<div class="ps-main">'+
-    '<div class="ps-bar"><div class="ps-prog" id="psProg" role="group" aria-label="Preguntas del pasaporte">'+prog()+'</div><span class="ps-cnt" id="psCnt" aria-hidden="true"></span></div>'+
-    '<div class="ps-rumbo"><span class="hb-rb ps-av">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say ps-say" aria-live="polite">'+hi+'</p></div>'+
-    '<section class="ps-stage" id="psStage" aria-labelledby="pgQ"></section>'+
-    '<p class="ps-meta"><span>'+(typeof LOCK!=="undefined"?LOCK:'')+'Se guarda solo en este dispositivo.</span><button type="button" class="ps-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button></p>'+
-   '</div>'+
-   '<aside class="ps-side" aria-label="Tu pasaporte">'+card()+'</aside>'+
+  var hi=ed?'Cambia lo que quieras. Toca un sello de arriba.':nk()?'¡Hola otra vez, '+esc(nk())+'!':'¡Hola! Soy Rumbo. Vamos a armar tu pasaporte.';
+  return '<div class="pv" id="pv">'+
+   '<div class="pv-sc" id="pvSc"></div>'+
+   '<nav class="pv-dock" id="pvDock" aria-label="Sellos de tu pasaporte">'+dock()+'</nav>'+
+   '<div class="pv-rumbo"><span class="hb-rb pv-av">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
+   '<button type="button" class="pv-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button>'+
   '</div>';
  }
+ function dockUpd(){var d=$p("#pvDock");if(!d)return;d.innerHTML=dock();bindDock()}
+ function bindDock(){each(document.querySelectorAll(".pv-slot"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(i!==cur&&!closing&&!wiping){busy=false;go(i)}}})}
 
- /* ---------- la tarjeta del pasaporte ---------- */
- function card(){
-  var row=function(p,lab,id){return '<button type="button" class="pc-f" data-p="'+p+'"><span class="pc-l">'+lab+'</span><span class="pc-v" id="'+id+'"></span></button>'};
-  return '<div class="pc" id="pc">'+
-   '<div class="pc-top"><svg class="pc-emb" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 5.5l3 10.5h-6z"/><path d="M16 26.5l-3-10.5h6z" opacity=".5"/></svg><span>Pasaporte de explorador</span><b>Vocatlas</b></div>'+
-   '<div class="pc-body"><span class="pc-ph" aria-hidden="true">'+(typeof rumboEl==="function"?rumboEl("happy"):'')+'</span>'+
-    '<div class="pc-id">'+row(0,"Nombre","pcN").replace('class="pc-f"','class="pc-f pc-nm"')+
-    '<div class="pc-grid">'+row(1,"Grado","pcG")+row(2,"Edad","pcA")+row(3,"Vive en","pcE")+row(4,"Quiere estudiar en","pcV")+'</div></div></div>'+
-   '<div class="pc-mrz" id="pcM" aria-hidden="true"></div>'+
-   '<span class="pc-stamp" id="pcS" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span>'+
-  '</div>'}
- function mrz(){var n=(nk()||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[^A-Z]/g,"<");
-  var a=("P<VOCATLAS<<"+n+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0,36),b=((S.grado||"").toUpperCase()+"<<"+(typeof S.edad==="number"?S.edad:"")+"<<"+(S.edo&&S.edo!==EDO_NONE?S.edo:"")+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0,36);return a.replace(/</g,"&lt;")+"<br>"+b.replace(/</g,"&lt;")}
- function setV(id,t,anim){var e=document.getElementById(id);if(!e)return;var v=t||"—";if(e.textContent===v)return;e.textContent=v;e.classList.toggle("is-empty",!t);
-  if(anim&&!rm()){e.classList.remove("pc-new");void e.offsetWidth;e.classList.add("pc-new")}}
- function fill(anim){setV("pcN",nk(),anim);setV("pcG",gradoTxt(),anim);setV("pcA",edadTxt(),anim);setV("pcE",edoTxt(),anim);setV("pcV",goTxt(),anim);
-  var m=$p("#pcM");if(m)m.innerHTML=mrz();var st=$p("#pcS");if(st)st.classList.toggle("still",ready()&&cur>=PG.length&&!closing)}
+ /* ---------- el sello vuela desde lo que elegiste hasta su lugar arriba ---------- */
+ function earn(i,from){
+  var slot=$p('.pv-slot[data-i="'+i+'"]');dockUpd();slot=$p('.pv-slot[data-i="'+i+'"]');if(!slot)return;
+  if(rm()||!from){sf("stamp");return}
+  var a=from.getBoundingClientRect(),b=slot.getBoundingClientRect(),s=document.createElement("span");s.className="pv-flystamp";s.style.setProperty("--c",SC[i].c);s.innerHTML=ico(i);
+  var sz=64;s.style.cssText+=";left:"+(a.left+a.width/2-sz/2)+"px;top:"+(a.top+a.height/2-sz/2)+"px;width:"+sz+"px;height:"+sz+"px";document.body.appendChild(s);
+  slot.classList.add("wait");
+  var dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),k=b.width/sz;
+  var an=s.animate([{transform:"translate(0,0) scale(.3) rotate(-30deg)",opacity:0},{transform:"translate(0,-30px) scale(1.25) rotate(8deg)",opacity:1,offset:.28},{transform:"translate("+dx*.5+"px,"+(dy*.5-60)+"px) scale(1) rotate(-6deg)",offset:.6},{transform:"translate("+dx+"px,"+dy+"px) scale("+k+") rotate(0)",opacity:1}],{duration:820,easing:"cubic-bezier(.4,0,.3,1)"});
+  sf("pop");
+  an.onfinish=function(){s.remove();slot.classList.remove("wait");slot.classList.remove("pop");void slot.offsetWidth;slot.classList.add("pop");sf("stamp");FX.buzz(14);FX.burst(slot,[SC[i].c,"#F6B53D","#FFFFFF"],14,.7);FX.rise(slot,"+1",SC[i].c)};
+  setTimeout(function(){if(s.isConnected)s.remove()},1300)}
 
- /* ---------- cada pregunta ---------- */
- function head(i){return '<p class="ps-ey">Pasaporte'+(PG[i].req?'':' · <span>opcional</span>')+'</p><h2 class="ps-q fl-focus" id="pgQ" tabindex="-1">'+PG[i].q+'</h2><p class="ps-h">'+PG[i].h+'</p>'}
- function opt(g,label,cls){return '<button type="button" role="radio" class="ps-o'+(cls?' '+cls:'')+'" data-g="'+g+'" aria-checked="'+(S.grado===g)+'"><span>'+label+'</span><i class="ps-ck" aria-hidden="true">'+CHK+'</i></button>'}
- function page(i){
-  if(!PG[i])return summary();var k=PG[i].k;
-  if(k==="n")return head(i)+'<div class="ps-ctl"><label class="sr" for="pgNick">Tu nombre o apodo</label><input id="pgNick" class="ps-in" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Tu apodo" value="'+esc(S.nick||"")+'"><p class="ps-err" id="pgErr" aria-live="polite"></p></div>';
-  if(k==="g")return head(i)+'<div class="ps-ctl" role="radiogroup" aria-labelledby="pgQ">'+
-   '<p class="ps-gl" id="psGp">Preparatoria</p><div class="ps-tri">'+PREPA.map(function(t){return '<button type="button" role="radio" class="ps-o ps-big" data-g="'+t[0]+'" aria-checked="'+(S.grado===t[0])+'" aria-label="'+t[1]+' de prepa"><b>'+t[1]+'</b><small>de prepa</small><i class="ps-ck" aria-hidden="true">'+CHK+'</i></button>'}).join("")+'</div>'+
-   '<p class="ps-gl">Otro momento</p><div class="ps-list">'+OTROS.map(function(t){return opt(t[0],t[1])}).join("")+'</div></div>';
-  if(k==="a")return head(i)+'<div class="ps-ctl"><div class="ps-ages" role="radiogroup" aria-labelledby="pgQ">'+AGES.map(function(n){var on=typeof S.edad==="number"&&Math.min(22,S.edad)===n;return '<button type="button" role="radio" class="ps-o ps-age" data-a="'+n+'" aria-checked="'+on+'" aria-label="'+(n===22?'22 años o más':n+' años')+'">'+(n===22?'22+':n)+'</button>'}).join("")+'</div>'+
-   '<button type="button" class="ps-link" id="pgNoAge" aria-pressed="'+(S.edad==="no")+'">Prefiero no decirlo</button></div>';
-  if(k==="e")return head(i)+'<div class="ps-ctl"><div class="ps-duo">'+EDO2.map(function(e){return '<button type="button" class="ps-o ps-card" data-id="'+e.id+'" aria-pressed="'+(S.edo===e.id)+'"><span><b>'+(e.id==="CMX"?"Ciudad de México":e.n)+'</b><small>Con escuelas en Vocatlas</small></span><i class="ps-ck" aria-hidden="true">'+CHK+'</i></button>'}).join("")+'</div>'+
-   '<div class="ps-find"><label class="ps-gl" for="mxQ">¿Vives en otro estado?</label><input id="mxQ" class="ps-in ps-sm" type="search" placeholder="Escribe tu estado" autocomplete="off" aria-controls="mxL"><div class="ps-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
-   mapHTML("live")+'<button type="button" class="ps-link" id="pgAbroad" aria-pressed="'+(S.edo===EDO_NONE)+'">Vivo fuera de México</button></div>';
-  if(k==="v")return head(i)+'<div class="ps-ctl"><div class="ps-duo" role="group" aria-labelledby="pgQ">'+EDO2.map(function(e){return '<button type="button" class="ps-o ps-card" data-go="'+e.id+'" aria-pressed="'+((S.edoGo||[]).indexOf(e.id)>-1)+'"><span><b>'+(e.id==="CMX"?"Ciudad de México":e.n)+'</b><small>'+(S.edo===e.id?'Donde vives':'Escuelas públicas y privadas')+'</small></span><i class="ps-ck" aria-hidden="true">'+CHK+'</i></button>'}).join("")+'</div></div>';
-  return summary();
+ /* ---------- cambiar de escena: pasan nubes por enfrente ---------- */
+ function wipe(mid){
+  var U=(typeof SPR!=="undefined"&&SPR.edgeU)||[];
+  if(rm()||!U.length){mid();return}
+  wiping=true;var w=document.createElement("div");w.className="pv-wipe";w.setAttribute("aria-hidden","true");var h="",W=innerWidth,H=innerHeight;
+  for(var j=0;j<7;j++){var sz=Math.max(W,H)*(.7+Math.random()*.4),y=(j/6)*H-sz*.3+(Math.random()-.5)*80;
+   h+='<i style="top:'+y.toFixed(0)+'px;width:'+sz.toFixed(0)+'px;height:'+(sz*.6).toFixed(0)+'px;background-image:url(\''+U[j%U.length]+'\');animation-delay:'+(j%3*40)+'ms"></i>'}
+  w.innerHTML='<b></b>'+h;document.body.appendChild(w);
+  setTimeout(function(){try{mid()}catch(e){console.error(e)}},380);
+  setTimeout(function(){w.remove();wiping=false},1000)}
+
+ function go(i,quick){
+  if(MP&&MP.raf)cancelAnimationFrame(MP.raf);
+  var first=cur<0;
+  function draw(){cur=i;var sc=$p("#pvSc"),pv=$p("#pv");if(!sc)return;MP=null;
+   pv.setAttribute("data-k",i<SC.length?SC[i].k:"fin");
+   sc.innerHTML=scene(i);dockUpd();bind(i);
+   var f=sc.querySelector(".pv-focus");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:420);
+   talkFor(i,first)}
+  if(first||quick)draw();else wipe(draw);
  }
- function summary(){var r=ready();
-  return '<p class="ps-ey">Pasaporte</p><h2 class="ps-q fl-focus" id="pgQ" tabindex="-1">'+(r?(ed?'Tu pasaporte':'Tu pasaporte está listo'):'Te falta poquito')+'</h2>'+
-   '<p class="ps-h">'+(r?'Revisa tus datos. Toca cualquiera para cambiarlo.':(!done(0)&&!done(1)?'Faltan tu apodo y tu grado.':!done(0)?'Falta tu apodo.':'Falta tu grado.'))+'</p><div class="ps-sum-slot" id="psSum"></div>'}
-
- /* ---------- mapa de México (Natural Earth, dominio público): se ve tranquilo y refleja lo que eliges ---------- */
- function geo(){return typeof CAT!=="undefined"&&CAT.mx?CAT.mx:null}
- function mapHTML(mode){var G=geo();if(!G)return '';
-  var ps=Object.keys(G.e).map(function(id){return '<path class="mx-e'+(edoOk(id)?' is-ok':'')+'" data-id="'+id+'" d="'+G.e[id].d+'"/>'}).join("");
-  return '<div class="ps-map" id="mx" data-mode="'+mode+'" style="aspect-ratio:'+G.w+'/'+G.h+'"><svg class="mx-svg" viewBox="0 0 '+G.w+' '+G.h+'" aria-hidden="true"><g class="mx-g">'+ps+'</g></svg>'+
-   '<button type="button" class="ps-all" hidden>Ver todo el país</button><span class="ps-src">Mapa: Natural Earth</span></div>'}
- function vbFit(b,minW){var G=geo(),A=G.w/G.h,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,w=Math.max((b[2]-b[0])*2.6,minW||170),h=Math.max((b[3]-b[1])*2.6,w/A);w=h*A;
-  if(w>G.w){w=G.w;h=G.h}return [cx-w/2,cy-h/2,w,h]}
- function mxMount(){var el=$p("#mx");if(!el)return;var G=geo(),svg=el.querySelector(".mx-svg");
-  MX={el:el,svg:svg,vb:[0,0,G.w,G.h],raf:0};
-  if(S.edo&&G.e[S.edo]){setVB(vbFit(G.e[S.edo].b));lift(S.edo);el.querySelector(".ps-all").hidden=false}
-  svg.addEventListener("click",function(e){var id=hit(e);if(id)pickEdo(id)});
-  var all=el.querySelector(".ps-all");all.onclick=function(){all.hidden=true;camTo([0,0,G.w,G.h])}}
- function setVB(v){MX.vb=v;MX.svg.setAttribute("viewBox",v.map(function(x){return x.toFixed(2)}).join(" "))}
- function k(){return MX.vb[2]/Math.max(1,MX.svg.clientWidth)}
- /* CDMX y Morelos miden unos cuantos píxeles: cerca de ellos gana el más cercano */
- function hit(e){var G=geo(),p=MX.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(MX.svg.getScreenCTM().inverse()),R=22*k(),best=null,bd=1e9;
-  EDO2.forEach(function(x){var c=G.e[x.id].c,d=Math.hypot(q.x-c[0],q.y-c[1]);if(d<R&&d<bd){bd=d;best=x.id}});
-  if(best)return best;var t=e.target.closest&&e.target.closest("[data-id]");return t?t.getAttribute("data-id"):null}
- function camTo(v,cb){var a=MX.vb.slice();if(rm()){setVB(v);cb&&cb();return}cancelAnimationFrame(MX.raf);var t0=performance.now(),D=680,m=MX;
-  (function f(now){if(MX!==m)return;var t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,3);setVB(a.map(function(x,i){return x+(v[i]-x)*e}));if(t<1)MX.raf=requestAnimationFrame(f);else cb&&cb()})(t0)}
- function lift(id){var g=MX.svg.querySelector(".mx-g");each(g.querySelectorAll(".mx-e.on"),function(p){p.classList.remove("on")});
-  var p=g.querySelector('[data-id="'+id+'"]');if(!p)return;g.appendChild(p);p.classList.add("on");MX.el.classList.add("pick")}
-
- /* ---------- respuestas ---------- */
- function mark(sel,attr,val){each(document.querySelectorAll(sel),function(b){b.setAttribute(attr,String(val(b)))})}
- function pickEdo(id){
-  if(busy)return;var e=edoById(id);if(!e)return;busy=true;
-  S.edo=id;save();fill(true);progUpd();
-  mark(".ps-card[data-id]","aria-pressed",function(b){return b.getAttribute("data-id")===id});
-  mark("#mxL [data-id]","aria-pressed",function(b){return b.getAttribute("data-id")===id});
-  var ab=$p("#pgAbroad");if(ab)ab.setAttribute("aria-pressed","false");
-  if(MX&&geo().e[id]){lift(id);camTo(vbFit(geo().e[id].b));MX.el.querySelector(".ps-all").hidden=false}
-  sf("pop");FX.buzz(8);
-  talk(edoOk(id)?"¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahí tengo escuelas.":"Todavía no tengo escuelas de "+e.n+", pero ya vienen.",edoOk(id)?"happy":"idle",edoOk(id)?"tilt":null);
-  setTimeout(function(){busy=false;if(cur===3)advance(3,0)},rm()?300:900)}
- function toggleGo(id){if(!edoOk(id))return;var g=(S.edoGo||[]).slice(),i=g.indexOf(id);if(i>-1)g.splice(i,1);else g.push(id);S.edoGo=g;save();
-  var on=i<0;mark('.ps-card[data-go="'+id+'"]',"aria-pressed",function(){return on});fill(true);progUpd();foot();
-  if(on){sf("pop");FX.buzz(8);talk((id==="CMX"?"CDMX":"Morelos")+", anotado.","happy","tilt")}else talk("Quitado.","idle")}
- function listFill(q){var L=$p("#mxL");if(!L)return;if(!q){L.innerHTML="";return}var r=edoSearch(q).slice(0,5);
-  L.innerHTML=r.map(function(e){return '<button type="button" class="ps-r" data-id="'+e.id+'" aria-pressed="'+(S.edo===e.id)+'">'+esc(e.n)+(edoOk(e.id)?'<small>con escuelas</small>':'')+'</button>'}).join("")||'<p class="ps-none">No encontré ese estado.</p>';
-  each(L.querySelectorAll("[data-id]"),function(b){b.onclick=function(){pickEdo(b.getAttribute("data-id"))}})}
-
- /* ---------- cambio de pregunta: la nueva entra desde el lado hacia el que vas ---------- */
- function progUpd(){var P=$p("#psProg");if(P){P.innerHTML=prog();bindProg()}var c=$p("#psCnt");if(c)c.textContent=cur<PG.length?(cur+1)+" de "+PG.length:"Listo"}
- function show(i,dir){
-  var st=$p("#psStage"),ps=$p("#ps");if(!st)return;MX&&cancelAnimationFrame(MX.raf);MX=null;
-  var first=cur<0;cur=i;progUpd();
-  /* la tarjeta vuelve a su lugar antes de rehacer el escenario (si no, se borra con él) */
-  var pc0=$p("#pc"),sd0=$p(".ps-side");if(pc0&&sd0&&pc0.parentNode!==sd0)sd0.appendChild(pc0);
-  st.innerHTML=page(i);ps.classList.toggle("is-sum",i>=PG.length);
-  /* en el resumen del celular la tarjeta entra al escenario; en pantallas anchas se queda a un lado */
-  var side=$p(".ps-side"),slot=$p("#psSum"),pc=$p("#pc");
-  if(slot&&pc&&!matchMedia("(min-width:900px)").matches)slot.appendChild(pc);else if(side&&pc&&pc.parentNode!==side)side.appendChild(pc);
-  bindPage(i);fill(false);foot();
-  if(!first&&!rm())st.animate([{opacity:0,transform:"translateX("+(dir<0?-28:28)+"px)"},{opacity:1,transform:"none"}],{duration:340,easing:"cubic-bezier(.22,.8,.2,1)"});
-  var f=i===0?$p("#pgNick"):$p("#pgQ");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:200);
-  var mn=$p("#flMain");if(mn&&!first)mn.scrollTop=0;
-  talkFor(i,first)}
  function talkFor(i,first){var n=nk();
-  if(i===0)return first?null:talk(n?"¿Cambiamos tu apodo?":"¿Cómo te llamo?","idle","look");
-  if(i===1)return talk(n?"Mucho gusto, "+n+". ¿En qué grado vas?":"¿En qué grado vas?","happy","look");
-  if(i===2)return talk("¿Y cuántos años tienes?","idle","tilt");
-  if(i===3)return talk("¿Desde dónde exploras?","think","look");
-  if(i===4)return talk("¿Dónde te ves estudiando?","idle","look");
-  return talk(ready()?"Todo en orden. ¿Zarpamos?":"Nos falta poquito.",ready()?"happy":"think",ready()?"jump":null)}
- function advance(from,d){var n=nextOpen(from);setTimeout(function(){if(cur===from&&!closing)show(n,1)},rm()?120:(d==null?420:d))}
+  if(i===0)return first?null:talk(n?"¿Cambiamos tu nombre?":"¿Cómo te llamo?","idle","look");
+  if(i===1)return talk(n?"¡Despegamos, "+n+"! ¿Dónde vives? Toca tu estado.":"¿Dónde vives? Toca tu estado.","happy","look");
+  if(i===2)return talk("¿En qué parada del camino vas?","think","look");
+  if(i===3)return talk("¿Cuántos años tienes? Desliza los números.","idle","tilt");
+  if(i===4)return talk("¿Dónde te ves estudiando? Planta tu bandera.","happy","look");
+  return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.",ready()?"happy":"think",ready()?"jump":null)}
+ function advance(from,d){var n=nextOpen(from);setTimeout(function(){if(cur===from&&!closing)go(n)},rm()?200:(d||900))}
 
- function bindPage(i){
-  var k=PG[i]?PG[i].k:"s";busy=false;
-  if(k==="n"){var inp=$p("#pgNick");
-   inp.addEventListener("input",function(){S.nick=inp.value.replace(/\s+/g," ").trim().slice(0,20);save();setV("pcN",nk(),false);var m=$p("#pcM");if(m)m.innerHTML=mrz();if(nickOk(S.nick))$p("#pgErr").textContent="";progUpd()});
-   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go()}});
-   if(!nk())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},rm()?0:320)}
-  if(k==="g")each(document.querySelectorAll(".ps-o[data-g]"),function(b){b.onclick=function(){
-   if(busy)return;var g=b.getAttribute("data-g");S.grado=g;save();mark(".ps-o[data-g]","aria-checked",function(o){return o===b});fill(true);progUpd();foot();
-   sf("pop");FX.buzz(8);talk(typeof GMSG!=="undefined"&&GMSG[g]?GMSG[g]:"Anotado.","happy","tilt");advance(1)}});
-  if(k==="a"){each(document.querySelectorAll(".ps-age"),function(b){b.onclick=function(){if(busy)return;S.edad=+b.getAttribute("data-a");save();
-    mark(".ps-age","aria-checked",function(o){return o===b});$p("#pgNoAge").setAttribute("aria-pressed","false");fill(true);progUpd();foot();sf("pop");FX.buzz(8);talk(ageLine(S.edad),"happy","tilt");advance(2)}});
-   $p("#pgNoAge").onclick=function(){S.edad="no";save();this.setAttribute("aria-pressed","true");mark(".ps-age","aria-checked",function(){return false});fill(true);progUpd();foot();talk("Sin problema.","happy","tilt");advance(2)}}
-  if(k==="e"){mxMount();each(document.querySelectorAll(".ps-card[data-id]"),function(b){b.onclick=function(){pickEdo(b.getAttribute("data-id"))}});
-   var q=$p("#mxQ");q.addEventListener("input",function(){listFill(q.value)});
-   q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$p("#mxL [data-id]");if(b)b.click()}});
-   $p("#pgAbroad").onclick=function(){S.edo=EDO_NONE;save();this.setAttribute("aria-pressed","true");mark(".ps-card[data-id]","aria-pressed",function(){return false});fill(true);progUpd();talk("¡Bienvenido desde lejos! Igual te acompaño.","happy","tilt");advance(3)}}
-  if(k==="v"){if(!(S.edoGo||[]).length&&edoOk(S.edo)){S.edoGo=[S.edo];save();mark('.ps-card[data-go="'+S.edo+'"]',"aria-pressed",function(){return true});fill(false);progUpd()}
-   each(document.querySelectorAll(".ps-card[data-go]"),function(b){b.onclick=function(){toggleGo(b.getAttribute("data-go"))}})}
+ /* ---------- escenas ---------- */
+ function scene(i){
+  if(i>=SC.length)return finale();var k=SC[i].k;
+  if(k==="n")return '<section class="pv-s pv-cover-s" aria-labelledby="pvQ"><div class="pv-book" id="pvBook"><div class="pv-cover"><svg class="pv-emb" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="19"/><path d="M32 12l5 20h-10z"/><path d="M32 52l-5-20h10z" opacity=".55"/></svg>'+
+   '<b class="pv-ct">Pasaporte</b><small>de explorador · Vocatlas</small><span class="pv-gold" id="pvGold">'+esc(nk()||"")+'</span></div></div>'+
+   '<div class="pv-card pv-card-n"><h2 class="pv-q" id="pvQ">¿Cómo te llamo?</h2><label class="sr" for="pgNick">Tu nombre o apodo</label>'+
+   '<input id="pgNick" class="pv-in pv-focus" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Escribe tu nombre o apodo" value="'+esc(S.nick||"")+'">'+
+   '<p class="pv-err" id="pgErr" aria-live="polite"></p><button type="button" class="pv-go" id="pvGo">Ese soy yo'+ARW+'</button></div></section>';
+  if(k==="e"||k==="v")return mapScene(k);
+  if(k==="g")return '<section class="pv-s pv-road-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">¿En qué grado vas?</h2>'+
+   '<div class="pv-road" id="pvRoad" role="radiogroup" aria-labelledby="pvQ"><svg class="pv-path" id="pvPath" aria-hidden="true"></svg>'+
+   GRADES.map(function(g,n){return '<button type="button" role="radio" class="pv-stop" data-g="'+g[0]+'" data-n="'+n+'" aria-checked="'+(S.grado===g[0])+'" style="--n:'+n+'"><i class="pv-dot"><b>'+(n+1)+'</b></i><span><small>'+g[2]+'</small>'+g[1]+'</span></button>'}).join("")+
+   '<span class="pv-hop" id="pvHop" aria-hidden="true">'+(typeof rumboEl==="function"?rumboEl("happy"):'')+'</span></div>'+
+   '<button type="button" class="pv-link" data-g="otro" aria-pressed="'+(S.grado==="otro")+'">Otro grado</button></section>';
+  if(k==="a")return '<section class="pv-s pv-age-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">¿Cuántos años tienes?</h2>'+
+   '<div class="pv-big" aria-hidden="true"><b id="pvAgeBig">'+(typeof S.edad==="number"?(S.edad>=22?"22+":S.edad):"15")+'</b><small>años</small></div>'+
+   '<div class="pv-rib-w"><div class="pv-rib" id="pvRib" tabindex="0" role="spinbutton" aria-labelledby="pvQ" aria-valuemin="12" aria-valuemax="22"><i class="pv-rpad"></i>'+AGES.map(function(n){return '<span class="pv-ri" data-a="'+n+'">'+(n===22?'22+':n)+'</span>'}).join("")+'<i class="pv-rpad"></i></div><i class="pv-lens" aria-hidden="true"></i></div>'+
+   '<div class="pv-card pv-card-a"><button type="button" class="pv-go" id="pvGo">Esa es mi edad'+ARW+'</button><button type="button" class="pv-link" id="pgNoAge" aria-pressed="'+(S.edad==="no")+'">Prefiero no decirlo</button></div></section>';
+  return finale();
  }
- function ageLine(a){return a<=14?"¡Empiezas temprano, qué bien!":a<=17?"Buena edad para explorar.":"Nunca es tarde para elegir bien."}
+ var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 
- /* ---------- botones de abajo ---------- */
- function foot(){
-  var b=$p("#fGo"),sk=$p("#pgSkip"),n=$p("#fNeed");if(!b)return;var i=cur,lab="Seguir",vis=true,skip=false;
-  if(i===1)vis=!!S.grado;
-  else if(i===2){vis=S.edad!=null&&S.edad!=="";skip=!vis}
-  else if(i===3){vis=!!S.edo;skip=!vis}
-  else if(i===4){lab=(S.edoGo||[]).length?"Seguir":"Dejarlo para después"}
-  else if(i>=PG.length){lab=ready()?(ed?"Guardar y seguir":"Listo, a zarpar"):"Completar"}
-  b.hidden=!vis;b.firstChild&&b.firstChild.nodeType===3?b.firstChild.nodeValue=lab:b.insertBefore(document.createTextNode(lab),b.firstChild);
-  b.classList.toggle("go-ready",i>=PG.length&&ready());b.setAttribute("aria-disabled","false");
-  if(sk)sk.hidden=!skip;if(n)n.textContent="";
+ /* ---------- el mapa gigante ---------- */
+ function geo(){return typeof CAT!=="undefined"&&CAT.mx?CAT.mx:null}
+ function nb(){return typeof CAT!=="undefined"&&CAT.mxv?CAT.mxv:null}
+ var STC=["#BFE3B0","#CDE7A8","#A8D8B4","#D6E8A6","#B4DDBE","#C4E2A0"];
+ function mapScene(k){var G=geo(),V=nb();if(!G)return '<section class="pv-s"><p>Sin mapa.</p></section>';
+  var box=V?V.box:[0,0,G.w,G.h],live=k==="e";
+  var ct=V?Object.keys(V.p).map(function(c){return '<path class="pv-ctry" data-c="'+c+'" d="'+V.p[c].d+'"/>'}).join(""):'';
+  var st=Object.keys(G.e).map(function(id,n){return '<path class="pv-st'+(edoOk(id)?' ok':'')+'" data-id="'+id+'" style="--f:'+STC[(id.charCodeAt(0)+id.charCodeAt(1)+id.charCodeAt(2))%STC.length]+'" d="'+G.e[id].d+'"/>'}).join("");
+  var lb=V?Object.keys(V.p).map(function(c){var p=V.p[c],o=LBO[c]||[0,0];return '<text class="pv-cn'+(c==="USA"?' big':/^(GTM|CUB)$/.test(c)?'':' sm')+'" x="'+(p.c[0]+o[0])+'" y="'+(p.c[1]+o[1])+'">'+p.n+'</text>'}).join("")+V.mar.map(function(m){return '<text class="pv-sea" x="'+m[1]+'" y="'+m[2]+'">'+m[0]+'</text>'}).join(""):'';
+  return '<section class="pv-s pv-map-s" data-mode="'+k+'" aria-labelledby="pvQ"><div class="pv-map" id="pvMap"><svg class="pv-svg" id="pvSvg" viewBox="'+box.join(" ")+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+   '<defs><pattern id="pvWave" width="34" height="16" patternUnits="userSpaceOnUse"><path d="M2 9c4-4 8-4 12 0s8 4 12 0" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/></pattern>'+
+   '<filter id="pvSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0B3B5A" flood-opacity=".45"/></filter></defs>'+
+   '<rect class="pv-sea-r" x="'+box[0]+'" y="'+box[1]+'" width="'+box[2]+'" height="'+box[3]+'"/><rect x="'+box[0]+'" y="'+box[1]+'" width="'+box[2]+'" height="'+box[3]+'" fill="url(#pvWave)"/>'+
+   '<g class="pv-cts">'+ct+'</g><g class="pv-sts" id="pvSts">'+st+'</g><g class="pv-lbs">'+lb+'</g></svg>'+
+   '<div class="pv-ov" id="pvOv"></div></div>'+
+   (live?'<div class="pv-card pv-card-m"><h2 class="pv-q pv-focus" id="pvQ" tabindex="-1">¿En qué estado vives?</h2><p class="pv-pick" id="pvPick" aria-live="polite">'+(S.edo?pickLine(S.edo):'Toca tu estado en el mapa, o búscalo.')+'</p>'+
+    '<div class="pv-find"><label class="sr" for="mxQ">Busca tu estado</label><input id="mxQ" class="pv-in pv-sm" type="search" placeholder="Busca tu estado" autocomplete="off" aria-controls="mxL"><div class="pv-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
+    '<div class="pv-row"><button type="button" class="pv-link" id="pgAbroad" aria-pressed="'+(S.edo===EDO_NONE)+'">Vivo fuera de México</button><button type="button" class="pv-go pv-go-s" id="pvGo"'+(S.edo?'':' hidden')+'>Seguir'+ARW+'</button></div><small class="pv-cred">Mapa: Natural Earth</small></div>'
+   :'<div class="pv-card pv-card-m"><h2 class="pv-q pv-focus" id="pvQ" tabindex="-1">¿Dónde te gustaría estudiar?</h2><p class="pv-pick">Por ahora tengo escuelas en estos dos. Planta tu bandera en uno o en los dos.</p>'+
+    '<div class="pv-flags" role="group" aria-labelledby="pvQ">'+EDO2.map(function(e){return '<button type="button" class="pv-fb" data-go="'+e.id+'" aria-pressed="'+((S.edoGo||[]).indexOf(e.id)>-1)+'" style="--fc:'+FLAG[e.id]+'"><i aria-hidden="true"></i>'+(e.id==="CMX"?"CDMX":e.n)+'</button>'}).join("")+'</div>'+
+    '<div class="pv-row"><span></span><button type="button" class="pv-go pv-go-s" id="pvGo">'+((S.edoGo||[]).length?'Listo':'Después')+ARW+'</button></div><small class="pv-cred">Mapa: Natural Earth</small></div>')+
+  '</section>'}
+ var LBO={BLZ:[34,-6],HTI:[-26,-24],DOM:[30,22],GTM:[-10,18],SLV:[-30,22],HND:[10,-8],CYM:[0,-14],JAM:[0,16],BHS:[0,-6]};
+ function pickLine(id){if(id===EDO_NONE)return '<b>Fuera de México</b> · Igual te acompaño.';var e=edoById(id);if(!e)return '';return '<b>📍 '+esc(e.n)+'</b> · '+(edoOk(id)?'Ahí tengo escuelas.':'Pronto tendré escuelas ahí.')}
+
+ function mapMount(k){
+  var G=geo(),V=nb(),svg=$p("#pvSvg"),el=$p("#pvMap");if(!svg)return;
+  var box=V?V.box:[0,0,G.w,G.h];
+  MP={el:el,svg:svg,ov:$p("#pvOv"),box:box,vb:null,raf:0,k:k,pins:{}};
+  var home=k==="v"?fitBox(regionGo(),1):fitBox([-160,-300,1260,900],1);
+  if(k==="e"&&S.edo&&G.e[S.edo]){home=fitBox(grow(G.e[S.edo].b,3.2),1);lift(S.edo)}
+  setVB(home);MP.home=home;
+  if(k==="e"&&S.edo&&G.e[S.edo])pin(S.edo,true);
+  if(k==="v"){EDO2.forEach(function(e){beacon(e.id);if((S.edoGo||[]).indexOf(e.id)>-1)flag(e.id,true,true)})}
+  /* arrastrar, pellizcar, rueda; tocar = elegir */
+  var P={},down=null,moved=0;
+  svg.addEventListener("pointerdown",function(e){svg.setPointerCapture(e.pointerId);P[e.pointerId]=[e.clientX,e.clientY];if(Object.keys(P).length===1){down=[e.clientX,e.clientY];moved=0}cancelAnimationFrame(MP.raf)});
+  svg.addEventListener("pointermove",function(e){if(!P[e.pointerId])return;var ids=Object.keys(P),o=P[e.pointerId];
+   if(ids.length===1){var dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)pan(dx,dy)}
+   else if(ids.length===2){var other=P[ids[0]==e.pointerId?ids[1]:ids[0]],d0=Math.hypot(o[0]-other[0],o[1]-other[1]),d1=Math.hypot(e.clientX-other[0],e.clientY-other[1]);if(d0>0)zoomAt((e.clientX+other[0])/2,(e.clientY+other[1])/2,d0/d1);moved=99}
+   P[e.pointerId]=[e.clientX,e.clientY]});
+  function up(e){var was=!!P[e.pointerId];delete P[e.pointerId];if(was&&!Object.keys(P).length&&moved<=6&&down)tap(e);if(!Object.keys(P).length)down=null}
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",function(e){delete P[e.pointerId]});
+  svg.addEventListener("wheel",function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(e.deltaY*.0018))},{passive:false});
+  if(typeof ResizeObserver!=="undefined"){MP.ro=new ResizeObserver(function(){place()});MP.ro.observe(el)}
  }
- function go(){
-  if(busy||closing)return;var i=cur;
-  if(i===0){var e=$p("#pgErr");if(!nk()){e.textContent=(S.nick||"").trim()?"Usa al menos una letra, porfa.":"Escribe cómo quieres que te llame.";sf("err");if(!rm())restart($p("#pgNick"),"shake");$p("#pgNick").focus();return}
-   try{$p("#pgNick").blur()}catch(x){}sf("ok");fill(true);show(nextOpen(0),1);return}
-  if(i<PG.length){show(nextOpen(i),1);return}
-  if(!ready()){show(done(0)?1:0,-1);return}
-  finish()}
- /* ---------- cierre: un solo sello sobre la tarjeta y a la meta ---------- */
- function finish(){
-  if(closing)return;closing=true;var n=nk(),st=$p("#pcS"),pc=$p("#pc");
+ function grow(b,f){var cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,w=Math.max(70,(b[2]-b[0]))*f,h=Math.max(70,(b[3]-b[1]))*f;return [cx-w/2,cy-h/2,cx+w/2,cy+h/2]}
+ function regionGo(){var G=geo();return grow([Math.min(G.e.MEX.b[0],G.e.MOR.b[0]),Math.min(G.e.MEX.b[1],G.e.CMX.b[1]),Math.max(G.e.MEX.b[2],G.e.MOR.b[2]),Math.max(G.e.MOR.b[3],G.e.CMX.b[3])],4)}
+ /* caja del mundo → viewBox con el aspecto de la pantalla (la tarjeta de abajo tapa una parte: el centro sube) */
+ function fitBox(b,pad){var r=MP.el.getBoundingClientRect(),A=(r.width||360)/(r.height||640),w=(b[2]-b[0])*pad,h=(b[3]-b[1])*pad,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+  if(w/h<A)w=h*A;else h=w/A;var lift=h*(MP.el.clientWidth<900?.2:0);return clampVB([cx-w/2,cy-h/2+lift,w,h])}
+ function clampVB(v){var B=MP.box,w=Math.min(v[2],B[2]),h=v[3]*(w/v[2]);if(h>B[3]){h=B[3];w=v[2]*(h/v[3])}
+  var x=Math.max(B[0],Math.min(B[0]+B[2]-w,v[0]+(v[2]-w)/2)),y=Math.max(B[1],Math.min(B[1]+B[3]-h,v[1]+(v[3]-h)/2));return [x,y,w,h]}
+ function setVB(v){MP.vb=v;MP.svg.setAttribute("viewBox",v.map(function(x){return x.toFixed(1)}).join(" "));
+  var kk=v[2]/Math.max(1,MP.el.clientWidth);MP.svg.style.setProperty("--k",kk.toFixed(3));MP.el.classList.toggle("far",kk>1.6);place()}
+ function sc(){return MP.el.clientWidth/MP.vb[2]}
+ function pan(dx,dy){var s=sc();setVB(clampVB([MP.vb[0]-dx/s,MP.vb[1]-dy/s,MP.vb[2],MP.vb[3]]))}
+ function zoomAt(px,py,f){var r=MP.el.getBoundingClientRect(),s=sc(),wx=MP.vb[0]+(px-r.left)/s,wy=MP.vb[1]+(py-r.top)/s,w=Math.max(60,Math.min(MP.box[2],MP.vb[2]*f)),h=MP.vb[3]*(w/MP.vb[2]);
+  setVB(clampVB([wx-(px-r.left)/s*(w/MP.vb[2]),wy-(py-r.top)/s*(w/MP.vb[2]),w,h]))}
+ function camTo(v,cb,D){var a=MP.vb.slice();if(rm()){setVB(v);cb&&cb();return}cancelAnimationFrame(MP.raf);var t0=performance.now(),m=MP;D=D||900;
+  (function f(now){if(MP!==m)return;var t=Math.min(1,(now-t0)/D),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;setVB(a.map(function(x,i){return x+(v[i]-x)*e}));if(t<1)MP.raf=requestAnimationFrame(f);else cb&&cb()})(t0)}
+ function toScr(x,y){var s=sc();return [(x-MP.vb[0])*s,(y-MP.vb[1])*s]}
+ function place(){if(!MP)return;var G=geo();each(MP.ov.children,function(c){var id=c.getAttribute("data-id");if(!id||!G.e[id])return;var p=toScr(G.e[id].c[0],G.e[id].c[1]);c.style.transform="translate("+p[0].toFixed(1)+"px,"+p[1].toFixed(1)+"px)"})}
+ function tap(e){var G=geo(),s=sc(),r=MP.el.getBoundingClientRect(),wx=MP.vb[0]+(e.clientX-r.left)/s,wy=MP.vb[1]+(e.clientY-r.top)/s,R=24/s,best=null,bd=1e9;
+  EDO2.forEach(function(x){var c=G.e[x.id].c,d=Math.hypot(wx-c[0],wy-c[1]);if(d<R&&d<bd){bd=d;best=x.id}});
+  var t=document.elementFromPoint(e.clientX,e.clientY),id=best||(t&&t.getAttribute&&t.getAttribute("data-id"));
+  if(id&&G.e[id]){if(MP.k==="e")pickEdo(id,e);else if(edoOk(id))toggleGo(id,e);return}
+  var c=t&&t.getAttribute&&t.getAttribute("data-c");if(c&&MP.k==="e"){var ab=$p("#pgAbroad");talk((nb().p[c]||{}).n?"¿"+nb().p[c].n+"? Si vives fuera de México, toca «Vivo fuera de México».":"","think","tilt")}}
+ function lift(id){var g=$p("#pvSts");if(!g)return;each(g.querySelectorAll(".pv-st.on"),function(p){p.classList.remove("on")});var p=g.querySelector('[data-id="'+id+'"]');if(!p)return;g.appendChild(p);p.classList.add("on");MP.el.classList.add("pick")}
+ function pin(id,still){var o=MP.ov.querySelector(".pv-pin");if(!o){o=document.createElement("span");o.className="pv-pin";o.innerHTML='<i><svg viewBox="0 0 32 44"><path d="M16 43C16 43 3 27 3 16a13 13 0 0 1 26 0c0 11-13 27-13 27Z"/><circle cx="16" cy="16" r="5.2"/></svg></i><b class="pv-tag"></b>';MP.ov.appendChild(o)}
+  o.setAttribute("data-id",id);var e=edoById(id);o.querySelector(".pv-tag").textContent=e?(id==="CMX"?"CDMX":e.n):"";place();
+  if(!still&&!rm()){o.classList.remove("drop");void o.offsetWidth;o.classList.add("drop")}}
+ function plane(id){if(rm()||typeof TORRE==="undefined"||!TORRE.planeHTML)return;var G=geo(),p=toScr(G.e[id].c[0],G.e[id].c[1]),pl=document.createElement("span");pl.className="pv-plane";
+  pl.innerHTML='<div class="tw-ship is-flying">'+TORRE.planeHTML(rumboEl())+'</div>';MP.ov.appendChild(pl);var W=MP.el.clientWidth;
+  var an=pl.animate([{transform:"translate("+(-160)+"px,"+(p[1]-120)+"px) scale(.9)"},{transform:"translate("+(p[0]-120)+"px,"+(p[1]-90)+"px) scale(1)",offset:.55},{transform:"translate("+(p[0]+40)+"px,"+(p[1]-110)+"px) scale(.95)",offset:.8},{transform:"translate("+(W+180)+"px,"+(p[1]-200)+"px) scale(.8)"}],{duration:2100,easing:"cubic-bezier(.3,.1,.4,1)"});
+  an.onfinish=function(){pl.remove()}}
+ function pickEdo(id,ev){
+  if(busy)return;var G=geo(),e=edoById(id);if(!e||!G.e[id])return;busy=true;var first=!S.edo;
+  S.edo=id;save();
+  mark(".pv-r","aria-pressed",function(b){return b.getAttribute("data-id")===id});var ab=$p("#pgAbroad");if(ab)ab.setAttribute("aria-pressed","false");
+  lift(id);sf("tap");
+  camTo(fitBox(grow(G.e[id].b,3.2),1),function(){pin(id);plane(id);sf("pop");FX.buzz(10);
+   var pk=$p("#pvPick");if(pk){pk.innerHTML=pickLine(id);FX.bump(pk,"pv-new")}var g=$p("#pvGo");if(g)g.hidden=false;
+   talk(edoOk(id)?"¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahí tengo escuelas para ti.":"¡"+e.n+"! Todavía no tengo escuelas ahí, pero ya vienen.","happy","jump");
+   setTimeout(function(){earn(1,MP&&MP.ov.querySelector(".pv-pin"));busy=false},rm()?0:650)},1000)}
+ function beacon(id){var b=document.createElement("button");b.type="button";b.className="pv-beacon";b.setAttribute("data-id",id);b.style.setProperty("--fc",FLAG[id]);b.setAttribute("aria-label",(id==="CMX"?"CDMX":"Morelos"));
+  b.innerHTML='<i></i><span>'+(id==="CMX"?"CDMX":"Morelos")+'</span>';b.onclick=function(e){toggleGo(id,e)};MP.ov.appendChild(b);place()}
+ function flag(id,on,still){var f=MP.ov.querySelector('.pv-flag[data-id="'+id+'"]');
+  if(on){if(!f){f=document.createElement("span");f.className="pv-flag";f.setAttribute("data-id",id);f.style.setProperty("--fc",FLAG[id]);f.innerHTML='<svg viewBox="0 0 40 56" aria-hidden="true"><path class="pole" d="M6 54V4"/><path class="cloth" d="M7 5h28l-7 9 7 9H7Z"/></svg>';MP.ov.appendChild(f);place()}
+   if(!still&&!rm()){f.classList.remove("plant");void f.offsetWidth;f.classList.add("plant")}}
+  else if(f){if(rm())f.remove();else{f.classList.add("pull");setTimeout(function(){f.remove()},300)}}}
+ function toggleGo(id,ev){if(!edoOk(id))return;var g=(S.edoGo||[]).slice(),i=g.indexOf(id),had=g.length>0;if(i>-1)g.splice(i,1);else g.push(id);S.edoGo=g;save();
+  var on=i<0;flag(id,on);mark('.pv-fb[data-go="'+id+'"]',"aria-pressed",function(){return on});
+  var b=$p("#pvGo");if(b)b.firstChild.nodeValue=g.length?"Listo":"Después";
+  if(on){sf("pop");FX.buzz(10);var f=MP.ov.querySelector('.pv-flag[data-id="'+id+'"]');if(f)setTimeout(function(){FX.burst(f,[FLAG[id],"#F6B53D","#FFFFFF"],16,.8)},rm()?0:300);
+   talk((id==="CMX"?"¡CDMX":"¡Morelos")+", bandera plantada!","happy","jump");if(!had)setTimeout(function(){earn(4,f)},rm()?0:500)}
+  else{talk("Bandera quitada.","idle");dockUpd()}}
+ function listFill(q){var L=$p("#mxL");if(!L)return;if(!q){L.innerHTML="";return}var r=edoSearch(q).slice(0,5);
+  L.innerHTML=r.map(function(e){return '<button type="button" class="pv-r" data-id="'+e.id+'" aria-pressed="'+(S.edo===e.id)+'">'+esc(e.n)+(edoOk(e.id)?'<small>con escuelas</small>':'')+'</button>'}).join("")||'<p class="pv-none">No encontré ese estado.</p>';
+  each(L.querySelectorAll("[data-id]"),function(b){b.onclick=function(){var q2=$p("#mxQ");if(q2){q2.value="";q2.blur()}L.innerHTML="";pickEdo(b.getAttribute("data-id"))}})}
+ function mark(sel,attr,val){each(document.querySelectorAll(sel),function(b){b.setAttribute(attr,String(val(b)))})}
+
+ /* ---------- camino de grados: Rumbo salta a tu parada ---------- */
+ function road(){var R=$p("#pvRoad"),svg=$p("#pvPath");if(!R||!svg)return;var r=R.getBoundingClientRect(),pts=[];
+  each(R.querySelectorAll(".pv-stop .pv-dot"),function(d){var b=d.getBoundingClientRect();pts.push([b.left-r.left+b.width/2,b.top-r.top+b.height/2])});
+  svg.setAttribute("viewBox","0 0 "+r.width.toFixed(0)+" "+r.height.toFixed(0));var dd="M"+pts[0][0]+" "+pts[0][1];
+  for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2;dd+=" C"+a[0]+" "+my+" "+b[0]+" "+my+" "+b[0]+" "+b[1]}
+  svg.innerHTML='<path class="pv-pth-b" d="'+dd+'"/><path class="pv-pth" d="'+dd+'"/>';
+  var hop=$p("#pvHop"),cur2=R.querySelector('.pv-stop[aria-checked="true"]');if(hop){if(cur2){hopTo(cur2,true);hop.classList.add("on")}else hop.classList.remove("on")}}
+ function hopTo(stop,still){var R=$p("#pvRoad"),hop=$p("#pvHop");if(!R||!hop)return;var r=R.getBoundingClientRect(),d=stop.querySelector(".pv-dot").getBoundingClientRect(),x=d.left-r.left+d.width/2-26,y=d.top-r.top-50;
+  var from=hop.style.transform;hop.classList.add("on");hop.style.transform="translate("+x.toFixed(0)+"px,"+y.toFixed(0)+"px)";
+  if(!still&&!rm()&&from)hop.animate([{transform:from},{transform:"translate("+x.toFixed(0)+"px,"+(y-70).toFixed(0)+"px)",offset:.5},{transform:"translate("+x.toFixed(0)+"px,"+y.toFixed(0)+"px)"}],{duration:520,easing:"cubic-bezier(.3,.7,.4,1)"})}
+ function pickGrado(b){if(busy)return;var g=b.getAttribute("data-g"),had=!!S.grado;busy=true;S.grado=g;save();
+  mark(".pv-stop","aria-checked",function(o){return o===b});mark('.pv-link[data-g]',"aria-pressed",function(){return g==="otro"});
+  if(b.classList.contains("pv-stop")){hopTo(b);var dot=b.querySelector(".pv-dot");setTimeout(function(){b.classList.remove("ping");void b.offsetWidth;b.classList.add("ping");FX.burst(dot,["#2E9E62","#F6B53D","#FFFFFF"],14,.7)},rm()?0:380)}
+  sf("pop");FX.buzz(10);talk(typeof GMSG!=="undefined"&&GMSG[g]?GMSG[g]:"Anotado.","happy","jump");
+  setTimeout(function(){earn(2,b.querySelector(".pv-dot")||b);busy=false;advance(2,1300)},rm()?0:560)}
+
+ /* ---------- cinta de edad ---------- */
+ var RW=76;
+ function ribbon(){var w=$p("#pvRib");if(!w)return;var items=[].slice.call(w.querySelectorAll(".pv-ri")),last=-1,raf=0,big=$p("#pvAgeBig");
+  function idx(){return Math.max(0,Math.min(AGES.length-1,Math.round(w.scrollLeft/RW)))}
+  function paint(){raf=0;var c=w.scrollLeft/RW;items.forEach(function(it,n){var d=Math.abs(n-c),a=Math.min(1,d/3);it.style.transform="scale("+(1.35-a*.6).toFixed(3)+")";it.style.opacity=(1-a*.7).toFixed(2)});
+   var i=idx();if(i!==last){if(last>-1){sf("tap");FX.buzz(4)}last=i;big.textContent=AGES[i]===22?"22+":AGES[i];if(!rm()){big.classList.remove("tick");void big.offsetWidth;big.classList.add("tick")}
+    w.setAttribute("aria-valuenow",AGES[i]);w.setAttribute("aria-valuetext",AGES[i]===22?"22 años o más":AGES[i]+" años")}}
+  w.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
+  function to(i,sm){i=Math.max(0,Math.min(AGES.length-1,i));w.scrollTo({left:i*RW,behavior:sm&&!rm()?"smooth":"auto"})}
+  w.addEventListener("keydown",function(e){var m={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}[e.key];if(m){e.preventDefault();to(idx()+m,true)}else if(e.key==="Enter"){e.preventDefault();ageOk()}});
+  items.forEach(function(it,n){it.onclick=function(){to(n,true)}});
+  var st=typeof S.edad==="number"?AGES.indexOf(Math.min(22,S.edad)):3;requestAnimationFrame(function(){to(st<0?3:st,false);paint()});
+  ribbon.val=function(){return AGES[idx()]}}
+ function ageOk(){if(busy)return;var a=ribbon.val?ribbon.val():15;S.edad=a;save();busy=true;var big=$p("#pvAgeBig");
+  if(!rm()&&big){big.classList.remove("stamp");void big.offsetWidth;big.classList.add("stamp")}sf("ok");
+  talk(a<=14?"¡Empiezas temprano, qué bien!":a<=17?"¡Buena edad para explorar!":"¡Nunca es tarde para elegir bien!","happy","jump");
+  setTimeout(function(){earn(3,big);busy=false;advance(3,1100)},rm()?0:420)}
+
+ /* ---------- final: el pasaporte abierto con todos los sellos ---------- */
+ function finale(){var r=ready();
+  var row=function(i,lab,val){return '<button type="button" class="pv-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"Falta")+'</b></button>'};
+  return '<section class="pv-s pv-fin-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">'+(r?'¡Tu pasaporte!':'Te falta poquito')+'</h2>'+
+   '<div class="pv-open'+(r?'':' is-miss')+'" id="pvOpen"><div class="pv-pg pv-pgl"><span class="pv-ph">'+(typeof rumboEl==="function"?rumboEl("happy"):'')+'</span>'+
+    '<div class="pv-id">'+row(0,"Nombre",nk())+row(2,"Grado",gradoTxt())+row(3,"Edad",edadTxt())+row(1,"Vive en",edoTxt())+row(4,"Quiere estudiar en",goTxt())+'</div></div>'+
+    '<div class="pv-pg pv-pgr"><span class="pv-pgt">Sellos</span><div class="pv-stamps">'+SC.map(function(x,i){return done(i)?'<span class="pv-stp" style="--c:'+x.c+';--r:'+[-12,8,-5,14,-9][i]+'deg;--d:'+(i*180)+'ms">'+ico(i)+'<small>'+x.t+'</small></span>':'<button type="button" class="pv-stp-e" data-i="'+i+'">'+ico(i)+'<small>'+x.t+'</small></button>'}).join("")+'</div>'+
+    (r?'<span class="pv-seal" id="pvSeal" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span>':'')+'</div></div>'+
+   '<div class="pv-card pv-card-f"><button type="button" class="pv-go" id="pvGo">'+(r?(ed?'Guardar y seguir':'¡Zarpar!'):(!done(0)?'Poner mi nombre':'Elegir mi grado'))+ARW+'</button></div></section>'}
+
+ /* ---------- enlazar cada escena ---------- */
+ function bind(i){
+  busy=false;var k=i<SC.length?SC[i].k:"fin",g=$p("#pvGo");
+  if(k==="n"){var inp=$p("#pgNick"),gold=$p("#pvGold");
+   inp.addEventListener("input",function(){S.nick=inp.value.replace(/\s+/g," ").trim().slice(0,20);save();gold.textContent=S.nick;if(nickOk(S.nick))$p("#pgErr").textContent=""});
+   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();nameOk()}});g.onclick=nameOk;
+   if(!nk())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},rm()?0:500)}
+  if(k==="e"||k==="v"){mapMount(k);
+   if(k==="e"){var q=$p("#mxQ");q.addEventListener("input",function(){listFill(q.value)});q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$p("#mxL [data-id]");if(b)b.click()}});
+    $p("#pgAbroad").onclick=function(){if(busy)return;var first=S.edo!==EDO_NONE;S.edo=EDO_NONE;save();this.setAttribute("aria-pressed","true");var pk=$p("#pvPick");if(pk)pk.innerHTML=pickLine(EDO_NONE);g.hidden=false;
+     each(MP.ov.querySelectorAll(".pv-pin"),function(x){x.remove()});MP.el.classList.remove("pick");camTo(MP.home);talk("¡Bienvenido desde lejos! Igual te acompaño.","happy","tilt");if(first)earn(1,this)}
+    g.onclick=function(){go(nextOpen(1))}}
+   else{each(document.querySelectorAll(".pv-fb"),function(b){b.onclick=function(e){toggleGo(b.getAttribute("data-go"),e)}});g.onclick=function(){go(nextOpen(4))}}}
+  if(k==="g"){each(document.querySelectorAll(".pv-stop,.pv-link[data-g]"),function(b){b.onclick=function(){pickGrado(b)}});requestAnimationFrame(road);
+   if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(function(){if($p("#pvRoad"))road();else ro.disconnect()});ro.observe($p("#pvRoad"))}}
+  if(k==="a"){ribbon();g.onclick=ageOk;$p("#pgNoAge").onclick=function(){if(busy)return;S.edad="no";save();this.setAttribute("aria-pressed","true");talk("Sin problema.","happy","tilt");earn(3,this);advance(3,900)}}
+  if(k==="fin"){each(document.querySelectorAll(".pv-f,.pv-stp-e"),function(b){b.onclick=function(){go(+b.getAttribute("data-i"))}});
+   g.onclick=function(){if(!ready()){go(done(0)?2:0);return}finish()};
+   if(ready()&&!rm()){var st=document.querySelectorAll(".pv-stp");each(st,function(s,n){setTimeout(function(){if(!s.isConnected)return;s.classList.add("in");sf("stamp");FX.buzz(8)},250+n*180)});
+    var seal=$p("#pvSeal");if(seal)setTimeout(function(){if(!seal.isConnected)return;seal.classList.add("in");setTimeout(function(){sf("win");FX.buzz([20,30,20]);FX.burst(seal,["#E8603C","#F6B53D","#FFFFFF","#2F86C6"],26,1.1);FX.rain(FX.PARTY,60)},260)},300+st.length*180)}
+   else each(document.querySelectorAll(".pv-stp,.pv-seal"),function(s){s.classList.add("in","still")})}
+ }
+ function nameOk(){var e=$p("#pgErr");if(busy)return;
+  if(!nk()){e.textContent=(S.nick||"").trim()?"Usa al menos una letra, porfa.":"Escribe cómo quieres que te llame.";sf("err");if(!rm())restart($p("#pgNick"),"shake");$p("#pgNick").focus();return}
+  busy=true;try{$p("#pgNick").blur()}catch(x){}var gold=$p("#pvGold"),book=$p("#pvBook");
+  if(!rm()){gold.classList.remove("shine");void gold.offsetWidth;gold.classList.add("shine");book.classList.remove("thud");void book.offsetWidth;book.classList.add("thud")}
+  sf("ok");talk("¡Mucho gusto, "+nk()+"!","happy","jump");
+  setTimeout(function(){FX.burst(gold,["#E9C46A","#FFF3C4","#F6B53D"],18,.9);earn(0,gold);busy=false;advance(0,1200)},rm()?0:380)}
+ function finish(){if(closing)return;closing=true;var n=nk();
   function next(){if(typeof goStep==="function")goStep("metas",1)}
-  if(rm()||!st){if(st)st.classList.add("still");talk("¡Listo para zarpar, "+n+"!","happy","jump");sf("win");setTimeout(next,700);return}
-  try{pc.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
-  st.classList.remove("still");void st.offsetWidth;st.classList.add("on");
-  setTimeout(function(){sf("stamp");FX.buzz([20,30,16]);pc.classList.add("thud");FX.burst(st,["#E8603C","#F2B544","#FFFBF2"],16,.8);talk("¡Listo para zarpar, "+n+"!","happy","jump");rbm("happy","jump")},260);
-  setTimeout(next,1500)}
- function bindProg(){each(document.querySelectorAll(".ps-seg"),function(t){t.onclick=function(){var i=+t.getAttribute("data-p");if(i!==cur&&!closing){busy=false;show(i,i<cur?-1:1)}}})}
- function bindCard(){each(document.querySelectorAll("#pc .pc-f"),function(t){t.onclick=function(){var i=+t.getAttribute("data-p");if(!closing&&i!==cur){busy=false;show(i,-1)}}})}
+  talk("¡A zarpar, "+n+"!","happy","dance");rbm("happy","dance");sf("win");
+  if(rm()){setTimeout(next,500);return}
+  var op=$p("#pvOpen");if(op)op.animate([{transform:"none",opacity:1},{transform:"translateY(-10px) scale(1.02)",offset:.3},{transform:"translateY(-60vh) rotate(-8deg) scale(.4)",opacity:0}],{duration:800,easing:"cubic-bezier(.5,0,.6,1)",fill:"forwards"});
+  setTimeout(next,700)}
  function start(){
-  wire();busy=false;
-  var f0=$p("#fGo");if(f0)f0.onclick=go;
-  var sk=$p("#pgSkip");if(sk)sk.onclick=function(){if(!busy)show(nextOpen(cur),1)};
+  wire();busy=false;bindDock();
   var fx=$p("#pgFx");if(fx)fx.onclick=function(){var v=!off();try{localStorage.setItem("vocatlas_pas_fx",v?"0":"1")}catch(e){}fx.setAttribute("aria-pressed",String(v))};
-  bindCard();
-  /* si cambia el ancho (girar la tableta), la tarjeta se va a donde toca */
-  if(!start.mq&&window.matchMedia){start.mq=matchMedia("(min-width:900px)");var re=function(){if(document.getElementById("ps"))show(cur,0)};if(start.mq.addEventListener)start.mq.addEventListener("change",re)}
-  /* quien ya tiene datos ve su pasaporte lleno; quien empieza, la primera pregunta sin contestar */
-  show(ready()?PG.length:nextOpen(-1),1);
+  /* quien ya tiene datos ve su pasaporte abierto; quien empieza, la primera escena sin contestar */
+  go(ready()?SC.length:nextOpen(-1));
  }
- function drop(){MX&&cancelAnimationFrame(MX.raf);MX=null;closing=false;busy=false}
- return {shell:shell,start:start,drop:drop,hero:hero,wire:wire,show:function(i){show(i,1)}};
+ function drop(){if(MP){cancelAnimationFrame(MP.raf);if(MP.ro)try{MP.ro.disconnect()}catch(e){}}MP=null;closing=false;busy=false;each(document.querySelectorAll(".pv-flystamp,.pv-wipe"),function(x){x.remove()});wiping=false}
+ return {shell:shell,start:start,drop:drop,hero:hero,wire:wire,show:function(i){go(i,true)}};
 })();

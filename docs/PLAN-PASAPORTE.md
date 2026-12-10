@@ -411,3 +411,17 @@ El ambiente (`.amb-m`) se sigue repintando lo mismo, porque lo hace en las pausa
 - **Arreglos encontrados al probar:**
   - las líneas de máquina usan `<`, así que había que escaparlas;
   - al salir del resumen, la tarjeta se borraba con el escenario: ahora vuelve antes a su lugar.
+
+## v93 · El pasaporte como viaje (dic 2026)
+
+La v91 seguía sintiéndose como formulario. Pedido: «más dopamínico, no lineal, un mapa gigante que muestre más que el país, el grado en otra pantalla».
+
+- **Cada pregunta es una escena a pantalla completa**: portada (tu nombre sale en dorado sobre la tapa), mapa gigante, camino de grados, cinta de edad, bandera para estudiar y el pasaporte abierto al final.
+- **No lineal**: arriba hay una fila de sellos (Nombre, Estado, Grado, Edad, Estudiar, Pasaporte); cualquiera lleva a su escena. Tras contestar, avanza solo a la siguiente sin contestar.
+- **Premio por respuesta**: el sello vuela desde lo que elegiste hasta su lugar arriba (sonido, vibración, chispas, «+1»).
+- **Mapa gigante**: México con Estados Unidos, Centroamérica y el Caribe (Natural Earth 1:50m, ver DATOS.md). Se arrastra, se pellizca y se acerca con la rueda. Al tocar tu estado la cámara vuela, el estado se levanta en terracota, cae el pin con su nombre y pasa la avioneta de Rumbo. De lejos se esconden los nombres de los países chicos.
+- **Grado**: un camino de paradas en zigzag; Rumbo salta a la tuya.
+- **Edad**: número gigante y una cinta que se desliza (también con flechas del teclado).
+- **Estudiar**: el mismo mapa cerca del centro, con faros en Morelos y CDMX; plantas tu bandera.
+- **Entre escenas** pasan nubes (las mismas de la orilla del mapa).
+- **Se respeta**: los mismos campos (`S.nick`, `S.grado`, `S.edad`, `S.edo`, `S.edoGo`), el modo de edición, la meta (`PAS.hero/wire`), modo oscuro, movimiento reducido (`RM()`) y el botón «Sin animaciones».
