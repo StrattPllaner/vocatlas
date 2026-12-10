@@ -3,7 +3,7 @@
    Un solo requestAnimationFrame mueve todo. Se detiene si la pestaña no se ve, si no estás en el mapa o si hay una lección abierta.
    Lo que queda fuera de la pantalla no se actualiza. Si el equipo no da los cuadros, baja la cantidad o se queda quieto. */
 var AMB={it:[],raf:0,q:2,t0:0,last:0,acc:0,n:0,odd:false,measured:false};
-var AMBBOX={cloud:[-90,-70,180,110],gull:[-10,-8,20,14],boat:[-46,-70,92,96],whale:[-44,-40,88,62],dolphin:[-22,-16,44,32],wave:[-14,-5,28,9]};
+var AMBBOX={cur:[-80,-14,160,28],cloud:[-90,-70,180,110],gull:[-10,-8,20,14],boat:[-46,-70,92,96],whale:[-44,-40,88,62],dolphin:[-22,-16,44,32],wave:[-14,-5,28,9]};
 function ambBuild(){
  var el=document.getElementById("amb");if(!el)return;el.innerHTML="";AMB.it=[];
  if(typeof ISOW==="undefined"||!ISOW||!ISOW.R.amb)return;
@@ -17,7 +17,25 @@ function ambBuild(){
   el.appendChild(d);
   AMB.it.push({k:a.k,i:a.i,x:a.x+ISOW.OX,y:a.y+ISOW.OY,B:B,el:d,m:d.firstChild,sub:a.k==="gull"?d.querySelector(".iso-gull"):a.k==="whale"?d.querySelector(".iso-spout"):null,rp:d.querySelector(".amb-rip"),vis:false,ph:(a.i*2.399+(a.k.charCodeAt(0)%7))%6.283,lo:a.i%2===1});
  });
+ ambOuter();
  ambPlace();ambQuality();ambPose(RM()?3.2:0);ambSync();
+}
+/* mar abierto: fuera de la zona del mapa, bajo la neblina, también hay barcos, ballenas, olas y corrientes.
+   Así la neblina no parece una tapa sobre la orilla del mundo: el mar sigue debajo y se ve a través */
+function ambOuter(){
+ var el=document.getElementById("osea");if(!el)return;el.innerHTML="";var z=ISOW.zone,art={};
+ ISOW.R.amb.forEach(function(a){if(!art[a.k])art[a.k]=a.art});
+ art.cur='<path d="M-74 2c18-9 34-9 50 0s34 9 50 0 34-9 46-2" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".75"/><path d="M-50 10c14-6 26-6 38 0s26 6 38 0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".45"/>';
+ var r=(function(q){return function(){q=(q*16807)%2147483647;return (q-1)/2147483646}})(4241),W=z[2]-z[0],H=z[3]-z[1],cx=(z[0]+z[2])/2,cy=(z[1]+z[3])/2;
+ /* un punto en el anillo alrededor de la zona, entre d0 y d1 unidades por fuera de su orilla */
+ function ring(d0,d1){var side=Math.floor(r()*4),d=d0+r()*(d1-d0),u=r();
+  return side===0?[z[0]+u*W*1.3-W*.15,z[1]-d]:side===1?[z[0]+u*W*1.3-W*.15,z[3]+d]:side===2?[z[0]-d,z[1]+u*H*1.3-H*.15]:[z[2]+d,z[1]+u*H*1.3-H*.15]}
+ var plan=[["cur",26,60,900],["wave",30,40,700],["boat",7,160,620],["whale",3,220,640],["dolphin",4,120,480]];
+ plan.forEach(function(pl){if(!art[pl[0]])return;for(var i=0;i<pl[1];i++){var q=ring(pl[2],pl[3]),B=AMBBOX[pl[0]].slice(),d=document.createElement("div");
+  d.className="amb-s amb-"+pl[0]+" amb-far";d.innerHTML='<div class="amb-m"><svg viewBox="'+B.join(" ")+'" width="100%" height="100%">'+art[pl[0]]+'</svg></div>';
+  if(pl[0]==="whale"||pl[0]==="dolphin"||pl[0]==="boat"){var rp=document.createElement("i");rp.className="amb-rip";rp.style.top=(pl[0]==="whale"?64:pl[0]==="dolphin"?72:74)+"%";d.appendChild(rp)}
+  el.appendChild(d);var o={k:pl[0],i:100+i,x:q[0],y:q[1],B:B,el:d,m:d.firstChild,sub:pl[0]==="whale"?d.querySelector(".iso-spout"):null,rp:d.querySelector(".amb-rip"),vis:false,ph:r()*6.283,lo:pl[0]==="wave"||pl[0]==="cur"};
+  AMB.it.push(o)}});
 }
 /* tamaño y lugar en pantalla: solo al fijar la cámara, nunca en cada cuadro */
 function ambPlace(){
@@ -54,6 +72,8 @@ function ambPose(t){
    /* estela: un anillo que se abre detrás cada 2.2 s */
    var wv=((t+p)%2.2)/2.2,dir=cos(t/12+p)>=0?1:-1;ambRip(o,wv,(x-dir*14*wv)*s,1.3,y*s)}
   else if(o.k==="wave"){u=((t+p*1.7)%5.5)/5.5;op=.75*sin(u*Math.PI);x=10*u}
+  /* corriente: una ráfaga blanca que se desliza y se desvanece */
+  else if(o.k==="cur"){u=((t/7+p)%1);op=.9*sin(u*Math.PI);x=-40+80*u}
   var st=o.m.style;st.transform="translate3d("+(x*s).toFixed(1)+"px,"+(y*s).toFixed(1)+"px,0)"+(r?" rotate("+r.toFixed(1)+"deg)":"");
   if(op!==o.op){o.op=op;st.opacity=op.toFixed(2)}
  }

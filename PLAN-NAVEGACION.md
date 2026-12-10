@@ -13,3 +13,9 @@
 - **Yo**: los cuatro números van dentro de la portada (abajo en celular, a la derecha en computadora). Interruptor de «Sonidos» en Ajustes.
 - **Sonidos**: sintetizador nuevo (WebAudio, sin archivos) con eco corto: tap, tab, toggle, pop, coin (sube de tono con la calificación y con la racha de aciertos), swipe, whoosh, tick (cada gancho del armario), up (rangos). Encendido por defecto; quien lo apagó lo sigue teniendo apagado. Todo botón suena con un clic suave salvo que ya haga su propio sonido.
 - **Nubes al arrancar**: antes se abrían detrás de la pantalla de carga y sin sus imágenes (solo se veía un velo). Ahora `NUBES.open(box,{hold:true})` tapa, espera a que se vaya la pantalla de carga y a que sprite.js hornee las nubes (`gate.upgrade()`), las decodifica (`gate.ready`), se ven ~1 s y luego se abren en ~2.6 s junto con la cámara.
+
+## v100
+- **Sonidos nuevos:** los sintetizados se cambiaron por grabaciones reales (Kenney, CC0, `media/sfx/*.m4a`, ~90 KB). `sfx(k,{p})` conserva las mismas claves y el tono variable; se cargan con el primer toque y quedan en la caché del service worker.
+- **Neblina del mapa:** ya no es una tapa sólida (`#cwall i{opacity:.8}`). Nueva capa `#osea` (dentro de `svgEls`) con barcos, ballenas, delfines, olas y corrientes (`cur`) fuera de la zona, animados por el mismo `ambPose`; así se ve mar debajo de la niebla y el mapa deja de verse como un cubo.
+- **Yo sin ventanitas:** portada de borde a borde con el cielo fundido al fondo (sin la línea del mar), Rumbo sobre una nube que flota (antes una isla con aro punteado), números sueltos separados por rayitas, pasaporte y misión sin tarjeta, medallas sobre una repisa, armario sin recuadros, y Ajustes como filas sueltas (`.pf-r2`) que incluyen día/noche, sonidos y Mis estados. Se conservan todos los id que usan las pruebas.
+- Revisión de celulares chicos (360 px y SE): sin desbordes horizontales.

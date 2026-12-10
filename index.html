@@ -4893,6 +4893,108 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .pf-snd[aria-checked=true] .pf-sw::after{transform:translateX(22px)}
 .pf-snd:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 #clCharts.is-quiet .cl-don circle{stroke-dasharray:var(--L) 1000}
+/* ---------- v100: mar abierto bajo la neblina ---------- */
+#osea{position:absolute;pointer-events:none;will-change:transform;transform:translate3d(0,0,0);overflow:visible}
+#mapbox.emerging #osea{opacity:0}#osea{transition:opacity .8s ease}
+body.lp-open #osea{visibility:hidden}
+.amb-far .amb-m{opacity:0}
+/* la neblina deja ver el mar de abajo: no es una tapa, es niebla */
+#cwall i{opacity:.8}
+/* ================= v100: Yo sin ventanitas — todo en un mismo espacio ================= */
+.pf{--pf-c1:#FFFFFF;--pf-c2:#D3E4F1;--pf-csh:rgba(20,80,120,.14)}
+@media (prefers-color-scheme:dark){.pf{--pf-c1:#C9D8E6;--pf-c2:#93AAC0;--pf-csh:rgba(0,0,0,.25)}}
+/* portada: el cielo llega hasta arriba y se funde con el fondo; nada de tarjeta ni línea de horizonte */
+.pf-cov{margin:calc(-22px - var(--sat)) -20px 6px;padding-top:calc(var(--sat) + 8px);border-radius:0;box-shadow:none;overflow:visible;
+ background:linear-gradient(180deg,#8FCBEA 0%,#B9E0F3 45%,#DDF0F8 72%,var(--c-bg) 100%)}
+.pf-sky{overflow:hidden}
+.pf-sea{display:none}
+.pf-cl3{left:30%;top:150px;width:60px;opacity:.5;animation:pfDrift 40s linear infinite alternate}
+.pf-me{padding:14px 20px 0}
+/* Rumbo en su nube */
+.pf-stage .pf-cloud{bottom:-2px;width:200px;height:84px;animation:pfCloudBob 5s ease-in-out infinite}
+@keyframes pfCloudBob{50%{transform:translate(-50%,-4px)}}
+.pf-stage .rb{margin-bottom:34px}
+/* números sueltos: cifra grande y etiqueta, separados por una rayita; sin cajas */
+.pf-cov .pf-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 0;padding:8px 14px 18px}
+.pf-cov .pf-n{min-height:0;padding:4px 2px;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;position:relative}
+.pf-cov .pf-n+.pf-n::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1.5px;border-radius:2px;background:rgba(20,50,63,.12)}
+.pf-cov .pf-ni{display:none}
+.pf-cov .pf-n b{font-size:26px;color:var(--nk)}
+.pf-cov .pf-n small{font-size:11.5px;opacity:.85}
+.pf-cov .pf-n-cl svg{position:absolute;left:50%;top:50%;width:54px;height:54px;translate:-50% -62%;opacity:.9}
+.pf-cov .pf-n-cl b{position:static;translate:none;font-size:26px}
+.pf-cov .pf-n-cl b i{font-size:.55em}
+@media (prefers-color-scheme:dark){
+ .pf-cov{background:linear-gradient(180deg,#1E3F5A 0%,#25506E 45%,#1A3A4E 75%,var(--c-bg) 100%)}
+ .pf-cov .pf-n+.pf-n::before{background:rgba(255,255,255,.12)}
+}
+/* pasaporte: una línea con sus sellos, sin tarjeta oscura */
+.pf-pas{background:none;box-shadow:none;color:var(--c-ink);padding:6px 0 18px;margin-bottom:10px;border-radius:0;border-bottom:1.5px solid var(--c-line)}
+.pf-pas-l small{color:#B8452A}
+.pf-pas-l>span{color:var(--c-ink-2)}
+.pf-pas-s i{border-color:var(--c-line)}
+.pf-pas-s i.on{box-shadow:0 4px 8px -3px var(--c)}
+@media (prefers-color-scheme:dark){.pf-pas-l small{color:#FF9A7E}}
+/* misión: sin recuadro; la bandera ondea y suben papelitos junto a ella */
+.pf-goal{background:none;box-shadow:none;padding:4px 0 22px;margin-bottom:10px;border-radius:0;border-bottom:1.5px solid var(--c-line);overflow:visible}
+.pf-goal:hover{transform:none}
+.pf-gl-sh{display:none}
+.pf-gl-sp{inset:auto auto 30px 0;width:60px;height:120px}
+.pf-gl-sp b:nth-child(1){left:20%;top:90%}.pf-gl-sp b:nth-child(2){left:60%;top:80%}.pf-gl-sp b:nth-child(3){left:35%;top:100%}.pf-gl-sp b:nth-child(4){left:75%;top:95%}
+@media (prefers-color-scheme:dark){.pf-goal{background:none;box-shadow:none}}
+/* armario: los trajes cuelgan solos, sin fondo de tarjeta */
+.pf-hg-rb{background:none;box-shadow:none;padding:2px;filter:drop-shadow(0 10px 8px rgba(20,50,63,.18))}
+.pf-hg.is-use .pf-hg-rb{box-shadow:none;background:radial-gradient(closest-side,color-mix(in srgb,#E8603C 22%,transparent),transparent)}
+.pf-hg.is-off .pf-hg-rb{background:none;opacity:.6}
+/* medallas: en una repisa de madera */
+.pf-mds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 16px;position:relative;grid-template-columns:none}
+.pf-mds::-webkit-scrollbar{display:none}
+.pf-mds::after{content:"";position:absolute;left:0;right:0;top:86px;height:10px;border-radius:4px;background:linear-gradient(180deg,#D9B56F,#B98A52);box-shadow:0 6px 10px -6px rgba(90,60,20,.5);z-index:0}
+.pf-md{flex:none;width:96px;background:none;box-shadow:none;padding:0 0 4px;position:relative;z-index:1}
+.pf-md.is-on{background:none}
+.pf-md-a{width:80px;height:80px;margin-bottom:12px}
+.pf-md b{margin-top:2px}
+@media (prefers-color-scheme:dark){.pf-md.is-on{background:none}.pf-mds::after{background:linear-gradient(180deg,#8F7748,#6E5A36)}}
+/* ajustes en filas sueltas */
+.pf-r2{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 0;border:0;border-bottom:1.5px solid var(--c-line);background:none;font-family:var(--ff);color:var(--c-ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+div.pf-r2{cursor:default}
+.pf-r2:last-of-type{border-bottom:0}
+.pf-r2-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--tc);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--tc) 70%,#000);transition:rotate .25s cubic-bezier(.3,1.8,.5,1)}
+.pf-r2:hover .pf-r2-ic{rotate:-6deg}
+.pf-r2-ic .ui-ico{width:21px;height:21px}
+.pf-r2-t{flex:1;min-width:0}
+.pf-r2-t b{display:block;font:800 16px/1.2 var(--ff)}
+.pf-r2-t>span{display:block;margin-top:2px;font:600 13px/1.3 var(--ff);color:var(--c-ink-2);overflow-wrap:anywhere}
+.pf-r2-go{flex:none;width:20px;height:20px;color:var(--c-ink-3);transition:transform .2s}
+.pf-r2:hover .pf-r2-go{transform:translateX(3px)}
+.pf-r2:active .pf-r2-ic{transform:scale(.92)}
+.pf-r2:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px;border-radius:12px}
+.pf-r2.is-tema{flex-wrap:wrap}
+.pf-r2.is-tema .ui-seg{flex:1 1 100%;margin:4px 0 2px 56px}
+.pf-sm{position:relative;overflow:hidden}
+.pf-sm i{position:absolute;inset:9px;border-radius:50%;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.pf-sm .pf-s2-sun{background:#FFF4C9;box-shadow:0 0 0 4px rgba(255,244,201,.35);animation:none}
+.pf-sm .pf-s2-moon{background:#F3E9D2;box-shadow:inset -7px -3px 0 #C9BFA6;opacity:0;transform:translateY(22px)}
+.is-night .pf-sm .pf-s2-sun{opacity:0;transform:translateY(22px)}
+.is-night .pf-sm .pf-s2-moon{opacity:1;transform:none}
+.pf-r2.is-edo{border-bottom:0;padding-bottom:4px}
+.pf-edw{padding:0 0 14px 56px;border-bottom:1.5px solid var(--c-line);margin-bottom:6px}
+.pf-cta{background:none;border:0;box-shadow:none;padding:0}
+.pf-priv{border:0;background:none;padding:0}
+@media (min-width:600px){.pf-r2.is-tema{flex-wrap:nowrap}.pf-r2.is-tema .ui-seg{flex:0 0 260px;margin:0}}
+@media (max-width:420px){.pf-edw{padding-left:0}}
+@media (min-width:1024px){
+ .pf.vwrap>.pf-cov{margin:-28px 0 10px;padding-top:0;border-radius:0 0 40px 40px;background:linear-gradient(180deg,#8FCBEA 0%,#B9E0F3 50%,#DDF0F8 80%,var(--c-bg) 100%)}
+ .pf.vwrap>.pf-cov .pf-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0;padding:24px 40px 24px 0}
+ .pf.vwrap>.pf-cov .pf-n{min-height:0;padding:6px}
+ .pf.vwrap>.pf-cov .pf-n:nth-child(3)::before{display:none}
+ .pf.vwrap>.pf-cov .pf-n b,.pf.vwrap>.pf-cov .pf-n-cl b{font-size:36px}
+ .pf.vwrap>.pf-cov .pf-n-cl svg{width:72px;height:72px}
+ .pf.vwrap>.pf-pas,.pf.vwrap>.pf-goal{align-self:start}
+}
+@media (min-width:1024px) and (prefers-color-scheme:dark){.pf.vwrap>.pf-cov{background:linear-gradient(180deg,#1E3F5A 0%,#25506E 50%,#1A3A4E 80%,var(--c-bg) 100%)}}
+@media (prefers-reduced-motion:reduce){.pf-stage .pf-cloud,.pf-cl3{animation:none}}
+.pf-gl-sp{display:none}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -4980,7 +5082,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
   <main>
     <section id="v-map" class="view on">
       <div id="mapbox">
-        <div id="mapwrap"><svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg><svg id="fx" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="fxw"></g></svg><div id="amb" aria-hidden="true"></div></div>
+        <div id="mapwrap"><svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg><svg id="fx" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="fxw"></g></svg><div id="amb" aria-hidden="true"></div><div id="osea" aria-hidden="true"></div></div>
         <div id="cwall" aria-hidden="true"><i class="cw-t"></i><i class="cw-b"></i><i class="cw-l"></i><i class="cw-r"></i></div><div id="mlayer"></div>
         <svg id="occl" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="occw"></g></svg>
         <div id="mapskel" class="mapskel" aria-hidden="true"></div>
@@ -6125,7 +6227,7 @@ function inkTo(id,to,done){
    Las capas del mapa (svg) miden lo que mide el mundo a la escala actual. Moverse es solo trasladar esa capa ya dibujada
    (la tarjeta gráfica la mueve; no se redibuja nada). Al pellizcar se escala la misma capa y, cuando el dedo se detiene,
    se redibuja una sola vez a la escala nueva para que se vea nítida. */
-var view={s:.5,tx:0,ty:0},cm={s:.5,tx:0,ty:0},box=$("#mapbox"),svgEls=[$("#map"),$("#fx"),$("#occl"),$("#amb")],M=0,cmT=0;
+var view={s:.5,tx:0,ty:0},cm={s:.5,tx:0,ty:0},box=$("#mapbox"),svgEls=[$("#map"),$("#fx"),$("#occl"),$("#amb"),$("#osea")],M=0,cmT=0;
 var SMIN=.2,SMAX=1.8,PAD=220,LAYER_MAX=7000;
 function clampS(s){return Math.min(smax(),Math.max(smin(),s))}
 /* el mapa termina donde empiezan las nubes: no se aleja más de lo necesario para ver toda la zona con nubes alrededor */
@@ -14091,7 +14193,7 @@ function edgeStrips(night){
    Un solo requestAnimationFrame mueve todo. Se detiene si la pestaña no se ve, si no estás en el mapa o si hay una lección abierta.
    Lo que queda fuera de la pantalla no se actualiza. Si el equipo no da los cuadros, baja la cantidad o se queda quieto. */
 var AMB={it:[],raf:0,q:2,t0:0,last:0,acc:0,n:0,odd:false,measured:false};
-var AMBBOX={cloud:[-90,-70,180,110],gull:[-10,-8,20,14],boat:[-46,-70,92,96],whale:[-44,-40,88,62],dolphin:[-22,-16,44,32],wave:[-14,-5,28,9]};
+var AMBBOX={cur:[-80,-14,160,28],cloud:[-90,-70,180,110],gull:[-10,-8,20,14],boat:[-46,-70,92,96],whale:[-44,-40,88,62],dolphin:[-22,-16,44,32],wave:[-14,-5,28,9]};
 function ambBuild(){
  var el=document.getElementById("amb");if(!el)return;el.innerHTML="";AMB.it=[];
  if(typeof ISOW==="undefined"||!ISOW||!ISOW.R.amb)return;
@@ -14105,7 +14207,25 @@ function ambBuild(){
   el.appendChild(d);
   AMB.it.push({k:a.k,i:a.i,x:a.x+ISOW.OX,y:a.y+ISOW.OY,B:B,el:d,m:d.firstChild,sub:a.k==="gull"?d.querySelector(".iso-gull"):a.k==="whale"?d.querySelector(".iso-spout"):null,rp:d.querySelector(".amb-rip"),vis:false,ph:(a.i*2.399+(a.k.charCodeAt(0)%7))%6.283,lo:a.i%2===1});
  });
+ ambOuter();
  ambPlace();ambQuality();ambPose(RM()?3.2:0);ambSync();
+}
+/* mar abierto: fuera de la zona del mapa, bajo la neblina, también hay barcos, ballenas, olas y corrientes.
+   Así la neblina no parece una tapa sobre la orilla del mundo: el mar sigue debajo y se ve a través */
+function ambOuter(){
+ var el=document.getElementById("osea");if(!el)return;el.innerHTML="";var z=ISOW.zone,art={};
+ ISOW.R.amb.forEach(function(a){if(!art[a.k])art[a.k]=a.art});
+ art.cur='<path d="M-74 2c18-9 34-9 50 0s34 9 50 0 34-9 46-2" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".75"/><path d="M-50 10c14-6 26-6 38 0s26 6 38 0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".45"/>';
+ var r=(function(q){return function(){q=(q*16807)%2147483647;return (q-1)/2147483646}})(4241),W=z[2]-z[0],H=z[3]-z[1],cx=(z[0]+z[2])/2,cy=(z[1]+z[3])/2;
+ /* un punto en el anillo alrededor de la zona, entre d0 y d1 unidades por fuera de su orilla */
+ function ring(d0,d1){var side=Math.floor(r()*4),d=d0+r()*(d1-d0),u=r();
+  return side===0?[z[0]+u*W*1.3-W*.15,z[1]-d]:side===1?[z[0]+u*W*1.3-W*.15,z[3]+d]:side===2?[z[0]-d,z[1]+u*H*1.3-H*.15]:[z[2]+d,z[1]+u*H*1.3-H*.15]}
+ var plan=[["cur",26,60,900],["wave",30,40,700],["boat",7,160,620],["whale",3,220,640],["dolphin",4,120,480]];
+ plan.forEach(function(pl){if(!art[pl[0]])return;for(var i=0;i<pl[1];i++){var q=ring(pl[2],pl[3]),B=AMBBOX[pl[0]].slice(),d=document.createElement("div");
+  d.className="amb-s amb-"+pl[0]+" amb-far";d.innerHTML='<div class="amb-m"><svg viewBox="'+B.join(" ")+'" width="100%" height="100%">'+art[pl[0]]+'</svg></div>';
+  if(pl[0]==="whale"||pl[0]==="dolphin"||pl[0]==="boat"){var rp=document.createElement("i");rp.className="amb-rip";rp.style.top=(pl[0]==="whale"?64:pl[0]==="dolphin"?72:74)+"%";d.appendChild(rp)}
+  el.appendChild(d);var o={k:pl[0],i:100+i,x:q[0],y:q[1],B:B,el:d,m:d.firstChild,sub:pl[0]==="whale"?d.querySelector(".iso-spout"):null,rp:d.querySelector(".amb-rip"),vis:false,ph:r()*6.283,lo:pl[0]==="wave"||pl[0]==="cur"};
+  AMB.it.push(o)}});
 }
 /* tamaño y lugar en pantalla: solo al fijar la cámara, nunca en cada cuadro */
 function ambPlace(){
@@ -14142,6 +14262,8 @@ function ambPose(t){
    /* estela: un anillo que se abre detrás cada 2.2 s */
    var wv=((t+p)%2.2)/2.2,dir=cos(t/12+p)>=0?1:-1;ambRip(o,wv,(x-dir*14*wv)*s,1.3,y*s)}
   else if(o.k==="wave"){u=((t+p*1.7)%5.5)/5.5;op=.75*sin(u*Math.PI);x=10*u}
+  /* corriente: una ráfaga blanca que se desliza y se desvanece */
+  else if(o.k==="cur"){u=((t/7+p)%1);op=.9*sin(u*Math.PI);x=-40+80*u}
   var st=o.m.style;st.transform="translate3d("+(x*s).toFixed(1)+"px,"+(y*s).toFixed(1)+"px,0)"+(r?" rotate("+r.toFixed(1)+"deg)":"");
   if(op!==o.op){o.op=op;st.opacity=op.toFixed(2)}
  }
@@ -15282,9 +15404,10 @@ function openSkins(){
 
 /* isla pequeña donde se para Rumbo en el perfil: mismos colores del mapa */
 function pfIsle(){
- return '<svg class="pf-isle" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="120" cy="50" rx="112" ry="36" fill="var(--pf-sh1)"/><ellipse cx="120" cy="49" rx="98" ry="30" fill="var(--pf-sh2)"/>'+
-  '<ellipse cx="120" cy="50" rx="86" ry="25" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="12 9" stroke-linecap="round" opacity=".7"/>'+
-  '<ellipse cx="120" cy="47" rx="80" ry="22" fill="var(--pf-cliff)"/><ellipse cx="120" cy="43" rx="80" ry="22" fill="var(--pf-sand)"/><ellipse cx="120" cy="41" rx="64" ry="16.5" fill="var(--pf-grass2)"/><ellipse cx="120" cy="39.6" rx="64" ry="16.5" fill="var(--pf-grass)"/></svg>';
+ /* Rumbo se para en una nube esponjosa (antes era una isla con orilla punteada); sombra suave debajo */
+ var C=[[60,52,26],[92,40,34],[132,36,38],[170,44,30],[198,54,22],[120,58,44]],f=function(dy,col,k){return C.map(function(c){return '<circle cx="'+c[0]+'" cy="'+(c[1]+dy)+'" r="'+(c[2]*k)+'" fill="'+col+'"/>'}).join("")};
+ return '<svg class="pf-isle pf-cloud" viewBox="0 0 260 110" aria-hidden="true"><ellipse cx="130" cy="100" rx="96" ry="8" fill="var(--pf-csh)"/>'+
+  '<g>'+f(6,"var(--pf-c2)",1)+f(0,"var(--pf-c1)",1)+'<ellipse cx="104" cy="30" rx="30" ry="12" fill="#FFFFFF" opacity=".55"/></g></svg>';
 }
 /* rangos de explorador: suben con las lecciones que terminas (no inventan puntos) */
 var PF_RANKS=[[0,"Grumete"],[3,"Marinero"],[10,"Navegante"],[25,"Capitán"],[50,"Almirante"]];
@@ -15340,7 +15463,7 @@ function renderYo(keep){
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
  /* 1. portada: cielo, Rumbo en su isla, tu nombre y tu rango */
- h+='<section class="pf-cov at-in" style="--i:0"><div class="pf-sky" aria-hidden="true"><i class="pf-sun"></i><i class="pf-cl pf-cl1"></i><i class="pf-cl pf-cl2"></i><i class="pf-sea"></i></div>'+
+ h+='<section class="pf-cov at-in" style="--i:0"><div class="pf-sky" aria-hidden="true"><i class="pf-sun"></i><i class="pf-cl pf-cl1"></i><i class="pf-cl pf-cl2"></i><i class="pf-cl pf-cl3"></i></div>'+
   '<div class="pf-me"><div class="pf-stage">'+pfIsle()+rumboEl()+'</div>'+
   '<div class="pf-id"><button type="button" class="pf-rk" id="pfRk" style="--rk:'+RK.i+'" aria-label="Rango '+RK.n+'. Ver cómo subir">'+ico("starF")+'<span>'+RK.n+'</span><i class="pf-rk-q" aria-hidden="true">?</i></button>'+(DAYS?'<span class="pf-day" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+' '+(DAYS===1?'día':'días')+'</span>':'')+'<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
    '<p>'+esc(skinName(S.skin||""))+'</p>'+
@@ -15365,16 +15488,16 @@ function renderYo(keep){
  h+=pfMedals();
  /* 3. meta */
  h+='<section class="pf-goal at-in" style="--i:4"><i class="pf-gl-sh" aria-hidden="true"></i><i class="pf-gl-sp" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="pf-goal-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path class="pf-flg" d="M6.5 4.5c3-1.6 5.2 1.4 8.4 0 1-.4 2-.4 2.8 0v8c-.8-.4-1.8-.4-2.8 0-3.2 1.4-5.4-1.6-8.4 0Z" fill="currentColor"/></svg></span><div class="pf-goal-t"><div class="pf-eb">Tu siguiente misión</div>'+Y.meta+'<div class="ui-prog is-gold" style="--v:'+(keep?Y.pr.toFixed(3):0)+'" data-v="'+Y.pr.toFixed(3)+'"><i></i></div>'+(Y.pr<1?'<button type="button" class="pf-goal-go" id="pfGoMap">Ir al mapa'+ico("next")+'</button>':'')+'</div></section>';
- /* 6. ajustes: fichas de colores como la portada, el cielo de día o de noche y tus estados */
- var tile=function(id,ic,t,sub,c){return '<button type="button" class="pf-tl" id="'+id+'" style="--tc:'+c+'"><span class="pf-tl-ic">'+ico(ic)+'</span><b>'+t+'</b><span>'+sub+'</span>'+ico("next","pf-tl-go")+'</button>'};
- h+='<section class="at-sec at-in pf-aj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div><div class="pf-tls">'+
-  tile("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
-  tile("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s"),"#D9487A")+
-  tile("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
-  tile("edPerf2","flag","Mi perfil",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#E8603C")+'</div>'+
-  '<div class="pf-sky2'+(TEMA.dark()?' is-night':'')+'"><span class="pf-s2-art" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i><i class="pf-s2-st"></i><i class="pf-cl pf-cl1"></i></span><div class="pf-s2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></div><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
-  '<button type="button" class="pf-snd" id="pfSnd" role="switch" aria-checked="'+SFX.on+'"><span class="pf-tl-ic" style="--tc:#F6B53D">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-snd-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
-  '<div class="pf-edc"><div class="pf-edc-h"><span class="pf-tl-ic" style="--tc:#2E9E62">'+ico("globe")+'</span><div><b id="yEdoLab">Mis estados</b><span>Dónde vives y dónde quieres estudiar</span></div></div>'+edoWidget("y","yEdoLab")+'</div>'+
+ /* 6. ajustes: filas sueltas con su ícono de color, sin cajas; el día o noche y los sonidos se cambian ahí mismo */
+ var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
+ h+='<section class="at-sec at-in pf-aj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
+  r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
+  r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
+  r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
+  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#E8603C")+
+  '<div class="pf-r2 is-tema'+(TEMA.dark()?' is-night':'')+'" style="--tc:'+(TEMA.dark()?'#3A4E8C':'#F6B53D')+'"><span class="pf-r2-ic pf-sm" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i></span><span class="pf-r2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></span><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
+  '<button type="button" class="pf-r2" id="pfSnd" role="switch" aria-checked="'+SFX.on+'" style="--tc:#E0A72E"><span class="pf-r2-ic">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-r2-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
+  '<div class="pf-r2 is-edo" style="--tc:#2E9E62"><span class="pf-r2-ic">'+ico("globe")+'</span><span class="pf-r2-t"><b id="yEdoLab">Mis estados</b><span>Dónde vives y dónde quieres estudiar</span></span></div><div class="pf-edw">'+edoWidget("y","yEdoLab")+'</div>'+
   (typeof CUENTA!=="undefined"&&CUENTA.on()&&CUENTA.logged()?'<div class="ui-card pf-list pf-cta"><div class="pf-edo"><span class="pf-row-ic">'+ico(CUENTA.premium()?"starF":"user")+'</span><div class="pf-row-t"><b>'+esc(CUENTA.email())+'</b><span>'+(CUENTA.premium()?"Premium":"Versión gratis")+'</span></div></div>'+
    (CUENTA.premium()?'':row("ctPrem","star","Activar Premium","Todas las lecciones y el panel para tu familia"))+
    row("ctOut","back","Cerrar sesión","Tu avance queda guardado en tu cuenta")+'</div>':'')+
@@ -16198,40 +16321,25 @@ var SFX={on:true,ctx:null,bus:null,noise:null,last:0,said:0};
 /* el sonido viene encendido; quien lo apagó (vocatlas_sfx = "0") lo sigue teniendo apagado */
 try{SFX.on=localStorage.getItem("vocatlas_sfx")!=="0"}catch(e){}
 function sfxSet(v){SFX.on=!!v;try{localStorage.setItem("vocatlas_sfx",v?"1":"0")}catch(e){}}
-/* sonidos sintetizados (WebAudio, sin archivos): cada uno con ataque rápido, cuerpo y una cola corta con eco suave.
-   tap y tab son casi táctiles; pop, ok, coin y win son las recompensas (más brillo cuanto más grande el logro). */
-function sfxCtx(){var C=SFX.ctx;if(!C){C=SFX.ctx=new (window.AudioContext||window.webkitAudioContext)();
-  var m=C.createGain();m.gain.value=.55;var cmp=C.createDynamicsCompressor();m.connect(cmp);cmp.connect(C.destination);
-  /* eco corto: le da cuerpo a las campanitas sin ensuciar los clics */
-  var d=C.createDelay(),fb=C.createGain(),wet=C.createGain();d.delayTime.value=.11;fb.gain.value=.22;wet.gain.value=.18;d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(cmp);
-  SFX.bus=m;SFX.echo=d;var L=C.sampleRate*.5,buf=C.createBuffer(1,L,C.sampleRate),x=buf.getChannelData(0);for(var i=0;i<L;i++)x[i]=Math.random()*2-1;SFX.noise=buf}
+/* sonidos grabados (media/sfx, del paquete «Interface Sounds» de Kenney, CC0; ver DATOS.md). Se cargan con el primer toque
+   y se tocan con WebAudio: volumen propio por sonido y tono variable (p) para que una calificación más alta o una racha más
+   larga suene más aguda. Si un sonido aún no llega, simplemente no suena. */
+var SFXV={tap:.35,tab:.4,toggle:.45,tick:.22,pop:.55,coin:.5,ok:.55,win:.6,shine:.35,up:.55,swipe:.3,whoosh:.35,no:.45,err:.45,stamp:.6};
+function sfxCtx(){var C=SFX.ctx;if(!C){C=SFX.ctx=new (window.AudioContext||window.webkitAudioContext)();var m=C.createGain();m.gain.value=.9;m.connect(C.destination);SFX.bus=m;SFX.buf={};SFX.load()}
  if(C.state==="suspended")try{C.resume()}catch(e){}return C}
+SFX.load=function(){if(SFX.loading)return;SFX.loading=1;Object.keys(SFXV).forEach(function(k){
+ fetch("media/sfx/"+k+".m4a").then(function(r){return r.ok?r.arrayBuffer():null}).then(function(ab){if(!ab)return;
+  var done=function(b){SFX.buf[k]=b},p=SFX.ctx.decodeAudioData(ab,done,function(){});if(p&&p.then)p.then(done,function(){})}).catch(function(){})})};
+/* con el primer toque se abre el audio y se cargan los sonidos (los navegadores no dejan sonar nada antes) */
+document.addEventListener("pointerdown",function f(){document.removeEventListener("pointerdown",f,true);if(SFX.on)try{sfxCtx()}catch(e){}},true);
+function sfxPlay(k,rate,vol,at){var C=SFX.ctx,b=SFX.buf&&SFX.buf[k];if(!b)return;var s=C.createBufferSource(),g=C.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=(SFXV[k]||.5)*(vol||1);s.connect(g);g.connect(SFX.bus);s.start(C.currentTime+(at||0))}
 function sfx(k,o){
  if(!SFX.on)return;SFX.said=performance.now();o=o||{};
- try{
-  var C=sfxCtx(),t=C.currentTime+.005,B=SFX.bus,E=SFX.echo;
-  function tone(f,at,dur,type,vol,f2,echo){var os=C.createOscillator(),g=C.createGain();os.type=type||"sine";os.frequency.setValueAtTime(f,at);if(f2)os.frequency.exponentialRampToValueAtTime(f2,at+dur*.6);
-   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol||.2,at+.006);g.gain.exponentialRampToValueAtTime(.0001,at+dur);os.connect(g);g.connect(B);if(echo)g.connect(E);os.start(at);os.stop(at+dur+.03)}
-  function bell(f,at,dur,vol){tone(f,at,dur,"sine",vol,0,1);tone(f*2.01,at,dur*.55,"sine",(vol||.2)*.35,0,1);tone(f*3.02,at,dur*.3,"triangle",(vol||.2)*.12)}
-  function hiss(at,dur,f0,f1,vol,q){var n=C.createBufferSource(),bp=C.createBiquadFilter(),g=C.createGain();n.buffer=SFX.noise;n.loop=true;bp.type="bandpass";bp.Q.value=q||1.2;bp.frequency.setValueAtTime(f0,at);bp.frequency.exponentialRampToValueAtTime(f1,at+dur);
-   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol||.2,at+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,at+dur);n.connect(bp);bp.connect(g);g.connect(B);n.start(at);n.stop(at+dur+.02)}
-  var p=o.p||1;
-  switch(k){
-   case "tap":tone(1250*p,t,.045,"sine",.13,520*p);hiss(t,.03,3000,2000,.05,2);break;
-   case "tab":tone(520,t,.09,"sine",.12,780);tone(780,t+.04,.08,"sine",.07,1040);break;
-   case "pop":tone(380*p,t,.11,"sine",.22,1100*p);tone(1600*p,t+.03,.05,"triangle",.05);break;
-   case "swipe":hiss(t,.22,900,3800,.16,.9);tone(300,t,.12,"sine",.05,600);break;
-   case "whoosh":hiss(t,1.1,300,2400,.13,.7);hiss(t+.15,.9,1800,500,.07,.6);break;
-   case "coin":bell(988*p,t,.18,.15);bell(1319*p,t+.07,.42,.17);break;
-   case "ok":bell(784,t,.22,.16);bell(1175,t+.09,.5,.17);break;
-   case "toggle":tone(700,t,.05,"square",.03,900);tone(1100,t+.035,.06,"sine",.1);break;
-   case "stamp":tone(170,t,.16,"sine",.32,55);hiss(t,.09,1400,400,.18,.8);tone(2200,t+.01,.04,"triangle",.04);break;
-   case "no":tone(392,t,.12,"triangle",.1,330);tone(294,t+.09,.2,"triangle",.09,262);break;
-   case "tick":tone(2400*p,t,.025,"square",.025,1800*p);tone(1400*p,t,.03,"sine",.06);break;
-   case "err":tone(330,t,.16,"triangle",.13,240);tone(247,t+.1,.22,"triangle",.11,196);break;
-   case "win":[523,659,784,1047].forEach(function(f,i){bell(f,t+i*.085,i===3?.8:.3,.15)});hiss(t+.3,.5,6000,9000,.04,3);break;
-   case "up":[440,554,659,880,1109].forEach(function(f,i){bell(f*p,t+i*.06,.35,.11)});break;
-  }
+ try{sfxCtx();var p=o.p||1;
+  if(k==="win"){sfxPlay("win",1);sfxPlay("shine",1,1,.12);return}
+  if(k==="up"){sfxPlay("up",1);sfxPlay("shine",1.15,.8,.18);return}
+  if(k==="whoosh"){sfxPlay("whoosh",.75);return}
+  sfxPlay(k,p);
  }catch(e){}
 }
 /* cada botón suena al tocarlo (un clic suave). Si el botón ya hace su propio sonido en ese mismo toque, el clic se calla */
