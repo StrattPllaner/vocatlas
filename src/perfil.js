@@ -107,12 +107,62 @@ function pfSwing(rail,keep){if(!rail)return;dragRail(rail);if(RM())return;var la
  /* al abrir, el armario se asoma un poco para que se note que se desliza */
  var u=!keep&&rail.querySelector(".is-use");if(u&&u.parentNode.offsetLeft>rail.clientWidth*.6)rail.scrollLeft=u.parentNode.offsetLeft-24}
 /* ---------- medallas de las torres ---------- */
+/* ---------- medallas únicas ----------
+   Cada carrera tiene su propia medalla, armada de piezas elegidas por su nombre (siempre la misma para la misma carrera):
+   forma del cuerpo, listón y sus franjas, borde, dibujo del esmalte, adornos (laurel, rayos, estrellas, gema) y al centro su símbolo 3D. */
+var PF_MD2=["#F6B53D","#2F86C6","#E8603C","#2E9E62","#8A5CC7","#D9487A","#14323F","#FFFFFF"];
+function pfHash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function pfMedalArt(c,on){
+ var h=pfHash(c.id),pick=function(n,sh){return (h>>>sh)%n},col=c.color,c2=PF_MD2[pick(8,3)];if(c2.toLowerCase()===String(col).toLowerCase())c2=PF_MD2[(pick(8,3)+3)%8];
+ var uid="md"+h.toString(36),f=function(n){return n.toFixed(1)},P=[],i,a,r;
+ var MT=[["#FFE7A0","#F2C14E","#B57A12","#8A5A0A","#FFF3CF"],["#FFFFFF","#C9D3DC","#7C8B98","#56636E","#F4F7FA"],["#FFD9B0","#D08A4E","#8E4E22","#6A3615","#FFE8D2"],["#FFE3DC","#E8A196","#A65E55","#7E3F38","#FFF0EC"]][pick(4,24)];
+ /* 1. listón: dos colas en V con franjas */
+ var rb=pick(3,6),tail=function(x,rot){return '<g transform="translate('+x+' 6) rotate('+rot+')"><path d="M-11 0H11V58L0 48L-11 58Z" fill="'+col+'"/>'+
+  (rb===0?'<rect x="-3" y="0" width="6" height="50" fill="'+c2+'"/>':rb===1?'<rect x="-8" y="0" width="3.5" height="52" fill="'+c2+'"/><rect x="4.5" y="0" width="3.5" height="52" fill="'+c2+'"/>':'<path d="M-11 12L0 20L11 12M-11 26L0 34L11 26" fill="none" stroke="'+c2+'" stroke-width="3.5"/>')+
+  '<path d="M-11 0H11V58L0 48L-11 58Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/></g>'};
+ P.push(tail(-11,20)+tail(11,-20));
+ /* 2. detrás: rayos o laurel */
+ var deco=pick(5,9);
+ if(deco===4){var wg=function(sx){var q="";for(var j=0;j<4;j++)q+='<path d="M'+(sx*28)+' '+(-14+j*7)+'Q'+(sx*(48-j*3))+' '+(-22+j*9)+' '+(sx*(52-j*6))+' '+(-4+j*9)+'Q'+(sx*40)+' '+(-2+j*7)+' '+(sx*28)+' '+(-6+j*7)+'Z"/>';return q};
+  P.push('<g fill="'+MT[4]+'" stroke="'+MT[2]+'" stroke-width="1.3">'+wg(1)+wg(-1)+'</g>')}
+ if(deco===0){var rs="";for(i=0;i<16;i++){a=i/16*Math.PI*2;rs+='<path d="M0 0L'+f(Math.cos(a-.09)*50)+' '+f(Math.sin(a-.09)*50)+'L'+f(Math.cos(a+.09)*50)+' '+f(Math.sin(a+.09)*50)+'Z"/>'}P.push('<g class="md-rays" fill="'+c2+'" opacity=".35">'+rs+'</g>')}
+ if(deco===1||deco===3){var lf="";for(i=0;i<7;i++){a=(115+i*19)*Math.PI/180;var lx=Math.cos(a)*38,ly=Math.sin(a)*38,ang=(a*180/Math.PI)+90;
+   lf+='<ellipse cx="'+f(lx)+'" cy="'+f(ly)+'" rx="4.2" ry="9" transform="rotate('+f(ang+25)+' '+f(lx)+' '+f(ly)+')"/><ellipse cx="'+f(-lx)+'" cy="'+f(ly)+'" rx="4.2" ry="9" transform="rotate('+f(-ang-25)+' '+f(-lx)+' '+f(ly)+')"/>'}
+  P.push('<g fill="#5FA463" stroke="#2F6E3A" stroke-width="1">'+lf+'</g>')}
+ /* 3. cuerpo: forma propia */
+ var sh=pick(8,12),R=34,d="";
+ if(sh===0){var n=14+pick(4,15)*2;for(i=0;i<n;i++){a=i/n*Math.PI*2;var a2=(i+.5)/n*Math.PI*2;d+=(i?"L":"M")+f(Math.cos(a)*R)+" "+f(Math.sin(a)*R)+"Q"+f(Math.cos(a2)*(R+5))+" "+f(Math.sin(a2)*(R+5))+" "+f(Math.cos((i+1)/n*Math.PI*2)*R)+" "+f(Math.sin((i+1)/n*Math.PI*2)*R)}d+="Z"}
+ else if(sh===1||sh===2){var k=sh===1?6:8;for(i=0;i<k;i++){a=i/k*Math.PI*2-Math.PI/2;d+=(i?"L":"M")+f(Math.cos(a)*(R+3))+" "+f(Math.sin(a)*(R+3))}d+="Z"}
+ else if(sh===3){var np=8+pick(3,15)*2;for(i=0;i<np*2;i++){a=i/(np*2)*Math.PI*2-Math.PI/2;r=i%2?R-3:R+7;d+=(i?"L":"M")+f(Math.cos(a)*r)+" "+f(Math.sin(a)*r)}d+="Z"}
+ else if(sh===4){d="M0 -38C14 -31 26 -30 34 -30C34 2 26 24 0 38C-26 24 -34 2 -34 -30C-26 -30 -14 -31 0 -38Z"}
+ else if(sh===6){var pn=8+pick(2,27)*2;for(i=0;i<pn;i++){a=i/pn*Math.PI*2;var b1=(i+.5)/pn*Math.PI*2;d+=(i?"":"M"+f(Math.cos(a)*(R-4))+" "+f(Math.sin(a)*(R-4)))+"Q"+f(Math.cos(b1)*(R+12))+" "+f(Math.sin(b1)*(R+12))+" "+f(Math.cos((i+1)/pn*Math.PI*2)*(R-4))+" "+f(Math.sin((i+1)/pn*Math.PI*2)*(R-4))}d+="Z"}
+ else if(sh===7){d="M0 -42L40 0L0 42L-40 0Z"}
+ else{var nt=12;for(i=0;i<nt*4;i++){a=i/(nt*4)*Math.PI*2;r=(i%4<2)?R+5:R;d+=(i?"L":"M")+f(Math.cos(a)*r)+" "+f(Math.sin(a)*r)}d+="Z"}
+ P.push('<defs><linearGradient id="'+uid+'g" x1="0" y1="-1" x2=".4" y2="1"><stop offset="0" stop-color="'+MT[0]+'"/><stop offset=".45" stop-color="'+MT[1]+'"/><stop offset="1" stop-color="'+MT[2]+'"/></linearGradient>'+
+  '<radialGradient id="'+uid+'e" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".35" stop-color="'+col+'"/><stop offset="1" stop-color="'+col+'" stop-opacity=".85"/></radialGradient></defs>');
+ P.push('<path d="'+d+'" fill="'+MT[3]+'" transform="translate(0 3)"/><path d="'+d+'" fill="url(#'+uid+'g)" stroke="'+MT[2]+'" stroke-width="1.5"/>');
+ /* 4. esmalte con su dibujo */
+ P.push('<circle r="23" fill="url(#'+uid+'e)" stroke="'+MT[4]+'" stroke-width="2.2"/>');
+ var pat=pick(4,18);
+ if(pat===0){var dts="";for(i=0;i<12;i++){a=i/12*Math.PI*2;dts+='<circle cx="'+f(Math.cos(a)*27.5)+'" cy="'+f(Math.sin(a)*27.5)+'" r="1.6"/>'}P.push('<g fill="'+MT[4]+'">'+dts+'</g>')}
+ else if(pat===1)P.push('<circle r="27.5" fill="none" stroke="'+MT[4]+'" stroke-width="1.4" stroke-dasharray="3 3"/>');
+ else if(pat===2){var wv="";for(i=0;i<=36;i++){a=i/36*Math.PI*2;r=27.5+Math.sin(i*1.75)*1.6;wv+=(i?"L":"M")+f(Math.cos(a)*r)+" "+f(Math.sin(a)*r)}P.push('<path d="'+wv+'" fill="none" stroke="'+MT[4]+'" stroke-width="1.3"/>')}
+ /* 5. arriba: gema o estrellitas */
+ var top=pick(3,20);
+ if(top===0)P.push('<path d="M0 -44L6 -38L0 -31L-6 -38Z" fill="'+c2+'" stroke="#FFFFFF" stroke-width="1.5"/>');
+ else if(top===1){var st=function(x,y,s){var q="";for(var j=0;j<10;j++){var aa=j/10*Math.PI*2-Math.PI/2,rr=j%2?s*.45:s;q+=(j?"L":"M")+f(x+Math.cos(aa)*rr)+" "+f(y+Math.sin(aa)*rr)}return '<path d="'+q+'Z"/>'};P.push('<g fill="#FFE07A" stroke="#B57A12" stroke-width="1">'+st(0,-41,6)+st(-14,-37,4)+st(14,-37,4)+'</g>')}
+ if(pick(3,29)===0)P.push('<path d="M-26 27H26L22 34L26 41H-26L-22 34Z" fill="'+c2+'" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M-18 34H18" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="2 3" opacity=".8"/>');
+ /* brillo que pasa */
+ P.push('<path class="md-gl" d="M-30 -40L-18 -40L18 40L6 40Z" fill="#FFFFFF" opacity=".0"/>');
+ var img=typeof SIMB!=="undefined"&&SIMB.has&&SIMB.has(c.id)?SIMB.icon(c.id,"a",50).replace('class="sy"','class="sy pf-md-sy"'+(on?'':' data-sp="0"')):'<b class="pf-md-in">'+esc(c.name.charAt(0))+'</b>';
+ return '<span class="pf-md-art"><svg viewBox="-50 -50 100 130" aria-hidden="true"><g transform="translate(0 4)">'+P.join("")+'</g></svg>'+img+'</span>'}
 function pfMedals(){
- var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,won.length?2:3);
- if(!M.length)return "";var star=typeof TORRE!=="undefined"&&TORRE.star;
- var md=function(m,on){var left=m.p.total-m.p.done;return '<button type="button" class="pf-md'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--v:'+m.p.p.toFixed(3)+'" aria-label="Medalla de '+esc(m.c.name)+(on?', ganada':', te faltan '+left+' lecciones')+'"><span class="pf-md-a">'+(star?'<svg viewBox="-50 -50 100 100" aria-hidden="true">'+TORRE.star(on,m.c.color)+'</svg>':'')+(on?'':'<svg class="pf-md-r" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18" pathLength="100" style="stroke-dasharray:100;stroke-dashoffset:'+(100-m.p.p*100).toFixed(1)+'"/></svg>')+'</span><b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':left===1?'Falta 1 lección':'Faltan '+left)+'</small></button>'};
+ var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,Math.max(3,8-won.length));
+ if(!M.length)return "";
+ var md=function(m,on){var left=m.p.total-m.p.done;return '<button type="button" class="pf-md'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--v:'+m.p.p.toFixed(3)+'" aria-label="Medalla de '+esc(m.c.name)+(on?', ganada':', te faltan '+left+' lecciones')+'">'+pfMedalArt(m.c,on)+
+  '<b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
  return '<section class="at-sec at-in pf-meds" style="--i:5"><div class="at-sh"><h3>Tus medallas <span class="pf-count num">'+won.length+'/'+M.length+'</span></h3></div>'+
-  '<p class="pf-lead">'+(won.length?'Una por cada torre que terminas. Las grises son las más cercanas.':'Terminas una torre, ganas su medalla. Las más cercanas:')+'</p>'+
+  '<p class="pf-lead">'+(won.length?'Una distinta por cada carrera que terminas. Desliza para verlas.':'Cada carrera tiene su propia medalla: termina su torre y es tuya. Desliza para verlas.')+'</p>'+
   '<div class="pf-mds">'+won.map(function(m){return md(m,1)}).join("")+near.map(function(m){return md(m,0)}).join("")+'</div></section>'}
 /* ---------- rangos: qué son y cómo se sube ---------- */
 var PF_RK_TXT=["Apenas subes al barco: estás conociendo las carreras.","Ya sabes moverte en cubierta: conoces lo básico de varias carreras.","Lees el mapa: sabes de qué tratan tus carreras y en qué se parecen.","Llevas el timón: conoces a fondo varias carreras.","Dominas el mar: exploraste muchísimo y sabes lo que buscas."];
@@ -129,7 +179,14 @@ function renderYo(keep){
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
  /* 1. portada: cielo, Rumbo en su isla, tu nombre y tu rango */
- h+='<section class="pf-cov at-in" style="--i:0"><div class="pf-sky" aria-hidden="true"><i class="pf-sun"></i><i class="pf-cl pf-cl1"></i><i class="pf-cl pf-cl2"></i><i class="pf-cl pf-cl3"></i></div>'+
+ h+='<section class="pf-cov at-in" style="--i:0"><div class="pf-sky" aria-hidden="true"><i class="pf-sun"><i class="pf-rays"></i></i>'+
+  '<i class="pf-stars"></i>'+
+  '<svg class="pf-far" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax meet"><g class="pf-fi pf-fi1"><path d="M40 70h46l-6 8c-4 10-12 18-17 26-5-8-13-16-17-26z" fill="var(--pf-far2)"/><path d="M40 70c4-10 14-14 23-12 8-6 18-3 23 4v8H40z" fill="var(--pf-far1)"/><path d="M60 58v-9m0 0 5 3m-5-3-5 3" stroke="var(--pf-far2)" stroke-width="2" fill="none"/></g>'+
+  '<g class="pf-fi pf-fi2"><path d="M300 40h30l-4 6c-3 7-8 12-11 18-3-6-8-11-11-18z" fill="var(--pf-far2)"/><path d="M300 40c3-7 9-9 15-8 5-4 12-2 15 3v5h-30z" fill="var(--pf-far1)"/></g></svg>'+
+  '<i class="pf-cl pf-cl1"></i><i class="pf-cl pf-cl2"></i>'+
+  '<span class="pf-plane"><svg viewBox="-60 -20 80 40"><path class="pf-trail" d="M-58 10C-46 -6 -34 14 -22 2S-8 -2 -2 2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M18 -4L-8 -12L0 4Z" fill="#FFFFFF"/><path d="M18 -4L0 4L-2 12Z" fill="#E3EEF5"/><path d="M18 -4L0 4" stroke="#9DB7C9" stroke-width="1"/></svg></span>'+
+  '<svg class="pf-birds" viewBox="0 0 60 24"><path d="M2 10q5-6 10 0q5-6 10 0M30 4q4-5 8 0q4-5 8 0M40 18q3-4 6 0q3-4 6 0" fill="none" stroke="var(--pf-bird)" stroke-width="2" stroke-linecap="round"/></svg>'+
+  '<i class="pf-fl pf-fl1"></i><i class="pf-fl pf-fl2"></i><i class="pf-fl pf-fl3"></i></div>'+
   '<div class="pf-me"><div class="pf-stage">'+pfIsle()+rumboEl()+'</div>'+
   '<div class="pf-id"><button type="button" class="pf-rk" id="pfRk" style="--rk:'+RK.i+'" aria-label="Rango '+RK.n+'. Ver cómo subir">'+ico("starF")+'<span>'+RK.n+'</span><i class="pf-rk-q" aria-hidden="true">?</i></button>'+(DAYS?'<span class="pf-day" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+' '+(DAYS===1?'día':'días')+'</span>':'')+'<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
    '<p>'+esc(skinName(S.skin||""))+'</p>'+
@@ -145,8 +202,14 @@ function renderYo(keep){
  /* 3. tu pasaporte, en chiquito: tocarlo lo abre para cambiar lo que quieras */
  var ps=[["Nombre",!!S.nick],["Estado",!!S.edo],["Grado",!!S.grado],["Edad",S.edad!=null&&S.edad!==""],["Estudiar",(S.edoGo||[]).length>0]],pd=ps.filter(function(x){return x[1]}).length;
  var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
- h+='<button type="button" class="pf-pas at-in" style="--i:2" id="edPerf" aria-label="Abrir mi pasaporte para editarlo"><span class="pf-pas-l"><small>Pasaporte de explorador</small><b>'+(S.nick?esc(S.nick):"Sin nombre")+'</b><span>'+(who.length?esc(who.join(" · ")):"Toca para llenarlo")+'</span></span>'+
-  '<span class="pf-pas-s" aria-label="'+pd+' de 5 sellos">'+ps.map(function(x,i){return '<i class="'+(x[1]?"on":"")+'" style="--c:'+["#E8603C","#2F86C6","#2E9E62","#C98A0B","#8A5CC7"][i]+'" title="'+x[0]+'"></i>'}).join("")+'</span><span class="pf-pas-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
+ /* una libretita: la tapa se abre sola y adentro están tu foto, tus datos y los sellos que ya tienes */
+ var SG=['M0 -6L6 0L0 6L-6 0Z','M-6 4L0 -6L6 4Z','M-5 -5H5V5H-5Z','M0 -6L1.8 -1.8L6 -1.8L2.6 1L3.8 5.6L0 3L-3.8 5.6L-2.6 1L-3.8 -1.8L-1.8 -1.8Z','M-6 0A6 6 0 1 0 6 0A6 6 0 1 0 -6 0'];
+ h+='<button type="button" class="pf-pp at-in" style="--i:2" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editarlo">'+
+  '<span class="pf-bk" aria-hidden="true"><span class="pf-bk-l"><i class="pf-bk-ph">'+esc((S.nick||"?").charAt(0).toUpperCase())+'</i><i class="pf-bk-ln"></i><i class="pf-bk-ln s"></i><i class="pf-bk-ln"></i></span>'+
+  '<span class="pf-bk-r">'+ps.map(function(x,i){var c=["#E8603C","#2F86C6","#2E9E62","#C98A0B","#8A5CC7"][i];return '<svg class="pf-st'+(x[1]?' on':'')+'" style="--c:'+c+';--r:'+((i*37)%30-15)+'deg;--d:'+(i*.12+.9).toFixed(2)+'s" viewBox="-10 -10 20 20"><circle r="8.5" fill="none" stroke="'+c+'" stroke-width="1.6"'+(x[1]?'':' stroke-dasharray="2 2"')+'/>'+(x[1]?'<path d="'+SG[i]+'" fill="'+c+'" transform="scale(.75)"/>':'')+'</svg>'}).join("")+'</span>'+
+  '<span class="pf-bk-c"><svg viewBox="-20 -20 40 40"><circle r="11" fill="none" stroke="#E8C46A" stroke-width="1.6"/><path d="M-11 0H11M0 -11C-6 -5 -6 5 0 11M0 -11C6 -5 6 5 0 11" fill="none" stroke="#E8C46A" stroke-width="1.3"/></svg><b>PASAPORTE</b></span></span>'+
+  '<span class="pf-pp-t"><small>Pasaporte · '+pd+'/5 sellos</small><b>'+(S.nick?esc(S.nick):"Sin nombre")+'</b><span>'+(who.length?esc(who.join(" · ")):"Toca para llenarlo")+'</span></span>'+
+  '<span class="pf-pp-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
  /* 4. tu armario: los trajes de Rumbo colgados en ganchos; se desliza de lado y se mecen */
  h+='<section class="at-sec at-in pf-col" style="--i:3"><div class="at-sh"><h3>Tu armario <span class="pf-count num">'+won+'/'+tot+'</span></h3><button type="button" class="at-link" id="pfAll">Ver todos</button></div>'+
   '<p class="pf-lead">Desliza para ver los trajes. Ganas uno al terminar «Pruébala» de esa carrera.</p>'+pfWard(skinOrder())+'</section>';
@@ -174,7 +237,9 @@ function renderYo(keep){
   var x=v.querySelector(".pf-xpb i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"));var r=v.querySelector(".pf-n-cl .fg");if(r)r.style.strokeDashoffset=r.getAttribute("data-off")})})}
  skBind(v);escBind(v);
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
- $("#edPerf").onclick=$("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
+ $("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
+ /* el pasaporte: suena a libro, la tapa se cierra un instante y se abre la edición */
+ $("#edPerf").onclick=function(){var b=this;if(typeof sfx==="function")sfx("book");b.classList.add("is-tap");setTimeout(function(){showFlow("perfil",1,"edit")},RM()?0:380)};
  $("#edPick").onclick=function(){openPicker("edit")};
  $("#fmOpen").onclick=FAM.open;
  if($("#ctOut"))$("#ctOut").onclick=CUENTA.confirmOut;

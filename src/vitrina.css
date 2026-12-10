@@ -502,3 +502,119 @@ div.pf-r2{cursor:default}
 @media (min-width:1024px) and (prefers-color-scheme:dark){.pf.vwrap>.pf-cov{background:linear-gradient(180deg,#1E3F5A 0%,#25506E 50%,#1A3A4E 80%,var(--c-bg) 100%)}}
 @media (prefers-reduced-motion:reduce){.pf-stage .pf-cloud,.pf-cl3{animation:none}}
 .pf-gl-sp{display:none}
+/* ---------- v101: la V de la carga gira mientras el mapa se prepara ---------- */
+#boot.bt-hold .bt4,#boot.bt-hold .bt4 *{animation-play-state:paused!important}
+#boot.bt-hold .bt4-hl{animation:bt4HL 1.5s cubic-bezier(.25,.8,.3,1) .15s both,btSpin .8s linear infinite!important;animation-play-state:paused,running!important}
+#boot.bt-hold .bt4-hr{animation:bt4HR 1.5s cubic-bezier(.25,.8,.3,1) .15s both,btSpin 1.05s linear infinite!important;animation-play-state:paused,running!important}
+@keyframes btSpin{from{rotate:0deg}to{rotate:360deg}}
+#boot{z-index:900}
+/* símbolos que giran (tira de 24 ángulos) */
+img.sy-sp{background-repeat:no-repeat;background-size:2400% 100%;background-position:0 0;animation:sySpin var(--spd,7s) steps(24,jump-none) infinite}
+img.sy-sp.sy-whirl{animation:sySpin .45s steps(24,jump-none) 3,syHop 1.35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes sySpin{to{background-position:100% 0}}
+@keyframes syHop{40%{transform:translateY(-10%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){img.sy-sp{animation:none}}
+/* ---------- v101: medallas únicas en una fila que se desliza ---------- */
+.pf-mds{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 4px 14px;margin:0 -20px;padding-left:20px;padding-right:20px;scroll-padding:0 20px}
+.pf-mds::after{display:none}
+.pf-md{flex:none;width:112px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;font-family:var(--ff);color:var(--c-ink);-webkit-tap-highlight-color:transparent}
+.pf-md:active{transform:scale(.95)}
+.pf-md-art{position:relative;display:block;width:104px;height:135px;margin-bottom:2px}
+.pf-md-art>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 8px rgba(20,50,63,.18))}
+.pf-md-sy{position:absolute;left:50%;top:41.5%;width:50px;height:50px;translate:-50% -50%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pf-md-in{position:absolute;left:50%;top:41.5%;translate:-50% -50%;font:900 24px/1 var(--ff);color:#fff}
+.pf-md:not(.is-on) .pf-md-art{filter:grayscale(1) contrast(.9);opacity:.5}
+.pf-md:not(.is-on):hover .pf-md-art{opacity:.7}
+.pf-md.is-on .pf-md-art{animation:pfMedSw 4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes pfMedSw{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.pf-md.is-on .md-gl{animation:pfMedGl 3.6s ease-in-out infinite}
+@keyframes pfMedGl{0%,60%{opacity:0;transform:translateX(-30px)}70%{opacity:.5}85%,100%{opacity:0;transform:translateX(40px)}}
+.pf-md .md-rays{transform-origin:0 0;animation:pfMedRays 24s linear infinite}
+@keyframes pfMedRays{to{transform:rotate(360deg)}}
+.pf-md b{margin:0;font:800 14px/1.15 var(--ff);text-align:center}
+.pf-md small{display:flex;flex-direction:column;align-items:center;gap:4px;font:700 12px/1.2 var(--ff);color:var(--c-ink-2)}
+.pf-md-bar{display:block;width:64px;height:5px;border-radius:9px;background:var(--c-sunken);overflow:hidden}
+.pf-md-bar>i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.pf-md.is-on small{color:#8F6206}
+.pf-md-a,.pf-md-r{display:none}
+@media (min-width:1024px){.pf-mds{flex-wrap:wrap;overflow:visible;margin:0;padding:6px 0 14px;gap:22px 18px}}
+@media (prefers-color-scheme:dark){.pf-md.is-on small{color:#F2C55C}.pf-md-art>svg{filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}}
+@media (prefers-reduced-motion:reduce){.pf-md.is-on .pf-md-art,.pf-md.is-on .md-gl,.pf-md .md-rays{animation:none}}
+/* ---------- v101: el pasaporte es una libretita que se abre ---------- */
+.pf-pas{display:none}
+.pf-pp{display:flex;align-items:center;gap:16px;width:100%;padding:4px 0 16px;margin:0 0 10px;border:0;border-bottom:1.5px solid var(--c-line);background:none;font-family:var(--ff);color:var(--c-ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-bk{position:relative;flex:none;display:flex;width:112px;height:70px;perspective:420px;filter:drop-shadow(0 6px 6px rgba(20,50,63,.18))}
+.pf-bk-l,.pf-bk-r{position:relative;width:50%;height:100%;background:#FFFBF0;border:1.5px solid #E5D9BF}
+.pf-bk-l{border-radius:6px 2px 2px 6px;border-right-width:.75px;padding:7px 6px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(90deg,#FFFBF0 80%,#EFE5CE)}
+.pf-bk-r{border-radius:2px 6px 6px 2px;border-left-width:.75px;display:grid;grid-template-columns:repeat(3,1fr);align-content:center;justify-items:center;gap:2px;padding:4px;background:linear-gradient(90deg,#EFE5CE,#FFFBF0 20%)}
+.pf-bk-ph{display:grid;place-items:center;width:20px;height:22px;border-radius:4px;background:#2F86C6;color:#fff;font:900 12px/1 var(--ff);font-style:normal}
+.pf-bk-ln{display:block;height:3px;width:90%;border-radius:2px;background:#D9CCB0}.pf-bk-ln.s{width:60%}
+.pf-st{width:16px;height:16px;rotate:var(--r);opacity:.5}
+.pf-st.on{opacity:1;animation:pfStamp .4s cubic-bezier(.3,1.8,.5,1) var(--d) both}
+@keyframes pfStamp{from{transform:scale(2.2);opacity:0}}
+/* la tapa: azul marino con letras doradas; está cerrada sobre la hoja derecha y se abre hacia la izquierda */
+.pf-bk-c{position:absolute;right:0;top:-1px;bottom:-1px;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:2px 7px 7px 2px;background:linear-gradient(135deg,#1F4E79,#173A5C);color:#E8C46A;
+ transform-origin:0 50%;animation:pfBkOpen .9s cubic-bezier(.3,1.2,.4,1) .35s both;box-shadow:inset 0 0 0 2px rgba(232,196,106,.35)}
+.pf-bk-c svg{width:24px;height:24px}.pf-bk-c b{font:900 6.5px/1 var(--ff);letter-spacing:.12em}
+@keyframes pfBkOpen{0%{transform:rotateY(0);opacity:1}49%{opacity:1}50%,100%{opacity:0}100%{transform:rotateY(-178deg)}}
+.pf-pp.is-tap .pf-bk-c{animation:pfBkShut .38s ease-in both}
+@keyframes pfBkShut{0%,50%{opacity:0}0%{transform:rotateY(-178deg)}51%{opacity:1}100%{transform:rotateY(0);opacity:1}}
+.pf-pp:hover .pf-bk{transform:rotate(-3deg)}.pf-bk{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pf-pp-t{flex:1;min-width:0}
+.pf-pp-t small{display:block;font:800 11px/1.2 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#B8452A}
+.pf-pp-t b{display:block;font:900 18px/1.2 var(--ff)}
+.pf-pp-t>span{display:block;font:600 13px/1.3 var(--ff);color:var(--c-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-pp-go{flex:none;display:inline-flex;align-items:center;gap:4px;font:800 14px/1 var(--ff);color:#B8452A}
+.pf-pp-go .ui-ico{width:16px;height:16px}
+.pf-pp:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px;border-radius:12px}
+@media (max-width:360px){.pf-pp-go{display:none}}
+@media (prefers-color-scheme:dark){.pf-pp-t small,.pf-pp-go{color:#FF9A7E}.pf-bk-l,.pf-bk-r{filter:brightness(.92)}}
+@media (prefers-reduced-motion:reduce){.pf-bk-c{animation:none;opacity:0}.pf-st.on{animation:none}.pf-pp.is-tap .pf-bk-c{animation:none}}
+/* ---------- v101: la portada es una escena: cielo con horizonte, sol con rayos, islas lejanas, avión de papel y piso de nubes ---------- */
+.pf{--pf-far1:#CBE6D4;--pf-far2:#B9D4DE;--pf-bird:rgba(20,50,63,.45);--pf-f1:#EAF4FA;--pf-f2:#F6FAFB}
+.pf-cov{background:linear-gradient(180deg,#78BFE6 0%,#A9D8F0 38%,#D7EEF7 62%,#FBEBDC 80%,var(--c-bg) 100%)!important;padding-bottom:0}
+.pf-sky{overflow:hidden}
+.pf-sun{right:8%;top:22px;width:96px;height:96px;background:radial-gradient(circle,#FFF8D6 0 30%,rgba(255,232,150,.55) 46%,transparent 70%)}
+.pf-rays{position:absolute;inset:-60px;border-radius:50%;background:repeating-conic-gradient(rgba(255,245,200,.32) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:pfRays 60s linear infinite}
+@keyframes pfRays{to{transform:rotate(360deg)}}
+.pf-stars{position:absolute;inset:0 0 40% 0;opacity:0;background-image:radial-gradient(1.6px 1.6px at 12% 20%,#fff,transparent),radial-gradient(1.2px 1.2px at 30% 52%,#fff,transparent),radial-gradient(1.8px 1.8px at 48% 14%,#fff,transparent),radial-gradient(1.2px 1.2px at 66% 40%,#fff,transparent),radial-gradient(1.6px 1.6px at 84% 62%,#fff,transparent),radial-gradient(1.2px 1.2px at 92% 18%,#fff,transparent),radial-gradient(1.4px 1.4px at 22% 74%,#fff,transparent),radial-gradient(1.2px 1.2px at 58% 70%,#fff,transparent)}
+.pf-far{position:absolute;left:0;right:0;bottom:84px;width:100%;height:90px}
+.pf-fi1{animation:pfFloat 7s ease-in-out infinite}.pf-fi2{animation:pfFloat 9s ease-in-out -3s infinite}
+@keyframes pfFloat{50%{transform:translateY(-5px)}}
+.pf-plane{position:absolute;left:0;top:44px;width:80px;height:40px;animation:pfPlane 16s linear infinite;opacity:.95}
+.pf-plane svg{width:100%;height:100%;overflow:visible;animation:pfBob 2.4s ease-in-out infinite}
+@keyframes pfPlane{0%{transform:translateX(-100px)}100%{transform:translateX(calc(100vw + 40px))}}
+@keyframes pfBob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.pf-birds{position:absolute;left:42%;top:26px;width:52px;height:21px;animation:pfBirds 22s ease-in-out infinite alternate}
+@keyframes pfBirds{to{transform:translate(40px,8px)}}
+.pf-fl{position:absolute;left:-40px;right:-40px;bottom:0;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20100%22%3E%3Cg%20fill%3D%22%23000%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2262%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2248%22%20r%3D%2236%22/%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2260%22%20r%3D%2228%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2244%22%20r%3D%2240%22/%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%2260%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%2262%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2262%22%20r%3D%2230%22/%3E%3Crect%20x%3D%220%22%20y%3D%2262%22%20width%3D%22240%22%20height%3D%2238%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 100%/240px 100%;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20100%22%3E%3Cg%20fill%3D%22%23000%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2262%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2248%22%20r%3D%2236%22/%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2260%22%20r%3D%2228%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2244%22%20r%3D%2240%22/%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%2260%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%2262%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2262%22%20r%3D%2230%22/%3E%3Crect%20x%3D%220%22%20y%3D%2262%22%20width%3D%22240%22%20height%3D%2238%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 100%/240px 100%}
+.pf-fl1{height:150px;background:var(--pf-f1);opacity:.75;animation:pfFl 60s linear infinite;-webkit-mask-size:320px 100%;mask-size:320px 100%}
+.pf-fl2{height:118px;background:var(--pf-f2);animation:pfFl 40s linear infinite reverse;-webkit-mask-position:120px 100%;mask-position:120px 100%}
+.pf-fl3{height:92px;background:var(--c-bg);-webkit-mask-size:200px 100%;mask-size:200px 100%;-webkit-mask-position:60px 100%;mask-position:60px 100%}
+@keyframes pfFl{to{transform:translateX(40px)}}
+.pf-cov .pf-me,.pf-cov .pf-nums{position:relative}
+.pf-cov .pf-nums{padding-top:4px}
+.pf-stage .pf-cloud{display:none}
+.pf-stage .rb{margin-bottom:22px}
+@media (prefers-color-scheme:dark){
+ .pf{--pf-far1:#2F5470;--pf-far2:#24435C;--pf-bird:rgba(255,255,255,.3);--pf-f1:#20384E;--pf-f2:#1B3044}
+ .pf-cov{background:linear-gradient(180deg,#0F2138 0%,#183456 45%,#21476B 75%,var(--c-bg) 100%)!important}
+ .pf-sun{background:radial-gradient(circle,#F6EFE2 0 22%,rgba(246,239,226,.18) 40%,transparent 66%);box-shadow:none}
+ .pf-rays{display:none}.pf-stars{opacity:.9;animation:pfTw 4s ease-in-out infinite alternate}
+ .pf-plane{opacity:.6}
+}
+@keyframes pfTw{to{opacity:.45}}
+@media (min-width:1024px){
+ .pf.vwrap>.pf-cov{border-radius:0!important;margin:-28px -40px 10px!important;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);background:linear-gradient(180deg,#78BFE6 0%,#A9D8F0 38%,#D7EEF7 62%,#FBEBDC 80%,var(--c-bg) 100%)!important}
+ .pf-far{bottom:70px;height:120px}
+}
+@media (min-width:1024px) and (prefers-color-scheme:dark){.pf.vwrap>.pf-cov{background:linear-gradient(180deg,#0F2138 0%,#183456 45%,#21476B 75%,var(--c-bg) 100%)!important}}
+@media (prefers-reduced-motion:reduce){.pf-rays,.pf-plane,.pf-plane svg,.pf-birds,.pf-fl,.pf-fi1,.pf-fi2,.pf-stars{animation:none}.pf-plane{transform:translateX(30vw)}}
+/* escritorio: pasaporte y misión arriba, armario y medallas a la izquierda, ajustes a la derecha */
+@media (min-width:1024px){
+ .pf.vwrap>.pf-pp{grid-column:1;grid-row:2;align-self:start}
+ .pf.vwrap>.pf-goal{grid-column:2;grid-row:2}
+ .pf.vwrap>.pf-col{grid-column:1;grid-row:3}
+ .pf.vwrap>.pf-meds{grid-column:1;grid-row:4}
+ .pf.vwrap>.pf-aj{grid-column:2;grid-row:3 / span 3}
+}

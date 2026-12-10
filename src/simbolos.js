@@ -267,3 +267,32 @@ var SIMB=(function(){
  function names(id){var s=S[id];return s?s.n.split("|"):[]}
  return {parts:function(id,v){return partsOf(id,v)},mat:mat,icon:icon,six:six,unit:unit,pick:pick,names:names,list:list,has:function(id){return !!S[id]},AREAC:AREAC,variants:function(id){var s=S[id];return s?["a","b"].filter(function(v){return s[v]}):[]}};
 })();
+/* ---------- los símbolos giran ----------
+   Cada imagen de símbolo grande (media/sym/*.webp, de 56 px o más) se cambia por su giro 3D horneado (vendor/3d/sym3d.js):
+   la imagen queda igual de tamaño y lugar; encima corre una tira de 24 ángulos. En computadora la espiral ya los dibuja en vivo.
+   Con «reducir movimiento» se quedan quietos. Tocar un símbolo le da una vuelta rápida. */
+var SPIN=(function(){
+ var mod=null,T=0,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches,BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+ function load(){return mod||(mod=import("./vendor/3d/sym3d.js?v=__V3D__").catch(function(){mod=null;return null}))}
+ var NOGL=false;
+ function scan(){T=0;if(NOGL||RM()||!window.WebGLRenderingContext)return;
+  var L=[].filter.call(document.querySelectorAll('img[src*="media/sym/"]:not([data-sp])'),function(im){
+   if(!COARSE&&im.closest(".tw-3d"))return false;
+   var r=im.getBoundingClientRect();if(r.width<44||r.bottom<-300||r.top>innerHeight+300)return false;return true});
+  if(!L.length)return;
+  load().then(function(m){if(!m)return;L.forEach(function(im){
+   var f=(im.getAttribute("src").match(/media\/sym\/([^\/]+)\.webp/)||[])[1];if(!f||!m.has(f)){im.setAttribute("data-sp","0");return}
+   if(m.ok&&!m.ok()){NOGL=true;return}
+   im.setAttribute("data-sp","1");
+   m.sprite(f,function(url){if(!url||!im.isConnected)return;var w=im.getBoundingClientRect();
+    im.style.backgroundImage="url("+url+")";im.style.setProperty("--spd",(6.5+((f.length*7)%5)*.4)+"s");
+    if(!im.getAttribute("width")&&w.width){im.style.width=w.width+"px";im.style.height=w.height+"px"}
+    im.src=BLANK;im.classList.add("sy-sp")})})})}
+ function soon(){if(!T)T=setTimeout(function(){(window.requestIdleCallback||setTimeout)(scan)},500)}
+ if("MutationObserver" in window)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});
+ document.addEventListener("scroll",soon,true);
+ /* tocar: una vuelta rápida */
+ document.addEventListener("pointerdown",function(e){var im=e.target.closest&&e.target.closest(".sy-sp");if(!im)return;im.classList.remove("sy-whirl");void im.offsetWidth;im.classList.add("sy-whirl")},true);
+ document.addEventListener("animationend",function(e){if(e.animationName==="syHop"&&e.target.classList)e.target.classList.remove("sy-whirl")},true);
+ return {scan:soon};
+})();

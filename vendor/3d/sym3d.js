@@ -11,11 +11,15 @@ let R = null, scene, cam;
 const grad = new THREE.DataTexture(new Uint8Array([115,115,115,255, 185,185,185,255, 255,255,255,255]), 3, 1, THREE.RGBAFormat);
 grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
 
+let NOGL = false;
 function setup() {
   if (R) return true;
+  if (NOGL) return false;
+  /* sin WebGL (apagado o sin tarjeta gráfica) no se insiste: los símbolos se quedan como imagen fija */
+  try { const t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) { NOGL = true; return false } } catch (e) { NOGL = true; return false }
   try {
     R = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
-  } catch (e) { return false }
+  } catch (e) { NOGL = true; return false }
   R.setPixelRatio(1); R.setSize(PX, PX); R.setClearColor(0x000000, 0);
   R.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
@@ -106,3 +110,41 @@ export function mount(host) {
   if (!RAF && live.size) RAF = requestAnimationFrame(loop);
   return true;
 }
+
+/* ---------- giro horneado (celular y el resto de la app) ----------
+   Dibujar en WebGL a cada cuadro trababa el teléfono. Aquí cada símbolo se dibuja UNA vez en 24 ángulos,
+   en una tira de imagen; después el giro lo hace el CSS saltando de cuadro en cuadro (sin JavaScript ni WebGL por cuadro).
+   Las tiras se guardan por símbolo y se hornean de a pocas para no trabar la página. */
+const SPR = {}, NF = 24, Q = [];
+let busy = false;
+function bake(k, P, cb) {
+  const m = model(k); if (!m) { cb(null); return }
+  const sp = document.createElement('canvas'); sp.width = NF * P; sp.height = P;
+  const sc = sp.getContext('2d'); let i = 0;
+  (function step() {
+    const t = performance.now();
+    while (i < NF && performance.now() - t < 6) {
+      const yaw = -0.48 + i / NF * Math.PI * 2;
+      scene.add(m.pivot); m.pivot.rotation.set(0.2, yaw, 0);
+      const dist = m.r / Math.tan(THREE.MathUtils.degToRad(13));
+      cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0); cam.near = dist / 10; cam.far = dist * 4; cam.updateProjectionMatrix();
+      R.render(scene, cam); scene.remove(m.pivot);
+      sc.drawImage(R.domElement, i * P, 0, P, P); i++;
+    }
+    if (i < NF) { setTimeout(step, 16); return }
+    sp.toBlob(b => cb(b ? URL.createObjectURL(b) : null), 'image/webp', 0.9);
+  })();
+}
+function pump() {
+  if (busy || !Q.length) return; busy = true;
+  const k = Q.shift(), e = SPR[k];
+  bake(k, 240, url => { e.url = url; e.wait.forEach(f => f(url)); e.wait = []; busy = false; setTimeout(pump, 30) });
+}
+export function sprite(k, cb) {
+  if (!MODELS[k] || !setup()) { cb(null); return }
+  let e = SPR[k];
+  if (!e) { e = SPR[k] = {url: null, wait: []}; Q.push(k) }
+  if (e.url) cb(e.url); else { e.wait.push(cb); pump() }
+}
+export function has(k) { return !!MODELS[k] }
+export function ok() { return setup() }
