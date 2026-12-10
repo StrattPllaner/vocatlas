@@ -81,7 +81,14 @@ function renderComparar(){
  var ip=v.querySelector("#cxIP");if(ip)ip.onclick=openIP;
  each(v.querySelectorAll("[data-go]"),function(b2){b2.onclick=function(){openCareer(b2.getAttribute("data-go"))}});
  each(v.querySelectorAll("[data-p]"),function(b2){b2.onclick=function(){S.duel=S.duel||{};S.duel[key]=b2.getAttribute("data-p");save();if(typeof sfx==="function")sfx("tap");
-  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b2?"true":"false")})}});
+  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b2?"true":"false")});
+  /* elegir da gusto: la carta salta y suelta chispas de su color */
+  var side=b2.classList.contains("a")?"a":b2.classList.contains("b")?"b":"";
+  if(side&&!RM()){b2.classList.remove("cx2-yes");void b2.offsetWidth;b2.classList.add("cx2-yes")}
+  if(typeof FX!=="undefined"&&side){FX.burst(b2,[side==="a"?ka:kb,"#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(side&&typeof sfx==="function")sfx("ok")}});
+ /* el marcador cuenta hacia arriba */
+ if(!RM())each(v.querySelectorAll(".cx2-sc>b"),function(b3){var to=+b3.textContent;if(!(to>0))return;b3.textContent="0";var t0=performance.now()+350;
+  (function f(now){var t=Math.max(0,Math.min(1,(now-t0)/700));b3.textContent=Math.round(to*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(f);else if(typeof FX!=="undefined")FX.bump(b3)})(performance.now())});
 }
 /* elegir qué carrera va en cada lado */
 function cmpChoose(side){

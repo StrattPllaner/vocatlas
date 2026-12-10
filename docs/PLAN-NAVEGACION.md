@@ -477,3 +477,10 @@ Dos propuestas reales en `src/ruta.js` (`hudIn`) y `src/ruta.css` (sección «en
 **Probar (renderProbar en index.html, src/probar.css):** pista de luces (una por carrera de tu mapa; las probadas se encienden), carta grande del siguiente reto en el color de la carrera con su ilustración (media/sym) flotando, y la baraja: una carta por carrera que se reparte al entrar; las probadas muestran su reacción y «Repetir». Se agregaron los íconos `play`, `bolt` y `refresh`.
 
 Se respetan modo oscuro y movimiento reducido; `navegacion.mjs` pasa en m390 y desk, claro y oscuro.
+
+## Dic 2026 · «Que enganche ver cada parte» (v96–v97)
+
+- **Lecciones:** racha de aciertos (flamita «×N» que se enciende desde 2 seguidos y arde a partir de 4), segmentos que brincan al avanzar, y una **pantalla de premio** antes de volver al mapa: 1–3 estrellas por aciertos, mejor racha, **días seguidos** y la barra de rango que se llena en vivo (subir de rango = confeti). Cerrar con X o atrás durante el premio cuenta la lección igual. Días seguidos en `S.days` (fechas locales, máx. 60; validadas al cargar).
+- **Yo:** chip de días seguidos junto al rango.
+- **Atlas:** «+N % desde tu última visita» (se recuerda en `localStorage.vocatlas_clv`); calificar el interés del día da chispas, salto y sonido; barra «Hoy: X de N» y «¡Día completo!» con confeti. Al calificar, la pestaña ya no repite animaciones ni el llenado del anillo.
+- **Comparar:** el marcador cuenta hacia arriba, el «VS» late y elegir «¿cuál te late más?» hace saltar la carta con chispas de su color.

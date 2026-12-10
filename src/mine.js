@@ -355,8 +355,14 @@ function renderAtlas(){
  /* el anillo y las barras se llenan al abrir */
  var arc=$("#atArc"),pct=$("#atPct");
  function fill(){arc.style.strokeDashoffset=(CIRC*(1-Math.min(100,cl)/100)).toFixed(1);each(v.querySelectorAll(".ui-prog"),function(b){b.style.setProperty("--v",b.getAttribute("data-v"))})}
- if(RM()){fill();pct.innerHTML=cl+"<i>%</i>"}
- else{setTimeout(fill,260);setTimeout(function(){tween(900,function(t){pct.innerHTML=Math.round(cl*(1-Math.pow(1-t,3)))+"<i>%</i>"})},260)}
+ var quiet=renderAtlas.quiet;renderAtlas.quiet=0;if(quiet)v.querySelector(".vwrap").classList.add("is-still");
+ /* cuánto subió tu claridad desde la última vez que viste el Atlas */
+ var prev=null;try{prev=localStorage.getItem("vocatlas_clv");localStorage.setItem("vocatlas_clv",String(cl))}catch(e){}
+ var up=prev!=null&&!quiet&&cl>+prev?cl-(+prev):0;
+ function gain(){if(!up)return;var hd=v.querySelector(".at-hi");if(!hd)return;var g=document.createElement("span");g.className="at-gain";g.textContent="+"+up+" % desde tu última visita";hd.appendChild(g);
+  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".at-ring"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("ok")}
+ if(RM()||quiet){if(quiet)arc.style.transition="none";fill();pct.innerHTML=cl+"<i>%</i>";if(!quiet)gain()}
+ else{setTimeout(fill,260);setTimeout(function(){tween(900,function(t){pct.innerHTML=Math.round(cl*(1-Math.pow(1-t,3)))+"<i>%</i>"})},260);setTimeout(gain,1250)}
  var go=$("#atGo");if(go)go.onclick=function(){openCareer(go.getAttribute("data-id"))};
  each(v.querySelectorAll(".at-cc[data-id],.at-tp"),function(b){b.onclick=function(){openCareer(b.getAttribute("data-id"))}});
  ["atAdd","atAddMain","atEdit"].forEach(function(k){var b=$("#"+k);if(b)b.onclick=function(){openPicker("edit")}});

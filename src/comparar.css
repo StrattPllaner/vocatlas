@@ -145,3 +145,11 @@
 .cx2-go .a{background:color-mix(in srgb,var(--ka) 55%,#fff);border-bottom-color:var(--ka)}.cx2-go .b{background:color-mix(in srgb,var(--kb) 55%,#fff);border-bottom-color:var(--kb)}
 .cx2-pick button.a[aria-pressed=true]{background:color-mix(in srgb,var(--ka) 45%,#fff);border-color:var(--ka);color:#14323F}
 .cx2-pick button.b[aria-pressed=true]{background:color-mix(in srgb,var(--kb) 45%,#fff);border-color:var(--kb);color:#14323F}
+/* dic 2026: más vida */
+.cx2-vs span{display:inline-block;animation:cx2Vs 2.4s ease-in-out 1s infinite}
+@keyframes cx2Vs{0%,70%,100%{transform:none}80%{transform:scale(1.25) rotate(-8deg)}90%{transform:scale(.95) rotate(4deg)}}
+.cx2-pick .cx2-yes{animation:cx2Yes .55s cubic-bezier(.3,1.8,.5,1)}
+.cx2-pick .cx2-yes .cx2-art{animation:cx2Hop .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes cx2Yes{40%{transform:scale(1.06)}}
+@keyframes cx2Hop{40%{transform:translateY(-14px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.cx2-vs span,.cx2-pick .cx2-yes,.cx2-pick .cx2-yes .cx2-art{animation:none}}

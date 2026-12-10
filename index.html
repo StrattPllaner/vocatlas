@@ -3154,6 +3154,14 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .cx2-go .a{background:color-mix(in srgb,var(--ka) 55%,#fff);border-bottom-color:var(--ka)}.cx2-go .b{background:color-mix(in srgb,var(--kb) 55%,#fff);border-bottom-color:var(--kb)}
 .cx2-pick button.a[aria-pressed=true]{background:color-mix(in srgb,var(--ka) 45%,#fff);border-color:var(--ka);color:#14323F}
 .cx2-pick button.b[aria-pressed=true]{background:color-mix(in srgb,var(--kb) 45%,#fff);border-color:var(--kb);color:#14323F}
+/* dic 2026: más vida */
+.cx2-vs span{display:inline-block;animation:cx2Vs 2.4s ease-in-out 1s infinite}
+@keyframes cx2Vs{0%,70%,100%{transform:none}80%{transform:scale(1.25) rotate(-8deg)}90%{transform:scale(.95) rotate(4deg)}}
+.cx2-pick .cx2-yes{animation:cx2Yes .55s cubic-bezier(.3,1.8,.5,1)}
+.cx2-pick .cx2-yes .cx2-art{animation:cx2Hop .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes cx2Yes{40%{transform:scale(1.06)}}
+@keyframes cx2Hop{40%{transform:translateY(-14px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.cx2-vs span,.cx2-pick .cx2-yes,.cx2-pick .cx2-yes .cx2-art{animation:none}}
 /* ================= pantallas anchas (iPad y computadora) =================
    Como en Strattpllaner: la barra de abajo pasa a ser un riel vertical a la izquierda y el contenido usa todo
    el ancho que queda. Desde 1080 px cada pestaña se acomoda en dos columnas en vez de una tira angosta al centro. */
@@ -3225,6 +3233,21 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 }
 /* subpantallas del Atlas (pasaporte, informe, test): más anchas para las cuadrículas, el texto corrido no pasa de ~68 caracteres */
 @media (min-width:1024px){.at-subin{max-width:960px}.at-subin p{max-width:68ch}}
+/* Atlas: animaciones de entrada solo la primera vez (al calificar se redibuja quieto) */
+.at.is-still .at-in,.at.is-still .cl-sec{animation:none!important}
+.at-head{position:relative}
+.at-gain{display:inline-block;margin-top:8px;padding:6px 11px;border-radius:99px;background:#2E9E62;color:#fff;font:800 12.5px/1 var(--ff);box-shadow:0 8px 16px -8px rgba(46,158,98,.8);animation:atGain .6s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes atGain{from{transform:translateY(10px) scale(.6);opacity:0}}
+.cl-day{display:flex;align-items:center;gap:10px;margin:-2px 0 12px}
+.cl-dbar{flex:1;height:10px;border-radius:99px;background:var(--c-sunken);overflow:hidden}
+.cl-dbar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:99px;background:linear-gradient(90deg,#F6B53D,#E8603C);transition:width .5s cubic-bezier(.3,1.3,.4,1)}
+.cl-day span{flex:none;font:600 13px/1 var(--ff);color:var(--c-ink-2)}.cl-day b{color:var(--c-ink)}
+.cl-day.is-all span{color:#2E9E62;font-weight:800}
+.cl-day.is-all .cl-dbar i{background:linear-gradient(90deg,#2E9E62,#7FD3A0)}
+.cl-win{animation:fxBump .5s cubic-bezier(.3,1.8,.5,1)}
+.cl-stars button.pop{animation:clPop .4s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes clPop{50%{transform:scale(1.45)}}
+@media (prefers-reduced-motion:reduce){.at-gain,.cl-stars button.pop{animation:none}}
 
 /* ===== símbolos 3D de cada carrera ===== */
 .tw-3d canvas{position:absolute;left:-8%;top:-20%;width:116%;height:116%;display:block;pointer-events:none}
@@ -13468,7 +13491,14 @@ function renderComparar(){
  var ip=v.querySelector("#cxIP");if(ip)ip.onclick=openIP;
  each(v.querySelectorAll("[data-go]"),function(b2){b2.onclick=function(){openCareer(b2.getAttribute("data-go"))}});
  each(v.querySelectorAll("[data-p]"),function(b2){b2.onclick=function(){S.duel=S.duel||{};S.duel[key]=b2.getAttribute("data-p");save();if(typeof sfx==="function")sfx("tap");
-  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b2?"true":"false")})}});
+  each(v.querySelectorAll("[data-p]"),function(x){x.setAttribute("aria-pressed",x===b2?"true":"false")});
+  /* elegir da gusto: la carta salta y suelta chispas de su color */
+  var side=b2.classList.contains("a")?"a":b2.classList.contains("b")?"b":"";
+  if(side&&!RM()){b2.classList.remove("cx2-yes");void b2.offsetWidth;b2.classList.add("cx2-yes")}
+  if(typeof FX!=="undefined"&&side){FX.burst(b2,[side==="a"?ka:kb,"#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(side&&typeof sfx==="function")sfx("ok")}});
+ /* el marcador cuenta hacia arriba */
+ if(!RM())each(v.querySelectorAll(".cx2-sc>b"),function(b3){var to=+b3.textContent;if(!(to>0))return;b3.textContent="0";var t0=performance.now()+350;
+  (function f(now){var t=Math.max(0,Math.min(1,(now-t0)/700));b3.textContent=Math.round(to*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(f);else if(typeof FX!=="undefined")FX.bump(b3)})(performance.now())});
 }
 /* elegir qué carrera va en cada lado */
 function cmpChoose(side){
@@ -14065,8 +14095,14 @@ function renderAtlas(){
  /* el anillo y las barras se llenan al abrir */
  var arc=$("#atArc"),pct=$("#atPct");
  function fill(){arc.style.strokeDashoffset=(CIRC*(1-Math.min(100,cl)/100)).toFixed(1);each(v.querySelectorAll(".ui-prog"),function(b){b.style.setProperty("--v",b.getAttribute("data-v"))})}
- if(RM()){fill();pct.innerHTML=cl+"<i>%</i>"}
- else{setTimeout(fill,260);setTimeout(function(){tween(900,function(t){pct.innerHTML=Math.round(cl*(1-Math.pow(1-t,3)))+"<i>%</i>"})},260)}
+ var quiet=renderAtlas.quiet;renderAtlas.quiet=0;if(quiet)v.querySelector(".vwrap").classList.add("is-still");
+ /* cuánto subió tu claridad desde la última vez que viste el Atlas */
+ var prev=null;try{prev=localStorage.getItem("vocatlas_clv");localStorage.setItem("vocatlas_clv",String(cl))}catch(e){}
+ var up=prev!=null&&!quiet&&cl>+prev?cl-(+prev):0;
+ function gain(){if(!up)return;var hd=v.querySelector(".at-hi");if(!hd)return;var g=document.createElement("span");g.className="at-gain";g.textContent="+"+up+" % desde tu última visita";hd.appendChild(g);
+  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".at-ring"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("ok")}
+ if(RM()||quiet){if(quiet)arc.style.transition="none";fill();pct.innerHTML=cl+"<i>%</i>";if(!quiet)gain()}
+ else{setTimeout(fill,260);setTimeout(function(){tween(900,function(t){pct.innerHTML=Math.round(cl*(1-Math.pow(1-t,3)))+"<i>%</i>"})},260);setTimeout(gain,1250)}
  var go=$("#atGo");if(go)go.onclick=function(){openCareer(go.getAttribute("data-id"))};
  each(v.querySelectorAll(".at-cc[data-id],.at-tp"),function(b){b.onclick=function(){openCareer(b.getAttribute("data-id"))}});
  ["atAdd","atAddMain","atEdit"].forEach(function(k){var b=$("#"+k);if(b)b.onclick=function(){openPicker("edit")}});
@@ -14453,7 +14489,7 @@ var CLAR=(function(){
   /* inclinación por área: promedio de interés de sus carreras */
   var A={};R.forEach(function(r){if(r.s==null)return;var a=r.c.area;A[a]=A[a]||{s:0,n:0};A[a].s+=r.s;A[a].n++});
   var AL=Object.keys(A).map(function(a){return {a:a,v:A[a].s/A[a].n}}).sort(function(x,y){return y.v-x.v});
-  var h='<section class="cl-sec at-in"><div class="at-sh"><h3>¿Qué tanto te interesa hoy?</h3></div><p class="cl-p">Califica cada día. Así ves cómo cambia lo que te late.</p><div class="cl-today">'+
+  var h='<section class="cl-sec at-in"><div class="at-sh"><h3>¿Qué tanto te interesa hoy?</h3></div><p class="cl-p">Califica cada día. Así ves cómo cambia lo que te late.</p>'+(function(){var n=cs.filter(function(c){return hd[c.id]}).length,all=n===cs.length;return '<div class="cl-day'+(all?' is-all':'')+'"><div class="cl-dbar"><i style="--v:'+(n/cs.length).toFixed(3)+'"></i></div><span>'+(all?'¡Día completo!':'Hoy: <b>'+n+'</b> de '+cs.length)+'</span></div>'})()+'<div class="cl-today">'+
    cs.map(function(c){var v=hd[c.id]||0;return '<div class="cl-card'+(v?' is-on':'')+'" style="--c:'+c.color+'">'+(typeof SIMB!=="undefined"&&SIMB.has(c.id)?SIMB.icon(c.id,"a",44):'')+'<span>'+esc(c.short||c.name)+'</span><div class="cl-stars" role="radiogroup" aria-label="Interés en '+esc(c.name)+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" role="radio" aria-checked="'+(v===n)+'" aria-label="'+n+' de 5" data-c="'+c.id+'" data-n="'+n+'" class="'+(n<=v?"on":"")+'"></button>'}).join("")+'</div></div>'}).join("")+'</div></section>';
   h+='<section class="cl-sec at-in"><div class="at-sh"><h3>De más a menos interés</h3></div><ol class="cl-rank">'+R.map(function(r){return '<li style="--c:'+r.c.color+'"><span>'+esc(r.c.short||r.c.name)+'</span><div class="cl-bar"><i style="width:'+(r.s==null?0:r.s/5*100).toFixed(0)+'%"></i></div><b>'+(r.s==null?"—":r.s.toFixed(1))+'</b></li>'}).join("")+'</ol>'+
    (AL.length?'<p class="cl-lean">Te inclinas hacia <b>'+esc(AREAS[AL[0].a].n)+'</b></p><div class="cl-areas">'+AL.map(function(x){return '<div style="--c:'+(AREA_COL_FLOW[x.a]||"#3F7DA6")+';flex:'+x.v.toFixed(2)+'"><span>'+esc(AREAS[x.a].n)+'</span></div>'}).join("")+'</div>':'')+'</section>';
@@ -14465,7 +14501,14 @@ var CLAR=(function(){
   return h}
  function inject(){var v=$("#v-atlas");if(!v)return;var w=v.querySelector(".vwrap");if(!w)return;var at=w.querySelector(".at-next");var d=document.createElement("div");d.className="cl";d.innerHTML=html();
   if(at&&at.nextSibling)w.insertBefore(d,at.nextSibling);else w.appendChild(d);
-  each(d.querySelectorAll(".cl-stars button"),function(b){b.onclick=function(){var k=hoy();S.dia=S.dia||{};S.dia[k]=S.dia[k]||{};S.dia[k][b.getAttribute("data-c")]=+b.getAttribute("data-n");save();var y=v.scrollTop;renderAtlas();v.scrollTop=y}})}
+  each(d.querySelectorAll(".cl-stars button"),function(b){b.onclick=function(){var k=hoy();S.dia=S.dia||{};S.dia[k]=S.dia[k]||{};S.dia[k][b.getAttribute("data-c")]=+b.getAttribute("data-n");var cs0=MC(),was=cs0.filter(function(c){return S.dia[k][c.id]}).length;save();var y=v.scrollTop,cid=b.getAttribute("data-c"),n=b.getAttribute("data-n");renderAtlas.quiet=1;renderAtlas();v.scrollTop=y;
+   /* premio en el momento: la estrella elegida salta, chispas del color de la carrera y, si ya calificaste todas, día completo */
+   var nb=v.querySelector('.cl-stars button[data-c="'+cid+'"][data-n="'+n+'"]'),c=byId[cid],all=cs0.every(function(x){return S.dia[k][x.id]});
+   if(nb){var row=nb.parentNode;if(!RM())each(row.querySelectorAll("button.on"),function(x,i){x.style.animationDelay=(i*45)+"ms";x.classList.add("pop")});
+    if(typeof FX!=="undefined"){FX.burst(nb,[c?c.color:"#F6B53D","#F6B53D","#FFFFFF"],6+(+n)*3,.6+(+n)*.08);FX.buzz(6+(+n)*2)}}
+   if(typeof sfx==="function")sfx(+n>=4?"ok":"pop");
+   if(all&&was<cs0.length-0&&cs0.filter(function(x){return S.dia[k][x.id]}).length===cs0.length&&was===cs0.length-1){var dd=v.querySelector(".cl-day");if(typeof FX!=="undefined"){FX.rain(FX.PARTY,60);FX.buzz([20,30,20])}if(typeof sfx==="function")setTimeout(function(){sfx("win")},200);if(dd&&typeof FX!=="undefined")FX.bump(dd,"cl-win")}
+  }})}
  return {inject:inject,score:score}})();
 (function(){var _ra=renderAtlas;renderAtlas=function(){_ra();try{CLAR.inject()}catch(e){}}})();
 

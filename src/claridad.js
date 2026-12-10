@@ -12,7 +12,7 @@ var CLAR=(function(){
   /* inclinación por área: promedio de interés de sus carreras */
   var A={};R.forEach(function(r){if(r.s==null)return;var a=r.c.area;A[a]=A[a]||{s:0,n:0};A[a].s+=r.s;A[a].n++});
   var AL=Object.keys(A).map(function(a){return {a:a,v:A[a].s/A[a].n}}).sort(function(x,y){return y.v-x.v});
-  var h='<section class="cl-sec at-in"><div class="at-sh"><h3>¿Qué tanto te interesa hoy?</h3></div><p class="cl-p">Califica cada día. Así ves cómo cambia lo que te late.</p><div class="cl-today">'+
+  var h='<section class="cl-sec at-in"><div class="at-sh"><h3>¿Qué tanto te interesa hoy?</h3></div><p class="cl-p">Califica cada día. Así ves cómo cambia lo que te late.</p>'+(function(){var n=cs.filter(function(c){return hd[c.id]}).length,all=n===cs.length;return '<div class="cl-day'+(all?' is-all':'')+'"><div class="cl-dbar"><i style="--v:'+(n/cs.length).toFixed(3)+'"></i></div><span>'+(all?'¡Día completo!':'Hoy: <b>'+n+'</b> de '+cs.length)+'</span></div>'})()+'<div class="cl-today">'+
    cs.map(function(c){var v=hd[c.id]||0;return '<div class="cl-card'+(v?' is-on':'')+'" style="--c:'+c.color+'">'+(typeof SIMB!=="undefined"&&SIMB.has(c.id)?SIMB.icon(c.id,"a",44):'')+'<span>'+esc(c.short||c.name)+'</span><div class="cl-stars" role="radiogroup" aria-label="Interés en '+esc(c.name)+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" role="radio" aria-checked="'+(v===n)+'" aria-label="'+n+' de 5" data-c="'+c.id+'" data-n="'+n+'" class="'+(n<=v?"on":"")+'"></button>'}).join("")+'</div></div>'}).join("")+'</div></section>';
   h+='<section class="cl-sec at-in"><div class="at-sh"><h3>De más a menos interés</h3></div><ol class="cl-rank">'+R.map(function(r){return '<li style="--c:'+r.c.color+'"><span>'+esc(r.c.short||r.c.name)+'</span><div class="cl-bar"><i style="width:'+(r.s==null?0:r.s/5*100).toFixed(0)+'%"></i></div><b>'+(r.s==null?"—":r.s.toFixed(1))+'</b></li>'}).join("")+'</ol>'+
    (AL.length?'<p class="cl-lean">Te inclinas hacia <b>'+esc(AREAS[AL[0].a].n)+'</b></p><div class="cl-areas">'+AL.map(function(x){return '<div style="--c:'+(AREA_COL_FLOW[x.a]||"#3F7DA6")+';flex:'+x.v.toFixed(2)+'"><span>'+esc(AREAS[x.a].n)+'</span></div>'}).join("")+'</div>':'')+'</section>';
@@ -24,6 +24,13 @@ var CLAR=(function(){
   return h}
  function inject(){var v=$("#v-atlas");if(!v)return;var w=v.querySelector(".vwrap");if(!w)return;var at=w.querySelector(".at-next");var d=document.createElement("div");d.className="cl";d.innerHTML=html();
   if(at&&at.nextSibling)w.insertBefore(d,at.nextSibling);else w.appendChild(d);
-  each(d.querySelectorAll(".cl-stars button"),function(b){b.onclick=function(){var k=hoy();S.dia=S.dia||{};S.dia[k]=S.dia[k]||{};S.dia[k][b.getAttribute("data-c")]=+b.getAttribute("data-n");save();var y=v.scrollTop;renderAtlas();v.scrollTop=y}})}
+  each(d.querySelectorAll(".cl-stars button"),function(b){b.onclick=function(){var k=hoy();S.dia=S.dia||{};S.dia[k]=S.dia[k]||{};S.dia[k][b.getAttribute("data-c")]=+b.getAttribute("data-n");var cs0=MC(),was=cs0.filter(function(c){return S.dia[k][c.id]}).length;save();var y=v.scrollTop,cid=b.getAttribute("data-c"),n=b.getAttribute("data-n");renderAtlas.quiet=1;renderAtlas();v.scrollTop=y;
+   /* premio en el momento: la estrella elegida salta, chispas del color de la carrera y, si ya calificaste todas, día completo */
+   var nb=v.querySelector('.cl-stars button[data-c="'+cid+'"][data-n="'+n+'"]'),c=byId[cid],all=cs0.every(function(x){return S.dia[k][x.id]});
+   if(nb){var row=nb.parentNode;if(!RM())each(row.querySelectorAll("button.on"),function(x,i){x.style.animationDelay=(i*45)+"ms";x.classList.add("pop")});
+    if(typeof FX!=="undefined"){FX.burst(nb,[c?c.color:"#F6B53D","#F6B53D","#FFFFFF"],6+(+n)*3,.6+(+n)*.08);FX.buzz(6+(+n)*2)}}
+   if(typeof sfx==="function")sfx(+n>=4?"ok":"pop");
+   if(all&&was<cs0.length-0&&cs0.filter(function(x){return S.dia[k][x.id]}).length===cs0.length&&was===cs0.length-1){var dd=v.querySelector(".cl-day");if(typeof FX!=="undefined"){FX.rain(FX.PARTY,60);FX.buzz([20,30,20])}if(typeof sfx==="function")setTimeout(function(){sfx("win")},200);if(dd&&typeof FX!=="undefined")FX.bump(dd,"cl-win")}
+  }})}
  return {inject:inject,score:score}})();
 (function(){var _ra=renderAtlas;renderAtlas=function(){_ra();try{CLAR.inject()}catch(e){}}})();
