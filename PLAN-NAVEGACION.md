@@ -27,3 +27,12 @@
 - **Medallas únicas:** `pfMedalArt()` arma cada medalla con piezas elegidas por el id (metal oro/plata/bronce/rosa, 8 formas, listón con franjas, rayos/laurel/alas, dibujo del esmalte, gema/estrellas, banda) y el símbolo 3D al centro. Fila deslizable en celular, rejilla en computadora.
 - **Pasaporte:** libretita (`.pf-pp`, sigue siendo `#edPerf`) cuya tapa se abre sola; adentro foto, datos y sellos. Al tocarla suena a libro y se cierra antes de abrir la edición.
 - **Portada de Yo:** escena con cielo y horizonte cálido, sol con rayos, islas lejanas, avión de papel, pájaros y piso de nubes en capas que se funde con la página; de noche, estrellas y luna. En computadora se desvanece a los lados (sin bordes duros).
+
+## v102
+- **Sonidos propios:** ya no hay grabaciones de terceros. `tools/sonidos.py` (numpy) genera marimba, kalimba, campanita, burbuja, madera, papel y aire, todos en Do pentatónica, con un poco de reverberación; se convierten a m4a. Mismas claves de `sfx()`.
+- **Giro fluido:** 60 ángulos en rejilla 10 × 6 (antes 24 en tira: ~4 cuadros por segundo, se veía trabado). Dos animaciones CSS (`syX` columnas, `syY` filas) al mismo paso; el tamaño de cada cuadro se elige por el tamaño en pantalla (112/160/208 px). Fuera de pantalla se pausan.
+- **Medallas:** `pfMedalArt()` ahora da a cada carrera un objeto distinto (copa, moneda, estrella, escudo, cristal, roseta, corona, banderín, alas, panal, corazón, rosa de los vientos, medalla olímpica, rombo) según su lugar en la lista, con su color, acento, metal y su símbolo en el hueco.
+- **Pasaporte:** abierto de verdad: foto, nombre, nacionalidad y franja de letras; enfrente, sellos de tinta con estado, grado, edad y a dónde quieres estudiar.
+- **Rango:** insignia (escudito con un galón por rango) + nombre + «Rango n de 5», sin píldora oscura.
+- **Portada:** mapa topográfico (curvas de nivel que se mueven, ruta punteada, rosa de los vientos) sobre el color de tu carrera principal; sin sol, nubes ni pájaros.
+- Sin descripciones de relleno: armario, medallas, «Sube con cada lección» (Atlas) y «Cada reto que haces…» (Probar).

@@ -265,5 +265,5 @@ python3 datos/geo/estados_svg.py mx-9%.json
 - **Cómo se generó:** `python3 datos/geo/vecinos_svg.py ne_50m_admin_0_countries.geojson`. El script proyecta con la misma cónica de Lambert que los estados y ajusta la escala a la caja de `mexico-estados.json`, así que países y estados embonan sin hueco. Recorta a una ventana alrededor de México, simplifica (Douglas-Peucker, 1.1 unidades) y quita islas diminutas. Pesa 17 KB; `build.py` lo copia a `CAT.mxv`.
 - **Solo dibuja:** tocar otro país no guarda nada; para vivir fuera de México está el botón «Vivo fuera de México».
 
-## Sonidos (v100, v101)
-Los efectos de sonido de `media/sfx/` vienen de los paquetes **UI SFX Set**, **50 RPG sound effects** y **85 Short music jingles** de Kenney (www.kenney.nl), licencia **CC0** (dominio público): clics y monedas reales, hojas de libro, tela y pizzicato. Se pasaron a mono, se normalizaron y se convirtieron a .m4a (AAC 64 kbps) para que suenen también en Safari. Se guardan en el celular para usarse sin conexión y no mandan nada a ningún lado.
+## Sonidos (v102)
+Los efectos de `media/sfx/` son **propios de Vocatlas**: se generan con `tools/sonidos.py` (marimba, kalimba, campanita, burbuja, madera, papel y aire, todos en Do mayor pentatónica) y se convierten a .m4a (AAC). No usan grabaciones de terceros. Se guardan en el celular para usarse sin conexión y no mandan nada a ningún lado.

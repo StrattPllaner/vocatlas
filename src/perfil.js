@@ -76,6 +76,19 @@ function pfIsle(){
   '<g>'+f(6,"var(--pf-c2)",1)+f(0,"var(--pf-c1)",1)+'<ellipse cx="104" cy="30" rx="30" ry="12" fill="#FFFFFF" opacity=".55"/></g></svg>';
 }
 /* rangos de explorador: suben con las lecciones que terminas (no inventan puntos) */
+/* insignia del rango: escudito azul con un galón dorado por cada rango alcanzado */
+function pfBadge(i,sz){var g="";for(var j=0;j<=i;j++){var y=24-j*5.2;g+='<path d="M10 '+y+'L18 '+(y-4.2)+'L26 '+y+'" fill="none" stroke="#F6C453" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'}
+ return '<svg class="pf-bdg" width="'+sz+'" height="'+sz+'" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.5L31 7V17C31 25 25 31 18 33.5C11 31 5 25 5 17V7Z" fill="#1F4E79" stroke="#F6C453" stroke-width="1.8"/>'+g+'</svg>'}
+/* fondo de la portada: un mapa topográfico (curvas de nivel), una ruta punteada y una rosa de los vientos */
+var PF_TOPO=null;
+function pfTopo(){if(PF_TOPO)return PF_TOPO;var r=(function(q){return function(){q=(q*16807)%2147483647;return (q-1)/2147483646}})(97),f=function(n){return n.toFixed(1)},g="";
+ [[90,70,9],[330,40,7],[520,150,8],[220,210,6]].forEach(function(m){var cx=m[0],cy=m[1],ph=[r()*6,r()*6,r()*6];
+  for(var k=1;k<=m[2];k++){var R=k*13,d="";for(var i=0;i<=48;i++){var a=i/48*Math.PI*2,w=1+.16*Math.sin(a*2+ph[0]+k*.2)+.09*Math.sin(a*3+ph[1])+.05*Math.sin(a*5+ph[2]);
+   d+=(i?"L":"M")+f(cx+Math.cos(a)*R*w*1.25)+" "+f(cy+Math.sin(a)*R*w*.85)}g+='<path d="'+d+'Z"'+(k%4===0?' class="pf-tp-i"':'')+'/>'}});
+ return PF_TOPO='<svg class="pf-tp" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><g class="pf-tp-g">'+g+'</g>'+
+  '<path class="pf-tp-rt" d="M-10 220C80 180 120 120 210 130S330 210 420 150 520 40 610 60"/>'+
+  
+  '<g class="pf-tp-cr" transform="translate(548 200)"><circle r="20"/><path d="M0 -28L4 -4L0 0L-4 -4ZM0 28L-4 4L0 0L4 4ZM-28 0L-4 4L0 0L-4 -4ZM28 0L4 -4L0 0L4 4Z"/></g></svg>'}
 var PF_RANKS=[[0,"Grumete"],[3,"Marinero"],[10,"Navegante"],[25,"Capitán"],[50,"Almirante"]];
 function pfLessons(){var n=0;MC().forEach(function(c){n+=progOf(c.id).done});return n}
 function pfRank(n){var r=0;for(var i=0;i<PF_RANKS.length;i++)if(n>=PF_RANKS[i][0])r=i;var nx=PF_RANKS[r+1];return {i:r,n:PF_RANKS[r][1],next:nx?nx[1]:"",left:nx?nx[0]-n:0,p:nx?(n-PF_RANKS[r][0])/(nx[0]-PF_RANKS[r][0]):1}}
@@ -107,62 +120,58 @@ function pfSwing(rail,keep){if(!rail)return;dragRail(rail);if(RM())return;var la
  /* al abrir, el armario se asoma un poco para que se note que se desliza */
  var u=!keep&&rail.querySelector(".is-use");if(u&&u.parentNode.offsetLeft>rail.clientWidth*.6)rail.scrollLeft=u.parentNode.offsetLeft-24}
 /* ---------- medallas de las torres ---------- */
-/* ---------- medallas únicas ----------
-   Cada carrera tiene su propia medalla, armada de piezas elegidas por su nombre (siempre la misma para la misma carrera):
-   forma del cuerpo, listón y sus franjas, borde, dibujo del esmalte, adornos (laurel, rayos, estrellas, gema) y al centro su símbolo 3D. */
-var PF_MD2=["#F6B53D","#2F86C6","#E8603C","#2E9E62","#8A5CC7","#D9487A","#14323F","#FFFFFF"];
+/* ---------- medallas: un objeto distinto por carrera ----------
+   Copa, moneda, estrella, escudo, cristal, roseta, corona, banderín, emblema con alas, panal, corazón, rosa de los vientos,
+   medalla olímpica o rombo: cada carrera recibe el suyo según su lugar en la lista (vecinas nunca se repiten),
+   pintado con el color de la carrera, un color de acento y un metal propio; su símbolo 3D va en el hueco de cada objeto. */
+var PF_MD2=["#F6B53D","#2F86C6","#E8603C","#2E9E62","#8A5CC7","#D9487A","#14323F","#3FB6B0"];
 function pfHash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function pfShade(hex,k){var n=parseInt(String(hex).replace("#",""),16);if(isNaN(n))return hex;var r=n>>16,g=n>>8&255,b=n&255,f=function(v){return Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)))};return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
 function pfMedalArt(c,on){
- var h=pfHash(c.id),pick=function(n,sh){return (h>>>sh)%n},col=c.color,c2=PF_MD2[pick(8,3)];if(c2.toLowerCase()===String(col).toLowerCase())c2=PF_MD2[(pick(8,3)+3)%8];
- var uid="md"+h.toString(36),f=function(n){return n.toFixed(1)},P=[],i,a,r;
- var MT=[["#FFE7A0","#F2C14E","#B57A12","#8A5A0A","#FFF3CF"],["#FFFFFF","#C9D3DC","#7C8B98","#56636E","#F4F7FA"],["#FFD9B0","#D08A4E","#8E4E22","#6A3615","#FFE8D2"],["#FFE3DC","#E8A196","#A65E55","#7E3F38","#FFF0EC"]][pick(4,24)];
- /* 1. listón: dos colas en V con franjas */
- var rb=pick(3,6),tail=function(x,rot){return '<g transform="translate('+x+' 6) rotate('+rot+')"><path d="M-11 0H11V58L0 48L-11 58Z" fill="'+col+'"/>'+
-  (rb===0?'<rect x="-3" y="0" width="6" height="50" fill="'+c2+'"/>':rb===1?'<rect x="-8" y="0" width="3.5" height="52" fill="'+c2+'"/><rect x="4.5" y="0" width="3.5" height="52" fill="'+c2+'"/>':'<path d="M-11 12L0 20L11 12M-11 26L0 34L11 26" fill="none" stroke="'+c2+'" stroke-width="3.5"/>')+
-  '<path d="M-11 0H11V58L0 48L-11 58Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/></g>'};
- P.push(tail(-11,20)+tail(11,-20));
- /* 2. detrás: rayos o laurel */
- var deco=pick(5,9);
- if(deco===4){var wg=function(sx){var q="";for(var j=0;j<4;j++)q+='<path d="M'+(sx*28)+' '+(-14+j*7)+'Q'+(sx*(48-j*3))+' '+(-22+j*9)+' '+(sx*(52-j*6))+' '+(-4+j*9)+'Q'+(sx*40)+' '+(-2+j*7)+' '+(sx*28)+' '+(-6+j*7)+'Z"/>';return q};
-  P.push('<g fill="'+MT[4]+'" stroke="'+MT[2]+'" stroke-width="1.3">'+wg(1)+wg(-1)+'</g>')}
- if(deco===0){var rs="";for(i=0;i<16;i++){a=i/16*Math.PI*2;rs+='<path d="M0 0L'+f(Math.cos(a-.09)*50)+' '+f(Math.sin(a-.09)*50)+'L'+f(Math.cos(a+.09)*50)+' '+f(Math.sin(a+.09)*50)+'Z"/>'}P.push('<g class="md-rays" fill="'+c2+'" opacity=".35">'+rs+'</g>')}
- if(deco===1||deco===3){var lf="";for(i=0;i<7;i++){a=(115+i*19)*Math.PI/180;var lx=Math.cos(a)*38,ly=Math.sin(a)*38,ang=(a*180/Math.PI)+90;
-   lf+='<ellipse cx="'+f(lx)+'" cy="'+f(ly)+'" rx="4.2" ry="9" transform="rotate('+f(ang+25)+' '+f(lx)+' '+f(ly)+')"/><ellipse cx="'+f(-lx)+'" cy="'+f(ly)+'" rx="4.2" ry="9" transform="rotate('+f(-ang-25)+' '+f(-lx)+' '+f(ly)+')"/>'}
-  P.push('<g fill="#5FA463" stroke="#2F6E3A" stroke-width="1">'+lf+'</g>')}
- /* 3. cuerpo: forma propia */
- var sh=pick(8,12),R=34,d="";
- if(sh===0){var n=14+pick(4,15)*2;for(i=0;i<n;i++){a=i/n*Math.PI*2;var a2=(i+.5)/n*Math.PI*2;d+=(i?"L":"M")+f(Math.cos(a)*R)+" "+f(Math.sin(a)*R)+"Q"+f(Math.cos(a2)*(R+5))+" "+f(Math.sin(a2)*(R+5))+" "+f(Math.cos((i+1)/n*Math.PI*2)*R)+" "+f(Math.sin((i+1)/n*Math.PI*2)*R)}d+="Z"}
- else if(sh===1||sh===2){var k=sh===1?6:8;for(i=0;i<k;i++){a=i/k*Math.PI*2-Math.PI/2;d+=(i?"L":"M")+f(Math.cos(a)*(R+3))+" "+f(Math.sin(a)*(R+3))}d+="Z"}
- else if(sh===3){var np=8+pick(3,15)*2;for(i=0;i<np*2;i++){a=i/(np*2)*Math.PI*2-Math.PI/2;r=i%2?R-3:R+7;d+=(i?"L":"M")+f(Math.cos(a)*r)+" "+f(Math.sin(a)*r)}d+="Z"}
- else if(sh===4){d="M0 -38C14 -31 26 -30 34 -30C34 2 26 24 0 38C-26 24 -34 2 -34 -30C-26 -30 -14 -31 0 -38Z"}
- else if(sh===6){var pn=8+pick(2,27)*2;for(i=0;i<pn;i++){a=i/pn*Math.PI*2;var b1=(i+.5)/pn*Math.PI*2;d+=(i?"":"M"+f(Math.cos(a)*(R-4))+" "+f(Math.sin(a)*(R-4)))+"Q"+f(Math.cos(b1)*(R+12))+" "+f(Math.sin(b1)*(R+12))+" "+f(Math.cos((i+1)/pn*Math.PI*2)*(R-4))+" "+f(Math.sin((i+1)/pn*Math.PI*2)*(R-4))}d+="Z"}
- else if(sh===7){d="M0 -42L40 0L0 42L-40 0Z"}
- else{var nt=12;for(i=0;i<nt*4;i++){a=i/(nt*4)*Math.PI*2;r=(i%4<2)?R+5:R;d+=(i?"L":"M")+f(Math.cos(a)*r)+" "+f(Math.sin(a)*r)}d+="Z"}
- P.push('<defs><linearGradient id="'+uid+'g" x1="0" y1="-1" x2=".4" y2="1"><stop offset="0" stop-color="'+MT[0]+'"/><stop offset=".45" stop-color="'+MT[1]+'"/><stop offset="1" stop-color="'+MT[2]+'"/></linearGradient>'+
-  '<radialGradient id="'+uid+'e" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".35" stop-color="'+col+'"/><stop offset="1" stop-color="'+col+'" stop-opacity=".85"/></radialGradient></defs>');
- P.push('<path d="'+d+'" fill="'+MT[3]+'" transform="translate(0 3)"/><path d="'+d+'" fill="url(#'+uid+'g)" stroke="'+MT[2]+'" stroke-width="1.5"/>');
- /* 4. esmalte con su dibujo */
- P.push('<circle r="23" fill="url(#'+uid+'e)" stroke="'+MT[4]+'" stroke-width="2.2"/>');
- var pat=pick(4,18);
- if(pat===0){var dts="";for(i=0;i<12;i++){a=i/12*Math.PI*2;dts+='<circle cx="'+f(Math.cos(a)*27.5)+'" cy="'+f(Math.sin(a)*27.5)+'" r="1.6"/>'}P.push('<g fill="'+MT[4]+'">'+dts+'</g>')}
- else if(pat===1)P.push('<circle r="27.5" fill="none" stroke="'+MT[4]+'" stroke-width="1.4" stroke-dasharray="3 3"/>');
- else if(pat===2){var wv="";for(i=0;i<=36;i++){a=i/36*Math.PI*2;r=27.5+Math.sin(i*1.75)*1.6;wv+=(i?"L":"M")+f(Math.cos(a)*r)+" "+f(Math.sin(a)*r)}P.push('<path d="'+wv+'" fill="none" stroke="'+MT[4]+'" stroke-width="1.3"/>')}
- /* 5. arriba: gema o estrellitas */
- var top=pick(3,20);
- if(top===0)P.push('<path d="M0 -44L6 -38L0 -31L-6 -38Z" fill="'+c2+'" stroke="#FFFFFF" stroke-width="1.5"/>');
- else if(top===1){var st=function(x,y,s){var q="";for(var j=0;j<10;j++){var aa=j/10*Math.PI*2-Math.PI/2,rr=j%2?s*.45:s;q+=(j?"L":"M")+f(x+Math.cos(aa)*rr)+" "+f(y+Math.sin(aa)*rr)}return '<path d="'+q+'Z"/>'};P.push('<g fill="#FFE07A" stroke="#B57A12" stroke-width="1">'+st(0,-41,6)+st(-14,-37,4)+st(14,-37,4)+'</g>')}
- if(pick(3,29)===0)P.push('<path d="M-26 27H26L22 34L26 41H-26L-22 34Z" fill="'+c2+'" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M-18 34H18" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="2 3" opacity=".8"/>');
- /* brillo que pasa */
- P.push('<path class="md-gl" d="M-30 -40L-18 -40L18 40L6 40Z" fill="#FFFFFF" opacity=".0"/>');
- var img=typeof SIMB!=="undefined"&&SIMB.has&&SIMB.has(c.id)?SIMB.icon(c.id,"a",50).replace('class="sy"','class="sy pf-md-sy"'+(on?'':' data-sp="0"')):'<b class="pf-md-in">'+esc(c.name.charAt(0))+'</b>';
- return '<span class="pf-md-art"><svg viewBox="-50 -50 100 130" aria-hidden="true"><g transform="translate(0 4)">'+P.join("")+'</g></svg>'+img+'</span>'}
+ var h=pfHash(c.id),ix=Math.max(0,C.indexOf(c)),col=c.color,c2=PF_MD2[(h>>>3)%8];if(c2.toLowerCase()===String(col).toLowerCase())c2=PF_MD2[((h>>>3)+3)%8];
+ var D=pfShade(col,-.35),L=pfShade(col,.35),uid="md"+h.toString(36);
+ var MT=[["#FFE9A8","#F2C14E","#B57A12","#8A5A0A"],["#FFFFFF","#CBD5DE","#7C8B98","#56636E"],["#FFDDB8","#D08A4E","#8E4E22","#6A3615"],["#FFE3DC","#E8A196","#A65E55","#7E3F38"]][(h>>>9)%4];
+ var mg='url(#'+uid+'m)',defs='<defs><linearGradient id="'+uid+'m" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="'+MT[0]+'"/><stop offset=".5" stop-color="'+MT[1]+'"/><stop offset="1" stop-color="'+MT[2]+'"/></linearGradient>'+
+  '<linearGradient id="'+uid+'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+L+'"/><stop offset="1" stop-color="'+col+'"/></linearGradient></defs>',cg='url(#'+uid+'c)';
+ var f=function(n){return n.toFixed(1)},star=function(cx,cy,R,r,n,rot){var q="";for(var i=0;i<n*2;i++){var a=(rot||-90)*Math.PI/180+i*Math.PI/n,rr=i%2?r:R;q+=(i?"L":"M")+f(cx+Math.cos(a)*rr)+" "+f(cy+Math.sin(a)*rr)}return q+"Z"};
+ var T=ix%14,svg="",sl;
+ if(T===0){/* copa */svg='<path d="M27 30C13 30 13 54 32 56" fill="none" stroke="'+MT[2]+'" stroke-width="6" stroke-linecap="round"/><path d="M73 30C87 30 87 54 68 56" fill="none" stroke="'+MT[2]+'" stroke-width="6" stroke-linecap="round"/>'+
+  '<path d="M25 20H75C75 52 65 68 50 70C35 68 25 52 25 20Z" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6"/><path d="M31 24H44C42 44 40 56 46 66C36 60 31 46 31 24Z" fill="#FFFFFF" opacity=".35"/>'+
+  '<rect x="45" y="69" width="10" height="13" fill="'+MT[2]+'"/><rect x="31" y="81" width="38" height="11" rx="3" fill="'+cg+'" stroke="'+D+'" stroke-width="1.4"/><rect x="25" y="91" width="50" height="9" rx="2.5" fill="'+D+'"/><rect x="40" y="84.5" width="20" height="4" rx="2" fill="'+MT[0]+'"/>';sl=[50,42,32]}
+ else if(T===1){/* moneda */svg='<ellipse cx="54" cy="62" rx="38" ry="40" fill="'+MT[3]+'"/><ellipse cx="54" cy="62" rx="38" ry="40" fill="none" stroke="'+MT[2]+'" stroke-width="2" stroke-dasharray="1.5 2.5"/><ellipse cx="48" cy="60" rx="38" ry="40" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.4"/>'+
+  '<ellipse cx="48" cy="60" rx="30" ry="32" fill="'+cg+'" stroke="'+MT[0]+'" stroke-width="2.5"/><path d="M26 44A30 32 0 0 1 60 30" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".5"/>';sl=[48,60,40]}
+ else if(T===2){/* estrella */svg='<path d="'+star(52,62,46,21,5)+'" fill="'+D+'"/><path d="'+star(50,59,46,21,5)+'" fill="'+cg+'" stroke="'+D+'" stroke-width="1.5" stroke-linejoin="round"/><path d="'+star(50,59,33,15,5)+'" fill="'+mg+'"/>'+
+  '<path d="'+star(86,22,6,2.4,4,0)+'" fill="'+MT[1]+'"/><path d="'+star(16,30,4.5,1.8,4,0)+'" fill="'+MT[1]+'"/>';sl=[50,61,30]}
+ else if(T===3){/* escudo con banda */svg='<path d="M50 8L86 18V52C86 78 70 96 50 106C30 96 14 78 14 52V18Z" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6"/><path d="M50 15L80 23V52C80 74 67 89 50 98C33 89 20 74 20 52V23Z" fill="'+cg+'"/>'+
+  '<path d="M20 23L50 15L80 23V34H20Z" fill="'+c2+'" opacity=".9"/><path d="M8 78H92L86 88L92 98H8L14 88Z" fill="'+c2+'" stroke="'+pfShade(c2,-.3)+'" stroke-width="1.4"/><path d="M20 88H80" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/>';sl=[50,54,32]}
+ else if(T===4){/* cristal */svg='<path d="M50 8L84 32V78L50 104L16 78V32Z" fill="'+D+'"/><path d="M50 8L84 32L50 44Z" fill="'+L+'"/><path d="M50 8L16 32L50 44Z" fill="'+pfShade(col,.55)+'"/><path d="M16 32V78L50 104V44Z" fill="'+col+'"/><path d="M84 32V78L50 104V44Z" fill="'+D+'"/>'+
+  '<path d="M50 8L84 32V78L50 104L16 78V32Z" fill="none" stroke="'+pfShade(col,-.55)+'" stroke-width="1.6" stroke-linejoin="round"/><circle cx="50" cy="62" r="19" fill="#FFFFFF" opacity=".88"/><path d="M24 36L30 34" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>';sl=[50,62,30]}
+ else if(T===5){/* roseta */var z="";for(var i=0;i<28;i++){var a=i/28*Math.PI*2,r=i%2?36:43;z+=(i?"L":"M")+f(50+Math.cos(a)*r)+" "+f(48+Math.sin(a)*r)}
+  svg='<path d="M38 70L26 110L36 104L42 114L50 76Z" fill="'+c2+'"/><path d="M62 70L74 110L64 104L58 114L50 76Z" fill="'+col+'"/><path d="'+z+'Z" fill="'+cg+'" stroke="'+D+'" stroke-width="1.3"/><circle cx="50" cy="48" r="31" fill="none" stroke="'+c2+'" stroke-width="5"/><circle cx="50" cy="48" r="24" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.4"/>';sl=[50,48,32]}
+ else if(T===6){/* corona */svg='<path d="M14 40L30 58L50 26L70 58L86 40L80 86H20Z" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.8" stroke-linejoin="round"/><rect x="18" y="80" width="64" height="16" rx="3" fill="'+cg+'" stroke="'+D+'" stroke-width="1.4"/>'+
+  '<circle cx="14" cy="38" r="5" fill="'+c2+'"/><circle cx="50" cy="23" r="6" fill="'+c2+'"/><circle cx="86" cy="38" r="5" fill="'+c2+'"/><circle cx="30" cy="88" r="3.5" fill="'+MT[0]+'"/><circle cx="70" cy="88" r="3.5" fill="'+MT[0]+'"/><circle cx="50" cy="62" r="17" fill="#FFFFFF" opacity=".85" stroke="'+MT[2]+'" stroke-width="2"/>';sl=[50,62,28]}
+ else if(T===7){/* banderín */svg='<rect x="17" y="8" width="5" height="104" rx="2.5" fill="'+MT[2]+'"/><circle cx="19.5" cy="8" r="5" fill="'+mg+'"/><g class="md-flag"><path d="M22 16C44 10 62 24 90 16V70C62 78 44 64 22 70Z" fill="'+cg+'" stroke="'+D+'" stroke-width="1.4"/><path d="M22 58C44 52 62 66 90 58V70C62 78 44 64 22 70Z" fill="'+c2+'"/></g><rect x="10" y="106" width="20" height="7" rx="3" fill="'+MT[3]+'"/>';sl=[56,40,30]}
+ else if(T===8){/* emblema con alas */var w=function(sx){var q="";for(var j=0;j<5;j++)q+='<path d="M'+(50+sx*20)+' '+(48+j*6)+'Q'+(50+sx*(50-j*2))+' '+(30+j*9)+' '+(50+sx*(48-j*5))+' '+(54+j*8)+'Q'+(50+sx*34)+' '+(56+j*6)+' '+(50+sx*20)+' '+(56+j*6)+'Z"/>';return q};
+  svg='<g fill="#FFFFFF" stroke="'+MT[2]+'" stroke-width="1.4">'+w(1)+w(-1)+'</g><circle cx="50" cy="58" r="27" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6"/><circle cx="50" cy="58" r="21" fill="'+cg+'"/><path d="'+star(50,26,7,3,5)+'" fill="'+c2+'"/>';sl=[50,58,30]}
+ else if(T===9){/* panal */svg='<path d="M50 8L88 30V76L50 98L12 76V30Z" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6"/><path d="M50 18L79 35V71L50 88L21 71V35Z" fill="'+cg+'"/><path d="M50 18L79 35V44L50 27L21 44V35Z" fill="#FFFFFF" opacity=".25"/>'+
+  '<path d="'+star(34,106,5,2.2,5)+'M'+star(50,110,6,2.6,5).slice(1)+'M'+star(66,106,5,2.2,5).slice(1)+'" fill="'+MT[1]+'"/>';sl=[50,54,32]}
+ else if(T===10){/* corazón */svg='<path d="M50 100C18 76 8 58 8 40C8 24 20 14 33 14C42 14 47 19 50 25C53 19 58 14 67 14C80 14 92 24 92 40C92 58 82 76 50 100Z" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6"/>'+
+  '<path d="M50 90C24 70 16 56 16 41C16 29 25 22 34 22C42 22 47 27 50 34C53 27 58 22 66 22C75 22 84 29 84 41C84 56 76 70 50 90Z" fill="'+cg+'"/><ellipse cx="30" cy="34" rx="6" ry="9" fill="#FFFFFF" opacity=".35" transform="rotate(-30 30 34)"/>';sl=[50,52,30]}
+ else if(T===11){/* rosa de los vientos */svg='<path d="'+star(50,58,48,12,4,-90)+'" fill="'+D+'"/><path d="'+star(50,58,32,9,4,-45)+'" fill="'+c2+'"/><path d="M50 10L56 52L50 58Z M50 106L44 64L50 58Z M2 58L44 52L50 58Z M98 58L56 64L50 58Z" fill="'+L+'"/>'+
+  '<circle cx="50" cy="58" r="20" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6"/>';sl=[50,58,28]}
+ else if(T===12){/* medalla olímpica */svg='<path d="M24 2H40L58 62H42Z" fill="'+col+'"/><path d="M76 2H60L42 62H58Z" fill="'+c2+'"/><path d="M28 2H34L50 56" stroke="#FFFFFF" stroke-width="2" opacity=".5" fill="none"/>'+
+  '<rect x="40" y="56" width="20" height="10" rx="3" fill="'+MT[2]+'"/><circle cx="50" cy="86" r="28" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6"/><circle cx="50" cy="86" r="21" fill="none" stroke="'+MT[0]+'" stroke-width="2" stroke-dasharray="2 2.5"/>';sl=[50,86,30]}
+ else {/* rombo con banda */svg='<path d="M50 4L90 56L50 108L10 56Z" fill="'+mg+'" stroke="'+MT[3]+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 14L82 56L50 98L18 56Z" fill="'+cg+'"/><path d="M50 14L82 56L50 56Z" fill="#FFFFFF" opacity=".18"/>'+
+  '<path d="M4 72H96L90 80L96 88H4L10 80Z" fill="'+c2+'" stroke="'+pfShade(c2,-.3)+'" stroke-width="1.3"/>';sl=[50,50,30]}
+ var img=typeof SIMB!=="undefined"&&SIMB.has&&SIMB.has(c.id)?SIMB.icon(c.id,"a",Math.round(sl[2]*1.25)).replace('class="sy"','class="sy pf-md-sy"'+(on?'':' data-sp="0"')):'<b class="pf-md-in">'+esc(c.name.charAt(0))+'</b>';
+ img=img.replace('<img ','<img style="left:'+sl[0]+'%;top:'+f(sl[1]/120*100)+'%;width:'+f(sl[2]*1.25)+'px;height:'+f(sl[2]*1.25)+'px" ').replace('<b class="pf-md-in">','<b class="pf-md-in" style="left:'+sl[0]+'%;top:'+f(sl[1]/120*100)+'%">');
+ return '<span class="pf-md-art pf-mt'+T+'"><svg viewBox="0 0 100 120" aria-hidden="true">'+defs+svg+'<path class="md-gl" d="M10 0L30 0L70 120L50 120Z" fill="#FFFFFF" opacity="0"/></svg>'+img+'</span>'}
 function pfMedals(){
  var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,Math.max(3,8-won.length));
  if(!M.length)return "";
  var md=function(m,on){var left=m.p.total-m.p.done;return '<button type="button" class="pf-md'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--v:'+m.p.p.toFixed(3)+'" aria-label="Medalla de '+esc(m.c.name)+(on?', ganada':', te faltan '+left+' lecciones')+'">'+pfMedalArt(m.c,on)+
   '<b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
  return '<section class="at-sec at-in pf-meds" style="--i:5"><div class="at-sh"><h3>Tus medallas <span class="pf-count num">'+won.length+'/'+M.length+'</span></h3></div>'+
-  '<p class="pf-lead">'+(won.length?'Una distinta por cada carrera que terminas. Desliza para verlas.':'Cada carrera tiene su propia medalla: termina su torre y es tuya. Desliza para verlas.')+'</p>'+
   '<div class="pf-mds">'+won.map(function(m){return md(m,1)}).join("")+near.map(function(m){return md(m,0)}).join("")+'</div></section>'}
 /* ---------- rangos: qué son y cómo se sube ---------- */
 var PF_RK_TXT=["Apenas subes al barco: estás conociendo las carreras.","Ya sabes moverte en cubierta: conoces lo básico de varias carreras.","Lees el mapa: sabes de qué tratan tus carreras y en qué se parecen.","Llevas el timón: conoces a fondo varias carreras.","Dominas el mar: exploraste muchísimo y sabes lo que buscas."];
@@ -179,16 +188,10 @@ function renderYo(keep){
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
  /* 1. portada: cielo, Rumbo en su isla, tu nombre y tu rango */
- h+='<section class="pf-cov at-in" style="--i:0"><div class="pf-sky" aria-hidden="true"><i class="pf-sun"><i class="pf-rays"></i></i>'+
-  '<i class="pf-stars"></i>'+
-  '<svg class="pf-far" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax meet"><g class="pf-fi pf-fi1"><path d="M40 70h46l-6 8c-4 10-12 18-17 26-5-8-13-16-17-26z" fill="var(--pf-far2)"/><path d="M40 70c4-10 14-14 23-12 8-6 18-3 23 4v8H40z" fill="var(--pf-far1)"/><path d="M60 58v-9m0 0 5 3m-5-3-5 3" stroke="var(--pf-far2)" stroke-width="2" fill="none"/></g>'+
-  '<g class="pf-fi pf-fi2"><path d="M300 40h30l-4 6c-3 7-8 12-11 18-3-6-8-11-11-18z" fill="var(--pf-far2)"/><path d="M300 40c3-7 9-9 15-8 5-4 12-2 15 3v5h-30z" fill="var(--pf-far1)"/></g></svg>'+
-  '<i class="pf-cl pf-cl1"></i><i class="pf-cl pf-cl2"></i>'+
-  '<span class="pf-plane"><svg viewBox="-60 -20 80 40"><path class="pf-trail" d="M-58 10C-46 -6 -34 14 -22 2S-8 -2 -2 2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M18 -4L-8 -12L0 4Z" fill="#FFFFFF"/><path d="M18 -4L0 4L-2 12Z" fill="#E3EEF5"/><path d="M18 -4L0 4" stroke="#9DB7C9" stroke-width="1"/></svg></span>'+
-  '<svg class="pf-birds" viewBox="0 0 60 24"><path d="M2 10q5-6 10 0q5-6 10 0M30 4q4-5 8 0q4-5 8 0M40 18q3-4 6 0q3-4 6 0" fill="none" stroke="var(--pf-bird)" stroke-width="2" stroke-linecap="round"/></svg>'+
-  '<i class="pf-fl pf-fl1"></i><i class="pf-fl pf-fl2"></i><i class="pf-fl pf-fl3"></i></div>'+
+ var PC=(MC()[0]||{}).color||"#2F86C6";
+ h+='<section class="pf-cov at-in" style="--i:0;--pc:'+PC+'"><div class="pf-sky pf-topo" aria-hidden="true">'+pfTopo()+'</div>'+
   '<div class="pf-me"><div class="pf-stage">'+pfIsle()+rumboEl()+'</div>'+
-  '<div class="pf-id"><button type="button" class="pf-rk" id="pfRk" style="--rk:'+RK.i+'" aria-label="Rango '+RK.n+'. Ver cómo subir">'+ico("starF")+'<span>'+RK.n+'</span><i class="pf-rk-q" aria-hidden="true">?</i></button>'+(DAYS?'<span class="pf-day" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+' '+(DAYS===1?'día':'días')+'</span>':'')+'<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
+  '<div class="pf-id"><button type="button" class="pf-rk2" id="pfRk" aria-label="Rango '+RK.n+', '+(RK.i+1)+' de '+PF_RANKS.length+'. Ver cómo subir">'+pfBadge(RK.i,30)+'<span class="pf-rk2-t"><b>'+RK.n+'</b><small>Rango '+(RK.i+1)+' de '+PF_RANKS.length+'</small></span>'+ico("next","pf-rk2-go")+'</button>'+(DAYS?'<span class="pf-day" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+' '+(DAYS===1?'día':'días')+'</span>':'')+'<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
    '<p>'+esc(skinName(S.skin||""))+'</p>'+
    '<div class="pf-xp"><div class="pf-xpb"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><span>'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</span></div></div></div>';
  /* 2. tus números, de colores, dentro de la portada (a la derecha en pantallas anchas, abajo en el mar en celular) */
@@ -202,17 +205,20 @@ function renderYo(keep){
  /* 3. tu pasaporte, en chiquito: tocarlo lo abre para cambiar lo que quieras */
  var ps=[["Nombre",!!S.nick],["Estado",!!S.edo],["Grado",!!S.grado],["Edad",S.edad!=null&&S.edad!==""],["Estudiar",(S.edoGo||[]).length>0]],pd=ps.filter(function(x){return x[1]}).length;
  var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
- /* una libretita: la tapa se abre sola y adentro están tu foto, tus datos y los sellos que ya tienes */
- var SG=['M0 -6L6 0L0 6L-6 0Z','M-6 4L0 -6L6 4Z','M-5 -5H5V5H-5Z','M0 -6L1.8 -1.8L6 -1.8L2.6 1L3.8 5.6L0 3L-3.8 5.6L-2.6 1L-3.8 -1.8L-1.8 -1.8Z','M-6 0A6 6 0 1 0 6 0A6 6 0 1 0 -6 0'];
+ /* el pasaporte abierto: a la izquierda tu foto y tu nombre (con la franja de letras de los pasaportes de verdad);
+    a la derecha, un sello de tinta por cada dato que ya llenaste */
+ var edS=function(k){var e=typeof edoById==="function"&&edoById(k);return e?(e.tag||(e.n.length>11?e.id:e.n)):""},goN=(S.edoGo||[]).map(edS).filter(Boolean)[0],hereN=S.edo?edS(S.edo):"";
+ var stp=function(on,txt,sh,c,r,top,left){return '<span class="pf-stp '+sh+(on?'':' is-off')+'" style="--c:'+c+';--r:'+r+'deg;top:'+top+'%;left:'+left+'%">'+(on?esc(txt):'?')+'</span>'};
+ var nk=(S.nick||"Explorador").toUpperCase().replace(/[^A-ZÁÉÍÓÚÑ]/g,"");
  h+='<button type="button" class="pf-pp at-in" style="--i:2" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editarlo">'+
-  '<span class="pf-bk" aria-hidden="true"><span class="pf-bk-l"><i class="pf-bk-ph">'+esc((S.nick||"?").charAt(0).toUpperCase())+'</i><i class="pf-bk-ln"></i><i class="pf-bk-ln s"></i><i class="pf-bk-ln"></i></span>'+
-  '<span class="pf-bk-r">'+ps.map(function(x,i){var c=["#E8603C","#2F86C6","#2E9E62","#C98A0B","#8A5CC7"][i];return '<svg class="pf-st'+(x[1]?' on':'')+'" style="--c:'+c+';--r:'+((i*37)%30-15)+'deg;--d:'+(i*.12+.9).toFixed(2)+'s" viewBox="-10 -10 20 20"><circle r="8.5" fill="none" stroke="'+c+'" stroke-width="1.6"'+(x[1]?'':' stroke-dasharray="2 2"')+'/>'+(x[1]?'<path d="'+SG[i]+'" fill="'+c+'" transform="scale(.75)"/>':'')+'</svg>'}).join("")+'</span>'+
-  '<span class="pf-bk-c"><svg viewBox="-20 -20 40 40"><circle r="11" fill="none" stroke="#E8C46A" stroke-width="1.6"/><path d="M-11 0H11M0 -11C-6 -5 -6 5 0 11M0 -11C6 -5 6 5 0 11" fill="none" stroke="#E8C46A" stroke-width="1.3"/></svg><b>PASAPORTE</b></span></span>'+
-  '<span class="pf-pp-t"><small>Pasaporte · '+pd+'/5 sellos</small><b>'+(S.nick?esc(S.nick):"Sin nombre")+'</b><span>'+(who.length?esc(who.join(" · ")):"Toca para llenarlo")+'</span></span>'+
+  '<span class="pf-bk2" aria-hidden="true"><span class="pf-pg pf-pg-l"><i class="pf-pg-ph">'+esc((S.nick||"?").charAt(0).toUpperCase())+'</i><span class="pf-pg-d"><small>Nombre</small><b>'+(S.nick?esc(S.nick):"—")+'</b><small>Nacionalidad</small><b>Mexicana</b></span>'+
+  '<i class="pf-pg-mrz">P&lt;MEX&lt;'+esc(nk.slice(0,8))+'&lt;&lt;&lt;&lt;&lt;&lt;&lt;</i></span>'+
+  '<span class="pf-pg pf-pg-r">'+stp(!!hereN,hereN,'s-ov',"#C8452B",-8,10,6)+stp(!!S.grado,S.grado?gradoName(S.grado):"",'s-rc',"#2F6FB0",6,46,30)+stp(typeof S.edad==="number",S.edad+" años",'s-ci',"#2E8B57",-4,8,58)+stp(!!goN,goN||"",'s-db',"#7A4FC0",4,64,4)+'</span></span>'+
+  '<span class="pf-pp-t"><b>Mi pasaporte</b><small>'+pd+' de 5 sellos</small><em class="pf-pp-e">'+(pd<5?"Completar":"Editar")+ico("next")+'</em></span>'+
   '<span class="pf-pp-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
  /* 4. tu armario: los trajes de Rumbo colgados en ganchos; se desliza de lado y se mecen */
  h+='<section class="at-sec at-in pf-col" style="--i:3"><div class="at-sh"><h3>Tu armario <span class="pf-count num">'+won+'/'+tot+'</span></h3><button type="button" class="at-link" id="pfAll">Ver todos</button></div>'+
-  '<p class="pf-lead">Desliza para ver los trajes. Ganas uno al terminar «Pruébala» de esa carrera.</p>'+pfWard(skinOrder())+'</section>';
+pfWard(skinOrder())+'</section>';
  /* 5. medallas: la medalla de la cima de cada torre, cuando terminas todas las lecciones de una carrera */
  h+=pfMedals();
  /* 3. meta */

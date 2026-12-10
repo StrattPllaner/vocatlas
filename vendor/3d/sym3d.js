@@ -115,35 +115,38 @@ export function mount(host) {
    Dibujar en WebGL a cada cuadro trababa el teléfono. Aquí cada símbolo se dibuja UNA vez en 24 ángulos,
    en una tira de imagen; después el giro lo hace el CSS saltando de cuadro en cuadro (sin JavaScript ni WebGL por cuadro).
    Las tiras se guardan por símbolo y se hornean de a pocas para no trabar la página. */
-const SPR = {}, NF = 24, Q = [];
+const SPR = {}, NF = 60, NC = 10, Q = [];
 let busy = false;
+/* 60 ángulos en una rejilla de 10 × 6 (una tira de 60 sería demasiado ancha para el celular) */
 function bake(k, P, cb) {
   const m = model(k); if (!m) { cb(null); return }
-  const sp = document.createElement('canvas'); sp.width = NF * P; sp.height = P;
+  const sp = document.createElement('canvas'); sp.width = NC * P; sp.height = Math.ceil(NF / NC) * P;
   const sc = sp.getContext('2d'); let i = 0;
   (function step() {
     const t = performance.now();
-    while (i < NF && performance.now() - t < 6) {
+    while (i < NF && performance.now() - t < 7) {
       const yaw = -0.48 + i / NF * Math.PI * 2;
       scene.add(m.pivot); m.pivot.rotation.set(0.2, yaw, 0);
       const dist = m.r / Math.tan(THREE.MathUtils.degToRad(13));
       cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0); cam.near = dist / 10; cam.far = dist * 4; cam.updateProjectionMatrix();
       R.render(scene, cam); scene.remove(m.pivot);
-      sc.drawImage(R.domElement, i * P, 0, P, P); i++;
+      sc.drawImage(R.domElement, (i % NC) * P, Math.floor(i / NC) * P, P, P); i++;
     }
     if (i < NF) { setTimeout(step, 16); return }
-    sp.toBlob(b => cb(b ? URL.createObjectURL(b) : null), 'image/webp', 0.9);
+    sp.toBlob(b => cb(b ? URL.createObjectURL(b) : null), 'image/webp', 0.88);
   })();
 }
 function pump() {
   if (busy || !Q.length) return; busy = true;
-  const k = Q.shift(), e = SPR[k];
-  bake(k, 240, url => { e.url = url; e.wait.forEach(f => f(url)); e.wait = []; busy = false; setTimeout(pump, 30) });
+  const id = Q.shift(), e = SPR[id];
+  bake(e.k, e.P, url => { e.url = url; e.wait.forEach(f => f(url)); e.wait = []; busy = false; setTimeout(pump, 30) });
 }
-export function sprite(k, cb) {
+/* P: lado de cada cuadro en pixeles reales (112, 160 o 208 según el tamaño en pantalla) */
+export function sprite(k, P, cb) {
+  if (typeof P === 'function') { cb = P; P = 160 }
   if (!MODELS[k] || !setup()) { cb(null); return }
-  let e = SPR[k];
-  if (!e) { e = SPR[k] = {url: null, wait: []}; Q.push(k) }
+  const id = k + '@' + P; let e = SPR[id];
+  if (!e) { e = SPR[id] = {k, P, url: null, wait: []}; Q.push(id) }
   if (e.url) cb(e.url); else { e.wait.push(cb); pump() }
 }
 export function has(k) { return !!MODELS[k] }

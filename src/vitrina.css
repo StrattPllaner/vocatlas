@@ -508,10 +508,11 @@ div.pf-r2{cursor:default}
 #boot.bt-hold .bt4-hr{animation:bt4HR 1.5s cubic-bezier(.25,.8,.3,1) .15s both,btSpin 1.05s linear infinite!important;animation-play-state:paused,running!important}
 @keyframes btSpin{from{rotate:0deg}to{rotate:360deg}}
 #boot{z-index:900}
-/* símbolos que giran (tira de 24 ángulos) */
-img.sy-sp{background-repeat:no-repeat;background-size:2400% 100%;background-position:0 0;animation:sySpin var(--spd,7s) steps(24,jump-none) infinite}
-img.sy-sp.sy-whirl{animation:sySpin .45s steps(24,jump-none) 3,syHop 1.35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes sySpin{to{background-position:100% 0}}
+/* símbolos que giran: 60 ángulos en rejilla 10 × 6; una animación recorre las columnas y otra las filas, al mismo paso */
+img.sy-sp{background-repeat:no-repeat;background-size:1000% 600%;background-position:0 0;animation:syX calc(var(--spd,6s)/6) steps(10,jump-none) infinite,syY var(--spd,6s) steps(6,jump-none) infinite}
+img.sy-sp.sy-whirl{animation:syX .1s steps(10,jump-none) infinite,syY .6s steps(6,jump-none) 2,syHop 1.2s cubic-bezier(.3,1.6,.5,1)}
+@keyframes syX{from{background-position-x:0%}to{background-position-x:100%}}
+@keyframes syY{from{background-position-y:0%}to{background-position-y:100%}}
 @keyframes syHop{40%{transform:translateY(-10%) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){img.sy-sp{animation:none}}
 /* ---------- v101: medallas únicas en una fila que se desliza ---------- */
@@ -618,3 +619,77 @@ img.sy-sp.sy-whirl{animation:sySpin .45s steps(24,jump-none) 3,syHop 1.35s cubic
  .pf.vwrap>.pf-meds{grid-column:1;grid-row:4}
  .pf.vwrap>.pf-aj{grid-column:2;grid-row:3 / span 3}
 }
+img.sy-sp.sy-off{animation-play-state:paused}
+/* ---------- v102: rango como insignia (escudito con galones), sin píldora oscura ---------- */
+.pf-rk2{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:5px 12px 5px 6px;margin-left:-6px;border:0;border-radius:16px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#14323F;font-family:var(--ff);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.pf-rk2:hover{transform:translateY(-1px)}.pf-rk2:active{transform:scale(.96)}
+.pf-rk2:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+.pf-bdg{flex:none;filter:drop-shadow(0 3px 3px rgba(20,50,63,.25))}
+.pf-rk2-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.pf-rk2-t b{font:900 15px/1.1 var(--ff)}
+.pf-rk2-t small{font:700 11.5px/1.2 var(--ff);opacity:.7}
+.pf-rk2-go{width:16px;height:16px;opacity:.55}
+@media (prefers-color-scheme:dark){.pf-rk2{background:rgba(255,255,255,.1);color:#F6EFE2}}
+/* ---------- v102: medallas = objetos distintos ---------- */
+.pf-md-art{width:104px;height:125px}
+.pf-md-sy{top:auto;translate:-50% -50%}
+.pf-md .md-rays{display:none}
+.pf-md.is-on .md-flag{transform-origin:22px 40px;animation:pfFlag 2.6s ease-in-out infinite}
+@keyframes pfFlag{50%{transform:skewY(-3deg) scaleX(.97)}}
+.pf-md.is-on .md-gl{animation:pfMedGl2 4s ease-in-out infinite}
+@keyframes pfMedGl2{0%,62%{opacity:0;transform:translateX(-40px)}72%{opacity:.45}88%,100%{opacity:0;transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){.pf-md.is-on .md-flag,.pf-md.is-on .md-gl{animation:none}}
+/* ---------- v102: pasaporte abierto de verdad ---------- */
+.pf-bk{display:none}
+.pf-bk2{position:relative;flex:none;display:flex;width:184px;height:116px;padding:4px;border-radius:9px;background:linear-gradient(135deg,#1F4E79,#14385A);box-shadow:0 10px 18px -10px rgba(20,50,63,.6);perspective:500px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pf-pp:hover .pf-bk2{transform:rotate(-2deg) translateY(-2px)}
+.pf-pg{position:relative;width:50%;height:100%;overflow:hidden;background:#FFFBF0;background-image:repeating-linear-gradient(135deg,rgba(47,134,198,.05) 0 2px,transparent 2px 7px)}
+.pf-pg-l{border-radius:5px 1px 1px 5px;padding:7px 6px;box-shadow:inset -6px 0 8px -6px rgba(0,0,0,.25);transform-origin:100% 50%;animation:pfPgIn .7s cubic-bezier(.3,1.3,.4,1) .2s both}
+@keyframes pfPgIn{from{transform:rotateY(80deg)}}
+.pf-pg-r{border-radius:1px 5px 5px 1px;box-shadow:inset 6px 0 8px -6px rgba(0,0,0,.25)}
+.pf-pg-ph{float:left;display:grid;place-items:center;width:26px;height:32px;margin:0 6px 4px 0;border-radius:4px;background:linear-gradient(180deg,#5AA7DA,#2F86C6);color:#fff;font:900 15px/1 var(--ff);font-style:normal;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.pf-pg-d{display:block;line-height:1}
+.pf-pg-d small{display:block;font:700 5.5px/1.1 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#8A96A0}
+.pf-pg-d b{display:block;margin-bottom:3px;font:800 9px/1.15 var(--ff);color:#14323F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-pg-mrz{position:absolute;left:5px;right:3px;bottom:5px;font:700 6px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:#6A7782;white-space:nowrap;overflow:hidden;font-style:normal}
+.pf-stp{position:absolute;display:grid;place-items:center;max-width:78px;padding:3px 6px;border:1.6px solid var(--c);color:var(--c);font:900 7.5px/1.05 var(--ff);letter-spacing:.05em;text-transform:uppercase;text-align:center;rotate:var(--r);opacity:.88;mix-blend-mode:multiply;
+ -webkit-mask:radial-gradient(circle at 30% 40%,#000 55%,rgba(0,0,0,.75) 70%,#000 85%);mask:radial-gradient(circle at 30% 40%,#000 55%,rgba(0,0,0,.75) 70%,#000 85%);animation:pfStp .45s cubic-bezier(.3,1.8,.5,1) both}
+.pf-stp:nth-child(1){animation-delay:.7s}.pf-stp:nth-child(2){animation-delay:.85s}.pf-stp:nth-child(3){animation-delay:1s}.pf-stp:nth-child(4){animation-delay:1.15s}
+@keyframes pfStp{from{transform:scale(2.4);opacity:0}}
+.pf-stp.s-ov{border-radius:50%;padding:6px 7px}
+.pf-stp.s-ci{width:38px;height:38px;border-radius:50%;padding:0;border-style:double;border-width:3px}
+.pf-stp.s-db{border-style:double;border-width:3.5px}
+.pf-stp.is-off{border-style:dashed;opacity:.3;color:#8A96A0;border-color:#8A96A0}
+.pf-pp-t b{font-size:17px}
+.pf-pp-t small{letter-spacing:0;text-transform:none;font:700 13px/1.3 var(--ff);color:var(--c-ink-2)}
+@media (max-width:370px){.pf-bk2{width:160px;height:104px}}
+@media (prefers-color-scheme:dark){.pf-pg{filter:brightness(.93)}.pf-stp{mix-blend-mode:normal}}
+@media (prefers-reduced-motion:reduce){.pf-pg-l,.pf-stp{animation:none}}
+/* ---------- v102: portada con mapa topográfico (sin sol, pájaros ni nubes) ---------- */
+.pf-cov,.pf.vwrap>.pf-cov{background:radial-gradient(120% 90% at 18% 10%,color-mix(in srgb,var(--pc) 34%,#FFFFFF) 0%,color-mix(in srgb,var(--pc) 16%,#FFFFFF) 45%,var(--c-bg) 100%)!important}
+.pf-topo{inset:0;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 98%);mask:linear-gradient(180deg,#000 55%,transparent 98%)}
+.pf-tp{position:absolute;inset:0;width:100%;height:100%}
+.pf-tp-g{fill:none;stroke:color-mix(in srgb,var(--pc) 55%,#14323F);stroke-width:1.1;opacity:.22;animation:pfTp 40s ease-in-out infinite alternate}
+.pf-tp-g .pf-tp-i{stroke-width:2;opacity:1}
+@keyframes pfTp{to{transform:translate(-18px,6px)}}
+.pf-tp-rt{fill:none;stroke:color-mix(in srgb,var(--pc) 70%,#14323F);stroke-width:2.2;stroke-dasharray:2 9;stroke-linecap:round;opacity:.5;animation:pfRt 3s linear infinite}
+@keyframes pfRt{to{stroke-dashoffset:-22}}
+.pf-tp-x{stroke:#E8603C;stroke-width:3;stroke-linecap:round;opacity:.7}
+.pf-tp-cr{fill:color-mix(in srgb,var(--pc) 60%,#14323F);opacity:.18;stroke:none}
+.pf-tp-cr circle{fill:none;stroke:color-mix(in srgb,var(--pc) 60%,#14323F);stroke-width:1.5}
+.pf-sun,.pf-cl,.pf-fl,.pf-plane,.pf-birds,.pf-far,.pf-stars{display:none!important}
+.pf-stage .rb{margin-bottom:18px}
+.pf-stage::after{content:"";position:absolute;left:50%;bottom:10px;width:110px;height:14px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(20,50,63,.22),transparent);z-index:-1}
+@media (prefers-color-scheme:dark){
+ .pf-cov,.pf.vwrap>.pf-cov{background:radial-gradient(120% 90% at 18% 10%,color-mix(in srgb,var(--pc) 32%,#0F2234) 0%,color-mix(in srgb,var(--pc) 14%,#11202C) 50%,var(--c-bg) 100%)!important}
+ .pf-tp-g{stroke:color-mix(in srgb,var(--pc) 50%,#FFFFFF);opacity:.16}
+ .pf-tp-rt{stroke:color-mix(in srgb,var(--pc) 45%,#FFFFFF)}
+ .pf-tp-cr,.pf-tp-cr circle{fill:none;stroke:#FFFFFF}
+ .pf-stage::after{background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent)}
+}
+@media (prefers-reduced-motion:reduce){.pf-tp-g,.pf-tp-rt{animation:none}}
+.pf-rk2 .pf-bdg{order:-1;width:34px;height:34px;position:static!important;inset:auto!important;translate:none!important}
+.pf-pp-e{display:none;align-items:center;gap:3px;margin-top:6px;font:800 13.5px/1 var(--ff);font-style:normal;color:#B8452A}
+.pf-pp-e .ui-ico{width:14px;height:14px}
+@media (max-width:560px){.pf-pp-go{display:none}.pf-pp-e{display:inline-flex}.pf-pp{gap:14px}}
+@media (prefers-color-scheme:dark){.pf-pp-e{color:#FF9A7E}}

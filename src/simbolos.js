@@ -275,6 +275,8 @@ var SPIN=(function(){
  var mod=null,T=0,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches,BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
  function load(){return mod||(mod=import("./vendor/3d/sym3d.js?v=__V3D__").catch(function(){mod=null;return null}))}
  var NOGL=false;
+ /* fuera de la pantalla no giran (no gastan) */
+ var IO="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("sy-off",!e.isIntersecting)})}):null;
  function scan(){T=0;if(NOGL||RM()||!window.WebGLRenderingContext)return;
   var L=[].filter.call(document.querySelectorAll('img[src*="media/sym/"]:not([data-sp])'),function(im){
    if(!COARSE&&im.closest(".tw-3d"))return false;
@@ -284,10 +286,11 @@ var SPIN=(function(){
    var f=(im.getAttribute("src").match(/media\/sym\/([^\/]+)\.webp/)||[])[1];if(!f||!m.has(f)){im.setAttribute("data-sp","0");return}
    if(m.ok&&!m.ok()){NOGL=true;return}
    im.setAttribute("data-sp","1");
-   m.sprite(f,function(url){if(!url||!im.isConnected)return;var w=im.getBoundingClientRect();
-    im.style.backgroundImage="url("+url+")";im.style.setProperty("--spd",(6.5+((f.length*7)%5)*.4)+"s");
+   var px=(im.getBoundingClientRect().width||60)*Math.min(3,window.devicePixelRatio||1),P=px<=120?112:px<=170?160:208;
+   m.sprite(f,P,function(url){if(!url||!im.isConnected)return;var w=im.getBoundingClientRect();
+    im.style.backgroundImage="url("+url+")";im.style.setProperty("--spd",(5.2+((f.length*7)%5)*.3).toFixed(1)+"s");
     if(!im.getAttribute("width")&&w.width){im.style.width=w.width+"px";im.style.height=w.height+"px"}
-    im.src=BLANK;im.classList.add("sy-sp")})})})}
+    im.src=BLANK;im.classList.add("sy-sp");if(IO)IO.observe(im)})})})}
  function soon(){if(!T)T=setTimeout(function(){(window.requestIdleCallback||setTimeout)(scan)},500)}
  if("MutationObserver" in window)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});
  document.addEventListener("scroll",soon,true);
