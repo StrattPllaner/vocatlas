@@ -83,13 +83,13 @@ function pfCount(root){if(RM())return;[].forEach.call(root.querySelectorAll("[da
  (function f(now){var t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,3);el.textContent=Math.round(to*e);if(t<1)requestAnimationFrame(f)})(t0)})}
 function renderYo(keep){
  var v=$("#v-yo"),sc=keep?v.scrollTop:0,NP=S.pick.length,Y=yoMeta(),en=edoName(),nt=S.interests.length+S.custom.length;
- var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN);
+ var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN),DAYS=typeof LEC!=="undefined"&&LEC.streak?LEC.streak():0;
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
  /* 1. portada: cielo, Rumbo en su isla, tu nombre y tu rango */
  h+='<section class="pf-cov at-in" style="--i:0"><div class="pf-sky" aria-hidden="true"><i class="pf-sun"></i><i class="pf-cl pf-cl1"></i><i class="pf-cl pf-cl2"></i><i class="pf-sea"></i></div>'+
   '<div class="pf-me"><div class="pf-stage">'+pfIsle()+rumboEl()+'</div>'+
-  '<div class="pf-id"><span class="pf-rk" style="--rk:'+RK.i+'">'+ico("starF")+'<span>'+RK.n+'</span></span><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
+  '<div class="pf-id"><span class="pf-rk" style="--rk:'+RK.i+'">'+ico("starF")+'<span>'+RK.n+'</span></span>'+(DAYS?'<span class="pf-day" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+' '+(DAYS===1?'día':'días')+'</span>':'')+'<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
    '<p>'+esc(skinName(S.skin||""))+'</p>'+
    '<div class="pf-xp"><div class="pf-xpb"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><span>'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</span></div></div></div></section>';
  /* 2. tus números, de colores */

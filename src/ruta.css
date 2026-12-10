@@ -776,3 +776,46 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
  .lp.rt8 .pz-r{display:block;right:var(--pzR);top:calc(16px + env(safe-area-inset-top));width:var(--pzW)}
 }
 @media (min-width:1280px){.lp.rt8{--pzW:320px}}
+/* ===== lecciones que enganchan (dic 2026): racha de aciertos y pantalla de premio ===== */
+.lc-seg i.pop{animation:lcSeg .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes lcSeg{40%{transform:scaleY(1.9)}}
+.lc-combo{flex:none;display:none;align-items:center;gap:3px;height:34px;padding:0 11px 0 8px;border-radius:99px;background:#FFF1DC;color:#E8603C;font:800 15px/1 var(--ff)}
+.lc-combo.on{display:inline-flex}
+.lc-combo svg{width:20px;height:20px}
+.lc-combo.hot{background:linear-gradient(135deg,#F6B53D,#E8603C);color:#fff;box-shadow:0 6px 14px -6px rgba(232,96,60,.8)}
+.lc-combo.hot svg{animation:lcFl .5s ease-in-out infinite alternate}
+@keyframes lcFl{to{transform:scale(1.15) rotate(6deg)}}
+.lc-combo.bump{animation:lcCb .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes lcCb{40%{transform:scale(1.4) rotate(-6deg)}}
+.lc-win{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--c) 22%,var(--c-bg,#FBF7EF));opacity:0;transition:opacity .25s;overflow:auto}
+.lc-win.on{opacity:1}
+.lc-win-in{position:relative;width:100%;max-width:420px;display:grid;justify-items:center;text-align:center;gap:6px}
+.lc-win-sun{position:absolute;top:-40px;width:340px;height:340px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 24%,transparent) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:lcSpin 18s linear infinite;pointer-events:none}
+@keyframes lcSpin{to{rotate:360deg}}
+.lc-win-rb{position:relative;width:150px;height:150px}.lc-win-rb .rb{width:100%;height:100%}
+.lc-win h2{position:relative;margin:4px 0 0;font:800 clamp(30px,8vw,40px)/1.05 var(--ff);letter-spacing:-.02em;color:var(--c-ink)}
+.lc-win-l{margin:0;font:600 15px/1.3 var(--ff);color:var(--c-ink-2)}
+.lc-win.on h2{animation:lcPop .5s .1s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes lcPop{from{transform:scale(.6);opacity:0}}
+.lc-stars{display:flex;gap:6px;margin:12px 0 6px}
+.lc-stars i{width:60px;height:60px}.lc-stars i:nth-child(2){width:74px;height:74px;margin-top:-12px}
+.lc-stars svg{width:100%;height:100%;fill:var(--c-sunken,#E7E1D4);stroke:rgba(0,0,0,.06);stroke-width:1}
+.lc-stars i.on svg{fill:#F6B53D;stroke:#C98A0B;filter:drop-shadow(0 4px 6px rgba(201,138,11,.45))}
+.lc-win.on .lc-stars i.on{animation:lcStar .5s var(--d) cubic-bezier(.3,1.8,.5,1) backwards}
+@keyframes lcStar{from{transform:scale(0) rotate(-120deg)}}
+.lc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 4px}
+.lc-chips span{display:grid;justify-items:center;gap:3px;min-width:84px;padding:10px 12px;border-radius:16px;background:var(--c-surface,#fff);box-shadow:0 1px 0 var(--c-line),0 8px 18px -14px rgba(0,0,0,.4)}
+.lc-chips b{font:800 22px/1 var(--ff);color:var(--c-ink)}
+.lc-chips small{font:600 11.5px/1.1 var(--ff);color:var(--c-ink-2)}
+.lc-chips .is-fire b{color:#E8603C}.lc-chips .is-day b{color:#C98A0B}
+.lc-chips .is-new{box-shadow:0 0 0 2px #F6B53D,0 8px 18px -10px rgba(201,138,11,.6)}
+.lc-rk{width:100%;margin:10px 0 8px;padding:12px 14px;border-radius:18px;background:var(--c-surface,#fff);box-shadow:0 1px 0 var(--c-line)}
+.lc-rk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.lc-rk-h b{display:inline-block;font:800 13px/1 var(--ff);letter-spacing:.1em;text-transform:uppercase;color:var(--c-ink)}
+.lc-rk-h span{font:600 12.5px/1.2 var(--ff);color:var(--c-ink-2)}
+.lc-rk-b{height:14px;border-radius:99px;background:var(--c-sunken,#E7E1D4);overflow:hidden}
+.lc-rk-b i{display:block;height:100%;width:calc(var(--v,0) * 100%);min-width:14px;border-radius:99px;background:linear-gradient(90deg,#F6B53D,#E8603C);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:width 1s cubic-bezier(.3,1.2,.4,1)}
+.lc-rk-pop{animation:lcPop .5s cubic-bezier(.3,1.8,.5,1)}
+.lc-win.is-up .lc-rk{box-shadow:0 0 0 2.5px #F6B53D,0 10px 24px -12px rgba(201,138,11,.7)}
+.lc-win-go{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.lc-win-sun,.lc-combo.hot svg{animation:none}.lc-win.on h2,.lc-win.on .lc-stars i.on{animation:none}.lc-rk-b i{transition:none}}
