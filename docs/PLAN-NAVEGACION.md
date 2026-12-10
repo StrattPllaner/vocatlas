@@ -469,3 +469,11 @@ Dos propuestas reales en `src/ruta.js` (`hudIn`) y `src/ruta.css` (sección «en
   - el horneado de imágenes del mapa (SVG → PNG, ~120 ms por imagen con CPU 4×), que ya existía, puede tirar un cuadro si se cambia de pestaña desde código sin tocar la pantalla. Con toques reales espera.
 - **Pruebas:** actualizar `v3.mjs`, `flow.mjs` y `ambiente.mjs` a los selectores actuales.
 - **Deslizar desde la orilla:** se probó solo con `?swipe=1` en el emulador, falta probarlo en un iPhone real instalado.
+
+## Dic 2026 · Yo y Probar remodelados (v94–v95)
+
+**Yo (src/perfil.js, perfil.css):** portada de cielo con Rumbo en su isla y un **rango de explorador** (Grumete → Marinero → Navegante → Capitán → Almirante) que sube con las lecciones terminadas de verdad, con barra hacia el siguiente rango. Debajo, cuatro fichas de color (claridad en anillo, lecciones, carreras probadas, sellos) que cuentan hacia arriba al abrir. El pasaporte en chiquito (con sus cinco sellos) abre el pasaporte para editar. Vitrina de Rumbos sin bordes gruesos y con barra de colección. «Tu siguiente misión» con botón «Ir al mapa». Ajustes sin cambios. En pantallas anchas la portada va a todo lo ancho.
+
+**Probar (renderProbar en index.html, src/probar.css):** pista de luces (una por carrera de tu mapa; las probadas se encienden), carta grande del siguiente reto en el color de la carrera con su ilustración (media/sym) flotando, y la baraja: una carta por carrera que se reparte al entrar; las probadas muestran su reacción y «Repetir». Se agregaron los íconos `play`, `bolt` y `refresh`.
+
+Se respetan modo oscuro y movimiento reducido; `navegacion.mjs` pasa en m390 y desk, claro y oscuro.
