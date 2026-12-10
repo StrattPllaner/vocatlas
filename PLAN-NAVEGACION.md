@@ -1,0 +1,7 @@
+
+## Sin listas largas: armario, medallas, Atlas de un vistazo (v98)
+- **Yo**: los Rumbos ahora son un *armario*: trajes colgados en ganchos sobre una barra; se desliza de lado (dedo o mouse) y los trajes se mecen con la velocidad del arrastre (resorte en `pfSwing`). Nueva sección **Tus medallas** (la medalla de la cima de cada torre, `TORRE.star`): las ganadas y las 2–3 más cercanas, con anillo de avance. El rango es un botón que abre la escalera de rangos (`openRanks`, `pfLadder`). La misión tiene bandera ondeando, brillo que cruza la tarjeta, confeti que sube y barra con rayas. Ajustes en fichas de colores, «Día o noche» como un cielo con sol/luna y «Mis estados» en su tarjeta.
+- **Pasaporte**: al final se explica el rango («sube según lo que sabes: cada lección que terminas cuenta») con la escalera de 5 rangos.
+- **Atlas**: en lugar de 23 tarjetas para calificar y una lista de 23 barras, una **carta a la vez** con 5 caritas (Nada → ¡Me encanta!) que sale volando y entra la siguiente; «Saltar por ahora»; racha de días calificando. Dos gráficas: **Te late / No tanto** (3 y 3) y una **dona por área**. Escritorio: izquierda seguir + carta, derecha gráficas + brújula, abajo la tira de tus carreras (ya no cuadrícula).
+- **Probar**: los círculos punteados se cambiaron por un medidor «5 de 23 probadas · siguiente meta 10»; la baraja es una tira de 8 cartas que se desliza, con «Ver todas» en subpantalla.
+- Estilos nuevos en `src/vitrina.css` (último del build). `dragRail()` (perfil.js) da arrastre con mouse a cualquier tira.

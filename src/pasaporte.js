@@ -291,6 +291,11 @@ var PAS=(function(){
   setTimeout(function(){earn(3,big);busy=false;advance(3,1100)},rm()?0:420)}
 
  /* ---------- final: el pasaporte abierto con todos los sellos ---------- */
+ /* tu rango de explorador: se explica aquí, al crear el pasaporte, para que el de Yo no sea un misterio */
+ function rankBox(){if(typeof PF_RANKS==="undefined"||typeof pfLessons!=="function")return "";var n=pfLessons(),r=pfRank(n);
+  return '<div class="pv-rank"><div class="pv-rk-h"><span class="pv-rk-pill">'+ICO_STAR+'<b>'+r.n+'</b></span><p>Tu <b>rango</b> sube según lo que sabes de las carreras: cada lección que terminas cuenta.</p></div>'+
+   '<ol class="pv-rk-l">'+PF_RANKS.map(function(x,i){return '<li class="'+(i<r.i?'is-done':i===r.i?'is-cur':'')+'" style="--k:'+i+'"><i>'+(i<=r.i?ICO_STAR:x[0])+'</i><b>'+x[1]+'</b><small>'+(i?x[0]+' lecc.':'Inicio')+'</small></li>'}).join("")+'</ol></div>'}
+ var ICO_STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z" fill="currentColor"/></svg>';
  function finale(){var r=ready();
   var row=function(i,lab,val){return '<button type="button" class="pv-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"Falta")+'</b></button>'};
   return '<section class="pv-s pv-fin-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">'+(r?'¡Tu pasaporte!':'Te falta poquito')+'</h2>'+
@@ -298,6 +303,7 @@ var PAS=(function(){
     '<div class="pv-id">'+row(0,"Nombre",nk())+row(2,"Grado",gradoTxt())+row(3,"Edad",edadTxt())+row(1,"Vive en",edoTxt())+row(4,"Quiere estudiar en",goTxt())+'</div></div>'+
     '<div class="pv-pg pv-pgr"><span class="pv-pgt">Sellos</span><div class="pv-stamps">'+SC.map(function(x,i){return done(i)?'<span class="pv-stp" style="--c:'+x.c+';--r:'+[-12,8,-5,14,-9][i]+'deg;--d:'+(i*180)+'ms">'+ico(i)+'<small>'+x.t+'</small></span>':'<button type="button" class="pv-stp-e" data-i="'+i+'">'+ico(i)+'<small>'+x.t+'</small></button>'}).join("")+'</div>'+
     (r?'<span class="pv-seal" id="pvSeal" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span>':'')+'</div></div>'+
+   rankBox()+
    '<div class="pv-card pv-card-f"><button type="button" class="pv-go" id="pvGo">'+(r?(ed?'Guardar y seguir':'¡Zarpar!'):(!done(0)?'Poner mi nombre':'Elegir mi grado'))+ARW+'</button></div></section>'}
 
  /* ---------- enlazar cada escena ---------- */
