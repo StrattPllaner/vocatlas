@@ -68,7 +68,7 @@ Cada color base queda exacto en el paso más cercano a su luminosidad. Los extre
 |---|---|---|
 | crema | `#F6EFE2` | 200 |
 | tinta (azul verdoso) | `#14323F` | 900 |
-| terracota | `#E8603C` | 600 |
+| océano (acento; antes terracota, ver §4.3) | `#2F80ED` | 600 |
 | mostaza | `#F2B544` | 400 |
 | salvia | `#7FB59A` | 500 |
 | cielo | `#8FC9E8` | 400 |
@@ -83,23 +83,25 @@ Los valores completos viven en `:root` y se ven en `#kit`.
 
 - **60 % neutros:** crema, blanco, tinta y niebla. Fondos, superficies y texto.
 - **30 % apoyo:** salvia, cielo, mostaza y las familias de área. Mapa, ilustración, selección y progreso.
-- **10 % acento:** terracota. Casi solo la acción principal de la pantalla, más el alfiler de "estás aquí".
+- **10 % acento:** océano. Casi solo la acción principal de la pantalla, más el alfiler de "estás aquí".
 
-### 4.3 Terracota de acción
+### 4.3 Océano de acción (v103: adiós a la terracota)
 
-> **[Decidir]** El texto blanco sobre `#E8603C` tiene contraste **3.4 : 1**. Para texto de 18 px eso no pasa AA, que pide 4.5.
+> **Cambio v103.** La terracota y los naranjas hacían que la app se viera desértica sobre el fondo crema. El acento pasa a **océano**, un azul de mar que va con el atlas, el mapa y la tinta.
 >
-> **Propuesta:**
-> - El botón principal usa **terracota de acción `#D1431A`** (4.64 : 1 con blanco), con borde inferior `#AB2E03`.
-> - `#E8603C` se queda como terracota de marca para ilustración, logo, alfiler y superficies grandes sin texto encima.
->
-> La alternativa es dejar `#E8603C` en el botón y aceptar que no cumple AA. No la recomiendo.
+> - Marca: `#2F80ED` (ilustración, alfiler, superficies grandes sin texto encima).
+> - Botón principal con texto blanco: **`#1F6FD9`** (4.85 : 1, pasa AA), borde inferior `#1554B0`.
+> - Texto de acento sobre crema: `#1C5FC0`. En modo noche: `#8DBBFF`.
+> - Escala: 100 `#EEF5FF` · 200 `#DBE9FE` · 300 `#B9D4FC` · 400 `#8BB8F8` · 500 `#5A9AF2` · 600 `#2F80ED` · 700 `#1C64C8` · 800 `#174C96` · 900 `#10305E`. Las variables siguen llamándose `--terra-*` y `--terra` para no romper nada; solo cambió su valor.
+> - El área Ingenierías deja el naranja y pasa a **laguna** (turquesa), como ya pedía la tabla de arriba. Gastronomía pasa a rosa y las carreras de Negocios más naranjas, a dorado.
+> - El rojo del fuego de la racha y el semáforo de «¿Qué tanto te late?» se quedan: son significado, no paleta.
+> - El cambio se hizo con `tools/recolor-v103.py` (no toca el arte de los edificios ni los trajes de Rumbo).
 
 ### 4.4 Volumen táctil
 
 Todo elemento que se toca tiene un borde inferior sólido del mismo tono, unos 20 puntos más oscuro en L de OKLCH (≈ 0.09).
 
-- Ejemplo: botón `#D1431A`, borde `#AB2E03`.
+- Ejemplo: botón `#1F6FD9`, borde `#1554B0`.
 - Lo táctil nunca lleva sombra difusa. La sombra difusa es solo para capas flotantes (§7).
 
 ### 4.5 Semánticos
@@ -359,6 +361,8 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 - **Pequeñas, de 160 px:** sin conexión, sin datos todavía, lista vacía, error general, y sello pendiente.
 
 ### 10.5 Rumbo
+
+**Sin sombra en el piso (v103).** Rumbo no lleva sombra debajo en ninguna animación: al brincar, la sombra se quedaba sola en el suelo y se veía mal. Las capas `.rk-shadow`, `.rb-sh` y `.rb-sh2` siguen en el dibujo, pero se esconden con CSS.
 
 **Cara:** la única referencia es el archivo `cara-rumbo.svg` (raíz del proyecto). Se usa tal cual: `src/build.py` copia sus trazos al código sin modificarlos y la cara se arma con sus piezas (ojo izquierdo con su cuña, ojo derecho con su cuña, nariz, sonrisa con sus pliegues, barbilla, pecas izquierdas y derechas), centrada en la carátula y en el color oscuro del contorno. Esa es la expresión neutral; las demás solo mueven, aplastan o cambian de forma esas piezas (parpadeo aplastando el ojo hasta una línea, mirar desplazando los ojos, ojos en arco para feliz y guiño, curvas hacia abajo para dormido, boca en O para sorprendido). Quedan anuladas todas las especificaciones anteriores de la cara: ojos con brillos redondos, pupilas, párpados del color de la cara, cejas y mejillas rosadas.
 

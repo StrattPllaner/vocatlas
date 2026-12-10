@@ -10,7 +10,7 @@ function MC(){return C.filter(function(c){return S.pick.indexOf(c.id)>-1})}
 function clarity(){var cs=MC(),s=0;cs.forEach(function(c){s+=progOf(c.id).p});return Math.round(s/Math.max(3,cs.length)*100)}
 
 var AREA_ORDER=["salud","ing","tec","neg","arte"];
-var AREA_COL={salud:"#3F9C7A",ing:"#E0843F",tec:"#3F7DA6",neg:"#C99A2E",arte:"#9E86BF"};
+var AREA_COL={salud:"#3F9C7A",ing:"#1E9AAE",tec:"#3F7DA6",neg:"#C99A2E",arte:"#9E86BF"};
 function inArea(a){return C.filter(function(c){return c.area===a})}
 function areaScore(a){var sc=inArea(a).filter(function(c){return picked(c.id)}).map(function(c){return scoreOf(c.id)});if(!sc.length)return null;var mx=Math.max.apply(null,sc),mean=sc.reduce(function(x,y){return x+y},0)/sc.length;return Math.round(mx*.6+mean*.4)}
 function topCareer(){
@@ -328,9 +328,14 @@ function renderAtlas(){
  /* 2. columna izquierda: sigue donde te quedaste y la carta del día (src/claridad.js) */
  h+='<div class="at-c1">';
  if(nx){var pg=progOf(nx.id);
-  h+='<section class="ui-card at-next at-in" style="--i:1"><div class="at-nx-top"><span class="at-nx-art">'+artSVG(nx.id,pg.p)+(SIMB.has(nx.id)?'<span class="sy-badge">'+SIMB.icon(nx.id,"a",44)+'</span>':'')+'</span><div class="at-nx-t"><div class="at-eb">'+(pg.done?"Sigue donde te quedaste":"Empieza por aquí")+'</div><h3>'+esc(nx.name)+'</h3><p>'+(pg.done?"Sigue: ":"Primera lección: ")+esc(nextLesson(nx.id))+'</p></div></div>'+
-   '<div class="at-pr"><div class="ui-prog" data-v="'+pg.p+'" role="img" aria-label="'+pg.done+' de '+pg.total+' lecciones"><i></i></div><span class="num">'+pg.done+'/'+pg.total+'</span></div>'+
-   '<button type="button" class="ui-btn is-block" id="atGo" data-id="'+nx.id+'">'+(pg.done?"Continuar":"Empezar")+ico("next")+'</button></section>';
+  /* la siguiente lección, como un cartel del color de la carrera: su edificio grande, el camino de lecciones con bolitas
+     (las hechas llenas, la que sigue latiendo) y un botón gordo blanco */
+  var LS=[];estOf(nx.id).unidades.forEach(function(u){u.lecciones.forEach(function(l){LS.push(lessDone(nx.id,l[0]))})});var cur=LS.indexOf(false);
+  h+='<section class="at-next at-nx2 at-in" style="--i:1;--c:'+nx.color+'"><i class="nx2-sh" aria-hidden="true"></i>'+
+   '<div class="nx2-t"><div class="nx2-eb">'+(pg.done?"Sigue donde te quedaste":"Empieza por aquí")+'</div><h3>'+esc(nx.name)+'</h3><p>'+esc(nextLesson(nx.id))+'</p></div>'+
+   '<span class="at-nx-art nx2-art">'+artSVG(nx.id,pg.p)+(SIMB.has(nx.id)?'<span class="sy-badge">'+SIMB.icon(nx.id,"a",48)+'</span>':'')+'</span>'+
+   '<div class="nx2-path" role="img" aria-label="'+pg.done+' de '+pg.total+' lecciones">'+LS.slice(0,14).map(function(d,i){return '<i class="'+(d?'is-d':i===cur?'is-c':'')+'" style="--k:'+i+'">'+(d?'<svg viewBox="0 0 12 12"><path d="m3 6.2 2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'')+'</i>'}).join("")+'<span class="num">'+pg.done+'/'+pg.total+'</span></div>'+
+   '<button type="button" class="nx2-go" id="atGo" data-id="'+nx.id+'">'+(pg.done?"Continuar":"Empezar")+ico("next")+'</button></section>';
  }else{
   h+='<section class="ui-card at-next at-in" style="--i:1"><div class="at-nx-top"><span class="at-nx-rb">'+rumboEl("cheer")+'</span><div class="at-nx-t"><div class="at-eb">Mapa completo</div><h3>Exploraste todas tus carreras</h3><p>'+(S.pick.length<C.length?"Agrega otra para seguir comparando.":"Revisa tu brújula y tu informe.")+'</p></div></div>'+
    (S.pick.length<C.length?'<button type="button" class="ui-btn is-block" id="atAddMain">Agregar carrera'+ico("plus")+'</button>':'')+'</section>';

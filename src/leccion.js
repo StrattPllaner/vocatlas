@@ -12,7 +12,7 @@ var LEC=(function(){
   var c=L.el.querySelector(".lc-combo");if(!c)return;
   if(L.cb>=2){c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/><path d="M7 15.5a5 5 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>×'+L.cb+'</b>';
    c.setAttribute("aria-label","Racha de "+L.cb+" aciertos");c.classList.add("on");c.classList.toggle("hot",L.cb>=4);if(!RM()){c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
-   if(typeof FX!=="undefined"){FX.burst(c,["#F6B53D","#E8603C","#FFFFFF"],8+Math.min(10,L.cb*2),.55);FX.buzz(8)}}
+   if(typeof FX!=="undefined"){FX.burst(c,["#F6B53D","#2F80ED","#FFFFFF"],8+Math.min(10,L.cb*2),.55);FX.buzz(8)}}
   else c.classList.remove("on","hot")}
  function fb(kind,html){combo(kind);var f=L.el.querySelector(".lc-fb");f.className="lc-fb on is-"+kind;f.innerHTML='<span class="lc-fbi">'+ico(kind==="ok"?"check":kind==="no"?"x":"bulb")+'</span><div>'+html+'</div>';
   /* el acierto suena más agudo mientras más larga la racha: se siente que va subiendo */

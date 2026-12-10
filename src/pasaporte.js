@@ -22,11 +22,11 @@ var FX=(function(){
    var an=i.animate([{transform:"translate(0,0) rotate(0)"},{transform:"translate("+sw+"px,"+(H*.5)+"px) rotate("+r/2+"deg)",offset:.5},{transform:"translate("+(-sw/2)+"px,"+(H+40)+"px) rotate("+r+"deg)"}],{duration:rnd(1800,3000),delay:rnd(0,500),easing:"cubic-bezier(.3,.4,.6,1)",fill:"backwards"});
    an.onfinish=(function(e){return function(){e.remove()}})(i)}}
  /* texto que sube y se desvanece («+1») */
- function rise(at,t,c){if(rm()||!at)return;var p=at.nodeType?mid(at):at,s=document.createElement("b");s.className="fx-rise";s.textContent=t;s.style.color=c||"#E8603C";s.style.left=p[0]+"px";s.style.top=p[1]+"px";layer().appendChild(s);
+ function rise(at,t,c){if(rm()||!at)return;var p=at.nodeType?mid(at):at,s=document.createElement("b");s.className="fx-rise";s.textContent=t;s.style.color=c||"#2F80ED";s.style.left=p[0]+"px";s.style.top=p[1]+"px";layer().appendChild(s);
   var an=s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:0},{transform:"translate(-50%,-110%) scale(1.15)",opacity:1,offset:.3},{transform:"translate(-50%,-260%) scale(1)",opacity:0}],{duration:1100,easing:"cubic-bezier(.2,.8,.3,1)"});an.onfinish=function(){s.remove()}}
  function buzz(p){try{if(!rm()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
  function bump(el,cls){if(!el||rm())return;cls=cls||"fx-bump";el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
- var PARTY=["#E8603C","#F6B53D","#2F86C6","#2E9E62","#FFFFFF","#E25C9B"];
+ var PARTY=["#2F80ED","#F6B53D","#2F86C6","#2E9E62","#FFFFFF","#E25C9B"];
  return {burst:burst,rain:rain,rise:rise,buzz:buzz,bump:bump,PARTY:PARTY,mid:mid};
 })();
 /* ================= el pasaporte como viaje (v3, dic 2026) =================
@@ -42,7 +42,7 @@ var FX=(function(){
    Guarda en los mismos campos de siempre: S.nick, S.grado, S.edad, S.edo y S.edoGo (solo MOR y CMX). */
 var PAS=(function(){
  var SC=[
-  {k:"n",t:"Nombre",c:"#E8603C",req:1,ic:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>'},
+  {k:"n",t:"Nombre",c:"#2F80ED",req:1,ic:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>'},
   {k:"e",t:"Estado",c:"#2F86C6",ic:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'},
   {k:"g",t:"Grado",c:"#2E9E62",req:1,ic:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.4 2.2 3 5 3s5-1.6 5-3v-4"/>'},
   {k:"a",t:"Edad",c:"#C98A0B",ic:'<rect x="5" y="11" width="14" height="8" rx="2"/><path d="M12 11V8"/><path d="M12 4.5c.9 1 .9 2 0 2.6-.9-.6-.9-1.6 0-2.6z"/>'},
@@ -50,7 +50,7 @@ var PAS=(function(){
  ];
  var GRADES=[["sec3","3.º de secu","Secundaria"],["p1","1.º de prepa","Prepa"],["p2","2.º de prepa","Prepa"],["p3","3.º de prepa","Prepa"],["fin","Terminé la prepa","Después"],["uni","Ya en la uni","Universidad"]];
  var AGES=[12,13,14,15,16,17,18,19,20,21,22];
- var FLAG={MOR:"#E8603C",CMX:"#2F86C6"};
+ var FLAG={MOR:"#2F80ED",CMX:"#2F86C6"};
  var cur=-1,ed=false,busy=false,closing=false,MP=null,wiping=false;
  function $p(s){return document.querySelector(s)}
  function off(){try{return localStorage.getItem("vocatlas_pas_fx")==="0"}catch(e){return false}}
@@ -325,7 +325,7 @@ var PAS=(function(){
   if(k==="fin"){each(document.querySelectorAll(".pv-f,.pv-stp-e"),function(b){b.onclick=function(){go(+b.getAttribute("data-i"))}});
    g.onclick=function(){if(!ready()){go(done(0)?2:0);return}finish()};
    if(ready()&&!rm()){var st=document.querySelectorAll(".pv-stp");each(st,function(s,n){setTimeout(function(){if(!s.isConnected)return;s.classList.add("in");sf("stamp");FX.buzz(8)},250+n*180)});
-    var seal=$p("#pvSeal");if(seal)setTimeout(function(){if(!seal.isConnected)return;seal.classList.add("in");setTimeout(function(){sf("win");FX.buzz([20,30,20]);FX.burst(seal,["#E8603C","#F6B53D","#FFFFFF","#2F86C6"],26,1.1);FX.rain(FX.PARTY,60)},260)},300+st.length*180)}
+    var seal=$p("#pvSeal");if(seal)setTimeout(function(){if(!seal.isConnected)return;seal.classList.add("in");setTimeout(function(){sf("win");FX.buzz([20,30,20]);FX.burst(seal,["#2F80ED","#F6B53D","#FFFFFF","#2F86C6"],26,1.1);FX.rain(FX.PARTY,60)},260)},300+st.length*180)}
    else each(document.querySelectorAll(".pv-stp,.pv-seal"),function(s){s.classList.add("in","still")})}
  }
  function nameOk(){var e=$p("#pgErr");if(busy)return;

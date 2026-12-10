@@ -36,3 +36,19 @@
 - **Rango:** insignia (escudito con un galón por rango) + nombre + «Rango n de 5», sin píldora oscura.
 - **Portada:** mapa topográfico (curvas de nivel que se mueven, ruta punteada, rosa de los vientos) sobre el color de tu carrera principal; sin sol, nubes ni pájaros.
 - Sin descripciones de relleno: armario, medallas, «Sube con cada lección» (Atlas) y «Cada reto que haces…» (Probar).
+
+## v103 — Yo como tarjeta de jugador, adiós al naranja
+
+- **Yo**, inspirado en un perfil de juego (sin amigos ni seguidores):
+  - Arriba va una banda de color (el de tu carrera principal) de orilla a orilla con Rumbo grande, burbujas de luz que suben, tu nombre al centro, la racha a la izquierda y, a la derecha, el armario y un engrane que baja a Ajustes.
+  - Debajo: tu rango (se toca para ver la escalera), la barra hacia el siguiente rango y tres números (carreras, lecciones y claridad).
+  - Luego, un botón gordo «Editar mi perfil» y otro de día/noche en el que el sol se hunde y sale la luna.
+  - Después viene la misión: una tarjeta azul noche con el siguiente traje que puedes ganar y cuántas lecciones te faltan.
+  - Al final, un «Resumen» en dos columnas con iconos de color: racha, rango, probadas, medallas, sellos y trajes.
+- **Atlas**: «Empieza por aquí» ahora es un cartel del color de la carrera, con su edificio flotando, un camino de bolitas (una por lección; la siguiente late) y un botón blanco gordo.
+- **Paleta**: la terracota pasa a azul océano (`#2F80ED`; botones `#1F6FD9`) e Ingenierías pasa a turquesa. Detalle en DESIGN.md §4.3.
+- **Rumbo** ya no tiene sombra en el piso en ninguna animación.
+- **Sin rayas**: se quitaron los separadores de Ajustes y del pasaporte, y el contorno de la carta del día.
+- **Armario fluido**:
+  - Cada traje se dibuja una sola vez como imagen (antes eran 21 SVG vivos, unos 5.200 nodos).
+  - El vaivén se aplica a cada gancho, no a una variable heredada que obligaba a recalcular todo el armario en cada cuadro.

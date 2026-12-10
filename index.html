@@ -20,18 +20,18 @@
 <style>
 /* ================= tokens ================= */
 :root{
- --crema:#F6EFE2;--card:#FFFBF2;--tinta:#14323F;--terra:#E8603C;--mostaza:#F2B544;--salvia:#7FB59A;--cielo:#8FC9E8;--niebla:#DDE5EA;
+ --crema:#F6EFE2;--card:#FFFBF2;--tinta:#14323F;--terra:#2F80ED;--mostaza:#F2B544;--salvia:#7FB59A;--cielo:#8FC9E8;--niebla:#DDE5EA;
 
  --bg:var(--crema);--surface:#FFFBF2;--sunken:#EEE5D5;
  --ink:#14323F;--ink-2:rgba(20,50,63,.8);--ink-3:rgba(20,50,63,.7);
  --line:rgba(20,50,63,.09);--line-2:rgba(20,50,63,.16);
- --accent:#E8603C;--on-accent:#FFFBF2;
+ --accent:#2F80ED;--on-accent:#FFFBF2;
  --select:#14323F;--on-select:#FFFBF2;
  --glass:rgba(255,251,242,.72);--glass-line:rgba(255,255,255,.7);
  --sh-1:0 1px 1px rgba(20,50,63,.04),0 2px 6px rgba(20,50,63,.05);
  --sh-2:0 1px 2px rgba(20,50,63,.05),0 6px 16px rgba(20,50,63,.07),0 18px 40px rgba(20,50,63,.08);
  --sh-3:0 2px 4px rgba(20,50,63,.06),0 12px 28px rgba(20,50,63,.10),0 32px 64px rgba(20,50,63,.14);
- --sh-accent:0 1px 0 rgba(255,255,255,.28) inset,0 2px 4px rgba(232,96,60,.18),0 8px 22px rgba(232,96,60,.30);
+ --sh-accent:0 1px 0 rgba(255,255,255,.28) inset,0 2px 4px rgba(47,128,237,.18),0 8px 22px rgba(47,128,237,.30);
  --sea-bg:radial-gradient(120% 90% at 30% 20%,#43B0E4 0%,#2E9BD6 45%,#1F84C2 100%);
  --sea-mark:rgba(20,60,85,.10);--shoal:#C9F3EE;--foam:rgba(255,255,255,.85);--grat:rgba(20,60,85,.08);--sea-lbl:rgba(255,255,255,.82);--hill:rgba(20,50,63,.16);--sand:#EED9A8;--cliff:#C9A76E;
  --land-hi:#BFE0A2;--land-lo:#A6D08A;--land-edge:rgba(40,80,40,.18);
@@ -66,7 +66,7 @@
  --sh-1:0 1px 2px rgba(0,0,0,.25);
  --sh-2:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.24);
  --sh-3:0 2px 6px rgba(0,0,0,.25),0 18px 44px rgba(0,0,0,.42);
- --sh-accent:0 1px 0 rgba(255,255,255,.18) inset,0 8px 22px rgba(232,96,60,.22);
+ --sh-accent:0 1px 0 rgba(255,255,255,.18) inset,0 8px 22px rgba(47,128,237,.22);
  --sea-bg:radial-gradient(120% 90% at 30% 20%,#21507A 0%,#163B5C 45%,#0E2A44 100%);
  --sea-mark:rgba(143,201,232,.10);--shoal:#3F8FA3;--foam:rgba(220,240,245,.22);--grat:rgba(143,201,232,.07);--sea-lbl:rgba(190,225,240,.6);--hill:rgba(246,239,226,.16);--sand:#9C8A62;--cliff:#6B5C40;
  --land-hi:#3B6B4C;--land-lo:#315C41;--land-edge:rgba(0,0,0,.2);
@@ -1042,7 +1042,7 @@ html.ret #boot.show{opacity:1;pointer-events:auto}
  /* tinta (azul verdoso): base 14323F en 900 */
  --tinta-100:#EDF7FB;--tinta-200:#D6E8F0;--tinta-300:#B7D0DC;--tinta-400:#93B2C1;--tinta-500:#6F92A3;--tinta-600:#527585;--tinta-700:#3A5A69;--tinta-800:#24434F;--tinta-900:#14323F;
  /* terracota: base E8603C en 600 */
- --terra-100:#FFF4F1;--terra-200:#FEE3DB;--terra-300:#FFC7B8;--terra-400:#FFA28A;--terra-500:#F67958;--terra-600:#E8603C;--terra-700:#C24A2A;--terra-800:#8F3317;--terra-900:#5B1906;
+ --terra-100:#EEF5FF;--terra-200:#DBE9FE;--terra-300:#B9D4FC;--terra-400:#8BB8F8;--terra-500:#5A9AF2;--terra-600:#2F80ED;--terra-700:#1C64C8;--terra-800:#174C96;--terra-900:#10305E;
  /* mostaza: base F2B544 en 400 */
  --mostaza-100:#FFF5E7;--mostaza-200:#FEE6BF;--mostaza-300:#FACF87;--mostaza-400:#F2B544;--mostaza-500:#CE9831;--mostaza-600:#AE7C11;--mostaza-700:#8A6001;--mostaza-800:#664602;--mostaza-900:#442E04;
  /* salvia: base 7FB59A en 500 */
@@ -1947,12 +1947,12 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
 .pf-id>p{margin:0 0 10px;font:600 13.5px/1.2 var(--ff);color:#2B5466}
 .pf-xp{display:grid;gap:6px}
 .pf-xpb{height:12px;border-radius:99px;background:rgba(255,255,255,.65);box-shadow:inset 0 1px 2px rgba(20,50,63,.18);overflow:hidden}
-.pf-xpb i{display:block;height:100%;width:calc(var(--v,0) * 100%);min-width:12px;border-radius:99px;background:linear-gradient(90deg,#F6B53D,#E8603C);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.35);transition:width 1.1s cubic-bezier(.3,1.2,.4,1) .25s}
+.pf-xpb i{display:block;height:100%;width:calc(var(--v,0) * 100%);min-width:12px;border-radius:99px;background:linear-gradient(90deg,#F6B53D,#2F80ED);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.35);transition:width 1.1s cubic-bezier(.3,1.2,.4,1) .25s}
 .pf-xp>span{font:600 12.5px/1.3 var(--ff);color:#2B5466}.pf-xp b{color:#14323F}
 /* números */
 .pf-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:var(--sp-4)}
 .pf-n{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:104px;padding:12px 4px;border-radius:20px;background:var(--nb);color:var(--nk);text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
-.pf-n-cl{--nb:#FFE9DF;--nk:#B8452A}.pf-n-ln{--nb:#E1F3E8;--nk:#1F7547}.pf-n-cr{--nb:#E2EFFA;--nk:#225F8F}.pf-n-st{--nb:#FBEFD2;--nk:#8F6206}
+.pf-n-cl{--nb:#FFE9DF;--nk:#1C5FC0}.pf-n-ln{--nb:#E1F3E8;--nk:#1F7547}.pf-n-cr{--nb:#E2EFFA;--nk:#225F8F}.pf-n-st{--nb:#FBEFD2;--nk:#8F6206}
 .pf-n b{font:800 22px/1 var(--ff);color:var(--nk)}
 .pf-n b i{font-style:normal;font-size:.6em;opacity:.7;margin-left:1px}
 .pf-n small{font:700 11px/1.1 var(--ff);letter-spacing:.02em;color:var(--nk);opacity:.8}
@@ -1960,7 +1960,7 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
 .pf-ni .ui-ico{width:18px;height:18px}
 .pf-n-cl svg{width:52px;height:52px;rotate:-90deg;margin-bottom:2px}
 .pf-n-cl .tr{fill:none;stroke:rgba(184,69,42,.16);stroke-width:7}
-.pf-n-cl .fg{fill:none;stroke:#E8603C;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,1,.4,1) .2s}
+.pf-n-cl .fg{fill:none;stroke:#2F80ED;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,1,.4,1) .2s}
 .pf-n-cl b{position:absolute;left:50%;top:calc(50% - 10px);translate:-50% -50%;font-size:16px}
 /* pasaporte mini */
 .pf-pas{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:10px 12px;width:100%;margin-bottom:var(--sp-6);padding:16px 18px;border:0;border-radius:22px;text-align:left;cursor:pointer;color:#F6EFE2;font-family:var(--ff);
@@ -1974,24 +1974,24 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
 .pf-pas-s{grid-column:1/-1;grid-row:2;display:flex;gap:8px}
 .pf-pas-s i{width:26px;height:26px;border-radius:50%;border:1.5px dashed rgba(246,239,226,.3)}
 .pf-pas-s i.on{border:0;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.08),0 4px 8px -3px var(--c)}
-.pf-pas-go{grid-column:2;grid-row:1;align-self:start;display:inline-flex;align-items:center;gap:4px;padding:8px 10px 8px 14px;border-radius:99px;background:#E8603C;color:#fff;font:700 13px/1 var(--ff)}
+.pf-pas-go{grid-column:2;grid-row:1;align-self:start;display:inline-flex;align-items:center;gap:4px;padding:8px 10px 8px 14px;border-radius:99px;background:#2F80ED;color:#fff;font:700 13px/1 var(--ff)}
 .pf-pas-go .ui-ico{width:16px;height:16px}
 /* vitrina de Rumbos: sin bordes gruesos, con aire */
 .pf-sk{border:0;border-bottom-width:0;background:var(--c-surface);box-shadow:0 1px 0 var(--c-line),0 10px 22px -16px rgba(20,50,63,.45);border-radius:20px;transition:transform .15s}
 .pf-sk-rb{position:relative;border-radius:50%;background:radial-gradient(circle at 50% 60%,#DDF0FA 0,#DDF0FA 55%,transparent 56%)}
-.pf-sk.is-use{background:var(--c-surface);box-shadow:0 0 0 2.5px #E8603C,0 12px 24px -14px rgba(232,96,60,.6)}
-.pf-sk.is-use small{color:#B8452A}
+.pf-sk.is-use{background:var(--c-surface);box-shadow:0 0 0 2.5px #2F80ED,0 12px 24px -14px rgba(47,128,237,.6)}
+.pf-sk.is-use small{color:#1C5FC0}
 .pf-sk.is-off{background:var(--c-sunken);box-shadow:none;border-bottom-width:0}
 .pf-sk.is-off .pf-sk-rb{background:none}
-.pf-bdg.is-use{background:#E8603C;border-color:#E8603C}
+.pf-bdg.is-use{background:#2F80ED;border-color:#2F80ED}
 .pf-colbar{height:8px;margin-top:var(--sp-3);border-radius:99px;background:var(--c-sunken);overflow:hidden}
 .pf-colbar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:99px;background:linear-gradient(90deg,#2F86C6,#8A5CC7)}
 /* misión */
 .pf-goal{display:flex;gap:14px;margin-bottom:var(--sp-6);padding:18px;border-radius:22px;background:linear-gradient(140deg,#FFF3D6,#FFE3D3);box-shadow:inset 0 0 0 1px rgba(201,138,11,.18)}
-.pf-goal-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#E8603C;color:#fff;box-shadow:0 3px 0 #B8452A;rotate:-6deg}
+.pf-goal-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#2F80ED;color:#fff;box-shadow:0 3px 0 #1C5FC0;rotate:-6deg}
 .pf-goal-ic .ui-ico{width:24px;height:24px}
 .pf-goal-t{flex:1;min-width:0}
-.pf-eb{font:800 10.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#B8452A;margin-bottom:6px}
+.pf-eb{font:800 10.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#1C5FC0;margin-bottom:6px}
 .pf-goal h3{color:#14323F}.pf-goal p{color:#5A4A3A}
 .pf-goal-go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:0 16px 0 18px;border:0;border-radius:14px;background:#14323F;color:#FFFBF2;font:700 14.5px/1 var(--ff);cursor:pointer;box-shadow:0 3px 0 #0B1F28}
 .pf-goal-go:active{transform:translateY(2px);box-shadow:0 1px 0 #0B1F28}
@@ -2006,16 +2006,16 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
  .pf-id h2{color:#F6EFE2}.pf-id>p,.pf-xp>span{color:#B9CCD6}.pf-xp b{color:#F6EFE2}
  .pf-rk{background:#F6EFE2;color:#14323F}
  .pf-xpb{background:rgba(0,0,0,.25)}
- .pf-n-cl{--nb:#3A2620;--nk:#FF9A7E}.pf-n-ln{--nb:#1D3A2A;--nk:#7FD3A0}.pf-n-cr{--nb:#1C3346;--nk:#8FC4EC}.pf-n-st{--nb:#3A3018;--nk:#F2C55C}
+ .pf-n-cl{--nb:#3A2620;--nk:#8DBBFF}.pf-n-ln{--nb:#1D3A2A;--nk:#7FD3A0}.pf-n-cr{--nb:#1C3346;--nk:#8FC4EC}.pf-n-st{--nb:#3A3018;--nk:#F2C55C}
  .pf-ni{color:#14323F}
  .pf-n-cl .tr{stroke:rgba(255,154,126,.18)}
  .pf-sk-rb{background:radial-gradient(circle at 50% 60%,#24465A 0,#24465A 55%,transparent 56%)}
  .pf-goal{background:linear-gradient(140deg,#3A3018,#3A2620);box-shadow:inset 0 0 0 1px rgba(242,197,92,.15)}
- .pf-goal h3{color:#F6EFE2}.pf-goal p{color:#D6C8B6}.pf-eb{color:#FF9A7E}
+ .pf-goal h3{color:#F6EFE2}.pf-goal p{color:#D6C8B6}.pf-eb{color:#8DBBFF}
  .pf-goal-go{background:#F6EFE2;color:#14323F;box-shadow:0 3px 0 #9DB1B9}
 }
 @media (prefers-reduced-motion:reduce){.pf-cl1,.pf-cl2{animation:none}.pf-xpb i,.pf-n-cl .fg{transition:none}}
-.pf-day{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:5px 10px 5px 7px;border-radius:99px;background:linear-gradient(135deg,#F6B53D,#E8603C);color:#fff;font:800 11.5px/1 var(--ff);box-shadow:0 6px 14px -6px rgba(232,96,60,.7);vertical-align:top}
+.pf-day{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:5px 10px 5px 7px;border-radius:99px;background:linear-gradient(135deg,#F6B53D,#2F80ED);color:#fff;font:800 11.5px/1 var(--ff);box-shadow:0 6px 14px -6px rgba(47,128,237,.7);vertical-align:top}
 .pf-day svg{width:15px;height:15px}
 /* ================= ruta de lecciones: viaje entre islas ================= */
 #plaza .lp.rt2{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;color:#14323F;font-family:var(--ff,inherit);
@@ -2798,10 +2798,10 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 /* ===== lecciones que enganchan (dic 2026): racha de aciertos y pantalla de premio ===== */
 .lc-seg i.pop{animation:lcSeg .45s cubic-bezier(.3,1.8,.5,1)}
 @keyframes lcSeg{40%{transform:scaleY(1.9)}}
-.lc-combo{flex:none;display:none;align-items:center;gap:3px;height:34px;padding:0 11px 0 8px;border-radius:99px;background:#FFF1DC;color:#E8603C;font:800 15px/1 var(--ff)}
+.lc-combo{flex:none;display:none;align-items:center;gap:3px;height:34px;padding:0 11px 0 8px;border-radius:99px;background:#FFF1DC;color:#2F80ED;font:800 15px/1 var(--ff)}
 .lc-combo.on{display:inline-flex}
 .lc-combo svg{width:20px;height:20px}
-.lc-combo.hot{background:linear-gradient(135deg,#F6B53D,#E8603C);color:#fff;box-shadow:0 6px 14px -6px rgba(232,96,60,.8)}
+.lc-combo.hot{background:linear-gradient(135deg,#F6B53D,#2F80ED);color:#fff;box-shadow:0 6px 14px -6px rgba(47,128,237,.8)}
 .lc-combo.hot svg{animation:lcFl .5s ease-in-out infinite alternate}
 @keyframes lcFl{to{transform:scale(1.15) rotate(6deg)}}
 .lc-combo.bump{animation:lcCb .45s cubic-bezier(.3,1.8,.5,1)}
@@ -2826,14 +2826,14 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 .lc-chips span{display:grid;justify-items:center;gap:3px;min-width:84px;padding:10px 12px;border-radius:16px;background:var(--c-surface,#fff);box-shadow:0 1px 0 var(--c-line),0 8px 18px -14px rgba(0,0,0,.4)}
 .lc-chips b{font:800 22px/1 var(--ff);color:var(--c-ink)}
 .lc-chips small{font:600 11.5px/1.1 var(--ff);color:var(--c-ink-2)}
-.lc-chips .is-fire b{color:#E8603C}.lc-chips .is-day b{color:#C98A0B}
+.lc-chips .is-fire b{color:#2F80ED}.lc-chips .is-day b{color:#C98A0B}
 .lc-chips .is-new{box-shadow:0 0 0 2px #F6B53D,0 8px 18px -10px rgba(201,138,11,.6)}
 .lc-rk{width:100%;margin:10px 0 8px;padding:12px 14px;border-radius:18px;background:var(--c-surface,#fff);box-shadow:0 1px 0 var(--c-line)}
 .lc-rk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
 .lc-rk-h b{display:inline-block;font:800 13px/1 var(--ff);letter-spacing:.1em;text-transform:uppercase;color:var(--c-ink)}
 .lc-rk-h span{font:600 12.5px/1.2 var(--ff);color:var(--c-ink-2)}
 .lc-rk-b{height:14px;border-radius:99px;background:var(--c-sunken,#E7E1D4);overflow:hidden}
-.lc-rk-b i{display:block;height:100%;width:calc(var(--v,0) * 100%);min-width:14px;border-radius:99px;background:linear-gradient(90deg,#F6B53D,#E8603C);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:width 1s cubic-bezier(.3,1.2,.4,1)}
+.lc-rk-b i{display:block;height:100%;width:calc(var(--v,0) * 100%);min-width:14px;border-radius:99px;background:linear-gradient(90deg,#F6B53D,#2F80ED);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:width 1s cubic-bezier(.3,1.2,.4,1)}
 .lc-rk-pop{animation:lcPop .5s cubic-bezier(.3,1.8,.5,1)}
 .lc-win.is-up .lc-rk{box-shadow:0 0 0 2.5px #F6B53D,0 10px 24px -12px rgba(201,138,11,.7)}
 .lc-win-go{margin-top:8px}
@@ -3063,7 +3063,7 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
 @media (max-width:370px){.cx-art{width:72px;height:72px}.cx-row{grid-template-columns:28px 1fr auto 1fr 28px;gap:5px;font-size:12.5px}}
 
 /* ================= Comparar 2: duelo ================= */
-.cx2{font-family:var(--ff);color:var(--c-ink);--ka:#3F7DA6;--kb:#E0843F}
+.cx2{font-family:var(--ff);color:var(--c-ink);--ka:#3F7DA6;--kb:#1E9AAE}
 .cx2-t{margin:4px 0 14px;font-size:30px;letter-spacing:-.01em}
 .cx2-card{background:var(--c-surface,#fff);border:var(--bw,2px) solid var(--c-line);border-bottom-width:calc(var(--bw,2px) + 4px);border-radius:24px;padding:18px 18px 16px;margin:0 0 14px}
 .cx2-card h3{margin:0 0 12px;font-size:18px}
@@ -3239,7 +3239,7 @@ body:not(.on-map):not(.lp-open)::before{content:"";position:fixed;left:0;right:0
 @keyframes atGain{from{transform:translateY(10px) scale(.6);opacity:0}}
 .cl-day{display:flex;align-items:center;gap:10px;margin:-2px 0 12px}
 .cl-dbar{flex:1;height:10px;border-radius:99px;background:var(--c-sunken);overflow:hidden}
-.cl-dbar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:99px;background:linear-gradient(90deg,#F6B53D,#E8603C);transition:width .5s cubic-bezier(.3,1.3,.4,1)}
+.cl-dbar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:99px;background:linear-gradient(90deg,#F6B53D,#2F80ED);transition:width .5s cubic-bezier(.3,1.3,.4,1)}
 .cl-day span{flex:none;font:600 13px/1 var(--ff);color:var(--c-ink-2)}.cl-day b{color:var(--c-ink)}
 .cl-day.is-all span{color:#2E9E62;font-weight:800}
 .cl-day.is-all .cl-dbar i{background:linear-gradient(90deg,#2E9E62,#7FD3A0)}
@@ -3949,17 +3949,17 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .pv-qt{margin-bottom:22px}
 .pv-card{position:relative;z-index:3;width:100%;max-width:520px;display:grid;gap:12px;padding:18px;border-radius:var(--rad-xl,24px);background:var(--surface,#FFFBF2);box-shadow:0 1px 0 var(--hair),0 22px 50px -18px rgba(20,50,63,.4)}
 .pv-in{display:block;box-sizing:border-box;width:100%;min-height:58px;padding:0 18px;border-radius:var(--rad-m,14px);border:1.5px solid var(--line-2);background:var(--bg);color:var(--ink);font:600 22px/1 var(--ff);outline:none;transition:border-color .2s,box-shadow .2s}
-.pv-in:focus{border-color:#E8603C;box-shadow:0 0 0 4px rgba(232,96,60,.15)}
+.pv-in:focus{border-color:#2F80ED;box-shadow:0 0 0 4px rgba(47,128,237,.15)}
 .pv-in.pv-sm{min-height:48px;font:500 16px/1 var(--ff)}
 .pv-in.shake{animation:pgShake .36s}
 @keyframes pgShake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
-.pv-err{min-height:0;margin:-4px 2px 0;font:500 14px/1.3 var(--ff);color:#C2410C}.pv-err:empty{display:none}
-.pv-go{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:0 20px 0 22px;border:0;border-radius:var(--rad-m,14px);background:#E8603C;color:#fff;font:700 18px/1 var(--ff);cursor:pointer;box-shadow:0 3px 0 #B8452A,0 14px 28px -10px rgba(232,96,60,.6);transition:transform .12s,box-shadow .12s}
-.pv-go:active{transform:translateY(3px);box-shadow:0 0 0 #B8452A,0 8px 18px -10px rgba(232,96,60,.6)}
+.pv-err{min-height:0;margin:-4px 2px 0;font:500 14px/1.3 var(--ff);color:#1C5FC0}.pv-err:empty{display:none}
+.pv-go{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:0 20px 0 22px;border:0;border-radius:var(--rad-m,14px);background:#2F80ED;color:#fff;font:700 18px/1 var(--ff);cursor:pointer;box-shadow:0 3px 0 #1C5FC0,0 14px 28px -10px rgba(47,128,237,.6);transition:transform .12s,box-shadow .12s}
+.pv-go:active{transform:translateY(3px);box-shadow:0 0 0 #1C5FC0,0 8px 18px -10px rgba(47,128,237,.6)}
 .pv-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pv-go-s{min-height:50px;font-size:16px;padding:0 16px 0 20px}
 .pv-link{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink-2);font:600 14.5px/1 var(--ff);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;cursor:pointer}
-.pv-link[aria-pressed=true]{color:var(--ink);text-decoration-color:#E8603C}
+.pv-link[aria-pressed=true]{color:var(--ink);text-decoration-color:#2F80ED}
 .pv-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 
 /* portada: tu nombre en dorado sobre la tapa */
@@ -3991,7 +3991,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .pv-st.ok{fill:#9BD38C}
 .pv-st:hover{fill:#DDEFA9}
 .pv-map.pick .pv-st:not(.on){opacity:.62}
-.pv-st.on{fill:#E8603C;stroke:#fff;stroke-width:calc(2.4px * var(--k,1));filter:url(#pvSh)}
+.pv-st.on{fill:#2F80ED;stroke:#fff;stroke-width:calc(2.4px * var(--k,1));filter:url(#pvSh)}
 .pv-cn{font:700 calc(12.5px * var(--k,1))/1 var(--ff);fill:#8C7A5E;text-anchor:middle;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
 .pv-cn.big{font-size:calc(18px * var(--k,1));letter-spacing:.3em;fill:#A08E70}
 .pv-cn.sm{transition:opacity .25s}.pv-map.far .pv-cn.sm{opacity:0}
@@ -4000,7 +4000,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .pv-ov>*{position:absolute;left:0;top:0}
 .pv-pin{width:0;height:0}
 .pv-pin i{position:absolute;left:-17px;top:-48px;width:34px;height:46px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}
-.pv-pin svg{width:100%;height:100%}.pv-pin path{fill:#D1431A;stroke:#fff;stroke-width:2}.pv-pin circle{fill:#fff}
+.pv-pin svg{width:100%;height:100%}.pv-pin path{fill:#1F6FD9;stroke:#fff;stroke-width:2}.pv-pin circle{fill:#fff}
 .pv-pin.drop i{animation:pvDrop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 100%}
 @keyframes pvDrop{0%{translate:0 -160px;opacity:0}40%{opacity:1}70%{translate:0 3px;scale:1.15 .8}85%{scale:.94 1.06}100%{translate:0 0;scale:1}}
 .pv-tag{position:absolute;left:22px;top:-44px;white-space:nowrap;padding:7px 12px;border-radius:99px;background:#14323F;color:#FFFBF2;font:700 14px/1 var(--ff);box-shadow:0 8px 18px -6px rgba(0,0,0,.4)}
@@ -4093,7 +4093,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .pv-f span{font:600 9.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:rgba(246,239,226,.55)}
 .pv-f b{font:600 15px/1.2 var(--ff);overflow-wrap:anywhere}
 .pv-f:first-child b{font:800 26px/1.05 var(--ff)}
-.pv-f b.is-empty{color:#FF9A7E}
+.pv-f b.is-empty{color:#8DBBFF}
 .pv-f:focus-visible{outline:2px solid #E9C46A;outline-offset:3px;border-radius:6px}
 .pv-pgt{display:block;margin-bottom:10px;font:700 10.5px/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:#E9C46A}
 .pv-stamps{display:flex;flex-wrap:wrap;gap:12px}
@@ -4104,7 +4104,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 @keyframes pvStp{to{opacity:1;transform:none}}
 .pv-stp svg,.pv-stp-e svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pv-stp-e{border:1.5px dashed rgba(246,239,226,.3);background:none;color:rgba(246,239,226,.5);cursor:pointer}
-.pv-seal{position:absolute;right:18px;bottom:16px;display:flex;flex-direction:column;align-items:center;padding:8px 14px;border:3px solid #FF7A5C;border-radius:12px;color:#FF7A5C;background:rgba(18,44,56,.85);font:800 15px/1.05 var(--ff);letter-spacing:.08em;text-transform:uppercase;rotate:-10deg;opacity:0;transform:scale(2.4)}
+.pv-seal{position:absolute;right:18px;bottom:16px;display:flex;flex-direction:column;align-items:center;padding:8px 14px;border:3px solid #6AA6F5;border-radius:12px;color:#6AA6F5;background:rgba(18,44,56,.85);font:800 15px/1.05 var(--ff);letter-spacing:.08em;text-transform:uppercase;rotate:-10deg;opacity:0;transform:scale(2.4)}
 .pv-seal.in{animation:pvStp .4s cubic-bezier(.5,0,.6,1.4) forwards}
 .pv-seal.still{animation:none;opacity:1;transform:none}
 .pv-card-f{max-width:420px;background:none;box-shadow:none;padding:0}
@@ -4134,11 +4134,11 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .pv-cn{fill:#9DB1B9}.pv-cn.big{fill:#8AA0A8}
  .pv-pth-b{stroke:#2A4A57}.pv-dot{border-color:#2A4A57;box-shadow:0 4px 0 #1E3A45,0 12px 20px -10px rgba(0,0,0,.5)}
  .pv-r[aria-pressed=true]{background:#F6EFE2;color:#14323F;border-color:#F6EFE2}
- .pv-err{color:#FF8A66}
+ .pv-err{color:#7AAEF7}
  .pv-wipe b{background:radial-gradient(70% 60% at 50% 50%,#4A6684,#3A5674)}.pv-wipe i{filter:none}
  .pv-open{background:radial-gradient(130% 90% at 100% 0%,rgba(143,201,232,.14),transparent 55%),linear-gradient(160deg,#21495B,#18394A 60%,#132E3B);box-shadow:0 0 0 1px rgba(246,239,226,.08),0 30px 60px -18px rgba(0,0,0,.6)}
  .pv-ph{background:linear-gradient(180deg,#3C6B93,#24577A)}
- .pv-go{box-shadow:0 3px 0 #9C3A22,0 14px 28px -12px rgba(0,0,0,.6)}
+ .pv-go{box-shadow:0 3px 0 #164C9C,0 14px 28px -12px rgba(0,0,0,.6)}
 }
 @media (prefers-reduced-motion:reduce){.pv-cover,.pv-beacon i,.pv-flag .cloth{animation:none}.pv-stp,.pv-seal{opacity:1;transform:none}}
 
@@ -4173,7 +4173,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .mt{width:100%;max-width:760px;margin:0 auto}
 #flow[data-step=metas] .fl-h{font:900 clamp(27px,7.4vw,38px)/1.08 var(--ff);letter-spacing:-.01em;margin:0 0 6px}
 #flow[data-step=metas] .fl-p{font-size:15.5px;color:var(--ink-2);margin:0 0 18px}
-#flow[data-step=metas] .sug{border:0;border-radius:24px;padding:22px 22px 20px;color:#FFF8EC;background:radial-gradient(120% 100% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(135deg,#C2432A,#A8521C);box-shadow:0 6px 0 #86321D,0 16px 30px rgba(232,96,60,.25)}
+#flow[data-step=metas] .sug{border:0;border-radius:24px;padding:22px 22px 20px;color:#FFF8EC;background:radial-gradient(120% 100% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(135deg,#1D62C6,#1A58B4);box-shadow:0 6px 0 #143F80,0 16px 30px rgba(47,128,237,.25)}
 #flow[data-step=metas] .sug .eyebrow{color:#fff}
 #flow[data-step=metas] .sug h3{color:#fff;font-size:clamp(24px,6.4vw,30px)}
 #flow[data-step=metas] .sug p{color:#fff}
@@ -4355,7 +4355,7 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 #nav button{color:var(--ink-3,rgba(20,50,63,.7));font-family:var(--ff);font-weight:600;letter-spacing:.005em;transition:color .2s ease}
 #nav button.on{color:var(--ink,#14323F)}
 #nav svg{stroke-width:1.8;transition:transform .2s var(--glide,ease),fill .2s ease}
-#nav button.on svg{fill:color-mix(in srgb,var(--accent,#E8603C) 22%,transparent);stroke-width:2}
+#nav button.on svg{fill:color-mix(in srgb,var(--accent,#2F80ED) 22%,transparent);stroke-width:2}
 #nav button:active svg{transform:scale(.9)}
 @media (prefers-color-scheme:dark){
  #nav{background:color-mix(in srgb,#14323F 88%,transparent);border-color:rgba(246,239,226,.08);box-shadow:0 12px 32px -10px rgba(0,0,0,.6)}
@@ -4462,10 +4462,10 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 .pb-nx-t p{margin:0;font:500 15px/1.45 var(--ff);color:var(--c-ink-2)}
 .pb-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .pb-tags span{padding:6px 11px;border-radius:99px;background:var(--c-surface);color:var(--c-ink);font:600 12.5px/1 var(--ff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
-.pb-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:18px;border:0;border-radius:18px;background:#E8603C;color:#fff;font:800 18px/1 var(--ff);cursor:pointer;box-shadow:0 4px 0 #B8452A,0 16px 26px -12px rgba(232,96,60,.8);transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden}
+.pb-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:18px;border:0;border-radius:18px;background:#2F80ED;color:#fff;font:800 18px/1 var(--ff);cursor:pointer;box-shadow:0 4px 0 #1C5FC0,0 16px 26px -12px rgba(47,128,237,.8);transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden}
 .pb-go::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);skew:-20deg;animation:goShine 3.2s ease-in-out 1.2s infinite}
 .pb-go .ui-ico{width:20px;height:20px;stroke-width:2.6}
-.pb-go:active{transform:translateY(4px);box-shadow:0 0 0 #B8452A,0 8px 16px -10px rgba(232,96,60,.8)}
+.pb-go:active{transform:translateY(4px);box-shadow:0 0 0 #1C5FC0,0 8px 16px -10px rgba(47,128,237,.8)}
 .pb-go:focus-visible,.pb-c:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 /* baraja */
 .pb-sh{margin:0 0 12px;font:800 20px/1.2 var(--ff);color:var(--c-ink)}
@@ -4509,7 +4509,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .pf-lad-b em{font:800 12px/1 var(--ff);font-style:normal}
 .pf-lad-b .ui-ico{width:20px;height:20px}
 .pf-lad b{display:block;font:800 16px/1.2 var(--ff);color:var(--c-ink)}
-.pf-lad b small{margin-left:4px;padding:3px 7px;border-radius:99px;background:#E8603C;color:#fff;font:800 10.5px/1 var(--ff);vertical-align:2px}
+.pf-lad b small{margin-left:4px;padding:3px 7px;border-radius:99px;background:#2F80ED;color:#fff;font:800 10.5px/1 var(--ff);vertical-align:2px}
 .pf-lad li>div>span{display:block;margin-top:2px;font:500 13px/1.35 var(--ff);color:var(--c-ink-2)}
 .pf-lad .is-done .pf-lad-b{background:#F6B53D;color:#fff;box-shadow:none}
 .pf-lad .is-cur{background:linear-gradient(135deg,#FFF3D6,#FFE3D3);box-shadow:inset 0 0 0 2px #F6B53D}
@@ -4529,7 +4529,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .pf-rail.is-drag{cursor:grabbing;scroll-snap-type:none}
 .pf-hgw{flex:none;scroll-snap-align:start}
 .pf-hg{position:relative;display:flex;flex-direction:column;align-items:center;width:112px;padding:0 0 6px;border:0;background:none;font-family:var(--ff);color:var(--c-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
- transform-origin:50% 4px;transform:rotate(var(--sw));transition:transform .12s linear;animation:pfIdle 4.8s var(--d,0s) ease-in-out infinite}
+ transform-origin:50% 4px;will-change:transform;backface-visibility:hidden;transition:transform .12s linear;animation:pfIdle 4.8s var(--d,0s) ease-in-out infinite}
 .pf-rail.is-drag .pf-hg,.pf-rail:active .pf-hg{animation-play-state:paused}
 @keyframes pfIdle{25%{rotate:1.6deg}75%{rotate:-1.6deg}}
 .pf-hg:hover{rotate:3deg}
@@ -4537,13 +4537,13 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .pf-hook{display:block;width:62px;height:42px;margin-bottom:-14px;position:relative;z-index:1;-webkit-user-drag:none}
 .pf-hg-rb{display:block;width:104px;height:104px;padding:8px;border-radius:26px 26px 20px 20px;
  background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 20%,var(--c-surface)),var(--c-surface));box-shadow:0 1px 0 var(--c-line),0 14px 22px -16px rgba(20,50,63,.6);pointer-events:none}
-.pf-hg-rb svg{width:100%;height:100%;display:block;overflow:visible}
+.pf-hg-rb svg,.pf-hg-rb .sk-img,.pf-sk-rb .sk-img{width:100%;height:100%;display:block;overflow:visible;-webkit-user-drag:none;pointer-events:none}
 .pf-hg>b{margin-top:7px;font:800 14px/1.15 var(--ff);max-width:100%;overflow-wrap:anywhere}
 .pf-hg-tag{display:inline-flex;align-items:center;gap:3px;margin-top:4px;padding:3px 8px;border-radius:99px;background:var(--c-ok-bg);color:var(--c-ok-ink);font:800 11px/1 var(--ff);font-style:normal}
 .pf-hg-tag .ui-ico{width:12px;height:12px;stroke-width:3}
-.pf-hg-tag.is-use{background:#E8603C;color:#fff}
+.pf-hg-tag.is-use{background:#2F80ED;color:#fff}
 .pf-hg-tag.is-off{background:var(--c-sunken);color:var(--c-ink-2)}
-.pf-hg.is-use .pf-hg-rb{box-shadow:0 0 0 3px #E8603C,0 16px 26px -14px rgba(232,96,60,.7)}
+.pf-hg.is-use .pf-hg-rb{box-shadow:0 0 0 3px #2F80ED,0 16px 26px -14px rgba(47,128,237,.7)}
 .pf-hg.is-off .pf-hg-rb{background:var(--c-sunken);box-shadow:none;opacity:.75}
 .pf-hg.is-off>b{color:var(--c-ink-2)}
 @media (prefers-color-scheme:dark){.pf-rod{background:linear-gradient(180deg,#8FA0AA,#5E707B 55%,#4A5A64)}.pf-hook path:first-child{stroke:#9DB1B9}}
@@ -4575,7 +4575,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .pf-gl-sp{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .pf-gl-sp b{position:absolute;width:10px;height:10px;border-radius:3px;background:#F6B53D;opacity:.5;animation:pfConf 6s linear infinite}
 .pf-gl-sp b:nth-child(1){left:70%;top:80%;animation-delay:0s}
-.pf-gl-sp b:nth-child(2){left:84%;top:70%;background:#E8603C;width:7px;height:7px;animation-delay:1.6s}
+.pf-gl-sp b:nth-child(2){left:84%;top:70%;background:#2F80ED;width:7px;height:7px;animation-delay:1.6s}
 .pf-gl-sp b:nth-child(3){left:58%;top:90%;background:#2F86C6;width:8px;height:8px;border-radius:50%;animation-delay:3.1s}
 .pf-gl-sp b:nth-child(4){left:92%;top:88%;background:#2E9E62;animation-delay:4.4s}
 @keyframes pfConf{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.6}100%{transform:translateY(-140px) rotate(260deg);opacity:0}}
@@ -4662,7 +4662,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 /* ================= Atlas v98: la carta del día y gráficas de un vistazo ================= */
 .at-c1,.at-c2{min-width:0}
 .cl-rate,.cl-charts{margin:0 0 var(--sp-6)}
-.cl-rc{padding:5px 10px;border-radius:99px;background:linear-gradient(135deg,#F6B53D,#E8603C);color:#fff;font:800 12px/1 var(--ff)}
+.cl-rc{padding:5px 10px;border-radius:99px;background:linear-gradient(135deg,#F6B53D,#2F80ED);color:#fff;font:800 12px/1 var(--ff)}
 .cl-deck{position:relative;padding-top:14px}
 .cl-ghost{position:absolute;left:8%;right:8%;top:0;height:60px;border-radius:24px;background:color-mix(in srgb,var(--c) 30%,var(--c-surface));box-shadow:0 1px 0 var(--c-line)}
 .cl-ghost.g1{left:4%;right:4%;top:7px;background:color-mix(in srgb,var(--c) 45%,var(--c-surface))}
@@ -4698,7 +4698,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .cl-no{background:linear-gradient(170deg,#FBE6E1,var(--c-surface))}
 .cl-two h4{display:flex;align-items:center;gap:6px;margin:0 0 10px;font:800 15px/1 var(--ff)}
 .cl-two h4 svg{width:20px;height:20px}
-.cl-yes h4{color:#1F7547}.cl-no h4{color:#B8452A}
+.cl-yes h4{color:#1F7547}.cl-no h4{color:#1C5FC0}
 .cl-two ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .cl-two li{display:flex;align-items:center;gap:8px;min-width:0;animation:clRow .45s calc(var(--k) * 90ms + .15s) cubic-bezier(.3,1.5,.5,1) backwards}
 @keyframes clRow{from{opacity:0;transform:translateY(8px)}}
@@ -4730,7 +4730,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .at-cars .at-row{padding-bottom:12px}
 @media (prefers-color-scheme:dark){
  .cl-yes{background:linear-gradient(170deg,#1D3A2A,var(--c-surface))}.cl-no{background:linear-gradient(170deg,#3A2620,var(--c-surface))}
- .cl-yes h4{color:#7FD3A0}.cl-no h4{color:#FF9A7E}.cl-bar2{background:rgba(255,255,255,.08)}
+ .cl-yes h4{color:#7FD3A0}.cl-no h4{color:#8DBBFF}.cl-bar2{background:rgba(255,255,255,.08)}
 }
 @media (min-width:1024px){
  .at-c1 .cl-rate,.at-c2 .cl-charts{margin-bottom:24px}
@@ -4744,11 +4744,11 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 /* ================= Probar v98: medidor claro y baraja que se desliza ================= */
 .pb-meter{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border-radius:20px;background:var(--c-surface);box-shadow:0 1px 0 var(--c-line),0 12px 24px -20px rgba(20,50,63,.5)}
 .pb-m-n{flex:none;display:flex;align-items:center;gap:8px}
-.pb-m-n b{font:800 40px/1 var(--ff);color:#E8603C;letter-spacing:-.03em}
+.pb-m-n b{font:800 40px/1 var(--ff);color:#2F80ED;letter-spacing:-.03em}
 .pb-m-n small{font:700 12px/1.15 var(--ff);color:var(--c-ink-2)}
 .pb-m-r{flex:1;min-width:0;display:grid;gap:7px}
 .pb-m-bar{position:relative;display:block;height:14px;border-radius:99px;background:var(--c-sunken)}
-.pb-m-bar i{position:absolute;left:0;top:0;bottom:0;width:max(14px,calc(var(--v) * 100%));border-radius:99px;background:linear-gradient(90deg,#F6B53D,#E8603C);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);animation:clGrow 1s .2s cubic-bezier(.3,1.2,.4,1) backwards}
+.pb-m-bar i{position:absolute;left:0;top:0;bottom:0;width:max(14px,calc(var(--v) * 100%));border-radius:99px;background:linear-gradient(90deg,#F6B53D,#2F80ED);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);animation:clGrow 1s .2s cubic-bezier(.3,1.2,.4,1) backwards}
 .pb-m-bar em{position:absolute;top:-4px;bottom:-4px;left:calc(var(--g) * 100%);width:4px;margin-left:-2px;border-radius:4px;background:var(--c-ink);opacity:.35}
 .pb-m-r>small{font:600 12.5px/1.2 var(--ff);color:var(--c-ink-2)}
 .pb-m-r>small b{color:var(--c-ink)}
@@ -4788,7 +4788,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
  transform:translate(-50%,0);animation:clSaved 1.5s cubic-bezier(.3,1.4,.5,1) both}
 .cl-saved svg{width:16px;height:16px;color:#7FD3A0}
 .cl-saved.up{background:#2E9E62}.cl-saved.up svg{color:#fff}
-.cl-saved.dn{background:#B8452A}.cl-saved.dn svg{color:#fff}
+.cl-saved.dn{background:#1C5FC0}.cl-saved.dn svg{color:#fff}
 @keyframes clSaved{0%{opacity:0;transform:translate(-50%,14px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1)}75%{opacity:1;transform:translate(-50%,-14px)}100%{opacity:0;transform:translate(-50%,-30px)}}
 /* registro: la semana y el total */
 .cl-log{display:grid;gap:10px;margin-top:14px;padding:14px;border-radius:20px;background:var(--c-surface);box-shadow:0 1px 0 var(--c-line),0 10px 22px -18px rgba(20,50,63,.5)}
@@ -4797,9 +4797,9 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .cl-wd i{width:28px;height:28px;border-radius:50%;background:var(--c-sunken);position:relative;overflow:hidden}
 .cl-wd.on i{background:conic-gradient(#2E9E62 calc(var(--f) * 360deg),color-mix(in srgb,#2E9E62 22%,var(--c-sunken)) 0)}
 .cl-wd.on i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--c-surface)}
-.cl-wd.is-hoy i{box-shadow:0 0 0 2.5px #E8603C}
+.cl-wd.is-hoy i{box-shadow:0 0 0 2.5px #2F80ED}
 .cl-wd small{font:700 11px/1 var(--ff);color:var(--c-ink-2)}
-.cl-wd.is-hoy small{color:#E8603C}
+.cl-wd.is-hoy small{color:#2F80ED}
 .cl-lt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .cl-lt>b{font:800 22px/1 var(--ff);color:var(--c-ink)}
 .cl-lt>span{font:600 13px/1.3 var(--ff);color:var(--c-ink-2)}
@@ -4811,7 +4811,7 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .cl-hm span{font:700 11px/1 var(--ff);color:var(--c-ink-2);text-align:center}
 .cl-hm i{aspect-ratio:1;border-radius:9px;background:var(--c-sunken)}
 .cl-hm i.on{background:color-mix(in srgb,#2E9E62 calc(25% + var(--f) * 75%),var(--c-sunken))}
-.cl-hm i.is-hoy{box-shadow:0 0 0 2.5px #E8603C}
+.cl-hm i.is-hoy{box-shadow:0 0 0 2.5px #2F80ED}
 .cl-hm i.cl-hm-e{background:none}
 .cl-ch{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:460px}
 .cl-ch li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;background:var(--c-surface);box-shadow:0 1px 0 var(--c-line)}
@@ -4857,15 +4857,15 @@ button.pf-rk:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px}
 .bru-n1{fill:var(--c)}.bru-n2{fill:#9AA9B2}
 .bru-hub{fill:#14323F;stroke:#FFFBF2;stroke-width:2.5}
 .bru.is-empty .bru-nd{animation:bruLost 3.2s ease-in-out infinite}
-.bru.is-empty .bru-n1{fill:#E8603C}
+.bru.is-empty .bru-n1{fill:#2F80ED}
 @keyframes bruLost{0%{transform:rotate(-40deg)}30%{transform:rotate(70deg)}55%{transform:rotate(10deg)}80%{transform:rotate(130deg)}100%{transform:rotate(-40deg)}}
 .bru-t{min-width:0}
 .bru-t small{display:block;font:800 11px/1 var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--c-ink-2)}
 .bru-t b{display:block;margin:4px 0 4px;font:800 22px/1.1 var(--ff);color:var(--c-ink);overflow-wrap:anywhere}
 .bru.is-empty .bru-t b{font-size:18px}
 .bru-t p{margin:0;font:500 14px/1.4 var(--ff);color:var(--c-ink-2)}
-.bru-go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:#E8603C;color:#fff;font:800 14.5px/1 var(--ff);cursor:pointer;box-shadow:0 3px 0 #B8452A}
-.bru-go:active{transform:translateY(2px);box-shadow:0 1px 0 #B8452A}
+.bru-go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:#2F80ED;color:#fff;font:800 14.5px/1 var(--ff);cursor:pointer;box-shadow:0 3px 0 #1C5FC0}
+.bru-go:active{transform:translateY(2px);box-shadow:0 1px 0 #1C5FC0}
 .bru-go .ui-ico{width:17px;height:17px;animation:pfNudge 1.6s ease-in-out infinite}
 .bru-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin-top:12px}
 .bru-p{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0;border:0;background:none;font-family:var(--ff);color:var(--c-ink);cursor:pointer;text-align:center;animation:clRow .5s cubic-bezier(.3,1.5,.5,1) backwards}
@@ -4930,11 +4930,11 @@ body.lp-open #osea{visibility:hidden}
 }
 /* pasaporte: una línea con sus sellos, sin tarjeta oscura */
 .pf-pas{background:none;box-shadow:none;color:var(--c-ink);padding:6px 0 18px;margin-bottom:10px;border-radius:0;border-bottom:1.5px solid var(--c-line)}
-.pf-pas-l small{color:#B8452A}
+.pf-pas-l small{color:#1C5FC0}
 .pf-pas-l>span{color:var(--c-ink-2)}
 .pf-pas-s i{border-color:var(--c-line)}
 .pf-pas-s i.on{box-shadow:0 4px 8px -3px var(--c)}
-@media (prefers-color-scheme:dark){.pf-pas-l small{color:#FF9A7E}}
+@media (prefers-color-scheme:dark){.pf-pas-l small{color:#8DBBFF}}
 /* misión: sin recuadro; la bandera ondea y suben papelitos junto a ella */
 .pf-goal{background:none;box-shadow:none;padding:4px 0 22px;margin-bottom:10px;border-radius:0;border-bottom:1.5px solid var(--c-line);overflow:visible}
 .pf-goal:hover{transform:none}
@@ -4943,8 +4943,8 @@ body.lp-open #osea{visibility:hidden}
 .pf-gl-sp b:nth-child(1){left:20%;top:90%}.pf-gl-sp b:nth-child(2){left:60%;top:80%}.pf-gl-sp b:nth-child(3){left:35%;top:100%}.pf-gl-sp b:nth-child(4){left:75%;top:95%}
 @media (prefers-color-scheme:dark){.pf-goal{background:none;box-shadow:none}}
 /* armario: los trajes cuelgan solos, sin fondo de tarjeta */
-.pf-hg-rb{background:none;box-shadow:none;padding:2px;filter:drop-shadow(0 10px 8px rgba(20,50,63,.18))}
-.pf-hg.is-use .pf-hg-rb{box-shadow:none;background:radial-gradient(closest-side,color-mix(in srgb,#E8603C 22%,transparent),transparent)}
+.pf-hg-rb{background:none;box-shadow:none;padding:2px}
+.pf-hg.is-use .pf-hg-rb{box-shadow:none;background:radial-gradient(closest-side,color-mix(in srgb,#2F80ED 22%,transparent),transparent)}
 .pf-hg.is-off .pf-hg-rb{background:none;opacity:.6}
 /* medallas: en una repisa de madera */
 .pf-mds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 16px;position:relative;grid-template-columns:none}
@@ -5055,14 +5055,14 @@ img.sy-sp.sy-whirl{animation:syX .1s steps(10,jump-none) infinite,syY .6s steps(
 @keyframes pfBkShut{0%,50%{opacity:0}0%{transform:rotateY(-178deg)}51%{opacity:1}100%{transform:rotateY(0);opacity:1}}
 .pf-pp:hover .pf-bk{transform:rotate(-3deg)}.pf-bk{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .pf-pp-t{flex:1;min-width:0}
-.pf-pp-t small{display:block;font:800 11px/1.2 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#B8452A}
+.pf-pp-t small{display:block;font:800 11px/1.2 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#1C5FC0}
 .pf-pp-t b{display:block;font:900 18px/1.2 var(--ff)}
 .pf-pp-t>span{display:block;font:600 13px/1.3 var(--ff);color:var(--c-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-pp-go{flex:none;display:inline-flex;align-items:center;gap:4px;font:800 14px/1 var(--ff);color:#B8452A}
+.pf-pp-go{flex:none;display:inline-flex;align-items:center;gap:4px;font:800 14px/1 var(--ff);color:#1C5FC0}
 .pf-pp-go .ui-ico{width:16px;height:16px}
 .pf-pp:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px;border-radius:12px}
 @media (max-width:360px){.pf-pp-go{display:none}}
-@media (prefers-color-scheme:dark){.pf-pp-t small,.pf-pp-go{color:#FF9A7E}.pf-bk-l,.pf-bk-r{filter:brightness(.92)}}
+@media (prefers-color-scheme:dark){.pf-pp-t small,.pf-pp-go{color:#8DBBFF}.pf-bk-l,.pf-bk-r{filter:brightness(.92)}}
 @media (prefers-reduced-motion:reduce){.pf-bk-c{animation:none;opacity:0}.pf-st.on{animation:none}.pf-pp.is-tap .pf-bk-c{animation:none}}
 /* ---------- v101: la portada es una escena: cielo con horizonte, sol con rayos, islas lejanas, avión de papel y piso de nubes ---------- */
 .pf{--pf-far1:#CBE6D4;--pf-far2:#B9D4DE;--pf-bird:rgba(20,50,63,.45);--pf-f1:#EAF4FA;--pf-f2:#F6FAFB}
@@ -5167,7 +5167,7 @@ img.sy-sp.sy-off{animation-play-state:paused}
 @keyframes pfTp{to{transform:translate(-18px,6px)}}
 .pf-tp-rt{fill:none;stroke:color-mix(in srgb,var(--pc) 70%,#14323F);stroke-width:2.2;stroke-dasharray:2 9;stroke-linecap:round;opacity:.5;animation:pfRt 3s linear infinite}
 @keyframes pfRt{to{stroke-dashoffset:-22}}
-.pf-tp-x{stroke:#E8603C;stroke-width:3;stroke-linecap:round;opacity:.7}
+.pf-tp-x{stroke:#2F80ED;stroke-width:3;stroke-linecap:round;opacity:.7}
 .pf-tp-cr{fill:color-mix(in srgb,var(--pc) 60%,#14323F);opacity:.18;stroke:none}
 .pf-tp-cr circle{fill:none;stroke:color-mix(in srgb,var(--pc) 60%,#14323F);stroke-width:1.5}
 .pf-sun,.pf-cl,.pf-fl,.pf-plane,.pf-birds,.pf-far,.pf-stars{display:none!important}
@@ -5182,10 +5182,156 @@ img.sy-sp.sy-off{animation-play-state:paused}
 }
 @media (prefers-reduced-motion:reduce){.pf-tp-g,.pf-tp-rt{animation:none}}
 .pf-rk2 .pf-bdg{order:-1;width:34px;height:34px;position:static!important;inset:auto!important;translate:none!important}
-.pf-pp-e{display:none;align-items:center;gap:3px;margin-top:6px;font:800 13.5px/1 var(--ff);font-style:normal;color:#B8452A}
+.pf-pp-e{display:none;align-items:center;gap:3px;margin-top:6px;font:800 13.5px/1 var(--ff);font-style:normal;color:#1C5FC0}
 .pf-pp-e .ui-ico{width:14px;height:14px}
 @media (max-width:560px){.pf-pp-go{display:none}.pf-pp-e{display:inline-flex}.pf-pp{gap:14px}}
-@media (prefers-color-scheme:dark){.pf-pp-e{color:#FF9A7E}}
+@media (prefers-color-scheme:dark){.pf-pp-e{color:#8DBBFF}}
+
+/* ================= v103: Yo como tarjeta de jugador ================= */
+/* Rumbo sin sombra en el piso, en todas sus animaciones (al brincar la sombra se quedaba sola y se veía rara) */
+.rk-shadow,.rb-sh,.rb-sh2{display:none!important}
+.pf-stage::after{display:none!important}
+/* sin rayas que separen: el aire y los títulos ya dividen */
+.pf-pp{border-bottom:0}
+/* 1. la banda de color, de orilla a orilla en celular */
+.py-hero{--hb:color-mix(in srgb,var(--pc) 34%,#EEF4F2);position:relative;overflow:hidden;isolation:isolate;
+ margin:calc(-22px - var(--sat)) calc(-20px - var(--sar)) 0 calc(-20px - var(--sal));padding:calc(8px + var(--sat)) calc(12px + var(--sar)) 0 calc(12px + var(--sal));
+ background:radial-gradient(120% 80% at 50% 105%,color-mix(in srgb,#fff 45%,transparent),transparent 60%),var(--hb)}
+@media (prefers-color-scheme:dark){.py-hero{--hb:color-mix(in srgb,var(--pc) 34%,#0C1E26)}}
+/* burbujas de luz que suben despacio detrás de Rumbo */
+.py-bub{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.py-bub b{position:absolute;bottom:-60px;width:var(--s,90px);height:var(--s,90px);border-radius:50%;background:rgba(255,255,255,.22);animation:pyBub var(--t,14s) linear var(--d,0s) infinite}
+.py-bub b:nth-child(1){left:6%;--s:70px;--t:13s;--d:-2s}
+.py-bub b:nth-child(2){left:72%;--s:110px;--t:17s;--d:-9s}
+.py-bub b:nth-child(3){left:38%;--s:44px;--t:11s;--d:-5s}
+.py-bub b:nth-child(4){left:86%;--s:36px;--t:9s;--d:-1s}
+.py-bub b:nth-child(5){left:18%;--s:130px;--t:21s;--d:-14s;background:rgba(255,255,255,.14)}
+@keyframes pyBub{0%{transform:translateY(0) scale(.8);opacity:0}12%{opacity:1}100%{transform:translateY(-420px) scale(1.1);opacity:0}}
+.py-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px}
+.py-top h2{margin:0;font:900 25px/1.1 var(--ff);letter-spacing:-.01em;color:var(--c-ink);text-align:center;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.py-top-l{justify-self:start}.py-top-r{justify-self:end;display:flex;gap:2px}
+.py-tb{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--c-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--spring),background .2s}
+.py-tb svg{width:27px;height:27px}
+.py-tb:hover{background:rgba(255,255,255,.3)}.py-tb:active{transform:scale(.88)}
+#pfGear:hover svg{transform:rotate(60deg)}#pfGear svg{transition:transform .5s var(--spring)}
+#pfWardGo:hover svg{animation:pyHang .7s ease-in-out}
+@keyframes pyHang{30%{transform:rotate(14deg)}65%{transform:rotate(-9deg)}}
+.py-tb:focus-visible{outline:3px solid var(--c-focus);outline-offset:1px}
+.py-fire{display:inline-flex;align-items:center;gap:3px;padding:0 6px;font:900 18px/1 var(--ff);color:#E2473A}
+.py-fire svg{width:24px;height:24px;color:#FF6B5A;animation:pyFlick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes pyFlick{50%{transform:scale(1.08,.94) rotate(-3deg)}}
+.py-stage.pf-stage{height:244px;display:grid;place-items:end center;margin:0}
+.py-stage.pf-stage .rb{width:212px;height:212px;margin:0 0 -6px}
+/* 2. rango, avance y tres números */
+.py-body{padding:18px 2px 6px}
+.py-rk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font:900 14px/1.2 var(--ff);letter-spacing:.09em;text-transform:uppercase;color:var(--c-ink-3)}
+.py-rk .pf-bdg{width:28px;height:28px;flex:none;position:static!important;inset:auto!important;translate:none!important}
+.py-rk .ui-ico{width:16px;height:16px;transition:transform .2s}
+.py-rk:hover .ui-ico{transform:translateX(3px)}
+.py-xp{height:12px;border-radius:99px;background:var(--c-sunken);overflow:hidden;margin:6px 0 6px}
+.py-xp i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#F6C453,#F2B544);transform-origin:left;transform:scaleX(var(--v,0));transition:transform 1.2s var(--spring);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.py-xpt{margin:0 0 16px;font:700 14px/1.3 var(--ff);color:var(--c-ink-2)}.py-xpt b{color:var(--c-ink)}
+.py-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.py-3{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0;border:0;background:none;color:var(--c-ink);text-align:left;font-family:var(--ff)}
+button.py-3{cursor:pointer}
+.py-3v{display:flex;align-items:center;gap:6px;min-height:38px;font:900 30px/1 var(--ff)}
+.py-3 small{font:700 15px/1.2 var(--ff);color:var(--c-ink-3)}
+.py-cars i{display:grid;place-items:center;width:40px;height:38px;border-radius:11px;background:var(--c);font:900 17px/1 var(--ff);font-style:normal;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+.py-cars i img{width:30px;height:30px}
+.py-cars em{display:grid;place-items:center;min-width:38px;height:34px;padding:0 6px;border-radius:10px;background:var(--c-sunken);font:900 15px/1 var(--ff);font-style:normal;color:var(--c-ink-2)}
+.py-acts{display:flex;gap:12px}
+.py-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 16px;border:0;border-radius:16px;background:var(--c-sunken);box-shadow:inset 0 -4px 0 rgba(20,50,63,.1);color:#1F6FD9;font:900 15px/1 var(--ff);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s}
+.py-btn .ui-ico{width:20px;height:20px}
+.py-btn:active{transform:translateY(3px);box-shadow:inset 0 -1px 0 rgba(20,50,63,.1)}
+.py-btn.py-sq{flex:none;width:62px;padding:0}.py-sq .pf-bdg{width:30px;height:30px;position:static!important;inset:auto!important;translate:none!important}
+@media (prefers-color-scheme:dark){.py-btn{color:#8DBBFF;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}}
+/* 3. la misión: tarjeta azul noche con el traje que sigue */
+.py-mis{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr 128px;grid-template-areas:"t a" "b b";align-items:center;gap:6px 8px;margin:14px 0 26px;padding:22px 20px 20px;border-radius:26px;
+ background:radial-gradient(90% 90% at 92% 20%,color-mix(in srgb,var(--mc,#2F80ED) 55%,transparent),transparent 62%),linear-gradient(160deg,#173F86,#10295A);color:#fff}
+.py-mis-t{grid-area:t}.py-mis-art{grid-area:a;height:128px;display:grid;place-items:center}
+.py-mis-art img{width:122px;height:122px;animation:pyMisBob 3.2s ease-in-out infinite}
+@keyframes pyMisBob{50%{transform:translateY(-7px) rotate(3deg)}}
+.py-mis h3{margin:0 0 6px;font:900 23px/1.15 var(--ff);color:#fff}
+.py-mis p{margin:0;font:700 15px/1.35 var(--ff);color:rgba(255,255,255,.82)}.py-mis p b{color:#F6C453}
+.py-mis-go{grid-area:b;min-height:54px;margin-top:10px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 -4px 0 #C9D6EA;color:#1F6FD9;font:900 15px/1 var(--ff);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s}
+.py-mis-go:active{transform:translateY(3px);box-shadow:inset 0 -1px 0 #C9D6EA}
+.py-mis.is-goal .ui-prog{display:none}
+.py-mis-sp{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.py-mis-sp b{position:absolute;width:7px;height:7px;border-radius:50%;background:#8FD3FF;animation:pyTw 2.6s ease-in-out var(--d,0s) infinite}
+.py-mis-sp b:nth-child(1){left:58%;top:14%;--d:-.3s}.py-mis-sp b:nth-child(2){left:94%;top:30%;--d:-1.1s;width:5px;height:5px}
+.py-mis-sp b:nth-child(3){left:62%;top:62%;--d:-1.8s;width:4px;height:4px}.py-mis-sp b:nth-child(4){left:88%;top:8%;--d:-.7s;border-radius:2px;rotate:45deg;background:#F6C453}
+.py-mis-sp b:nth-child(5){left:70%;top:38%;--d:-2.2s;width:3px;height:12px;border-radius:2px;rotate:35deg}.py-mis-sp b:nth-child(6){left:97%;top:66%;--d:-1.5s;width:4px;height:4px;background:#F6C453}
+@keyframes pyTw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+/* 4. resumen en dos columnas */
+.py-sum{margin-bottom:10px}
+.py-rsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px 2px 0}
+.py-rs{display:flex;align-items:center;gap:12px;min-width:0}
+.py-rs-i{flex:none;width:36px;height:36px;display:grid;place-items:center}
+.py-rs-i svg{width:34px;height:34px}.py-rs-i .pf-bdg{width:34px;height:34px;position:static!important;inset:auto!important;translate:none!important}
+.py-rs b{display:block;font:900 21px/1.1 var(--ff);color:var(--c-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.py-rs small{display:block;font:700 14px/1.2 var(--ff);color:var(--c-ink-3)}
+.py-rs-i{transition:transform .3s var(--spring)}.py-rs:hover .py-rs-i{transform:scale(1.12) rotate(-6deg)}
+@media (max-width:370px){.py-3v{font-size:25px}.py-cars i{width:34px;height:34px}.py-mis{grid-template-columns:1fr 100px}.py-mis-art img{width:98px;height:98px}}
+/* escritorio: la banda es un cartel redondeado; a la izquierda tú, la misión y tus cosas; a la derecha el resumen y los ajustes */
+@media (min-width:900px){
+ .py-hero{margin:0;padding:10px 16px 0;border-radius:30px}
+ .py-stage.pf-stage{height:270px}.py-stage.pf-stage .rb{width:236px;height:236px}
+ .py-top h2{font-size:30px}
+}
+@media (min-width:1024px){
+ .pf.vwrap>*{grid-row:auto!important}
+ .pf.vwrap>.py-hero{grid-column:1 / -1;margin-bottom:6px}
+ .pf.vwrap>.py-body,.pf.vwrap>.pf-pp,.pf.vwrap>.pf-col,.pf.vwrap>.pf-meds,.pf.vwrap>.es-yo{grid-column:1}
+ .pf.vwrap>.py-mis,.pf.vwrap>.py-sum,.pf.vwrap>.pf-aj{grid-column:2}
+ .pf.vwrap>.py-mis{margin-top:24px}
+}
+@media (prefers-reduced-motion:reduce){.py-bub b,.py-fire svg,.py-mis-art img,.py-mis-sp b{animation:none}.py-bub b{opacity:.6}}
+.pf.vwrap>.pf-pp{margin-top:18px}
+/* día o noche al toque: el sol se hunde y sale la luna */
+.py-dn{position:relative;overflow:hidden}
+.py-dn i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;transition:transform .55s var(--spring),opacity .3s}
+.py-dn-s{background:radial-gradient(circle,#FFD45C 0 55%,transparent 57%);box-shadow:0 0 0 4px rgba(246,196,83,.25)}
+.py-dn-m{background:#C9D6EA;box-shadow:inset -7px -3px 0 #8FA6C8;transform:translateY(44px) rotate(-40deg);opacity:0}
+.py-dn.is-night .py-dn-s{transform:translateY(44px);opacity:0}.py-dn.is-night .py-dn-m{transform:none;opacity:1}
+/* ---------- v103: Atlas, la siguiente lección como cartel del color de la carrera ---------- */
+.at-nx2{--c:#2F80ED;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"t a" "p p" "b b";gap:4px 10px;align-items:center;margin-bottom:26px;padding:22px 20px 20px;border-radius:28px;color:#fff;
+ background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,#fff 26%,transparent),transparent 60%),linear-gradient(155deg,color-mix(in srgb,var(--c) 88%,#fff),color-mix(in srgb,var(--c) 78%,#0B2A3A));
+ box-shadow:0 18px 34px -22px color-mix(in srgb,var(--c) 80%,#000)}
+.nx2-sh{position:absolute;right:-40px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);z-index:-1;animation:nx2Sh 9s ease-in-out infinite}
+@keyframes nx2Sh{50%{transform:translate(-14px,-10px) scale(1.06)}}
+.nx2-t{grid-area:t;min-width:0}
+.nx2-eb{font:900 12.5px/1.2 var(--ff);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:6px}
+.at-nx2 h3{margin:0 0 4px;font:900 30px/1.05 var(--ff);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.at-nx2 p{margin:0;font:700 16px/1.3 var(--ff);color:rgba(255,255,255,.9)}
+.nx2-art.at-nx-art{grid-area:a;width:112px;height:104px;padding:0;background:none;border-radius:0;animation:pyMisBob 4s ease-in-out infinite}
+.nx2-art .sy-badge{right:-6px;bottom:-8px}
+.nx2-path{grid-area:p;display:flex;align-items:center;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.nx2-path i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.24);box-shadow:inset 0 -2px 0 rgba(0,0,0,.08);color:var(--c);animation:nx2In .5s var(--spring) calc(var(--k)*45ms + .2s) both}
+.nx2-path i svg{width:13px;height:13px}
+.nx2-path i.is-d{background:#fff}
+.nx2-path i.is-c{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:nx2In .5s var(--spring) calc(var(--k)*45ms + .2s) both,nx2Pulse 1.8s ease-out 1s infinite}
+.nx2-path .num{margin-left:auto;font:900 15px/1 var(--ff);color:#fff}
+@keyframes nx2In{from{transform:scale(0)}}
+@keyframes nx2Pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.nx2-go{grid-area:b;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:12px;border:0;border-radius:18px;background:#fff;color:color-mix(in srgb,var(--c) 70%,#0B2A3A);box-shadow:inset 0 -5px 0 color-mix(in srgb,var(--c) 22%,#E6ECEF);font:900 17px/1 var(--ff);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s}
+.nx2-go .ui-ico{width:20px;height:20px;transition:transform .25s var(--spring)}
+.nx2-go:hover .ui-ico{transform:translateX(4px)}
+.nx2-go:active{transform:translateY(4px);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--c) 22%,#E6ECEF)}
+.nx2-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-color-scheme:dark){.at-nx2{background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,#fff 12%,transparent),transparent 60%),linear-gradient(155deg,color-mix(in srgb,var(--c) 70%,#0C1E26),color-mix(in srgb,var(--c) 45%,#0C1E26))}.nx2-go{background:#F6EFE2;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion:reduce){.nx2-sh,.nx2-art.at-nx-art,.nx2-path i,.nx2-path i.is-c{animation:none}}
+.cl-rc{background:color-mix(in srgb,#FF6B5A 15%,transparent);color:#D2392C}
+@media (prefers-color-scheme:dark){.cl-rc{color:#FF8E80}}
+/* v103: nada de rayas ni contornos; la separación la dan el aire y el color */
+.pf-r2,.pf-edw,.pf-pas,.pf-goal{border-bottom:0!important}
+.pf-r2{min-height:62px;padding:8px 0}
+.cl-card2{box-shadow:0 20px 36px -24px color-mix(in srgb,var(--c) 80%,#000)}
+/* v103: tarjetas del Atlas sin contorno; flotan con una sombra suave del color de la superficie */
+.at .ui-card,.at-cc,.bru,.cl-charts .ui-card{border:0!important;box-shadow:0 1px 2px rgba(20,50,63,.05),0 14px 30px -18px rgba(20,50,63,.35)}
+@media (prefers-color-scheme:dark){.at .ui-card,.at-cc,.bru,.cl-charts .ui-card{box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}}
+.cl-don,.cl-ghost,.cl-ic,.at-tile{border:0!important;box-shadow:0 14px 30px -20px rgba(20,50,63,.35)!important}
+.cl-ic{box-shadow:none!important}
+@media (prefers-color-scheme:dark){.cl-don,.cl-ghost,.at-tile{box-shadow:0 14px 30px -18px rgba(0,0,0,.7)!important}}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -5371,16 +5517,16 @@ var C=[
   q:"Un perro cojea pero no deja que nadie le toque la pata. ¿Cómo empiezas?",o:["Ganarme su confianza con calma","Pedir una radiografía","Preguntar al dueño cuándo empezó"],
   r:"Tus pacientes no hablan, así que observas, le preguntas al dueño y te apoyas en estudios. Hay clínica, campo, laboratorio y fauna silvestre."},
 
- {id:"civil",name:"Ing. Civil",area:"ing",color:"#E8603C",tags:"construccion mate fisica lider ambiente",desc:"Diseñas y supervisas puentes, edificios, carreteras y sistemas de agua.",
+ {id:"civil",name:"Ing. Civil",area:"ing",color:"#1E9AAE",tags:"construccion mate fisica lider ambiente",desc:"Diseñas y supervisas puentes, edificios, carreteras y sistemas de agua.",
   q:"Un puente peatonal debe cruzar un río de 40 metros. ¿Qué decides primero?",o:["Dónde apoyarlo según el suelo","Cuánto peso aguantará","Cuánto costará"],
   r:"Un ingeniero civil balancea seguridad, suelo, presupuesto y tiempo, y casi siempre hay que ceder algo. Hay oficina, pero también mucho trabajo en obra."},
- {id:"mecatronica",name:"Mecatrónica",area:"ing",color:"#F2894F",tags:"robots code fisica autos mate videojuegos",desc:"Mezclas mecánica, electrónica y programación para crear robots y máquinas inteligentes.",
+ {id:"mecatronica",name:"Mecatrónica",area:"ing",color:"#33B5C2",tags:"robots code fisica autos mate videojuegos",desc:"Mezclas mecánica, electrónica y programación para crear robots y máquinas inteligentes.",
   q:"Tu robot aspiradora choca siempre con la pared izquierda. ¿Qué revisas?",o:["El sensor de ese lado","El código que decide el giro","Las ruedas y el motor"],
   r:"Depurar un sistema es ir descartando causas entre mecánica, electrónica y código. Mecatrónica junta las tres."},
- {id:"aeroespacial",name:"Aeroespacial",area:"ing",color:"#D8574A",tags:"aviones espacio fisica mate robots",desc:"Diseñas aviones, drones, cohetes y satélites.",
+ {id:"aeroespacial",name:"Aeroespacial",area:"ing",color:"#167C93",tags:"aviones espacio fisica mate robots",desc:"Diseñas aviones, drones, cohetes y satélites.",
   q:"Un dron se queda sin batería antes de llegar. ¿Qué mejoras primero?",o:["Hacerlo más ligero","Una forma que corte mejor el aire","Una batería más grande"],
   r:"Cada opción tiene un precio: más batería pesa más, menos peso resta resistencia. En esta ingeniería casi todo es un compromiso que se mide con física y simulación."},
- {id:"ambiental",name:"Ing. Ambiental",area:"ing",color:"#EBA45A",tags:"ambiente energia naturaleza mar agro quimica",desc:"Resuelves problemas de agua, residuos y energía limpia.",
+ {id:"ambiental",name:"Ing. Ambiental",area:"ing",color:"#4CC3BC",tags:"ambiente energia naturaleza mar agro quimica",desc:"Resuelves problemas de agua, residuos y energía limpia.",
   q:"Un pueblo quiere luz sin contaminar. ¿Por dónde empiezas?",o:["Medir cuánto sol y viento hay","Preguntar cuánta energía usan","Calcular cuánto costaría"],
   r:"Primero se mide y luego se diseña. La carrera mezcla ingeniería con ciencias de la tierra y mucho trabajo con comunidades y normas."},
 
@@ -5403,7 +5549,7 @@ var C=[
  {id:"negocios",name:"Administración",area:"neg",color:"#F2B544",tags:"negocios lider dinero marketing viajes eventos",desc:"Creas y diriges empresas, desde un emprendimiento hasta una compañía grande.",
   q:"Vas a vender galletas en tu escuela. ¿Qué haces antes de hornear?",o:["Preguntar a 20 compañeros qué quieren","Calcular cuánto me cuesta cada galleta","Hacer una muestra y regalarla"],
   r:"Son las tres patas de emprender: validar, calcular y probar. Aquí se estudia tanto cómo fallar barato como cómo crecer."},
- {id:"finanzas",name:"Finanzas",area:"neg",color:"#D98E3B",tags:"dinero mate datos negocios politica juegos",desc:"Manejas inversiones, riesgos y presupuestos de personas y empresas.",
+ {id:"finanzas",name:"Finanzas",area:"neg",color:"#D4A12E",tags:"dinero mate datos negocios politica juegos",desc:"Manejas inversiones, riesgos y presupuestos de personas y empresas.",
   q:"Tienes 1,000 pesos para dejar crecer un año. ¿Qué te importa más?",o:["Que no pierda nada","Que gane lo más posible","Poder sacarlo cuando quiera"],
   r:"Riesgo, rendimiento y liquidez: siempre sacrificas uno por otro. Finanzas es aprender a medir ese intercambio, con muchas matemáticas y datos."},
  {id:"educacion",name:"Educación",area:"neg",color:"#EAD06B",tags:"ensenar ayudar mente escribir idiomas lider",desc:"Enseñas y diseñas cómo aprenden niños, jóvenes o adultos.",
@@ -5425,7 +5571,7 @@ var C=[
 ];
 var byId={};
 /*@extra*/
-C=C.concat([{"id":"enfermeria","name":"Enfermería","area":"salud","sub":"Cuidados","color":"#5FB08E","tags":"salud cuerpo ayudar","desc":"Cuidas a pacientes de forma directa: signos vitales, medicamentos, curaciones y orientación a familias.","q":"Un paciente recién operado dice que le duele más que hace una hora. ¿Qué haces primero?","o":["Tomarle signos vitales y revisar la herida","Darle su medicina para el dolor de una vez","Avisar al médico sin revisarlo"],"r":"Primero se revisa y se mide: así le dices al médico qué cambió. Enfermería es observar de cerca, decidir rápido y estar con el paciente día y noche."},{"id":"odontologia","name":"Odontología","area":"salud","sub":"Clínica","color":"#7CC4B0","tags":"salud cuerpo ayudar dibujo","desc":"Revisas, limpias y reparas dientes, y explicas cada tratamiento a tus pacientes.","q":"Una niña llega con miedo y no quiere abrir la boca. ¿Cómo empiezas?","o":["Le enseñas los instrumentos y le explicas qué vas a hacer","Le pides a su mamá que la detenga","La revisas rápido para no alargarlo"],"r":"Con calma y explicando se gana la confianza. Odontología pide manos precisas, trabajo fino de cerca y mucho trato con personas nerviosas."},{"id":"fisioterapia","name":"Fisioterapia","area":"salud","sub":"Bienestar","color":"#6DBA7A","tags":"salud cuerpo deportes ayudar","desc":"Ayudas a recuperar el movimiento con ejercicio y terapias a deportistas, adultos mayores y pacientes.","q":"Un futbolista quiere volver a jugar la próxima semana tras una lesión de rodilla. ¿Qué le dices?","o":["Primero evaluamos cómo está y avanzamos por etapas","Que sí, si ya no le duele","Que deje el futbol para siempre"],"r":"Se evalúa y se avanza por etapas: volver antes de tiempo puede lesionarlo peor. Es una carrera de mucho contacto, constancia y motivar a otros."},{"id":"qfb","name":"QFB","area":"salud","sub":"Clínica","color":"#4FA3A0","tags":"quimica salud bio","desc":"Analizas muestras en laboratorios clínicos y cuidas la calidad de los medicamentos.","q":"Un análisis de sangre sale con un valor muy raro. ¿Qué haces?","o":["Revisas la muestra y repites la prueba antes de reportarlo","Lo reportas tal cual, es lo que salió","Lo corriges a un valor normal"],"r":"Un error de laboratorio cambia un diagnóstico, así que se verifica antes de reportar. QFB es precisión, química y mucho trabajo de laboratorio."},{"id":"educfisica","name":"Educación física","area":"salud","sub":"Bienestar","color":"#94C96E","tags":"deportes cuerpo ensenar ayudar","desc":"Das clases, entrenas equipos o diseñas programas de actividad física.","q":"En tu clase hay alumnos que odian el deporte. ¿Qué haces?","o":["Buscas actividades donde todos puedan participar","Los pones a correr hasta que les guste","Los dejas sentados"],"r":"Se trata de que todos se muevan, no solo los buenos. La carrera mezcla cuerpo humano, enseñanza y entrenamiento."},{"id":"industrial","name":"Ing. Industrial","area":"ing","sub":"Máquinas","color":"#E0743F","tags":"mate negocios lider construccion","desc":"Mejoras procesos en fábricas y servicios para que salgan más rápido, con menos errores y menos costo.","q":"En una tienda la fila para pagar es enorme. ¿Qué haces primero?","o":["Mides cuánto tarda cada cliente y dónde se atora","Contratas más cajeros de inmediato","Pones música para que la espera se sienta corta"],"r":"Primero se mide y luego se decide. Ingeniería Industrial es encontrar dónde se pierde tiempo o dinero y arreglarlo con datos."},{"id":"mecanica","name":"Ing. Mecánica","area":"ing","sub":"Máquinas","color":"#C9653F","tags":"fisica mate autos robots construccion","desc":"Diseñas, pruebas y mantienes máquinas: motores, bombas y líneas de producción.","q":"Una máquina de la fábrica vibra más de lo normal. ¿Qué revisas primero?","o":["Piezas sueltas o gastadas y su lubricación","La pintas de nuevo","La apagas para siempre"],"r":"Se busca la causa antes de que se rompa algo peor. Mecánica junta física, diseño en computadora y trabajo en planta."},{"id":"electrica","name":"Ing. Eléctrica","area":"ing","sub":"Energía","color":"#F0A040","tags":"fisica mate energia construccion","desc":"Diseñas y mantienes instalaciones y redes eléctricas, de un edificio a un parque solar.","q":"Al prender varios aparatos, se bota la pastilla de una casa. ¿Qué piensas?","o":["Que se pide más corriente de la que aguanta el circuito","Que la pastilla está mal y hay que quitarla","Que es mala suerte"],"r":"La protección hace su trabajo: hay que repartir la carga o rediseñar el circuito. Eléctrica es física aplicada y mucha seguridad."},{"id":"electronica","name":"Ing. Electrónica","area":"ing","sub":"Máquinas","color":"#D9823A","tags":"robots code fisica mate","desc":"Diseñas circuitos y dispositivos, programas microcontroladores e instalas redes de telecomunicaciones.","q":"Tu circuito no enciende el foco que debería. ¿Por dónde empiezas?","o":["Mides el voltaje en cada punto hasta ver dónde se pierde","Cambias todas las piezas","Compras otro circuito"],"r":"Se mide paso a paso hasta encontrar la falla. Electrónica mezcla física, matemáticas y algo de programación."},{"id":"quimicaing","name":"Ing. Química","area":"ing","sub":"Energía","color":"#E8875A","tags":"quimica mate ambiente","desc":"Diseñas y mejoras procesos que convierten materias primas en productos, cuidando la seguridad y el ambiente.","q":"Una planta de refrescos quiere producir el doble. ¿Qué revisas?","o":["Si los equipos, la energía y el agua alcanzan para el doble","Solo compras el doble de ingredientes","Pides que trabajen más rápido"],"r":"Escalar un proceso cambia todo: equipos, calor, agua y residuos. Ingeniería Química es química con números y fábrica."},{"id":"biomedica","name":"Biomédica","area":"ing","sub":"Construcción","color":"#D96A5A","tags":"salud robots fisica cuerpo","desc":"Mantienes y diseñas equipo médico, de monitores a tomógrafos.","q":"Un monitor de un hospital marca datos raros en todos los pacientes. ¿Qué haces?","o":["Revisas y calibras el equipo antes de que lo usen","Avisas a los médicos que ignoren el monitor","Lo apagas y te vas"],"r":"Un equipo mal calibrado puede engañar a todo un hospital. Biomédica junta ingeniería y salud."},{"id":"ia","name":"Inteligencia artificial","area":"tec","sub":"Software","color":"#4F8CC9","tags":"ia code mate robots","desc":"Entrenas y ajustas modelos de IA y revisas que funcionen bien y de forma justa.","q":"Tu modelo reconoce perros en fotos, pero falla con perros negros. ¿Qué haces?","o":["Revisas si había pocas fotos de perros negros al entrenarlo","Le subes la velocidad al modelo","Dices que es culpa de las fotos"],"r":"Un modelo aprende de los datos que le das: si faltan casos, falla en ellos. IA es matemáticas, programación y mucho cuidado con los datos."},{"id":"ciberseguridad","name":"Ciberseguridad","area":"tec","sub":"Software","color":"#3E6FA8","tags":"seguridad code ia","desc":"Proteges sistemas: vigilas ataques, buscas fallas con permiso y respondes a incidentes.","q":"Un empleado recibe un correo de su «banco» pidiendo su contraseña. ¿Qué haces?","o":["Lo revisas como posible engaño y avisas al equipo","Le dices que conteste rápido","Lo ignoras"],"r":"Muchos ataques entran por engaños a personas, no por la computadora. Ciberseguridad es pensar como atacante para defender."},{"id":"quimica","name":"Química","area":"tec","sub":"Ciencias","color":"#5DA0C9","tags":"quimica bio ambiente","desc":"Analizas sustancias, creas materiales y controlas la calidad en laboratorios.","q":"Un champú nuevo irrita la piel de algunas personas. ¿Qué haces?","o":["Analizas sus ingredientes y pruebas cuál causa la reacción","Le cambias el olor","Lo vendes igual"],"r":"Se aísla la causa con pruebas controladas. Química es laboratorio, paciencia y mucha precisión."},{"id":"biologia","name":"Biología","area":"tec","sub":"Ciencias","color":"#5BA88A","tags":"bio animales ambiente naturaleza mar","desc":"Estudias seres vivos en campo o laboratorio: especies, muestras y conservación.","q":"Las ranas de un lago están desapareciendo. ¿Qué haces primero?","o":["Tomas muestras de agua y cuentas cuántas quedan","Traes ranas de otro lugar","Cierras el lago"],"r":"Primero se observa y se mide para entender la causa. Biología es mucho trabajo de campo, datos y paciencia."},{"id":"matematicas","name":"Matemáticas","area":"tec","sub":"Ciencias","color":"#6E86C6","tags":"mate code fisica","desc":"Resuelves problemas con modelos matemáticos en bancos, tecnología, ciencia o docencia.","q":"Te piden saber cuántas personas caben en un estadio sin contarlas una por una. ¿Cómo empiezas?","o":["Cuentas una sección y multiplicas por las secciones","Adivinas un número redondo","Dices que no se puede"],"r":"Estimar con un modelo sencillo es pensar como matemático. La carrera es demostrar, abstraer y resolver problemas."},{"id":"contaduria","name":"Contaduría","area":"neg","sub":"Empresa","color":"#C9A23F","tags":"negocios mate","desc":"Llevas las cuentas de empresas y personas, preparas impuestos y revisas que todo cuadre.","q":"Una tiendita vende mucho pero nunca le alcanza el dinero. ¿Qué revisas primero?","o":["Cuánto gasta y en qué, mes por mes","Que suba todos los precios","Que pida un préstamo"],"r":"Sin ordenar los números no se sabe dónde se va el dinero. Contaduría es orden, precisión y conocer las reglas de impuestos."},{"id":"economia","name":"Economía","area":"neg","sub":"Empresa","color":"#B98F48","tags":"negocios mate escribir","desc":"Analizas datos para entender precios, empleo y comercio, y recomiendas decisiones.","q":"El precio de la tortilla sube en tu ciudad. ¿Qué investigas primero?","o":["Si subió el maíz, el gas o el transporte","A quién culpar en redes","Nada, siempre suben"],"r":"Se buscan las causas con datos. Economía usa matemáticas, estadística y mucha lectura sobre cómo decide la gente."},{"id":"actuaria","name":"Actuaría","area":"neg","sub":"Empresa","color":"#A88A3A","tags":"mate negocios code","desc":"Calculas riesgos con estadística: cuánto debe costar un seguro o cuánto ahorrar para el futuro.","q":"Una aseguradora quiere cobrar lo mismo a todos por el seguro de auto. ¿Qué opinas?","o":["Que conviene ver qué tan probable es un choque en cada caso","Que es lo más justo","Que mejor no venda seguros"],"r":"El precio de un seguro sale de calcular riesgos. Actuaría es probabilidad y estadística aplicadas al dinero."},{"id":"mercadotecnia","name":"Mercadotecnia","area":"neg","sub":"Empresa","color":"#E0A83C","tags":"marketing negocios diseno escribir","desc":"Investigas qué quiere la gente, creas campañas y mides si funcionaron.","q":"Una cafetería nueva no tiene clientes. ¿Qué haces primero?","o":["Preguntas a la gente de la zona qué busca","Pagas anuncios en todas partes","Bajas los precios a la mitad"],"r":"Primero se entiende al cliente; luego se decide el mensaje. Mercadotecnia es investigar, crear y medir."},{"id":"comext","name":"Negocios internacionales","area":"neg","sub":"Empresa","color":"#C98B3C","tags":"negocios idiomas viajar","desc":"Coordinas importaciones y exportaciones: trámites, envíos y negociación con otros países.","q":"Un productor de aguacate de Michoacán quiere vender en Japón. ¿Qué revisas primero?","o":["Qué requisitos pide Japón para entrar","El diseño de la caja","Cuánto cuesta un boleto de avión"],"r":"Sin cumplir las reglas del otro país, la mercancía no entra. Es una carrera de trámites, logística, idiomas y negociación."},{"id":"turismo","name":"Turismo","area":"neg","sub":"Empresa","color":"#E3B04A","tags":"negocios ayudar viajar","desc":"Operas hoteles, agencias y destinos: atiendes huéspedes, organizas eventos y resuelves imprevistos.","q":"Llega un grupo de turistas y su reservación no aparece. ¿Qué haces?","o":["Los atiendes con calma y buscas una solución mientras esperan","Les dices que no es tu culpa","Los mandas a otro hotel sin ayudarlos"],"r":"Resolver imprevistos con buena cara es el trabajo diario. Turismo es servicio, organización y mucho trato con personas."},{"id":"politicas","name":"Ciencias políticas","area":"neg","sub":"Gobierno","color":"#B4794F","tags":"leyes escribir ayudar lider","desc":"Analizas problemas públicos y diseñas o evalúas programas de gobierno.","q":"Tu municipio quiere reducir los accidentes en una avenida. ¿Qué propones primero?","o":["Revisar dónde y por qué ocurren los accidentes","Poner más policías sin revisar nada","Cerrar la avenida"],"r":"Una buena política pública empieza por entender el problema con datos. La carrera mezcla análisis, lectura y gobierno."},{"id":"rrii","name":"Relaciones internacionales","area":"neg","sub":"Gobierno","color":"#A9805C","tags":"idiomas leyes escribir viajar","desc":"Analizas lo que pasa en otros países y cómo afecta a México.","q":"Otro país pone un impuesto a los productos mexicanos. ¿Qué haces primero?","o":["Analizas a quién afecta y qué acuerdos hay entre los dos países","Pides cortar relaciones","Lo ignoras"],"r":"Se entiende el problema y luego se negocia. Es una carrera de mucha lectura, idiomas y diplomacia."},{"id":"sociologia","name":"Sociología","area":"neg","sub":"Sociedad","color":"#9F8A6A","tags":"ayudar escribir mente","desc":"Investigas problemas sociales con encuestas, entrevistas y datos.","q":"Muchos jóvenes de tu colonia dejan la escuela. ¿Cómo lo investigas?","o":["Platicas con ellos y sus familias y buscas datos","Supones que no les gusta estudiar","Publicas tu opinión en redes"],"r":"Se escucha a la gente y se buscan datos antes de concluir. Sociología es investigar cómo vivimos juntos."},{"id":"trabajosocial","name":"Trabajo social","area":"neg","sub":"Sociedad","color":"#C08A6A","tags":"ayudar mente","desc":"Acompañas a familias y personas vulnerables y gestionas apoyos y programas.","q":"Una familia no puede pagar el tratamiento de su hijo. ¿Qué haces?","o":["Revisas su situación y los conectas con apoyos que existen","Les prestas tu dinero","Les dices que no hay nada que hacer"],"r":"Se conoce bien el caso y se buscan los apoyos adecuados. Trabajo social es escuchar, gestionar y no rendirse."},{"id":"criminologia","name":"Criminología","area":"neg","sub":"Gobierno","color":"#8E6F5A","tags":"leyes mente seguridad","desc":"Analizas escenas, elaboras peritajes y trabajas en prevención del delito.","q":"Llegas a una escena donde robaron una casa. ¿Qué haces primero?","o":["Proteges el lugar para que nadie mueva nada","Buscas al culpable entre los vecinos","Limpias para ver mejor"],"r":"Una escena alterada pierde pruebas. Criminología es método, observación y mucho cuidado con los detalles."},{"id":"grafico","name":"Diseño gráfico","area":"arte","sub":"Diseño","color":"#C76BA0","tags":"diseno dibujo marketing","desc":"Creas logotipos, campañas, empaques y contenido digital para clientes.","q":"Un cliente quiere que su logo sea «más moderno», sin decir cómo. ¿Qué haces?","o":["Le preguntas qué marcas admira y a quién le quiere hablar","Le haces diez logos al azar","Le dices que su logo ya está bien"],"r":"Diseñar es resolver lo que el cliente necesita, no solo lo que pide. Hay creatividad, pero también correcciones y fechas de entrega."},{"id":"disindustrial","name":"Diseño industrial","area":"arte","sub":"Diseño","color":"#B06AAE","tags":"diseno dibujo construccion","desc":"Diseñas objetos que se fabrican en serie: muebles, empaques, juguetes.","q":"Diseñas una silla para un salón de clases. ¿Qué piensas primero?","o":["Quién la usa, cuánto aguanta y cómo se apila","Que se vea muy original","Que sea de un material caro"],"r":"Un objeto bien diseñado funciona, se fabrica y dura. La carrera junta dibujo, modelado en 3D y prototipos."},{"id":"animacion","name":"Animación","area":"arte","sub":"Medios","color":"#D07A9C","tags":"dibujo cine videojuegos diseno","desc":"Creas personajes, escenarios y movimiento para series, videojuegos y publicidad.","q":"Tu personaje camina, pero se ve rígido. ¿Qué revisas?","o":["Cómo se mueven los brazos y el peso del cuerpo al pisar","Le cambias el color","Lo haces caminar más rápido"],"r":"El movimiento creíble sale de observar cómo se mueve la gente. Animación es dibujo, paciencia y muchas horas de detalle."},{"id":"gastronomia","name":"Gastronomía","area":"arte","sub":"Escena","color":"#E07A5F","tags":"cocina negocios diseno","desc":"Cocinas, creas platillos, controlas costos y diriges equipos de cocina.","q":"Tu platillo estrella sale caro y casi no deja ganancia. ¿Qué haces?","o":["Revisas el costo de cada ingrediente y ajustas la receta o el precio","Lo quitas del menú sin revisar","Usas ingredientes de menor calidad sin avisar"],"r":"Cocinar bien es la mitad: también hay que llevar costos y dirigir un equipo. Gastronomía es creatividad con mucha disciplina."}]);
+C=C.concat([{"id":"enfermeria","name":"Enfermería","area":"salud","sub":"Cuidados","color":"#5FB08E","tags":"salud cuerpo ayudar","desc":"Cuidas a pacientes de forma directa: signos vitales, medicamentos, curaciones y orientación a familias.","q":"Un paciente recién operado dice que le duele más que hace una hora. ¿Qué haces primero?","o":["Tomarle signos vitales y revisar la herida","Darle su medicina para el dolor de una vez","Avisar al médico sin revisarlo"],"r":"Primero se revisa y se mide: así le dices al médico qué cambió. Enfermería es observar de cerca, decidir rápido y estar con el paciente día y noche."},{"id":"odontologia","name":"Odontología","area":"salud","sub":"Clínica","color":"#7CC4B0","tags":"salud cuerpo ayudar dibujo","desc":"Revisas, limpias y reparas dientes, y explicas cada tratamiento a tus pacientes.","q":"Una niña llega con miedo y no quiere abrir la boca. ¿Cómo empiezas?","o":["Le enseñas los instrumentos y le explicas qué vas a hacer","Le pides a su mamá que la detenga","La revisas rápido para no alargarlo"],"r":"Con calma y explicando se gana la confianza. Odontología pide manos precisas, trabajo fino de cerca y mucho trato con personas nerviosas."},{"id":"fisioterapia","name":"Fisioterapia","area":"salud","sub":"Bienestar","color":"#6DBA7A","tags":"salud cuerpo deportes ayudar","desc":"Ayudas a recuperar el movimiento con ejercicio y terapias a deportistas, adultos mayores y pacientes.","q":"Un futbolista quiere volver a jugar la próxima semana tras una lesión de rodilla. ¿Qué le dices?","o":["Primero evaluamos cómo está y avanzamos por etapas","Que sí, si ya no le duele","Que deje el futbol para siempre"],"r":"Se evalúa y se avanza por etapas: volver antes de tiempo puede lesionarlo peor. Es una carrera de mucho contacto, constancia y motivar a otros."},{"id":"qfb","name":"QFB","area":"salud","sub":"Clínica","color":"#4FA3A0","tags":"quimica salud bio","desc":"Analizas muestras en laboratorios clínicos y cuidas la calidad de los medicamentos.","q":"Un análisis de sangre sale con un valor muy raro. ¿Qué haces?","o":["Revisas la muestra y repites la prueba antes de reportarlo","Lo reportas tal cual, es lo que salió","Lo corriges a un valor normal"],"r":"Un error de laboratorio cambia un diagnóstico, así que se verifica antes de reportar. QFB es precisión, química y mucho trabajo de laboratorio."},{"id":"educfisica","name":"Educación física","area":"salud","sub":"Bienestar","color":"#94C96E","tags":"deportes cuerpo ensenar ayudar","desc":"Das clases, entrenas equipos o diseñas programas de actividad física.","q":"En tu clase hay alumnos que odian el deporte. ¿Qué haces?","o":["Buscas actividades donde todos puedan participar","Los pones a correr hasta que les guste","Los dejas sentados"],"r":"Se trata de que todos se muevan, no solo los buenos. La carrera mezcla cuerpo humano, enseñanza y entrenamiento."},{"id":"industrial","name":"Ing. Industrial","area":"ing","sub":"Máquinas","color":"#2687A0","tags":"mate negocios lider construccion","desc":"Mejoras procesos en fábricas y servicios para que salgan más rápido, con menos errores y menos costo.","q":"En una tienda la fila para pagar es enorme. ¿Qué haces primero?","o":["Mides cuánto tarda cada cliente y dónde se atora","Contratas más cajeros de inmediato","Pones música para que la espera se sienta corta"],"r":"Primero se mide y luego se decide. Ingeniería Industrial es encontrar dónde se pierde tiempo o dinero y arreglarlo con datos."},{"id":"mecanica","name":"Ing. Mecánica","area":"ing","sub":"Máquinas","color":"#1B6F84","tags":"fisica mate autos robots construccion","desc":"Diseñas, pruebas y mantienes máquinas: motores, bombas y líneas de producción.","q":"Una máquina de la fábrica vibra más de lo normal. ¿Qué revisas primero?","o":["Piezas sueltas o gastadas y su lubricación","La pintas de nuevo","La apagas para siempre"],"r":"Se busca la causa antes de que se rompa algo peor. Mecánica junta física, diseño en computadora y trabajo en planta."},{"id":"electrica","name":"Ing. Eléctrica","area":"ing","sub":"Energía","color":"#5BC7D0","tags":"fisica mate energia construccion","desc":"Diseñas y mantienes instalaciones y redes eléctricas, de un edificio a un parque solar.","q":"Al prender varios aparatos, se bota la pastilla de una casa. ¿Qué piensas?","o":["Que se pide más corriente de la que aguanta el circuito","Que la pastilla está mal y hay que quitarla","Que es mala suerte"],"r":"La protección hace su trabajo: hay que repartir la carga o rediseñar el circuito. Eléctrica es física aplicada y mucha seguridad."},{"id":"electronica","name":"Ing. Electrónica","area":"ing","sub":"Máquinas","color":"#2AA3B8","tags":"robots code fisica mate","desc":"Diseñas circuitos y dispositivos, programas microcontroladores e instalas redes de telecomunicaciones.","q":"Tu circuito no enciende el foco que debería. ¿Por dónde empiezas?","o":["Mides el voltaje en cada punto hasta ver dónde se pierde","Cambias todas las piezas","Compras otro circuito"],"r":"Se mide paso a paso hasta encontrar la falla. Electrónica mezcla física, matemáticas y algo de programación."},{"id":"quimicaing","name":"Ing. Química","area":"ing","sub":"Energía","color":"#3DB0A8","tags":"quimica mate ambiente","desc":"Diseñas y mejoras procesos que convierten materias primas en productos, cuidando la seguridad y el ambiente.","q":"Una planta de refrescos quiere producir el doble. ¿Qué revisas?","o":["Si los equipos, la energía y el agua alcanzan para el doble","Solo compras el doble de ingredientes","Pides que trabajen más rápido"],"r":"Escalar un proceso cambia todo: equipos, calor, agua y residuos. Ingeniería Química es química con números y fábrica."},{"id":"biomedica","name":"Biomédica","area":"ing","sub":"Construcción","color":"#4FBFD0","tags":"salud robots fisica cuerpo","desc":"Mantienes y diseñas equipo médico, de monitores a tomógrafos.","q":"Un monitor de un hospital marca datos raros en todos los pacientes. ¿Qué haces?","o":["Revisas y calibras el equipo antes de que lo usen","Avisas a los médicos que ignoren el monitor","Lo apagas y te vas"],"r":"Un equipo mal calibrado puede engañar a todo un hospital. Biomédica junta ingeniería y salud."},{"id":"ia","name":"Inteligencia artificial","area":"tec","sub":"Software","color":"#4F8CC9","tags":"ia code mate robots","desc":"Entrenas y ajustas modelos de IA y revisas que funcionen bien y de forma justa.","q":"Tu modelo reconoce perros en fotos, pero falla con perros negros. ¿Qué haces?","o":["Revisas si había pocas fotos de perros negros al entrenarlo","Le subes la velocidad al modelo","Dices que es culpa de las fotos"],"r":"Un modelo aprende de los datos que le das: si faltan casos, falla en ellos. IA es matemáticas, programación y mucho cuidado con los datos."},{"id":"ciberseguridad","name":"Ciberseguridad","area":"tec","sub":"Software","color":"#3E6FA8","tags":"seguridad code ia","desc":"Proteges sistemas: vigilas ataques, buscas fallas con permiso y respondes a incidentes.","q":"Un empleado recibe un correo de su «banco» pidiendo su contraseña. ¿Qué haces?","o":["Lo revisas como posible engaño y avisas al equipo","Le dices que conteste rápido","Lo ignoras"],"r":"Muchos ataques entran por engaños a personas, no por la computadora. Ciberseguridad es pensar como atacante para defender."},{"id":"quimica","name":"Química","area":"tec","sub":"Ciencias","color":"#5DA0C9","tags":"quimica bio ambiente","desc":"Analizas sustancias, creas materiales y controlas la calidad en laboratorios.","q":"Un champú nuevo irrita la piel de algunas personas. ¿Qué haces?","o":["Analizas sus ingredientes y pruebas cuál causa la reacción","Le cambias el olor","Lo vendes igual"],"r":"Se aísla la causa con pruebas controladas. Química es laboratorio, paciencia y mucha precisión."},{"id":"biologia","name":"Biología","area":"tec","sub":"Ciencias","color":"#5BA88A","tags":"bio animales ambiente naturaleza mar","desc":"Estudias seres vivos en campo o laboratorio: especies, muestras y conservación.","q":"Las ranas de un lago están desapareciendo. ¿Qué haces primero?","o":["Tomas muestras de agua y cuentas cuántas quedan","Traes ranas de otro lugar","Cierras el lago"],"r":"Primero se observa y se mide para entender la causa. Biología es mucho trabajo de campo, datos y paciencia."},{"id":"matematicas","name":"Matemáticas","area":"tec","sub":"Ciencias","color":"#6E86C6","tags":"mate code fisica","desc":"Resuelves problemas con modelos matemáticos en bancos, tecnología, ciencia o docencia.","q":"Te piden saber cuántas personas caben en un estadio sin contarlas una por una. ¿Cómo empiezas?","o":["Cuentas una sección y multiplicas por las secciones","Adivinas un número redondo","Dices que no se puede"],"r":"Estimar con un modelo sencillo es pensar como matemático. La carrera es demostrar, abstraer y resolver problemas."},{"id":"contaduria","name":"Contaduría","area":"neg","sub":"Empresa","color":"#C9A23F","tags":"negocios mate","desc":"Llevas las cuentas de empresas y personas, preparas impuestos y revisas que todo cuadre.","q":"Una tiendita vende mucho pero nunca le alcanza el dinero. ¿Qué revisas primero?","o":["Cuánto gasta y en qué, mes por mes","Que suba todos los precios","Que pida un préstamo"],"r":"Sin ordenar los números no se sabe dónde se va el dinero. Contaduría es orden, precisión y conocer las reglas de impuestos."},{"id":"economia","name":"Economía","area":"neg","sub":"Empresa","color":"#B98F48","tags":"negocios mate escribir","desc":"Analizas datos para entender precios, empleo y comercio, y recomiendas decisiones.","q":"El precio de la tortilla sube en tu ciudad. ¿Qué investigas primero?","o":["Si subió el maíz, el gas o el transporte","A quién culpar en redes","Nada, siempre suben"],"r":"Se buscan las causas con datos. Economía usa matemáticas, estadística y mucha lectura sobre cómo decide la gente."},{"id":"actuaria","name":"Actuaría","area":"neg","sub":"Empresa","color":"#A88A3A","tags":"mate negocios code","desc":"Calculas riesgos con estadística: cuánto debe costar un seguro o cuánto ahorrar para el futuro.","q":"Una aseguradora quiere cobrar lo mismo a todos por el seguro de auto. ¿Qué opinas?","o":["Que conviene ver qué tan probable es un choque en cada caso","Que es lo más justo","Que mejor no venda seguros"],"r":"El precio de un seguro sale de calcular riesgos. Actuaría es probabilidad y estadística aplicadas al dinero."},{"id":"mercadotecnia","name":"Mercadotecnia","area":"neg","sub":"Empresa","color":"#E0A83C","tags":"marketing negocios diseno escribir","desc":"Investigas qué quiere la gente, creas campañas y mides si funcionaron.","q":"Una cafetería nueva no tiene clientes. ¿Qué haces primero?","o":["Preguntas a la gente de la zona qué busca","Pagas anuncios en todas partes","Bajas los precios a la mitad"],"r":"Primero se entiende al cliente; luego se decide el mensaje. Mercadotecnia es investigar, crear y medir."},{"id":"comext","name":"Negocios internacionales","area":"neg","sub":"Empresa","color":"#C9A43C","tags":"negocios idiomas viajar","desc":"Coordinas importaciones y exportaciones: trámites, envíos y negociación con otros países.","q":"Un productor de aguacate de Michoacán quiere vender en Japón. ¿Qué revisas primero?","o":["Qué requisitos pide Japón para entrar","El diseño de la caja","Cuánto cuesta un boleto de avión"],"r":"Sin cumplir las reglas del otro país, la mercancía no entra. Es una carrera de trámites, logística, idiomas y negociación."},{"id":"turismo","name":"Turismo","area":"neg","sub":"Empresa","color":"#E3B04A","tags":"negocios ayudar viajar","desc":"Operas hoteles, agencias y destinos: atiendes huéspedes, organizas eventos y resuelves imprevistos.","q":"Llega un grupo de turistas y su reservación no aparece. ¿Qué haces?","o":["Los atiendes con calma y buscas una solución mientras esperan","Les dices que no es tu culpa","Los mandas a otro hotel sin ayudarlos"],"r":"Resolver imprevistos con buena cara es el trabajo diario. Turismo es servicio, organización y mucho trato con personas."},{"id":"politicas","name":"Ciencias políticas","area":"neg","sub":"Gobierno","color":"#A88B45","tags":"leyes escribir ayudar lider","desc":"Analizas problemas públicos y diseñas o evalúas programas de gobierno.","q":"Tu municipio quiere reducir los accidentes en una avenida. ¿Qué propones primero?","o":["Revisar dónde y por qué ocurren los accidentes","Poner más policías sin revisar nada","Cerrar la avenida"],"r":"Una buena política pública empieza por entender el problema con datos. La carrera mezcla análisis, lectura y gobierno."},{"id":"rrii","name":"Relaciones internacionales","area":"neg","sub":"Gobierno","color":"#A9805C","tags":"idiomas leyes escribir viajar","desc":"Analizas lo que pasa en otros países y cómo afecta a México.","q":"Otro país pone un impuesto a los productos mexicanos. ¿Qué haces primero?","o":["Analizas a quién afecta y qué acuerdos hay entre los dos países","Pides cortar relaciones","Lo ignoras"],"r":"Se entiende el problema y luego se negocia. Es una carrera de mucha lectura, idiomas y diplomacia."},{"id":"sociologia","name":"Sociología","area":"neg","sub":"Sociedad","color":"#9F8A6A","tags":"ayudar escribir mente","desc":"Investigas problemas sociales con encuestas, entrevistas y datos.","q":"Muchos jóvenes de tu colonia dejan la escuela. ¿Cómo lo investigas?","o":["Platicas con ellos y sus familias y buscas datos","Supones que no les gusta estudiar","Publicas tu opinión en redes"],"r":"Se escucha a la gente y se buscan datos antes de concluir. Sociología es investigar cómo vivimos juntos."},{"id":"trabajosocial","name":"Trabajo social","area":"neg","sub":"Sociedad","color":"#BFA05A","tags":"ayudar mente","desc":"Acompañas a familias y personas vulnerables y gestionas apoyos y programas.","q":"Una familia no puede pagar el tratamiento de su hijo. ¿Qué haces?","o":["Revisas su situación y los conectas con apoyos que existen","Les prestas tu dinero","Les dices que no hay nada que hacer"],"r":"Se conoce bien el caso y se buscan los apoyos adecuados. Trabajo social es escuchar, gestionar y no rendirse."},{"id":"criminologia","name":"Criminología","area":"neg","sub":"Gobierno","color":"#8E6F5A","tags":"leyes mente seguridad","desc":"Analizas escenas, elaboras peritajes y trabajas en prevención del delito.","q":"Llegas a una escena donde robaron una casa. ¿Qué haces primero?","o":["Proteges el lugar para que nadie mueva nada","Buscas al culpable entre los vecinos","Limpias para ver mejor"],"r":"Una escena alterada pierde pruebas. Criminología es método, observación y mucho cuidado con los detalles."},{"id":"grafico","name":"Diseño gráfico","area":"arte","sub":"Diseño","color":"#C76BA0","tags":"diseno dibujo marketing","desc":"Creas logotipos, campañas, empaques y contenido digital para clientes.","q":"Un cliente quiere que su logo sea «más moderno», sin decir cómo. ¿Qué haces?","o":["Le preguntas qué marcas admira y a quién le quiere hablar","Le haces diez logos al azar","Le dices que su logo ya está bien"],"r":"Diseñar es resolver lo que el cliente necesita, no solo lo que pide. Hay creatividad, pero también correcciones y fechas de entrega."},{"id":"disindustrial","name":"Diseño industrial","area":"arte","sub":"Diseño","color":"#B06AAE","tags":"diseno dibujo construccion","desc":"Diseñas objetos que se fabrican en serie: muebles, empaques, juguetes.","q":"Diseñas una silla para un salón de clases. ¿Qué piensas primero?","o":["Quién la usa, cuánto aguanta y cómo se apila","Que se vea muy original","Que sea de un material caro"],"r":"Un objeto bien diseñado funciona, se fabrica y dura. La carrera junta dibujo, modelado en 3D y prototipos."},{"id":"animacion","name":"Animación","area":"arte","sub":"Medios","color":"#D07A9C","tags":"dibujo cine videojuegos diseno","desc":"Creas personajes, escenarios y movimiento para series, videojuegos y publicidad.","q":"Tu personaje camina, pero se ve rígido. ¿Qué revisas?","o":["Cómo se mueven los brazos y el peso del cuerpo al pisar","Le cambias el color","Lo haces caminar más rápido"],"r":"El movimiento creíble sale de observar cómo se mueve la gente. Animación es dibujo, paciencia y muchas horas de detalle."},{"id":"gastronomia","name":"Gastronomía","area":"arte","sub":"Escena","color":"#E0708A","tags":"cocina negocios diseno","desc":"Cocinas, creas platillos, controlas costos y diriges equipos de cocina.","q":"Tu platillo estrella sale caro y casi no deja ganancia. ¿Qué haces?","o":["Revisas el costo de cada ingrediente y ajustas la receta o el precio","Lo quitas del menú sin revisar","Usas ingredientes de menor calidad sin avisar"],"r":"Cocinar bien es la mitad: también hay que llevar costos y dirigir un equipo. Gastronomía es creatividad con mucha disciplina."}]);
 /*@extra-fin*/
 /* las carreras nuevas no tienen lugar en el mapa general: van junto a su área */
 var AREA_AT={salud:[380,300],ing:[520,450],tec:[800,210],neg:[990,430],arte:[760,520]};
@@ -5527,7 +5673,7 @@ var LM={
   lmT(26,4,lmBox(-8,22,12,8,WALL)+'<rect x="-8" y="-8" width="22" height="3" fill="#E25B4F"/><circle cx="-3" cy="1" r="3" fill="#2A3640"/><circle cx="10" cy="1" r="3" fill="#2A3640"/>')},
  nutricion:function(c){return lmBase(50)+lmBox(-36,38,24,12,"#F4E3C3")+
   '<path d="M-38 -24h42l-4 9h-34z" fill="#7FB59A" stroke="'+OUTC+'" stroke-width="1.6"/><path d="M-30 -24l-3 9M-20 -24l-2 9M-10 -24l-1 9" stroke="#FFFBF2" stroke-width="3"/>'+
-  lmT(-30,-2,'<rect x="0" y="-8" width="24" height="8" fill="'+WOOD+'" stroke="'+OUTC+'" stroke-width="1.3"/><circle cx="5" cy="-10" r="3.5" fill="#E8603C"/><circle cx="12" cy="-10" r="3.5" fill="#F2B544"/><circle cx="19" cy="-10" r="3.5" fill="#7FB59A"/>')+
+  lmT(-30,-2,'<rect x="0" y="-8" width="24" height="8" fill="'+WOOD+'" stroke="'+OUTC+'" stroke-width="1.3"/><circle cx="5" cy="-10" r="3.5" fill="#2F80ED"/><circle cx="12" cy="-10" r="3.5" fill="#F2B544"/><circle cx="19" cy="-10" r="3.5" fill="#7FB59A"/>')+
   '<path d="M24 -10c-14 0-20-12-18-26 2-12 12-16 18-11 6-5 16-1 18 11 2 14-4 26-18 26z" fill="#E25B4F" stroke="'+OUTC+'" stroke-width="1.8"/><path d="M14 -40c-3 6-2 14 1 18" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 -47q1-8 6-11" stroke="#7A5638" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 -52q9-6 15 0q-8 5-15 0z" fill="#7FB59A" stroke="'+OUTC+'" stroke-width="1.4"/>'},
  psicologia:function(c){return lmBase(50)+lmBox(-30,40,30,14,"#F2E4D7")+lmGable(-30,40,30,14,18,"#4BAAA3")+lmWin(-24,-24,2,1,9,9,12,0)+lmDoor(-11,9,14)+
   lmT(22,-6,'<path d="M0 0v-30" stroke="'+OUTC+'" stroke-width="3"/>'+'<path d="M-14 -44c-6-10 2-20 10-17 2-7 14-7 16 0 8-2 13 8 8 15 4 6-2 14-9 12-3 6-14 6-17 0-7 1-11-5-8-10z" fill="#F4A6B8" stroke="'+OUTC+'" stroke-width="1.8"/><path d="M-6 -50q4 4 0 9M4 -54q-3 6 2 10M11 -46q-5 2-4 7" fill="none" stroke="#C9708A" stroke-width="2" stroke-linecap="round"/>')},
@@ -5537,10 +5683,10 @@ var LM={
    '<g transform="translate(-20 2)"><ellipse cx="0" cy="-4" rx="7" ry="4.5" fill="#F2C88A" stroke="'+OUTC+'" stroke-width="1.3"/><circle cx="-7" cy="-9" r="4" fill="#F2C88A" stroke="'+OUTC+'" stroke-width="1.3"/><path d="M-9 -12l-2-4 3 1z" fill="#B98A5A"/><path d="M6 -6q5-3 4-7" stroke="#F2C88A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>')},
  civil:function(c){return lmBase(54,"#D8C8A8")+
   '<path d="M-46 -22h92" stroke="'+OUTC+'" stroke-width="2"/><rect x="-46" y="-26" width="92" height="6" fill="#8A97A0" stroke="'+OUTC+'" stroke-width="1.6"/>'+
-  '<path d="M-42 -20q42-36 84 0" fill="none" stroke="#E8603C" stroke-width="4"/><path d="M-30 -20v-12M-15 -20v-22M0 -20v-25M15 -20v-22M30 -20v-12" stroke="#E8603C" stroke-width="2.4"/>'+
+  '<path d="M-42 -20q42-36 84 0" fill="none" stroke="#2F80ED" stroke-width="4"/><path d="M-30 -20v-12M-15 -20v-22M0 -20v-25M15 -20v-22M30 -20v-12" stroke="#2F80ED" stroke-width="2.4"/>'+
   '<rect x="-44" y="-20" width="8" height="22" fill="#B7AFA2" stroke="'+OUTC+'" stroke-width="1.4"/><rect x="36" y="-20" width="8" height="22" fill="#B7AFA2" stroke="'+OUTC+'" stroke-width="1.4"/>'+
   lmT(-26,-26,'<path d="M0 0v-58M0 -58h40M0 -50l10-8M34 -58v14" stroke="#F2B544" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="28" y="-44" width="12" height="8" fill="#8A97A0" stroke="'+OUTC+'" stroke-width="1.2"/>')+
-  '<path d="M30 4l5-14 5 14z" fill="#E8603C" stroke="'+OUTC+'" stroke-width="1.3"/><path d="M32 -2h6" stroke="#fff" stroke-width="2"/>'},
+  '<path d="M30 4l5-14 5 14z" fill="#2F80ED" stroke="'+OUTC+'" stroke-width="1.3"/><path d="M32 -2h6" stroke="#fff" stroke-width="2"/>'},
  mecatronica:function(c){return lmBase(52)+lmBox(-38,44,30,14,"#D9DEE2")+lmP([[-38,-30],[-30,-38],[-22,-30],[-14,-38],[-6,-30],[2,-38],[6,-30]],"#F2894F")+lmWin(-32,-22,3,1,8,8,6,0)+lmDoor(-12,12,14,"#8A97A0")+
   '<path d="M-28 -38v-14" stroke="#8A97A0" stroke-width="6"/><circle cx="-28" cy="-56" r="5" fill="#E9EEF1" fill-opacity=".8"/>'+
   lmT(26,2,'<rect x="-10" y="-6" width="20" height="8" rx="2" fill="#5E6B73" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M0 -6L-6 -34L12 -52" fill="none" stroke="#F2894F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-6" cy="-34" r="4.5" fill="#5E6B73" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M12 -52l8-2M12 -52l4 7" stroke="'+OUTC+'" stroke-width="3" stroke-linecap="round"/>'+
@@ -5556,7 +5702,7 @@ var LM={
   lmT(-2,0,'<rect x="-36" y="-66" width="64" height="44" rx="5" fill="#2A3A46" stroke="'+OUTC+'" stroke-width="1.8"/><rect x="-31" y="-61" width="54" height="34" rx="2" fill="#3F7DA6"/><path d="M-16 -50l-7 6 7 6M8 -50l7 6-7 6M-1 -53l-4 18" fill="none" stroke="#E9F4FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+
    '<path d="M-8 -22h12l3 12h-18z" fill="#8A97A0" stroke="'+OUTC+'" stroke-width="1.5"/>'+lmBox(-26,48,10,14,"#D9DEE2")+lmWin(-22,-8,6,1,4,3,3,0))},
  datos:function(c){return lmBase(50)+lmBox(-34,30,52,12,"#E7EEF3")+lmWin(-29,-46,2,4,8,6,4,5)+lmDoor(-24,9,10,GLASS)+
-  lmT(16,-2,'<path d="M-2 0v-20M22 0v-20" stroke="#5E6B73" stroke-width="2.4"/><rect x="-8" y="-62" width="36" height="42" rx="3" fill="#FFFFFF" stroke="'+OUTC+'" stroke-width="1.7"/><rect x="-3" y="-34" width="6" height="10" fill="#5BA3D0"/><rect x="5" y="-44" width="6" height="20" fill="#3F7DA6"/><rect x="13" y="-40" width="6" height="16" fill="#5BA3D0"/><rect x="21" y="-54" width="5" height="30" fill="#F2B544"/><path d="M-3 -46l9-6 8 4 10-8" fill="none" stroke="#E8603C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')},
+  lmT(16,-2,'<path d="M-2 0v-20M22 0v-20" stroke="#5E6B73" stroke-width="2.4"/><rect x="-8" y="-62" width="36" height="42" rx="3" fill="#FFFFFF" stroke="'+OUTC+'" stroke-width="1.7"/><rect x="-3" y="-34" width="6" height="10" fill="#5BA3D0"/><rect x="5" y="-44" width="6" height="20" fill="#3F7DA6"/><rect x="13" y="-40" width="6" height="16" fill="#5BA3D0"/><rect x="21" y="-54" width="5" height="30" fill="#F2B544"/><path d="M-3 -46l9-6 8 4 10-8" fill="none" stroke="#2F80ED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')},
  biotec:function(c){return lmBase(50)+lmBox(-36,36,26,12,WALL)+'<path d="M-36 -26h36l12-6" fill="none" stroke="#2D6A8A" stroke-width="3"/>'+lmWin(-30,-20,3,1,7,7,4,0)+
   lmT(20,0,'<path d="M-10 0C-10 -20 10 -24 10 -44S-10 -68 -10 -86M10 0C10 -20 -10 -24 -10 -44S10 -68 10 -86" fill="none" stroke="#2D6A8A" stroke-width="4.5" stroke-linecap="round"/><path d="M-7 -10h14M-6 -24h12M-8 -36h16M-7 -54h14M-6 -66h12M-8 -78h16" stroke="#7FB59A" stroke-width="3" stroke-linecap="round"/>')+
   lmT(-22,-26,'<path d="M-5 0v-14h10V0l7 14a3 3 0 0 1-3 4H-11a3 3 0 0 1-3-4z" transform="translate(0 -6) scale(.9)" fill="#BFE6D3" stroke="'+OUTC+'" stroke-width="1.6"/>')},
@@ -5576,13 +5722,13 @@ var LM={
   lmT(-12,-44,'<rect x="-5" y="-16" width="10" height="16" fill="#F3D9A6" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M-7 -16l7-9 7 9z" fill="#D8574A" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M-2.5 -4a2.5 3 0 0 1 5 0z" fill="#F2B544"/>')+
   lmT(30,2,'<g transform="rotate(-18)"><rect x="-4.5" y="-50" width="9" height="40" fill="#F2B544" stroke="'+OUTC+'" stroke-width="1.6"/><rect x="-4.5" y="-56" width="9" height="6" fill="#E8A0A8" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M-4.5 -10L0 2L4.5 -10z" fill="#F4E3C3" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M-1.5 -2L0 2L1.5 -2z" fill="'+OUTC+'"/></g>')},
  arquitectura:function(c){return lmBase(52)+lmBox(-34,30,22,12,"#ECE6DE")+lmT(-14,-22,lmBox(-14,40,16,12,"#B88AA8"))+lmWin(-30,-16,2,1,10,8,6,0)+'<rect x="-10" y="-34" width="30" height="7" fill="'+GLASS+'" stroke="'+OUTC+'" stroke-width="1.1"/>'+
-  lmT(26,0,'<path d="M0 -70L-14 0M0 -70L14 0" stroke="#5E6B73" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-70" r="5" fill="#F2B544" stroke="'+OUTC+'" stroke-width="1.6"/><path d="M-10 -24q10 6 20 0" fill="none" stroke="#5E6B73" stroke-width="2.4"/><path d="M14 0l2 4" stroke="#E8603C" stroke-width="3" stroke-linecap="round"/>')+
+  lmT(26,0,'<path d="M0 -70L-14 0M0 -70L14 0" stroke="#5E6B73" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-70" r="5" fill="#F2B544" stroke="'+OUTC+'" stroke-width="1.6"/><path d="M-10 -24q10 6 20 0" fill="none" stroke="#5E6B73" stroke-width="2.4"/><path d="M14 0l2 4" stroke="#2F80ED" stroke-width="3" stroke-linecap="round"/>')+
   '<path d="M-40 4l20-6 10 8-20 6z" fill="#7EA9D8" stroke="'+OUTC+'" stroke-width="1.3"/><path d="M-34 4l10-3M-30 7l10-3" stroke="#FFFFFF" stroke-width="1"/>'},
  moda:function(c){return lmBase(50)+lmBox(-34,40,32,12,"#F7E8EC")+'<path d="M-36 -32h44l-4 9h-36z" fill="#D98C9C" stroke="'+OUTC+'" stroke-width="1.6"/><path d="M-26 -32l-2 9M-14 -32l-1 9M-2 -32l0 9" stroke="#FFFFFF" stroke-width="3"/>'+lmWin(-29,-18,1,1,18,14,0,0)+lmDoor(-6,10,15)+
   lmT(-20,-56,'<path d="M0 -10a4 4 0 1 1 4 4v3L-16 8h32L4 -3" fill="none" stroke="#5E6B73" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')+
   lmT(26,2,'<path d="M0 0v-10M-7 0h14" stroke="#5E6B73" stroke-width="2.4" stroke-linecap="round"/><path d="M-9 -10c-2-14 2-22 4-30h10c2 8 6 16 4 30z" fill="#D98C9C" stroke="'+OUTC+'" stroke-width="1.6"/><path d="M-5 -40c0-6 10-6 10 0" fill="#F2C9A8" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M-6 -30h12" stroke="#F2B544" stroke-width="2.4"/><circle cx="0" cy="-48" r="4" fill="#5E6B73"/>')},
  comunicacion:function(c){return lmBase(50)+lmBox(-36,34,26,12,"#E8E2F0")+lmWin(-31,-20,3,1,7,7,4,0)+
-  '<path d="M-22 -26l-8 -50h4l8 50M-22 -26l8 -50h-4l-8 50M-30 -60h16M-28 -46h12" stroke="#9E86BF" stroke-width="2.2" fill="none"/><circle cx="-22" cy="-78" r="4" fill="#E8603C" stroke="'+OUTC+'" stroke-width="1.3"/><path d="M-33 -86a14 14 0 0 1 22 0M-37 -91a20 20 0 0 1 30 0" fill="none" stroke="#9E86BF" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M-22 -26l-8 -50h4l8 50M-22 -26l8 -50h-4l-8 50M-30 -60h16M-28 -46h12" stroke="#9E86BF" stroke-width="2.2" fill="none"/><circle cx="-22" cy="-78" r="4" fill="#2F80ED" stroke="'+OUTC+'" stroke-width="1.3"/><path d="M-33 -86a14 14 0 0 1 22 0M-37 -91a20 20 0 0 1 30 0" fill="none" stroke="#9E86BF" stroke-width="2" stroke-linecap="round"/>'+
   lmT(24,2,'<path d="M0 0v-14M-8 0h16" stroke="#5E6B73" stroke-width="2.6" stroke-linecap="round"/><path d="M-10 -26a10 10 0 0 0 20 0" fill="none" stroke="#5E6B73" stroke-width="2.4"/><rect x="-7" y="-50" width="14" height="28" rx="7" fill="#2A3640" stroke="'+OUTC+'" stroke-width="1.4"/><path d="M-7 -40h14M-7 -34h14" stroke="#8A97A0" stroke-width="1.4"/>')},
  cine:function(c){var bulbs="";for(var i=0;i<7;i++)bulbs+='<circle cx="'+(-34+i*8)+'" cy="-30" r="2" fill="#F2B544"/>';
   return lmBase(52)+lmBox(-38,50,34,12,"#5C4470")+'<rect x="-36" y="-36" width="46" height="12" fill="#2A2033" stroke="'+OUTC+'" stroke-width="1.4"/>'+bulbs+'<rect x="-27" y="-34" width="28" height="7" fill="#F7F2E8"/><path d="M-24 -30.5h22" stroke="#7C5C8E" stroke-width="2"/>'+lmDoor(-20,14,16,"#C8823C")+
@@ -5904,7 +6050,7 @@ function mood(el,m,act){
 })();
 function burst(el){
  if(!el||RM())return;
- var b=el.querySelector(".burst"),cols=["#F2B544","#7FB59A","#8FC9E8","#E8603C"],n=12;b.innerHTML="";
+ var b=el.querySelector(".burst"),cols=["#F2B544","#7FB59A","#8FC9E8","#2F80ED"],n=12;b.innerHTML="";
  var parts=[];
  for(var i=0;i<n;i++){
   var s=document.createElement("i"),a=i*(360/n)+(i%2?8:-8);
@@ -6085,7 +6231,7 @@ function shoalImage(paths){
 /* vida del mapa: barcos, ballena, gaviotas, nubes y el faro (coordenadas de referencia) */
 var DECO=[["cloud",170,250,1.1],["cloud",1290,300,1],["boat",300,520,1],["boat",985,690,1,"-6s"],["whale",1250,470,1],["lamp",110,96,1]];
 var DECO_SVG={
- boat:'<svg viewBox="0 0 44 40"><path d="M6 30h32l-5 7H11z" fill="#B65A3A"/><path d="M8 30h28" stroke="#FFFBF2" stroke-width="1.6"/><path d="M22 4v26" stroke="#5A3824" stroke-width="1.8"/><path d="M23 6c8 6 11 14 11 22H23z" fill="#FFFBF2"/><path d="M21 9c-6 5-9 12-9 19h9z" fill="#F2B544"/><path d="M22 4l6 2.5-6 2.5z" fill="#E8603C"/><path d="M2 38q5-3 10 0t10 0 10 0 10 0" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ boat:'<svg viewBox="0 0 44 40"><path d="M6 30h32l-5 7H11z" fill="#B65A3A"/><path d="M8 30h28" stroke="#FFFBF2" stroke-width="1.6"/><path d="M22 4v26" stroke="#5A3824" stroke-width="1.8"/><path d="M23 6c8 6 11 14 11 22H23z" fill="#FFFBF2"/><path d="M21 9c-6 5-9 12-9 19h9z" fill="#F2B544"/><path d="M22 4l6 2.5-6 2.5z" fill="#2F80ED"/><path d="M2 38q5-3 10 0t10 0 10 0 10 0" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg>',
  whale:'<svg viewBox="0 0 60 36"><g class="spout"><path d="M31 14c-2-5-6-7-9-6M31 14c0-6 1-9 0-12M31 14c2-5 6-7 9-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></g><g class="back"><path d="M8 30c2-10 12-15 24-15 10 0 17 5 20 12l5-6c1 4 0 9-3 11H8z" fill="#3E6F8C"/><path d="M14 30c3-5 9-8 16-8" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="24" r="1.4" fill="#14323F"/></g><path d="M2 32q6-3 12 0t12 0 12 0 12 0 8 0" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg>',
  gulls:'<svg viewBox="0 0 22 12"><path d="M1 8q5-7 10 0q5-7 10 0" fill="none" stroke="#14323F" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 22 12"><path d="M1 8q5-7 10 0q5-7 10 0" fill="none" stroke="#14323F" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/></svg>',
  cloud:'<svg viewBox="0 0 160 60"><path d="M24 50c-12 0-18-12-8-20 0-12 16-18 26-10 6-14 30-16 38-2 10-8 28-2 28 12 14-2 22 14 10 20z" fill="#FFFFFF"/><path d="M24 50h94" stroke="#14323F" stroke-opacity=".06" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -6195,7 +6341,7 @@ function buildMap(){
  sv("path",{d:tp.p1,fill:"#4E8C70"},trL);sv("path",{d:tp.p2,fill:"#3F7A60"},trL);
  /* faro en la isla del noroeste */
  var lh=sv("g",{transform:"translate("+(110*K)+" "+(105*K+14)+")","pointer-events":"none"},w);
- lh.innerHTML='<ellipse class="pad" cx="0" cy="1" rx="14" ry="4"/><path d="M-7 0L-5 -34H5L7 0Z" fill="#FFFBF2"/><path d="M-6.4 -9h12.8l-.4-7H-6zM-5.5 -24h11l-.3-6h-10.4z" fill="#E8603C"/><rect x="-6" y="-42" width="12" height="8" rx="2" fill="#F2B544"/><path d="M-8 -42h16L0 -50z" fill="#14323F"/><path d="M-2.5 0v-6a2.5 2.5 0 0 1 5 0v6z" fill="#14323F"/>';
+ lh.innerHTML='<ellipse class="pad" cx="0" cy="1" rx="14" ry="4"/><path d="M-7 0L-5 -34H5L7 0Z" fill="#FFFBF2"/><path d="M-6.4 -9h12.8l-.4-7H-6zM-5.5 -24h11l-.3-6h-10.4z" fill="#2F80ED"/><rect x="-6" y="-42" width="12" height="8" rx="2" fill="#F2B544"/><path d="M-8 -42h16L0 -50z" fill="#14323F"/><path d="M-2.5 0v-6a2.5 2.5 0 0 1 5 0v6z" fill="#14323F"/>';
  DECO[DECO.length-1][2]=(105*K-28)/K;
  /* edificios: la puerta queda sobre el nodo, donde se para Rumbo */
  var poiL=sv("g",{},w);
@@ -7636,7 +7782,7 @@ function bindGlobe(then){
 function hasMap(){return S.interests.length+S.custom.length>=3||!!(S.pick&&S.pick.length&&S.pk)}
 function nickOk(v){return /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(v||"")}
 var STEPLAB={perfil:"tu pasaporte",metas:"tu ruta",temas:"tus intereses"};
-var AREA_ORDER_FLOW=["salud","ing","tec","neg","arte"],AREA_COL_FLOW={salud:"#3F9C7A",ing:"#E0843F",tec:"#3F7DA6",neg:"#C99A2E",arte:"#9E86BF"};
+var AREA_ORDER_FLOW=["salud","ing","tec","neg","arte"],AREA_COL_FLOW={salud:"#3F9C7A",ing:"#1E9AAE",tec:"#3F7DA6",neg:"#C99A2E",arte:"#9E86BF"};
 
 /* mapa armado durante la carga para quien regresa */
 var MAPSIG=null;
@@ -7891,7 +8037,7 @@ var STEPS={
      /* sello «Meta fijada» sobre el resumen, confeti y luego sigue */
      var sm=$("#mSum"),st=document.createElement("span");st.className="mt-stamp";st.setAttribute("aria-hidden","true");st.innerHTML="<b>Meta</b><b>fijada</b>";sm.appendChild(st);
      sm.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});
-     setTimeout(function(){st.classList.add("on");setTimeout(function(){FX.burst(st,["#2E9E62","#F6B53D","#FFFFFF","#E8603C"],30,1.3);FX.rain(FX.PARTY,70);FX.buzz([25,40,25,40,40]);sfx("win")},RM()?0:240)},RM()?0:250);
+     setTimeout(function(){st.classList.add("on");setTimeout(function(){FX.burst(st,["#2E9E62","#F6B53D","#FFFFFF","#2F80ED"],30,1.3);FX.rain(FX.PARTY,70);FX.buzz([25,40,25,40,40]);sfx("win")},RM()?0:240)},RM()?0:250);
      say(ed?"¡Listo, cambios guardados!":"¡Anotado! Ahora sí, a zarpar.","happy","jump");
      setTimeout(function(){if(ed){toast("Listo, guardamos tus cambios");flowToYo()}else flowToQuiz()},RM()?0:1700);
     };
@@ -11187,7 +11333,7 @@ var ART=(function(I,E){
 
  /* ---------- Ing. Civil: edificio en obra con estructura y grúa torre ---------- */
  function civil_s(d){
-  var g=plat("#D8CBA8","#9A8660"),s="",x=-24,y=-18,w=26,dd=22,ST="#8C96A3",OR="#E8603C";
+  var g=plat("#D8CBA8","#9A8660"),s="",x=-24,y=-18,w=26,dd=22,ST="#8C96A3",OR="#1E9AAE";
   s+=sh(x,y,w,dd,30);
   /* planta baja terminada y pisos de estructura con losas */
   var V3=H.v3&&H.v3();
@@ -12127,12 +12273,12 @@ var ISOFIX=(function(){
  var REAL=[
   ["medicina","Medicina","salud","Clínica","#3F9C7A","cuerpo salud bio ayudar quimica"],["veterinaria","Veterinaria","salud","Clínica","#A5CF8E","animales bio salud agro naturaleza"],
   ["nutricion","Nutrición","salud","Bienestar","#8CC7A1","nutricion cocina cuerpo deportes salud ayudar"],["psicologia","Psicología","salud","Bienestar","#4BAAA3","mente ayudar escribir salud ensenar"],
-  ["civil","Ing. Civil","ing","Construcción","#E8603C","construccion mate fisica lider ambiente"],["mecatronica","Mecatrónica","ing","Máquinas","#F2894F","robots code fisica autos mate videojuegos"],
-  ["aeroespacial","Aeroespacial","ing","Máquinas","#D8574A","aviones espacio fisica mate robots"],["ambiental","Ing. Ambiental","ing","Energía","#EBA45A","ambiente energia naturaleza mar agro quimica"],
+  ["civil","Ing. Civil","ing","Construcción","#1E9AAE","construccion mate fisica lider ambiente"],["mecatronica","Mecatrónica","ing","Máquinas","#33B5C2","robots code fisica autos mate videojuegos"],
+  ["aeroespacial","Aeroespacial","ing","Máquinas","#167C93","aviones espacio fisica mate robots"],["ambiental","Ing. Ambiental","ing","Energía","#4CC3BC","ambiente energia naturaleza mar agro quimica"],
   ["computacion","Computación","tec","Software","#3F7DA6","code ia videojuegos juegos seguridad mate robots"],["datos","Ciencia de datos","tec","Software","#5BA3D0","datos mate ia code negocios dinero juegos"],
   ["biotec","Biotecnología","tec","Ciencias","#2D6A8A","bio quimica salud cuerpo agro ambiente"],["fisica","Física","tec","Ciencias","#6FA8DC","fisica mate espacio energia juegos"],
   ["derecho","Derecho","neg","Sociedad","#A8793A","leyes politica escribir lider idiomas historia"],["educacion","Educación","neg","Sociedad","#EAD06B","ensenar ayudar mente escribir idiomas lider"],
-  ["negocios","Negocios","neg","Empresa","#F2B544","negocios lider dinero marketing viajes eventos"],["finanzas","Finanzas","neg","Empresa","#D98E3B","dinero mate datos negocios politica juegos"],
+  ["negocios","Negocios","neg","Empresa","#F2B544","negocios lider dinero marketing viajes eventos"],["finanzas","Finanzas","neg","Empresa","#D4A12E","dinero mate datos negocios politica juegos"],
   ["arquitectura","Arquitectura","arte","Diseño","#B88AA8","construccion diseno dibujo mate ambiente"],["moda","Moda","arte","Diseño","#D98C9C","moda diseno dibujo belleza marketing"],
   ["comunicacion","Comunicación","arte","Medios","#9E86BF","marketing foto escribir cine idiomas diseno"],["cine","Cine","arte","Medios","#7C5C8E","cine foto musica teatro escribir dibujo videojuegos"]
  ].map(function(a){return {id:a[0],name:a[1],area:a[2],sub:a[3],color:a[4],tags:a[5].split(" "),short:SHORT[a[0]]}});
@@ -12144,7 +12290,7 @@ var ISOFIX=(function(){
   neg:{subs:["Sociedad","Empresa","Gobierno"],tags:"negocios dinero lider leyes politica idiomas ensenar",n:["Contaduría","Economía","Mercadotecnia","Administración","Relaciones internacionales","Ciencia política","Sociología","Turismo","Gastronomía","Comercio exterior","Recursos humanos","Pedagogía","Historia","Filosofía","Antropología","Criminología","Logística","Hotelería","Trabajo social","Geografía"]},
   arte:{subs:["Diseño","Medios","Escena"],tags:"diseno dibujo cine foto musica teatro escribir moda",n:["Diseño gráfico","Diseño industrial","Música","Teatro","Danza","Artes visuales","Fotografía","Animación","Periodismo","Letras","Diseño de interiores","Producción musical","Publicidad","Ilustración","Arte digital","Escenografía","Traducción","Conservación de arte","Diseño de modas","Locución"]}
  };
- var PAL={salud:["#3F9C7A","#4BAAA3","#8CC7A1","#5FB28E"],ing:["#E8603C","#F2894F","#D8574A","#EBA45A"],tec:["#3F7DA6","#5BA3D0","#2D6A8A","#6FA8DC"],neg:["#A8793A","#F2B544","#D98E3B","#EAD06B"],arte:["#B88AA8","#D98C9C","#9E86BF","#7C5C8E"]};
+ var PAL={salud:["#3F9C7A","#4BAAA3","#8CC7A1","#5FB28E"],ing:["#1E9AAE","#33B5C2","#167C93","#4CC3BC"],tec:["#3F7DA6","#5BA3D0","#2D6A8A","#6FA8DC"],neg:["#A8793A","#F2B544","#D4A12E","#EAD06B"],arte:["#B88AA8","#D98C9C","#9E86BF","#7C5C8E"]};
  /* las carreras que la app suma a C (datos/carreras-extra.json) también van al mapa */
  function extras(){if(typeof C==="undefined")return [];var have={};REAL.forEach(function(r){have[r.id]=1});
   return C.filter(function(c){return !have[c.id]}).map(function(c){return {id:c.id,name:c.name,area:c.area,sub:c.sub||MORE[c.area].subs[0],color:c.color,tags:String(c.tags||"").split(" "),short:c.name.replace(/^Ing\. /,"")}})}
@@ -12488,7 +12634,7 @@ var SIMB=(function(){
  var D=function(d,c,t){return {d:d,c:c,t:t}},L=function(l,w,c,t){return {l:l,w:w,c:c,t:t}},X=function(x,c,w,t){return {x:x,c:c,w:w,t:t}};
  /* colores reales */
  var ST="#A9B6C2",GO="#E8B53C",WO="#B9804B",RE="#DE4A3C",WH="#F3F1EA",BK="#3A4048",BL="#3F82C4",GR="#4FAE5B",PA="#F4ECD9",GL="#AEE0F2",OR="#F08A2E",PU="#8E5BB5",PK="#F3A3B5",BR="#8A5A36",YE="#F6CD3B",TE="#2FA39A",NA="#2D4A6E",SK="#E7A97C",CR="#F0E2C2",CH="#2F5E45",GY="#8C96A0";
- var AREAC={salud:"#3E9E78",ing:"#E2683E",tec:"#3F7DB0",neg:"#C9922E",arte:"#9C6CB5"};
+ var AREAC={salud:"#3E9E78",ing:"#1E9AAE",tec:"#3F7DB0",neg:"#C9922E",arte:"#9C6CB5"};
  var S={
   medicina:{n:"Estetoscopio|Maletín médico",a:[L("M26 14C24 26 30 34 40 40L50 46",5,ST),L("M74 14C76 26 70 34 60 40L50 46",5,ST),D(el(25,10,6,5),BK),D(el(75,10,6,5),BK),L("M50 46C50 60 44 70 34 76C24 82 26 94 38 94C50 94 58 86 66 80",6,BK),L("M66 80L70 77",5,ST),D(ci(78,72,12),ST),X(ci(78,72,8.5),"#E6EBEF"),X(ci(78,72,3),"#9AA3AC")],
    b:[D(rr(10,32,80,54,10),RE),L("M36 32v-9h28v9",7,BK),X(CRUZ(50,59,28),WH)]},
@@ -12554,7 +12700,7 @@ var SIMB=(function(){
    b:[D(rr(26,70,12,20,6),"#E58AA0"),D(rr(62,70,12,20,6),"#E58AA0"),L("M88 52C96 50 96 42 90 42C86 42 86 48 92 48",3,"#E58AA0"),D(el(52,54,38,28),"#F2A7B8"),D(rr(32,72,12,20,6),"#F2A7B8"),D(rr(66,72,12,20,6),"#F2A7B8"),D(pg([[28,32],[30,18],[42,28]]),"#E58AA0"),D(el(16,56,8,11),"#E58AA0"),X(el(14,52,1.8,3),"#B9566E"),X(el(14,60,1.8,3),"#B9566E"),X(ci(30,44,3.2),BK),X(ci(31,43,1),WH),X(el(30,56,4,2.5),"#F9C7D2"),X(rr(46,27,22,5,2.5),"#B9566E"),D(ci(57,14,9),GO),X("M57 9v10","#B8861C",2),X("M34 40Q50 30 70 34","#FBD3DC",4)]},
   educacion:{n:"Pizarrón|Birrete",a:[L("M30 72L20 94M70 72L80 94M50 72V90",5,"#8A5A36"),D(rr(8,10,84,64,6),"#9A6A3A"),X(rr(14,16,72,52,3),"#2F5E45"),X("M22 30h22M22 40h30M22 50h18","#F3F1EA",3),X("M60 28l14 14M74 28L60 42","#F3F1EA",2.5),D(rr(20,72,30,5,2),WH),D(rr(56,71,10,5,2),"#E9677A")],
    b:[D("M24 44V62C24 72 36 78 50 78C64 78 76 72 76 62V44L50 56Z",BK),D(pg([[50,14],[94,34],[50,54],[6,34]]),"#2B3540"),X(pg([[50,20],[84,34],[50,48],[16,34]]),"#3A4652"),D(ci(50,34,4),GO),L("M50 34L86 40V64",3,GO),D(rr(82,62,8,14,3),GO),X("M83 66v10M86 66v10M89 66v10","#B8861C",1.2)]},
-  contaduria:{n:"Calculadora|Recibo",a:[D(rr(20,6,60,88,10),"#4A5560"),X(rr(28,12,44,20,3),"#BFD8B0"),X("M48 16v10M52 16h5v5h-5v5h5M61 16h5v10h-5M61 21h5","#2F4A2F",1.8),X(rr(56,34,16,4,1),"#2B3540"),X(rr(27,40,9,7,2),WH),X(rr(39,40,9,7,2),WH),X(rr(51,40,9,7,2),WH),X(rr(63,40,9,7,2),"#8994A0"),X(rr(27,50,9,7,2),WH),X(rr(39,50,9,7,2),WH),X(rr(51,50,9,7,2),WH),X(rr(63,50,9,7,2),"#8994A0"),X(rr(27,60,9,7,2),WH),X(rr(39,60,9,7,2),WH),X(rr(51,60,9,7,2),WH),X(rr(63,60,9,7,2),"#8994A0"),X(rr(27,70,9,7,2),WH),X(rr(39,70,9,7,2),WH),X(rr(51,70,9,7,2),WH),X(rr(63,70,9,7,2),"#8994A0"),X(rr(27,80,9,7,2),WH),X(rr(39,80,9,7,2),WH),X(rr(51,80,9,7,2),WH),X(rr(63,80,9,7,2),"#E2683E")],
+  contaduria:{n:"Calculadora|Recibo",a:[D(rr(20,6,60,88,10),"#4A5560"),X(rr(28,12,44,20,3),"#BFD8B0"),X("M48 16v10M52 16h5v5h-5v5h5M61 16h5v10h-5M61 21h5","#2F4A2F",1.8),X(rr(56,34,16,4,1),"#2B3540"),X(rr(27,40,9,7,2),WH),X(rr(39,40,9,7,2),WH),X(rr(51,40,9,7,2),WH),X(rr(63,40,9,7,2),"#8994A0"),X(rr(27,50,9,7,2),WH),X(rr(39,50,9,7,2),WH),X(rr(51,50,9,7,2),WH),X(rr(63,50,9,7,2),"#8994A0"),X(rr(27,60,9,7,2),WH),X(rr(39,60,9,7,2),WH),X(rr(51,60,9,7,2),WH),X(rr(63,60,9,7,2),"#8994A0"),X(rr(27,70,9,7,2),WH),X(rr(39,70,9,7,2),WH),X(rr(51,70,9,7,2),WH),X(rr(63,70,9,7,2),"#8994A0"),X(rr(27,80,9,7,2),WH),X(rr(39,80,9,7,2),WH),X(rr(51,80,9,7,2),WH),X(rr(63,80,9,7,2),"#1E9AAE")],
    b:[D("M20 8H80V92L72 86L64 92L56 86L48 92L40 86L32 92L26 86L20 92Z",WH),X("M30 24h40M30 36h40M30 48h26","#9AA3AC",4),X("M30 64h40",GR,4)]},
   economia:{n:"Gráfica con flecha|Billete",a:[L("M10 82L36 56L52 68L82 30",9,GR),D(pg([[68,24],[90,20],[86,42]]),GR),D(ci(28,30,12),GO),X("M28 24v12","#B8861C",3)],
    b:[D(rr(6,24,88,52,6),"#7DB46C"),X(rr(12,30,76,40,4),"#5E9A4E",2),X(ci(50,50,15),"#A9D398"),X("M50 38V62M56 43C54 41 52 40 50 40C46 40 44 42 44 45C44 50 56 49 56 55C56 58 53 60 50 60C47 60 45 59 44 57","#2F6A2E",2.6),X(ci(20,36,4),"#A9D398"),X(ci(80,64,4),"#A9D398")]},
@@ -13007,7 +13153,7 @@ var LEC=(function(){
   var c=L.el.querySelector(".lc-combo");if(!c)return;
   if(L.cb>=2){c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/><path d="M7 15.5a5 5 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>×'+L.cb+'</b>';
    c.setAttribute("aria-label","Racha de "+L.cb+" aciertos");c.classList.add("on");c.classList.toggle("hot",L.cb>=4);if(!RM()){c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
-   if(typeof FX!=="undefined"){FX.burst(c,["#F6B53D","#E8603C","#FFFFFF"],8+Math.min(10,L.cb*2),.55);FX.buzz(8)}}
+   if(typeof FX!=="undefined"){FX.burst(c,["#F6B53D","#2F80ED","#FFFFFF"],8+Math.min(10,L.cb*2),.55);FX.buzz(8)}}
   else c.classList.remove("on","hot")}
  function fb(kind,html){combo(kind);var f=L.el.querySelector(".lc-fb");f.className="lc-fb on is-"+kind;f.innerHTML='<span class="lc-fbi">'+ico(kind==="ok"?"check":kind==="no"?"x":"bulb")+'</span><div>'+html+'</div>';
   /* el acierto suena más agudo mientras más larga la racha: se siente que va subiendo */
@@ -14534,7 +14680,7 @@ function MC(){return C.filter(function(c){return S.pick.indexOf(c.id)>-1})}
 function clarity(){var cs=MC(),s=0;cs.forEach(function(c){s+=progOf(c.id).p});return Math.round(s/Math.max(3,cs.length)*100)}
 
 var AREA_ORDER=["salud","ing","tec","neg","arte"];
-var AREA_COL={salud:"#3F9C7A",ing:"#E0843F",tec:"#3F7DA6",neg:"#C99A2E",arte:"#9E86BF"};
+var AREA_COL={salud:"#3F9C7A",ing:"#1E9AAE",tec:"#3F7DA6",neg:"#C99A2E",arte:"#9E86BF"};
 function inArea(a){return C.filter(function(c){return c.area===a})}
 function areaScore(a){var sc=inArea(a).filter(function(c){return picked(c.id)}).map(function(c){return scoreOf(c.id)});if(!sc.length)return null;var mx=Math.max.apply(null,sc),mean=sc.reduce(function(x,y){return x+y},0)/sc.length;return Math.round(mx*.6+mean*.4)}
 function topCareer(){
@@ -14852,9 +14998,14 @@ function renderAtlas(){
  /* 2. columna izquierda: sigue donde te quedaste y la carta del día (src/claridad.js) */
  h+='<div class="at-c1">';
  if(nx){var pg=progOf(nx.id);
-  h+='<section class="ui-card at-next at-in" style="--i:1"><div class="at-nx-top"><span class="at-nx-art">'+artSVG(nx.id,pg.p)+(SIMB.has(nx.id)?'<span class="sy-badge">'+SIMB.icon(nx.id,"a",44)+'</span>':'')+'</span><div class="at-nx-t"><div class="at-eb">'+(pg.done?"Sigue donde te quedaste":"Empieza por aquí")+'</div><h3>'+esc(nx.name)+'</h3><p>'+(pg.done?"Sigue: ":"Primera lección: ")+esc(nextLesson(nx.id))+'</p></div></div>'+
-   '<div class="at-pr"><div class="ui-prog" data-v="'+pg.p+'" role="img" aria-label="'+pg.done+' de '+pg.total+' lecciones"><i></i></div><span class="num">'+pg.done+'/'+pg.total+'</span></div>'+
-   '<button type="button" class="ui-btn is-block" id="atGo" data-id="'+nx.id+'">'+(pg.done?"Continuar":"Empezar")+ico("next")+'</button></section>';
+  /* la siguiente lección, como un cartel del color de la carrera: su edificio grande, el camino de lecciones con bolitas
+     (las hechas llenas, la que sigue latiendo) y un botón gordo blanco */
+  var LS=[];estOf(nx.id).unidades.forEach(function(u){u.lecciones.forEach(function(l){LS.push(lessDone(nx.id,l[0]))})});var cur=LS.indexOf(false);
+  h+='<section class="at-next at-nx2 at-in" style="--i:1;--c:'+nx.color+'"><i class="nx2-sh" aria-hidden="true"></i>'+
+   '<div class="nx2-t"><div class="nx2-eb">'+(pg.done?"Sigue donde te quedaste":"Empieza por aquí")+'</div><h3>'+esc(nx.name)+'</h3><p>'+esc(nextLesson(nx.id))+'</p></div>'+
+   '<span class="at-nx-art nx2-art">'+artSVG(nx.id,pg.p)+(SIMB.has(nx.id)?'<span class="sy-badge">'+SIMB.icon(nx.id,"a",48)+'</span>':'')+'</span>'+
+   '<div class="nx2-path" role="img" aria-label="'+pg.done+' de '+pg.total+' lecciones">'+LS.slice(0,14).map(function(d,i){return '<i class="'+(d?'is-d':i===cur?'is-c':'')+'" style="--k:'+i+'">'+(d?'<svg viewBox="0 0 12 12"><path d="m3 6.2 2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'')+'</i>'}).join("")+'<span class="num">'+pg.done+'/'+pg.total+'</span></div>'+
+   '<button type="button" class="nx2-go" id="atGo" data-id="'+nx.id+'">'+(pg.done?"Continuar":"Empezar")+ico("next")+'</button></section>';
  }else{
   h+='<section class="ui-card at-next at-in" style="--i:1"><div class="at-nx-top"><span class="at-nx-rb">'+rumboEl("cheer")+'</span><div class="at-nx-t"><div class="at-eb">Mapa completo</div><h3>Exploraste todas tus carreras</h3><p>'+(S.pick.length<C.length?"Agrega otra para seguir comparando.":"Revisa tu brújula y tu informe.")+'</p></div></div>'+
    (S.pick.length<C.length?'<button type="button" class="ui-btn is-block" id="atAddMain">Agregar carrera'+ico("plus")+'</button>':'')+'</section>';
@@ -15578,6 +15729,14 @@ function skinOn(k){return !k||unitDone(k,1)||progOf(k).p>=1}
 function skinName(k){return k&&RUMBO.SKINS[k]?RUMBO.SKINS[k].n:"Rumbo Aviador"}
 function skinShort(k){return skinName(k).replace(/^Rumbo /,"")}
 function skinStatic(k,off){var s=RUMBO.svg("U",null,null,k||null).replace('class="rbx ','class="rbx-static ');return off?ISO.greyAll(s):s}
+/* el mismo traje, ya dibujado como imagen: el armario y la colección mueven fotos, no cientos de trazos vivos
+   (cada Rumbo en SVG son ~35 KB y cientos de nodos; con 21 colgados el scroll se trababa) */
+var SKIMG={},SKCSS=null;
+function skinCss(){if(SKCSS!==null)return SKCSS;var o=[];try{[].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}[].forEach.call(r||[],function(x){if(x.selectorText&&/\.rk-|\.rbx/.test(x.selectorText)&&!/\.rb[.\[ :]|#|\.ia-|\.pf-|\.ro-/.test(x.selectorText))o.push(x.cssText)})})}catch(e){}return SKCSS=o.join("")}
+function skinImg(k,off){var key=(k||"_")+(off?"-g":"")+(TEMA&&TEMA.dark&&TEMA.dark()?"-d":"");if(!SKIMG[key]){var s=skinStatic(k,off);
+  if(!/xmlns=/.test(s))s=s.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ');s=s.replace(/(<svg[^>]*>)/,'$1<style>'+skinCss()+'.rk-shadow{display:none}</style>');
+  try{SKIMG[key]=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}))}catch(e){SKIMG[key]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}}
+ return '<img class="sk-img" src="'+SKIMG[key]+'" alt="" decoding="async" draggable="false">'}
 function skinRb(k,extra){return '<div class="rb float '+(extra||"")+'" data-mood="idle">'+RUMBO.svg("U",null,null,k||null)+'<div class="burst"></div></div>'}
 function skinsWon(){return C.filter(function(c){return RUMBO.SKINS[c.id]&&skinOn(c.id)}).map(function(c){return c.id})}
 /* orden de la colección: el aviador, los ganados y luego los más cercanos a ganarse */
@@ -15597,7 +15756,7 @@ function skTile(k,i){
  var c=k?byId[k]:null,on=skinOn(k),use=(S.skin||"")===k,pg=k?progOf(k):null;
  var sub=use?"En uso":on?(k?esc(shortName(c)):"El original"):picked(k)?pg.done+" de "+pg.total:"Sin agregar";
  return '<button type="button" class="pf-sk'+(use?" is-use":"")+(on?"":" is-off")+' at-in" style="--i:'+Math.min(i,8)+'" data-k="'+k+'" aria-label="'+esc(skinName(k))+', '+(use?"en uso":on?"ganado":"por ganar")+'">'+
-  '<span class="pf-sk-rb">'+skinStatic(k,!on)+'</span>'+
+  '<span class="pf-sk-rb">'+skinImg(k,!on)+'</span>'+
   (use?'<span class="pf-bdg is-use">'+ico("check")+'</span>':'')+
   '<b>'+esc(skinShort(k))+'</b><small>'+sub+'</small>'+(!on&&pg&&picked(k)?'<i class="pf-skbar" style="--v:'+pg.p.toFixed(3)+'"></i>':'')+'</button>';
 }
@@ -15674,7 +15833,7 @@ function pfWard(ks){var cur=S.skin||"";
   var tag=use?'<em class="pf-hg-tag is-use">'+ico("check")+'Puesto</em>':on?'<em class="pf-hg-tag">Ganado</em>':pg&&picked(k)?'<em class="pf-hg-tag is-off">'+pg.done+'/'+pg.total+'</em>':'<em class="pf-hg-tag is-off">'+ico("lock")+'</em>';
   return '<div class="pf-hgw" role="listitem"><button type="button" class="pf-hg'+(use?' is-use':'')+(on?'':' is-off')+'" data-k="'+k+'" style="--d:'+((i%5)*.13).toFixed(2)+'s;--hc:'+(c?c.color:'#3F7DA6')+'" aria-label="'+esc(skinName(k))+', '+(use?"puesto":on?"ganado":"por ganar")+'">'+
    '<svg class="pf-hook" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 2c-5 0-7 3-7 6 0 3 3 4 5 5.5V18" fill="none" stroke="#8C9AA3" stroke-width="3" stroke-linecap="round"/><path d="M28 18 4 34c-2 1.3-1 4 1.5 4h49c2.5 0 3.5-2.7 1.5-4L32 18Z" fill="none" stroke="#B98A52" stroke-width="4" stroke-linejoin="round"/></svg>'+
-   '<span class="pf-hg-rb">'+skinStatic(k,!on)+'</span><b>'+esc(skinShort(k))+'</b>'+tag+'</button></div>'}).join("")+'</div></div>'}
+   '<span class="pf-hg-rb">'+skinImg(k,!on)+'</span><b>'+esc(skinShort(k))+'</b>'+tag+'</button></div>'}).join("")+'</div></div>'}
 function dragRail(rail,onMove){if(!rail||rail._dr)return;rail._dr=1;var x0=0,s0=0,down=false,moved=false;
  rail.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button)return;down=true;moved=false;x0=e.clientX;s0=rail.scrollLeft;rail.classList.add("is-drag")});
  window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;rail.scrollLeft=s0-dx});
@@ -15683,8 +15842,10 @@ function dragRail(rail,onMove){if(!rail||rail._dr)return;rail._dr=1;var x0=0,s0=
 function pfSwing(rail,keep){if(!rail)return;dragRail(rail);if(RM())return;var last=rail.scrollLeft,t0=performance.now(),a=0,v=0,raf=0;
  function step(){var now=performance.now(),dt=Math.min(50,now-t0)/16;t0=now;var sl=rail.scrollLeft,vel=(sl-last)/Math.max(dt,.5);last=sl;
   /* resorte: la velocidad del arrastre empuja los trajes y regresan solos al centro */
-  v+=(-vel*.55-a)*.12*dt;v*=Math.pow(.86,dt);a+=v*dt;a=Math.max(-22,Math.min(22,a));rail.style.setProperty("--sw",a.toFixed(2)+"deg");
-  if(Math.abs(a)>.05||Math.abs(v)>.05||Math.abs(vel)>.1)raf=requestAnimationFrame(step);else{raf=0;rail.style.setProperty("--sw","0deg")}}
+  v+=(-vel*.55-a)*.12*dt;v*=Math.pow(.86,dt);a+=v*dt;a=Math.max(-22,Math.min(22,a));put(a);
+  if(Math.abs(a)>.05||Math.abs(v)>.05||Math.abs(vel)>.1)raf=requestAnimationFrame(step);else{raf=0;put(0)}}
+ /* el giro se pone en cada gancho (no en una variable heredada del riel, que obligaba a recalcular todo el armario en cada cuadro) */
+ var hs=rail.querySelectorAll(".pf-hg"),la=null;function put(x){var t=x?"rotate("+x.toFixed(1)+"deg)":"";if(t===la)return;la=t;for(var i=0;i<hs.length;i++)hs[i].style.transform=t}
  var ix=-1,tk=0;
  rail.addEventListener("scroll",function(){if(!raf){t0=performance.now();raf=requestAnimationFrame(step)}
   /* cada traje que pasa hace «clic», como pasar ganchos en un armario */
@@ -15696,7 +15857,7 @@ function pfSwing(rail,keep){if(!rail)return;dragRail(rail);if(RM())return;var la
    Copa, moneda, estrella, escudo, cristal, roseta, corona, banderín, emblema con alas, panal, corazón, rosa de los vientos,
    medalla olímpica o rombo: cada carrera recibe el suyo según su lugar en la lista (vecinas nunca se repiten),
    pintado con el color de la carrera, un color de acento y un metal propio; su símbolo 3D va en el hueco de cada objeto. */
-var PF_MD2=["#F6B53D","#2F86C6","#E8603C","#2E9E62","#8A5CC7","#D9487A","#14323F","#3FB6B0"];
+var PF_MD2=["#F6B53D","#2F86C6","#2F80ED","#2E9E62","#8A5CC7","#D9487A","#14323F","#3FB6B0"];
 function pfHash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function pfShade(hex,k){var n=parseInt(String(hex).replace("#",""),16);if(isNaN(n))return hex;var r=n>>16,g=n>>8&255,b=n&255,f=function(v){return Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)))};return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
 function pfMedalArt(c,on){
@@ -15759,21 +15920,41 @@ function renderYo(keep){
  var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN),DAYS=typeof LEC!=="undefined"&&LEC.streak?LEC.streak():0;
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
- /* 1. portada: cielo, Rumbo en su isla, tu nombre y tu rango */
- var PC=(MC()[0]||{}).color||"#2F86C6";
- h+='<section class="pf-cov at-in" style="--i:0;--pc:'+PC+'"><div class="pf-sky pf-topo" aria-hidden="true">'+pfTopo()+'</div>'+
-  '<div class="pf-me"><div class="pf-stage">'+pfIsle()+rumboEl()+'</div>'+
-  '<div class="pf-id"><button type="button" class="pf-rk2" id="pfRk" aria-label="Rango '+RK.n+', '+(RK.i+1)+' de '+PF_RANKS.length+'. Ver cómo subir">'+pfBadge(RK.i,30)+'<span class="pf-rk2-t"><b>'+RK.n+'</b><small>Rango '+(RK.i+1)+' de '+PF_RANKS.length+'</small></span>'+ico("next","pf-rk2-go")+'</button>'+(DAYS?'<span class="pf-day" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+' '+(DAYS===1?'día':'días')+'</span>':'')+'<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
-   '<p>'+esc(skinName(S.skin||""))+'</p>'+
-   '<div class="pf-xp"><div class="pf-xpb"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><span>'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</span></div></div></div>';
- /* 2. tus números, de colores, dentro de la portada (a la derecha en pantallas anchas, abajo en el mar en celular) */
- var R=2*Math.PI*26;
- h+='<div class="pf-nums">'+
-  '<div class="pf-n pf-n-cl"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="tr"/><circle cx="32" cy="32" r="26" class="fg" style="stroke-dasharray:'+R.toFixed(1)+';stroke-dashoffset:'+(keep?R*(1-cl/100):R).toFixed(1)+'" data-off="'+(R*(1-cl/100)).toFixed(1)+'"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span><i>%</i></b><small>claridad</small></div>'+
-  '<div class="pf-n pf-n-ln"><span class="pf-ni">'+ico("check")+'</span><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?"ón":"ones")+'</small></div>'+
-  '<div class="pf-n pf-n-cr"><span class="pf-ni">'+ico("map")+'</span><b class="num"><span data-to="'+Y.done+'">'+Y.done+'</span><i>/'+NP+'</i></b><small>probada'+(Y.done===1?"":"s")+'</small></div>'+
-  '<div class="pf-n pf-n-st"><span class="pf-ni">'+ico("starF")+'</span><b class="num" data-to="'+stamps+'">'+stamps+'</b><small>sello'+(stamps===1?"":"s")+'</small></div></div></section>';
-
+ /* 1. portada al estilo de una tarjeta de jugador: una banda de color de pared a pared con Rumbo grande,
+    tu nombre arriba y, a la derecha, el armario y los ajustes. Sin isla, sin sombra en el piso y sin orillas difuminadas. */
+ var PC=(MC()[0]||{}).color||"#2F80ED";
+ var HG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1c0 1.2-2.1 1.5-2.1 3l8.6 6.1c.9.7.5 2.1-.7 2.1H4.1c-1.2 0-1.6-1.4-.7-2.1L12 8.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ var GR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+ h+='<section class="py-hero at-in" style="--i:0;--pc:'+PC+'"><i class="py-bub" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>'+
+  '<div class="py-top"><span class="py-top-l">'+(DAYS?'<span class="py-fire" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+'</span>':'')+'</span>'+
+  '<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><span class="py-top-r"><button type="button" class="py-tb" id="pfWardGo" aria-label="Tu armario">'+HG+'</button><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></span></div>'+
+  '<div class="pf-stage py-stage">'+rumboEl()+'</div></section>';
+ /* 2. debajo de la banda: tu rango (se toca para ver la escalera), cuánto te falta y tres números grandes */
+ var tops=MC().slice(0,1);
+ h+='<div class="py-body at-in" style="--i:1"><button type="button" class="py-rk" id="pfRk" aria-label="Rango '+RK.n+', '+(RK.i+1)+' de '+PF_RANKS.length+'. Ver cómo subir">'+pfBadge(RK.i,26)+'<span>'+RK.n+' · Rango '+(RK.i+1)+' de '+PF_RANKS.length+'</span>'+ico("next")+'</button>'+
+  '<div class="py-xp"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><p class="py-xpt">'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</p>'+
+  '<div class="py-three">'+
+   '<button type="button" class="py-3" id="py3Car"><span class="py-3v py-cars">'+tops.map(function(c){return '<i style="--c:'+c.color+'">'+(SIMB.has(c.id)?SIMB.icon(c.id,"a",30):esc(c.name.charAt(0)))+'</i>'}).join("")+(NP>1?'<em>+'+(NP-1)+'</em>':'')+'</span><small>Carreras</small></button>'+
+   '<div class="py-3"><b class="py-3v num" data-to="'+LN+'">'+LN+'</b><small>Lecciones</small></div>'+
+   '<div class="py-3"><b class="py-3v num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>Claridad</small></div></div>'+
+  '<div class="py-acts"><button type="button" class="py-btn" id="edPerf2">'+ico("flag")+'Editar mi perfil</button><button type="button" class="py-btn py-sq py-dn'+(TEMA.dark()?' is-night':'')+'" id="pfDN" aria-label="'+(TEMA.dark()?'Cambiar a modo día':'Cambiar a modo noche')+'"><i class="py-dn-s" aria-hidden="true"></i><i class="py-dn-m" aria-hidden="true"></i></button></div></div>';
+ /* 3. la misión: el siguiente traje que puedes ganar (o tu meta si ya no hay trajes cerca) */
+ var nk0=skinOrder().filter(function(k){return k&&!skinOn(k)&&picked(k)})[0];
+ if(nk0){var nc=byId[nk0],U=estOf(nk0).unidades,lf=0;[0,1].forEach(function(ui){if(U[ui])U[ui].lecciones.forEach(function(l){if(!lessDone(nk0,l[0]))lf++})});
+  h+='<section class="py-mis at-in" style="--i:2;--mc:'+nc.color+'"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t"><h3>¡Gana a '+esc(skinName(nk0))+'!</h3><p>'+(lf?(lf===1?'Te falta <b>1 lección</b>':'Te faltan <b>'+lf+' lecciones</b>')+' de '+esc(shortName(nc)):'Termina '+esc(shortName(nc)))+'</p></div>'+
+   '<span class="py-mis-art" aria-hidden="true">'+skinImg(nk0,false)+'</span><button type="button" class="py-mis-go" id="pfMisGo" data-id="'+nk0+'">Ir a la lección</button></section>'}
+ else h+='<section class="py-mis is-goal at-in" style="--i:2"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t">'+Y.meta+'</div><span class="py-mis-art" aria-hidden="true">'+skinImg(S.skin||"",false)+'</span>'+(Y.pr<1?'<button type="button" class="py-mis-go" id="pfGoMap">Ir al mapa</button>':'')+'</section>';
+ /* 4. resumen: iconos de color con su número, en dos columnas, sin cajas */
+ var MW=MC().filter(function(c){return progOf(c.id).p>=1}).length;
+ var rs=function(ic,v,t){return '<div class="py-rs"><span class="py-rs-i">'+ic+'</span><span><b class="num">'+v+'</b><small>'+t+'</small></span></div>'};
+ h+='<section class="at-sec at-in py-sum" style="--i:3"><div class="at-sh"><h3>Resumen</h3></div><div class="py-rsg">'+
+  rs('<svg viewBox="0 0 24 24"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg>',DAYS+' '+(DAYS===1?'día':'días'),'Racha')+
+  rs(pfBadge(RK.i,30),RK.n,'Rango')+
+  rs('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',Y.done+'/'+NP,'Probadas')+
+  rs('<svg viewBox="0 0 24 24"><path d="M7 2h10l-2.6 6h-4.8Z" fill="#2F80ED"/><path d="M9.6 8h4.8" stroke="#1C5FC0" stroke-width="1.4"/><circle cx="12" cy="15" r="7" fill="#F6C453"/><circle cx="12" cy="15" r="4.6" fill="#E3A82E"/><path d="m12 12.2.9 1.9 2 .2-1.5 1.3.5 2-1.9-1.1-1.9 1.1.5-2-1.5-1.3 2-.2Z" fill="#FFF3C4"/></svg>',MW,'Medallas')+
+  rs('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#2E9E62"/><circle cx="12" cy="11" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8.5 17h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',stamps,'Sellos')+
+  rs('<svg viewBox="0 0 24 24"><path d="M12 3.5c-2.6 0-5 2-5 4.7 0 1.4.5 2 .5 3.2 0 1.6-2.5 2.8-2.5 5.2C5 19.4 8 21 12 21s7-1.6 7-4.4c0-2.4-2.5-3.6-2.5-5.2 0-1.2.5-1.8.5-3.2 0-2.7-2.4-4.7-5-4.7Z" fill="#9B6BD6"/><circle cx="9.6" cy="10" r="1.3" fill="#fff"/><circle cx="14.4" cy="10" r="1.3" fill="#fff"/></svg>',won+'/'+tot,'Trajes')+
+ '</div></section>';
  /* 3. tu pasaporte, en chiquito: tocarlo lo abre para cambiar lo que quieras */
  var ps=[["Nombre",!!S.nick],["Estado",!!S.edo],["Grado",!!S.grado],["Edad",S.edad!=null&&S.edad!==""],["Estudiar",(S.edoGo||[]).length>0]],pd=ps.filter(function(x){return x[1]}).length;
  var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
@@ -15785,7 +15966,7 @@ function renderYo(keep){
  h+='<button type="button" class="pf-pp at-in" style="--i:2" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editarlo">'+
   '<span class="pf-bk2" aria-hidden="true"><span class="pf-pg pf-pg-l"><i class="pf-pg-ph">'+esc((S.nick||"?").charAt(0).toUpperCase())+'</i><span class="pf-pg-d"><small>Nombre</small><b>'+(S.nick?esc(S.nick):"—")+'</b><small>Nacionalidad</small><b>Mexicana</b></span>'+
   '<i class="pf-pg-mrz">P&lt;MEX&lt;'+esc(nk.slice(0,8))+'&lt;&lt;&lt;&lt;&lt;&lt;&lt;</i></span>'+
-  '<span class="pf-pg pf-pg-r">'+stp(!!hereN,hereN,'s-ov',"#C8452B",-8,10,6)+stp(!!S.grado,S.grado?gradoName(S.grado):"",'s-rc',"#2F6FB0",6,46,30)+stp(typeof S.edad==="number",S.edad+" años",'s-ci',"#2E8B57",-4,8,58)+stp(!!goN,goN||"",'s-db',"#7A4FC0",4,64,4)+'</span></span>'+
+  '<span class="pf-pg pf-pg-r">'+stp(!!hereN,hereN,'s-ov',"#C23B5A",-8,10,6)+stp(!!S.grado,S.grado?gradoName(S.grado):"",'s-rc',"#2F6FB0",6,46,30)+stp(typeof S.edad==="number",S.edad+" años",'s-ci',"#2E8B57",-4,8,58)+stp(!!goN,goN||"",'s-db',"#7A4FC0",4,64,4)+'</span></span>'+
   '<span class="pf-pp-t"><b>Mi pasaporte</b><small>'+pd+' de 5 sellos</small><em class="pf-pp-e">'+(pd<5?"Completar":"Editar")+ico("next")+'</em></span>'+
   '<span class="pf-pp-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
  /* 4. tu armario: los trajes de Rumbo colgados en ganchos; se desliza de lado y se mecen */
@@ -15793,15 +15974,12 @@ function renderYo(keep){
 pfWard(skinOrder())+'</section>';
  /* 5. medallas: la medalla de la cima de cada torre, cuando terminas todas las lecciones de una carrera */
  h+=pfMedals();
- /* 3. meta */
- h+='<section class="pf-goal at-in" style="--i:4"><i class="pf-gl-sh" aria-hidden="true"></i><i class="pf-gl-sp" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="pf-goal-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path class="pf-flg" d="M6.5 4.5c3-1.6 5.2 1.4 8.4 0 1-.4 2-.4 2.8 0v8c-.8-.4-1.8-.4-2.8 0-3.2 1.4-5.4-1.6-8.4 0Z" fill="currentColor"/></svg></span><div class="pf-goal-t"><div class="pf-eb">Tu siguiente misión</div>'+Y.meta+'<div class="ui-prog is-gold" style="--v:'+(keep?Y.pr.toFixed(3):0)+'" data-v="'+Y.pr.toFixed(3)+'"><i></i></div>'+(Y.pr<1?'<button type="button" class="pf-goal-go" id="pfGoMap">Ir al mapa'+ico("next")+'</button>':'')+'</div></section>';
  /* 6. ajustes: filas sueltas con su ícono de color, sin cajas; el día o noche y los sonidos se cambian ahí mismo */
  var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
- h+='<section class="at-sec at-in pf-aj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
+ h+='<section class="at-sec at-in pf-aj" id="pfAj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
   r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
   r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
   r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
-  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#E8603C")+
   '<div class="pf-r2 is-tema'+(TEMA.dark()?' is-night':'')+'" style="--tc:'+(TEMA.dark()?'#3A4E8C':'#F6B53D')+'"><span class="pf-r2-ic pf-sm" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i></span><span class="pf-r2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></span><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
   '<button type="button" class="pf-r2" id="pfSnd" role="switch" aria-checked="'+SFX.on+'" style="--tc:#E0A72E"><span class="pf-r2-ic">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-r2-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
   '<div class="pf-r2 is-edo" style="--tc:#2E9E62"><span class="pf-r2-ic">'+ico("globe")+'</span><span class="pf-r2-t"><b id="yEdoLab">Mis estados</b><span>Dónde vives y dónde quieres estudiar</span></span></div><div class="pf-edw">'+edoWidget("y","yEdoLab")+'</div>'+
@@ -15811,8 +15989,7 @@ pfWard(skinOrder())+'</section>';
   '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'+'</section></div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
- if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var p=v.querySelector(".pf-goal .ui-prog");if(p)p.style.setProperty("--v",p.getAttribute("data-v"));
-  var x=v.querySelector(".pf-xpb i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"));var r=v.querySelector(".pf-n-cl .fg");if(r)r.style.strokeDashoffset=r.getAttribute("data-off")})})}
+ if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
  $("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
@@ -15824,7 +16001,11 @@ pfWard(skinOrder())+'</section>';
  if($("#ctPrem"))$("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  $("#chg").onclick=function(){appToQuiz()};
  $("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");renderYo(true)};
- $("#pfAll").onclick=openSkins;$("#pfRk").onclick=openRanks;
+ $("#pfAll").onclick=openSkins;$("#pfRk").onclick=openRanks;$("#pfDN").onclick=function(){var b=this;if(typeof sfx==="function")sfx("toggle");b.classList.toggle("is-night");setTimeout(function(){TEMA.set(TEMA.dark()?"light":"dark");themeChanged();renderYo(true)},RM()?0:420)};$("#pfWardGo").onclick=openSkins;
+ $("#py3Car").onclick=function(){openPicker("edit")};
+ /* el engrane baja con suavidad hasta los ajustes */
+ $("#pfGear").onclick=function(){var a=$("#pfAj");if(!a)return;if(typeof sfx==="function")sfx("swipe");v.scrollTo({top:a.offsetTop-12,behavior:RM()?"auto":"smooth"})};
+ if($("#pfMisGo"))$("#pfMisGo").onclick=function(){var id=this.getAttribute("data-id");if(typeof sfx==="function")sfx("tap");openCareer(id)};
  each(v.querySelectorAll(".pf-hg"),function(b){b.onclick=function(){openSkin(b.getAttribute("data-k"))}});var rl=v.querySelector(".pf-rail");if(rl0>=0&&rl)rl.scrollLeft=rl0;pfSwing(rl,rl0>=0);
  each(v.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id))openCareer(id)}});
  if($("#pfGoMap"))$("#pfGoMap").onclick=function(){showView("map")};
@@ -15972,11 +16153,11 @@ var FX=(function(){
    var an=i.animate([{transform:"translate(0,0) rotate(0)"},{transform:"translate("+sw+"px,"+(H*.5)+"px) rotate("+r/2+"deg)",offset:.5},{transform:"translate("+(-sw/2)+"px,"+(H+40)+"px) rotate("+r+"deg)"}],{duration:rnd(1800,3000),delay:rnd(0,500),easing:"cubic-bezier(.3,.4,.6,1)",fill:"backwards"});
    an.onfinish=(function(e){return function(){e.remove()}})(i)}}
  /* texto que sube y se desvanece («+1») */
- function rise(at,t,c){if(rm()||!at)return;var p=at.nodeType?mid(at):at,s=document.createElement("b");s.className="fx-rise";s.textContent=t;s.style.color=c||"#E8603C";s.style.left=p[0]+"px";s.style.top=p[1]+"px";layer().appendChild(s);
+ function rise(at,t,c){if(rm()||!at)return;var p=at.nodeType?mid(at):at,s=document.createElement("b");s.className="fx-rise";s.textContent=t;s.style.color=c||"#2F80ED";s.style.left=p[0]+"px";s.style.top=p[1]+"px";layer().appendChild(s);
   var an=s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:0},{transform:"translate(-50%,-110%) scale(1.15)",opacity:1,offset:.3},{transform:"translate(-50%,-260%) scale(1)",opacity:0}],{duration:1100,easing:"cubic-bezier(.2,.8,.3,1)"});an.onfinish=function(){s.remove()}}
  function buzz(p){try{if(!rm()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
  function bump(el,cls){if(!el||rm())return;cls=cls||"fx-bump";el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
- var PARTY=["#E8603C","#F6B53D","#2F86C6","#2E9E62","#FFFFFF","#E25C9B"];
+ var PARTY=["#2F80ED","#F6B53D","#2F86C6","#2E9E62","#FFFFFF","#E25C9B"];
  return {burst:burst,rain:rain,rise:rise,buzz:buzz,bump:bump,PARTY:PARTY,mid:mid};
 })();
 /* ================= el pasaporte como viaje (v3, dic 2026) =================
@@ -15992,7 +16173,7 @@ var FX=(function(){
    Guarda en los mismos campos de siempre: S.nick, S.grado, S.edad, S.edo y S.edoGo (solo MOR y CMX). */
 var PAS=(function(){
  var SC=[
-  {k:"n",t:"Nombre",c:"#E8603C",req:1,ic:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>'},
+  {k:"n",t:"Nombre",c:"#2F80ED",req:1,ic:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>'},
   {k:"e",t:"Estado",c:"#2F86C6",ic:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'},
   {k:"g",t:"Grado",c:"#2E9E62",req:1,ic:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.4 2.2 3 5 3s5-1.6 5-3v-4"/>'},
   {k:"a",t:"Edad",c:"#C98A0B",ic:'<rect x="5" y="11" width="14" height="8" rx="2"/><path d="M12 11V8"/><path d="M12 4.5c.9 1 .9 2 0 2.6-.9-.6-.9-1.6 0-2.6z"/>'},
@@ -16000,7 +16181,7 @@ var PAS=(function(){
  ];
  var GRADES=[["sec3","3.º de secu","Secundaria"],["p1","1.º de prepa","Prepa"],["p2","2.º de prepa","Prepa"],["p3","3.º de prepa","Prepa"],["fin","Terminé la prepa","Después"],["uni","Ya en la uni","Universidad"]];
  var AGES=[12,13,14,15,16,17,18,19,20,21,22];
- var FLAG={MOR:"#E8603C",CMX:"#2F86C6"};
+ var FLAG={MOR:"#2F80ED",CMX:"#2F86C6"};
  var cur=-1,ed=false,busy=false,closing=false,MP=null,wiping=false;
  function $p(s){return document.querySelector(s)}
  function off(){try{return localStorage.getItem("vocatlas_pas_fx")==="0"}catch(e){return false}}
@@ -16275,7 +16456,7 @@ var PAS=(function(){
   if(k==="fin"){each(document.querySelectorAll(".pv-f,.pv-stp-e"),function(b){b.onclick=function(){go(+b.getAttribute("data-i"))}});
    g.onclick=function(){if(!ready()){go(done(0)?2:0);return}finish()};
    if(ready()&&!rm()){var st=document.querySelectorAll(".pv-stp");each(st,function(s,n){setTimeout(function(){if(!s.isConnected)return;s.classList.add("in");sf("stamp");FX.buzz(8)},250+n*180)});
-    var seal=$p("#pvSeal");if(seal)setTimeout(function(){if(!seal.isConnected)return;seal.classList.add("in");setTimeout(function(){sf("win");FX.buzz([20,30,20]);FX.burst(seal,["#E8603C","#F6B53D","#FFFFFF","#2F86C6"],26,1.1);FX.rain(FX.PARTY,60)},260)},300+st.length*180)}
+    var seal=$p("#pvSeal");if(seal)setTimeout(function(){if(!seal.isConnected)return;seal.classList.add("in");setTimeout(function(){sf("win");FX.buzz([20,30,20]);FX.burst(seal,["#2F80ED","#F6B53D","#FFFFFF","#2F86C6"],26,1.1);FX.rain(FX.PARTY,60)},260)},300+st.length*180)}
    else each(document.querySelectorAll(".pv-stp,.pv-seal"),function(s){s.classList.add("in","still")})}
  }
  function nameOk(){var e=$p("#pgErr");if(busy)return;
@@ -16705,7 +16886,7 @@ function renderKit(){
  var icons=Object.keys(ICO).map(function(n){return '<div>'+ico(n,"is-lg")+n+'</div>'}).join("");
  var RBS=[["Reposo","idle","float","Carga e inicio"],["Hablando","talk","float","Cuando te explica algo"],["Pensando","think","","Mientras elige una pista"],["Contento","happy","float","Al entrar a una isla"],["Animando","wow","cheer","Antes de un reto"],["Celebrando","happy","dance","Al terminar un reto"],["Caminando","idle","walk","En el mapa y la carga"],["Triste con aliento","sad","","Error en un reto"]];
  var rbs=RBS.map(function(r){return '<div><span class="rbslot" data-m="'+r[1]+'" data-c="'+r[2]+'"></span>'+r[0]+'<small>'+r[3]+'</small></div>'}).join("");
- var TOP=[["salud","Salud","pulse","#3F9C7A"],["ing","Ingeniería","wrench","#E0843F"],["tec","Tecnología","code","#3F7DA6"],["neg","Negocios","chart","#C99A2E"],["arte","Arte","palette","#9E86BF"],["cien","Ciencias","flask","#3F7DA6"],["der","Leyes","scale","#C99A2E"],["amb","Ambiente","leaf","#3F9C7A"]];
+ var TOP=[["salud","Salud","pulse","#3F9C7A"],["ing","Ingeniería","wrench","#1E9AAE"],["tec","Tecnología","code","#3F7DA6"],["neg","Negocios","chart","#C99A2E"],["arte","Arte","palette","#9E86BF"],["cien","Ciencias","flask","#3F7DA6"],["der","Leyes","scale","#C99A2E"],["amb","Ambiente","leaf","#3F9C7A"]];
  var chips=TOP.map(function(t,i){return '<button class="ui-chip" aria-pressed="'+(i===1||i===2)+'" style="--chip:'+t[3]+'">'+ico(t[2])+t[1]+'</button>'}).join("");
  function tabs(cur){return '<div class="ui-tabs" role="navigation" aria-label="Secciones">'+[["map","Mapa"],["bulb","Probar"],["compass","Claridad"],["user","Yo"]].map(function(t,i){return '<button class="ui-tab"'+(i===cur?' aria-current="page"':"")+'>'+ico(t[0],"o")+ico(t[0]+"F","f")+t[1]+'</button>'}).join("")+'</div>'}
 

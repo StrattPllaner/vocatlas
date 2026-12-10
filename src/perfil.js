@@ -6,6 +6,14 @@ function skinOn(k){return !k||unitDone(k,1)||progOf(k).p>=1}
 function skinName(k){return k&&RUMBO.SKINS[k]?RUMBO.SKINS[k].n:"Rumbo Aviador"}
 function skinShort(k){return skinName(k).replace(/^Rumbo /,"")}
 function skinStatic(k,off){var s=RUMBO.svg("U",null,null,k||null).replace('class="rbx ','class="rbx-static ');return off?ISO.greyAll(s):s}
+/* el mismo traje, ya dibujado como imagen: el armario y la colección mueven fotos, no cientos de trazos vivos
+   (cada Rumbo en SVG son ~35 KB y cientos de nodos; con 21 colgados el scroll se trababa) */
+var SKIMG={},SKCSS=null;
+function skinCss(){if(SKCSS!==null)return SKCSS;var o=[];try{[].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}[].forEach.call(r||[],function(x){if(x.selectorText&&/\.rk-|\.rbx/.test(x.selectorText)&&!/\.rb[.\[ :]|#|\.ia-|\.pf-|\.ro-/.test(x.selectorText))o.push(x.cssText)})})}catch(e){}return SKCSS=o.join("")}
+function skinImg(k,off){var key=(k||"_")+(off?"-g":"")+(TEMA&&TEMA.dark&&TEMA.dark()?"-d":"");if(!SKIMG[key]){var s=skinStatic(k,off);
+  if(!/xmlns=/.test(s))s=s.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ');s=s.replace(/(<svg[^>]*>)/,'$1<style>'+skinCss()+'.rk-shadow{display:none}</style>');
+  try{SKIMG[key]=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}))}catch(e){SKIMG[key]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}}
+ return '<img class="sk-img" src="'+SKIMG[key]+'" alt="" decoding="async" draggable="false">'}
 function skinRb(k,extra){return '<div class="rb float '+(extra||"")+'" data-mood="idle">'+RUMBO.svg("U",null,null,k||null)+'<div class="burst"></div></div>'}
 function skinsWon(){return C.filter(function(c){return RUMBO.SKINS[c.id]&&skinOn(c.id)}).map(function(c){return c.id})}
 /* orden de la colección: el aviador, los ganados y luego los más cercanos a ganarse */
@@ -25,7 +33,7 @@ function skTile(k,i){
  var c=k?byId[k]:null,on=skinOn(k),use=(S.skin||"")===k,pg=k?progOf(k):null;
  var sub=use?"En uso":on?(k?esc(shortName(c)):"El original"):picked(k)?pg.done+" de "+pg.total:"Sin agregar";
  return '<button type="button" class="pf-sk'+(use?" is-use":"")+(on?"":" is-off")+' at-in" style="--i:'+Math.min(i,8)+'" data-k="'+k+'" aria-label="'+esc(skinName(k))+', '+(use?"en uso":on?"ganado":"por ganar")+'">'+
-  '<span class="pf-sk-rb">'+skinStatic(k,!on)+'</span>'+
+  '<span class="pf-sk-rb">'+skinImg(k,!on)+'</span>'+
   (use?'<span class="pf-bdg is-use">'+ico("check")+'</span>':'')+
   '<b>'+esc(skinShort(k))+'</b><small>'+sub+'</small>'+(!on&&pg&&picked(k)?'<i class="pf-skbar" style="--v:'+pg.p.toFixed(3)+'"></i>':'')+'</button>';
 }
@@ -102,7 +110,7 @@ function pfWard(ks){var cur=S.skin||"";
   var tag=use?'<em class="pf-hg-tag is-use">'+ico("check")+'Puesto</em>':on?'<em class="pf-hg-tag">Ganado</em>':pg&&picked(k)?'<em class="pf-hg-tag is-off">'+pg.done+'/'+pg.total+'</em>':'<em class="pf-hg-tag is-off">'+ico("lock")+'</em>';
   return '<div class="pf-hgw" role="listitem"><button type="button" class="pf-hg'+(use?' is-use':'')+(on?'':' is-off')+'" data-k="'+k+'" style="--d:'+((i%5)*.13).toFixed(2)+'s;--hc:'+(c?c.color:'#3F7DA6')+'" aria-label="'+esc(skinName(k))+', '+(use?"puesto":on?"ganado":"por ganar")+'">'+
    '<svg class="pf-hook" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 2c-5 0-7 3-7 6 0 3 3 4 5 5.5V18" fill="none" stroke="#8C9AA3" stroke-width="3" stroke-linecap="round"/><path d="M28 18 4 34c-2 1.3-1 4 1.5 4h49c2.5 0 3.5-2.7 1.5-4L32 18Z" fill="none" stroke="#B98A52" stroke-width="4" stroke-linejoin="round"/></svg>'+
-   '<span class="pf-hg-rb">'+skinStatic(k,!on)+'</span><b>'+esc(skinShort(k))+'</b>'+tag+'</button></div>'}).join("")+'</div></div>'}
+   '<span class="pf-hg-rb">'+skinImg(k,!on)+'</span><b>'+esc(skinShort(k))+'</b>'+tag+'</button></div>'}).join("")+'</div></div>'}
 function dragRail(rail,onMove){if(!rail||rail._dr)return;rail._dr=1;var x0=0,s0=0,down=false,moved=false;
  rail.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button)return;down=true;moved=false;x0=e.clientX;s0=rail.scrollLeft;rail.classList.add("is-drag")});
  window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;rail.scrollLeft=s0-dx});
@@ -111,8 +119,10 @@ function dragRail(rail,onMove){if(!rail||rail._dr)return;rail._dr=1;var x0=0,s0=
 function pfSwing(rail,keep){if(!rail)return;dragRail(rail);if(RM())return;var last=rail.scrollLeft,t0=performance.now(),a=0,v=0,raf=0;
  function step(){var now=performance.now(),dt=Math.min(50,now-t0)/16;t0=now;var sl=rail.scrollLeft,vel=(sl-last)/Math.max(dt,.5);last=sl;
   /* resorte: la velocidad del arrastre empuja los trajes y regresan solos al centro */
-  v+=(-vel*.55-a)*.12*dt;v*=Math.pow(.86,dt);a+=v*dt;a=Math.max(-22,Math.min(22,a));rail.style.setProperty("--sw",a.toFixed(2)+"deg");
-  if(Math.abs(a)>.05||Math.abs(v)>.05||Math.abs(vel)>.1)raf=requestAnimationFrame(step);else{raf=0;rail.style.setProperty("--sw","0deg")}}
+  v+=(-vel*.55-a)*.12*dt;v*=Math.pow(.86,dt);a+=v*dt;a=Math.max(-22,Math.min(22,a));put(a);
+  if(Math.abs(a)>.05||Math.abs(v)>.05||Math.abs(vel)>.1)raf=requestAnimationFrame(step);else{raf=0;put(0)}}
+ /* el giro se pone en cada gancho (no en una variable heredada del riel, que obligaba a recalcular todo el armario en cada cuadro) */
+ var hs=rail.querySelectorAll(".pf-hg"),la=null;function put(x){var t=x?"rotate("+x.toFixed(1)+"deg)":"";if(t===la)return;la=t;for(var i=0;i<hs.length;i++)hs[i].style.transform=t}
  var ix=-1,tk=0;
  rail.addEventListener("scroll",function(){if(!raf){t0=performance.now();raf=requestAnimationFrame(step)}
   /* cada traje que pasa hace «clic», como pasar ganchos en un armario */
@@ -124,7 +134,7 @@ function pfSwing(rail,keep){if(!rail)return;dragRail(rail);if(RM())return;var la
    Copa, moneda, estrella, escudo, cristal, roseta, corona, banderín, emblema con alas, panal, corazón, rosa de los vientos,
    medalla olímpica o rombo: cada carrera recibe el suyo según su lugar en la lista (vecinas nunca se repiten),
    pintado con el color de la carrera, un color de acento y un metal propio; su símbolo 3D va en el hueco de cada objeto. */
-var PF_MD2=["#F6B53D","#2F86C6","#E8603C","#2E9E62","#8A5CC7","#D9487A","#14323F","#3FB6B0"];
+var PF_MD2=["#F6B53D","#2F86C6","#2F80ED","#2E9E62","#8A5CC7","#D9487A","#14323F","#3FB6B0"];
 function pfHash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function pfShade(hex,k){var n=parseInt(String(hex).replace("#",""),16);if(isNaN(n))return hex;var r=n>>16,g=n>>8&255,b=n&255,f=function(v){return Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)))};return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
 function pfMedalArt(c,on){
@@ -187,21 +197,41 @@ function renderYo(keep){
  var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN),DAYS=typeof LEC!=="undefined"&&LEC.streak?LEC.streak():0;
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
- /* 1. portada: cielo, Rumbo en su isla, tu nombre y tu rango */
- var PC=(MC()[0]||{}).color||"#2F86C6";
- h+='<section class="pf-cov at-in" style="--i:0;--pc:'+PC+'"><div class="pf-sky pf-topo" aria-hidden="true">'+pfTopo()+'</div>'+
-  '<div class="pf-me"><div class="pf-stage">'+pfIsle()+rumboEl()+'</div>'+
-  '<div class="pf-id"><button type="button" class="pf-rk2" id="pfRk" aria-label="Rango '+RK.n+', '+(RK.i+1)+' de '+PF_RANKS.length+'. Ver cómo subir">'+pfBadge(RK.i,30)+'<span class="pf-rk2-t"><b>'+RK.n+'</b><small>Rango '+(RK.i+1)+' de '+PF_RANKS.length+'</small></span>'+ico("next","pf-rk2-go")+'</button>'+(DAYS?'<span class="pf-day" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+' '+(DAYS===1?'día':'días')+'</span>':'')+'<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2>'+
-   '<p>'+esc(skinName(S.skin||""))+'</p>'+
-   '<div class="pf-xp"><div class="pf-xpb"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><span>'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</span></div></div></div>';
- /* 2. tus números, de colores, dentro de la portada (a la derecha en pantallas anchas, abajo en el mar en celular) */
- var R=2*Math.PI*26;
- h+='<div class="pf-nums">'+
-  '<div class="pf-n pf-n-cl"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="tr"/><circle cx="32" cy="32" r="26" class="fg" style="stroke-dasharray:'+R.toFixed(1)+';stroke-dashoffset:'+(keep?R*(1-cl/100):R).toFixed(1)+'" data-off="'+(R*(1-cl/100)).toFixed(1)+'"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span><i>%</i></b><small>claridad</small></div>'+
-  '<div class="pf-n pf-n-ln"><span class="pf-ni">'+ico("check")+'</span><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?"ón":"ones")+'</small></div>'+
-  '<div class="pf-n pf-n-cr"><span class="pf-ni">'+ico("map")+'</span><b class="num"><span data-to="'+Y.done+'">'+Y.done+'</span><i>/'+NP+'</i></b><small>probada'+(Y.done===1?"":"s")+'</small></div>'+
-  '<div class="pf-n pf-n-st"><span class="pf-ni">'+ico("starF")+'</span><b class="num" data-to="'+stamps+'">'+stamps+'</b><small>sello'+(stamps===1?"":"s")+'</small></div></div></section>';
-
+ /* 1. portada al estilo de una tarjeta de jugador: una banda de color de pared a pared con Rumbo grande,
+    tu nombre arriba y, a la derecha, el armario y los ajustes. Sin isla, sin sombra en el piso y sin orillas difuminadas. */
+ var PC=(MC()[0]||{}).color||"#2F80ED";
+ var HG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1c0 1.2-2.1 1.5-2.1 3l8.6 6.1c.9.7.5 2.1-.7 2.1H4.1c-1.2 0-1.6-1.4-.7-2.1L12 8.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ var GR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+ h+='<section class="py-hero at-in" style="--i:0;--pc:'+PC+'"><i class="py-bub" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>'+
+  '<div class="py-top"><span class="py-top-l">'+(DAYS?'<span class="py-fire" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+'</span>':'')+'</span>'+
+  '<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><span class="py-top-r"><button type="button" class="py-tb" id="pfWardGo" aria-label="Tu armario">'+HG+'</button><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></span></div>'+
+  '<div class="pf-stage py-stage">'+rumboEl()+'</div></section>';
+ /* 2. debajo de la banda: tu rango (se toca para ver la escalera), cuánto te falta y tres números grandes */
+ var tops=MC().slice(0,1);
+ h+='<div class="py-body at-in" style="--i:1"><button type="button" class="py-rk" id="pfRk" aria-label="Rango '+RK.n+', '+(RK.i+1)+' de '+PF_RANKS.length+'. Ver cómo subir">'+pfBadge(RK.i,26)+'<span>'+RK.n+' · Rango '+(RK.i+1)+' de '+PF_RANKS.length+'</span>'+ico("next")+'</button>'+
+  '<div class="py-xp"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><p class="py-xpt">'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</p>'+
+  '<div class="py-three">'+
+   '<button type="button" class="py-3" id="py3Car"><span class="py-3v py-cars">'+tops.map(function(c){return '<i style="--c:'+c.color+'">'+(SIMB.has(c.id)?SIMB.icon(c.id,"a",30):esc(c.name.charAt(0)))+'</i>'}).join("")+(NP>1?'<em>+'+(NP-1)+'</em>':'')+'</span><small>Carreras</small></button>'+
+   '<div class="py-3"><b class="py-3v num" data-to="'+LN+'">'+LN+'</b><small>Lecciones</small></div>'+
+   '<div class="py-3"><b class="py-3v num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>Claridad</small></div></div>'+
+  '<div class="py-acts"><button type="button" class="py-btn" id="edPerf2">'+ico("flag")+'Editar mi perfil</button><button type="button" class="py-btn py-sq py-dn'+(TEMA.dark()?' is-night':'')+'" id="pfDN" aria-label="'+(TEMA.dark()?'Cambiar a modo día':'Cambiar a modo noche')+'"><i class="py-dn-s" aria-hidden="true"></i><i class="py-dn-m" aria-hidden="true"></i></button></div></div>';
+ /* 3. la misión: el siguiente traje que puedes ganar (o tu meta si ya no hay trajes cerca) */
+ var nk0=skinOrder().filter(function(k){return k&&!skinOn(k)&&picked(k)})[0];
+ if(nk0){var nc=byId[nk0],U=estOf(nk0).unidades,lf=0;[0,1].forEach(function(ui){if(U[ui])U[ui].lecciones.forEach(function(l){if(!lessDone(nk0,l[0]))lf++})});
+  h+='<section class="py-mis at-in" style="--i:2;--mc:'+nc.color+'"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t"><h3>¡Gana a '+esc(skinName(nk0))+'!</h3><p>'+(lf?(lf===1?'Te falta <b>1 lección</b>':'Te faltan <b>'+lf+' lecciones</b>')+' de '+esc(shortName(nc)):'Termina '+esc(shortName(nc)))+'</p></div>'+
+   '<span class="py-mis-art" aria-hidden="true">'+skinImg(nk0,false)+'</span><button type="button" class="py-mis-go" id="pfMisGo" data-id="'+nk0+'">Ir a la lección</button></section>'}
+ else h+='<section class="py-mis is-goal at-in" style="--i:2"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t">'+Y.meta+'</div><span class="py-mis-art" aria-hidden="true">'+skinImg(S.skin||"",false)+'</span>'+(Y.pr<1?'<button type="button" class="py-mis-go" id="pfGoMap">Ir al mapa</button>':'')+'</section>';
+ /* 4. resumen: iconos de color con su número, en dos columnas, sin cajas */
+ var MW=MC().filter(function(c){return progOf(c.id).p>=1}).length;
+ var rs=function(ic,v,t){return '<div class="py-rs"><span class="py-rs-i">'+ic+'</span><span><b class="num">'+v+'</b><small>'+t+'</small></span></div>'};
+ h+='<section class="at-sec at-in py-sum" style="--i:3"><div class="at-sh"><h3>Resumen</h3></div><div class="py-rsg">'+
+  rs('<svg viewBox="0 0 24 24"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg>',DAYS+' '+(DAYS===1?'día':'días'),'Racha')+
+  rs(pfBadge(RK.i,30),RK.n,'Rango')+
+  rs('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',Y.done+'/'+NP,'Probadas')+
+  rs('<svg viewBox="0 0 24 24"><path d="M7 2h10l-2.6 6h-4.8Z" fill="#2F80ED"/><path d="M9.6 8h4.8" stroke="#1C5FC0" stroke-width="1.4"/><circle cx="12" cy="15" r="7" fill="#F6C453"/><circle cx="12" cy="15" r="4.6" fill="#E3A82E"/><path d="m12 12.2.9 1.9 2 .2-1.5 1.3.5 2-1.9-1.1-1.9 1.1.5-2-1.5-1.3 2-.2Z" fill="#FFF3C4"/></svg>',MW,'Medallas')+
+  rs('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#2E9E62"/><circle cx="12" cy="11" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8.5 17h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',stamps,'Sellos')+
+  rs('<svg viewBox="0 0 24 24"><path d="M12 3.5c-2.6 0-5 2-5 4.7 0 1.4.5 2 .5 3.2 0 1.6-2.5 2.8-2.5 5.2C5 19.4 8 21 12 21s7-1.6 7-4.4c0-2.4-2.5-3.6-2.5-5.2 0-1.2.5-1.8.5-3.2 0-2.7-2.4-4.7-5-4.7Z" fill="#9B6BD6"/><circle cx="9.6" cy="10" r="1.3" fill="#fff"/><circle cx="14.4" cy="10" r="1.3" fill="#fff"/></svg>',won+'/'+tot,'Trajes')+
+ '</div></section>';
  /* 3. tu pasaporte, en chiquito: tocarlo lo abre para cambiar lo que quieras */
  var ps=[["Nombre",!!S.nick],["Estado",!!S.edo],["Grado",!!S.grado],["Edad",S.edad!=null&&S.edad!==""],["Estudiar",(S.edoGo||[]).length>0]],pd=ps.filter(function(x){return x[1]}).length;
  var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
@@ -213,7 +243,7 @@ function renderYo(keep){
  h+='<button type="button" class="pf-pp at-in" style="--i:2" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editarlo">'+
   '<span class="pf-bk2" aria-hidden="true"><span class="pf-pg pf-pg-l"><i class="pf-pg-ph">'+esc((S.nick||"?").charAt(0).toUpperCase())+'</i><span class="pf-pg-d"><small>Nombre</small><b>'+(S.nick?esc(S.nick):"—")+'</b><small>Nacionalidad</small><b>Mexicana</b></span>'+
   '<i class="pf-pg-mrz">P&lt;MEX&lt;'+esc(nk.slice(0,8))+'&lt;&lt;&lt;&lt;&lt;&lt;&lt;</i></span>'+
-  '<span class="pf-pg pf-pg-r">'+stp(!!hereN,hereN,'s-ov',"#C8452B",-8,10,6)+stp(!!S.grado,S.grado?gradoName(S.grado):"",'s-rc',"#2F6FB0",6,46,30)+stp(typeof S.edad==="number",S.edad+" años",'s-ci',"#2E8B57",-4,8,58)+stp(!!goN,goN||"",'s-db',"#7A4FC0",4,64,4)+'</span></span>'+
+  '<span class="pf-pg pf-pg-r">'+stp(!!hereN,hereN,'s-ov',"#C23B5A",-8,10,6)+stp(!!S.grado,S.grado?gradoName(S.grado):"",'s-rc',"#2F6FB0",6,46,30)+stp(typeof S.edad==="number",S.edad+" años",'s-ci',"#2E8B57",-4,8,58)+stp(!!goN,goN||"",'s-db',"#7A4FC0",4,64,4)+'</span></span>'+
   '<span class="pf-pp-t"><b>Mi pasaporte</b><small>'+pd+' de 5 sellos</small><em class="pf-pp-e">'+(pd<5?"Completar":"Editar")+ico("next")+'</em></span>'+
   '<span class="pf-pp-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
  /* 4. tu armario: los trajes de Rumbo colgados en ganchos; se desliza de lado y se mecen */
@@ -221,15 +251,12 @@ function renderYo(keep){
 pfWard(skinOrder())+'</section>';
  /* 5. medallas: la medalla de la cima de cada torre, cuando terminas todas las lecciones de una carrera */
  h+=pfMedals();
- /* 3. meta */
- h+='<section class="pf-goal at-in" style="--i:4"><i class="pf-gl-sh" aria-hidden="true"></i><i class="pf-gl-sp" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="pf-goal-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path class="pf-flg" d="M6.5 4.5c3-1.6 5.2 1.4 8.4 0 1-.4 2-.4 2.8 0v8c-.8-.4-1.8-.4-2.8 0-3.2 1.4-5.4-1.6-8.4 0Z" fill="currentColor"/></svg></span><div class="pf-goal-t"><div class="pf-eb">Tu siguiente misión</div>'+Y.meta+'<div class="ui-prog is-gold" style="--v:'+(keep?Y.pr.toFixed(3):0)+'" data-v="'+Y.pr.toFixed(3)+'"><i></i></div>'+(Y.pr<1?'<button type="button" class="pf-goal-go" id="pfGoMap">Ir al mapa'+ico("next")+'</button>':'')+'</div></section>';
  /* 6. ajustes: filas sueltas con su ícono de color, sin cajas; el día o noche y los sonidos se cambian ahí mismo */
  var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
- h+='<section class="at-sec at-in pf-aj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
+ h+='<section class="at-sec at-in pf-aj" id="pfAj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
   r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
   r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
   r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
-  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#E8603C")+
   '<div class="pf-r2 is-tema'+(TEMA.dark()?' is-night':'')+'" style="--tc:'+(TEMA.dark()?'#3A4E8C':'#F6B53D')+'"><span class="pf-r2-ic pf-sm" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i></span><span class="pf-r2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></span><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
   '<button type="button" class="pf-r2" id="pfSnd" role="switch" aria-checked="'+SFX.on+'" style="--tc:#E0A72E"><span class="pf-r2-ic">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-r2-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
   '<div class="pf-r2 is-edo" style="--tc:#2E9E62"><span class="pf-r2-ic">'+ico("globe")+'</span><span class="pf-r2-t"><b id="yEdoLab">Mis estados</b><span>Dónde vives y dónde quieres estudiar</span></span></div><div class="pf-edw">'+edoWidget("y","yEdoLab")+'</div>'+
@@ -239,8 +266,7 @@ pfWard(skinOrder())+'</section>';
   '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'+'</section></div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
- if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var p=v.querySelector(".pf-goal .ui-prog");if(p)p.style.setProperty("--v",p.getAttribute("data-v"));
-  var x=v.querySelector(".pf-xpb i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"));var r=v.querySelector(".pf-n-cl .fg");if(r)r.style.strokeDashoffset=r.getAttribute("data-off")})})}
+ if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
  $("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
@@ -252,7 +278,11 @@ pfWard(skinOrder())+'</section>';
  if($("#ctPrem"))$("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  $("#chg").onclick=function(){appToQuiz()};
  $("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");renderYo(true)};
- $("#pfAll").onclick=openSkins;$("#pfRk").onclick=openRanks;
+ $("#pfAll").onclick=openSkins;$("#pfRk").onclick=openRanks;$("#pfDN").onclick=function(){var b=this;if(typeof sfx==="function")sfx("toggle");b.classList.toggle("is-night");setTimeout(function(){TEMA.set(TEMA.dark()?"light":"dark");themeChanged();renderYo(true)},RM()?0:420)};$("#pfWardGo").onclick=openSkins;
+ $("#py3Car").onclick=function(){openPicker("edit")};
+ /* el engrane baja con suavidad hasta los ajustes */
+ $("#pfGear").onclick=function(){var a=$("#pfAj");if(!a)return;if(typeof sfx==="function")sfx("swipe");v.scrollTo({top:a.offsetTop-12,behavior:RM()?"auto":"smooth"})};
+ if($("#pfMisGo"))$("#pfMisGo").onclick=function(){var id=this.getAttribute("data-id");if(typeof sfx==="function")sfx("tap");openCareer(id)};
  each(v.querySelectorAll(".pf-hg"),function(b){b.onclick=function(){openSkin(b.getAttribute("data-k"))}});var rl=v.querySelector(".pf-rail");if(rl0>=0&&rl)rl.scrollLeft=rl0;pfSwing(rl,rl0>=0);
  each(v.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id))openCareer(id)}});
  if($("#pfGoMap"))$("#pfGoMap").onclick=function(){showView("map")};

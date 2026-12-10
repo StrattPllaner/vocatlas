@@ -30,7 +30,7 @@
 
  /* ---------- Ing. Civil: edificio en obra con estructura y grúa torre ---------- */
  function civil_s(d){
-  var g=plat("#D8CBA8","#9A8660"),s="",x=-24,y=-18,w=26,dd=22,ST="#8C96A3",OR="#E8603C";
+  var g=plat("#D8CBA8","#9A8660"),s="",x=-24,y=-18,w=26,dd=22,ST="#8C96A3",OR="#1E9AAE";
   s+=sh(x,y,w,dd,30);
   /* planta baja terminada y pisos de estructura con losas */
   var V3=H.v3&&H.v3();
