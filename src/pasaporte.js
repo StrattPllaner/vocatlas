@@ -96,25 +96,54 @@ var PAS=(function(){
  function handBox(cls,pose,mirror){var h=typeof RUMBO!=="undefined"&&RUMBO.hand?RUMBO.hand(pose,mirror):'';return '<i class="pv-gl '+cls+'">'+h+'</i>'}
  function portHTML(){var r=typeof rumboEl==="function"?rumboEl("idle left").replace('data-mood="idle"','data-mood="idle" data-side=".45"'):'';
   return '<span class="hb-rb pv-av rise">'+ringSVG(0)+'<span class="pv-pk">'+r+'</span>'+ringSVG(1)+handBox("pv-gl-grip","agarre",1)+handBox("pv-gl-pt","señalar",0)+'</span>'}
- /* las manos se ponen en su pose al aparecer y cambian solas: la de la orilla aprieta y se acomoda, la otra señala,
-    saluda o cuenta mientras habla. La cara también cambia: cada escena tiene su repertorio de gestos. */
- var PO={t:0,i:0};
- var FACES={n:[["happy","nod"],["wink",null],["curious","tilt"],["joy",null],["wow","look"]],e:[["curious","look"],["wow",null],["happy","nod"],["think","look"],["joy",null]],
-  g:[["think","tilt"],["happy","nod"],["curious","look"],["wink",null]],a:[["curious","look"],["wow",null],["think","tilt"],["happy","nod"]],
-  v:[["happy","look"],["wow",null],["joy","nod"],["wink",null],["curious","tilt"]],fin:[["joy",null],["happy","nod"],["wink",null],["wow",null]]};
- function poRb(){return document.querySelector("#pv .pv-pk .rb")}
- function poHands(){var g=document.querySelector("#pv .pv-gl-grip .rbh"),p=document.querySelector("#pv .pv-gl-pt .rbh");return {g:g,p:p}}
- function poStart(){poStop();if(typeof RUMBO==="undefined"||!RUMBO.handTo)return;var H=poHands();RUMBO.handTo(H.g,"abierta",0);RUMBO.handTo(H.p,"relajada",0);
-  setTimeout(function(){var H2=poHands();RUMBO.handTo(H2.g,"agarre",380)},rm()?0:520);
-  setTimeout(function(){var H2=poHands();RUMBO.handTo(H2.p,"señalar",360)},rm()?0:760);
-  if(rm())return;
-  PO.t=setInterval(function(){var rb=poRb(),pv=document.querySelector("#pv");if(!rb||!pv){poStop();return}var H2=poHands();PO.i++;
-   if(rb.classList.contains("talking")){/* habla: la mano acompaña con ademanes distintos */var G=["saludo","señalar","abierta","uno","señalar","relajada"];RUMBO.handTo(H2.p,G[PO.i%G.length],300);return}
-   if(PO.i%2===0){/* gesto de cara nuevo cada ~4 s */var L=FACES[pv.getAttribute("data-k")]||FACES.n,F=L[(PO.i/2)%L.length];if(typeof mood==="function")try{mood(rb,F[0],F[1])}catch(e){}}
-   /* la mano de la orilla aprieta un instante y suelta, como quien se acomoda */
-   if(PO.i%3===0){RUMBO.handTo(H2.g,"apretar",220);setTimeout(function(){RUMBO.handTo(poHands().g,"agarre",380)},420)}
-   RUMBO.handTo(H2.p,PO.i%5===0?"pulgar":"señalar",340)},2000)}
- function poStop(){if(PO.t){clearInterval(PO.t);PO.t=0}}
+ /* ---------- las manos y la cara del ojo de buey ----------
+    Cada apartado tiene su pose, coherente con lo que pregunta Rumbo:
+      Nombre: saluda con la mano abierta junto a la cabeza (se presenta).
+      Ubicación: se asoma y señala hacia abajo, al mapa, con golpecitos del índice.
+      Grado: piensa, con la mano bajo la barbilla y el índice que tamborilea.
+      Edad: cuenta con los dedos (uno, dos, tres, cuatro, cinco) mirando los números.
+      Estudiar: se hace visera con la mano y busca a lo lejos.
+      Pasaporte: festeja con las dos manos arriba.
+    La otra mano se agarra de la orilla (dedos colgando por fuera) y la aprieta de vez en cuando.
+    Posición y giro van con resortes (llegan con un pequeño rebote) y las poses de los dedos con handTo.
+    Coordenadas: % del círculo; x,y es la muñeca; r = giro de los dedos (0 hacia arriba, 180 hacia abajo). */
+ var GRIP={x:23,y:73,r:-136,p:"agarre"};
+ function wv(t,per){return Math.sin(t*2*Math.PI/per)}
+ function burst(t,on,off){var c=t%(on+off);return c<on?Math.sin(Math.PI*c/on):0}
+ var POSE={
+  n:function(t,tk){var w=burst(t,2.2,2.6);return {R:{x:93,y:34-3*w,r:12+20*w*wv(t,.62),p:"saludo"},L:GRIP,face:["happy","wink","joy"],look:null}},
+  e:function(t,tk){var tp=Math.max(0,wv(t,.5))*burst(t,1.6,1.8);return {R:{x:88,y:60+4*tp,r:148-6*tp,p:"uno"},L:{x:21,y:72,r:-140,p:"agarre"},face:["curious","wow","happy"],look:"#pvSc"}},
+  g:function(t,tk){var tap=Math.floor(t/.34)%2&&burst(t,2,1.6)>0;return {R:{x:72,y:84,r:-38+3*wv(t,3),p:tap?"pensar2":"pensar"},L:GRIP,face:["think","curious","think"],look:null}},
+  a:function(t,tk){var Q=["uno","dos","tres","cuatro","abierta"],i=Math.floor(t/1.1)%6,b=Math.max(0,1-(t%1.1)/.25);return {R:{x:95,y:36-3*b,r:8+6*b,p:i<5?Q[i]:"relajada"},L:GRIP,face:["curious","wow","happy"],look:".pv-big"}},
+  v:function(t,tk){return {R:{x:83,y:15+1.5*wv(t,3.2),r:-84+6*wv(t,4.4),p:"visera"},L:GRIP,face:["wow","curious","happy"],look:null,up:1}},
+  /* pasaporte: completo = festeja con las dos manos arriba; si falta algo, señala hacia abajo lo que falta, pensativo */
+  fin:function(t,tk){if(!ready()){var tp=Math.max(0,wv(t,.5))*burst(t,1.4,2);return {R:{x:90,y:66+3*tp,r:160,p:"uno"},L:GRIP,face:["think","curious","happy"],look:null}}
+   var sh=wv(t,.5);return {R:{x:97,y:8,r:18+14*sh,p:"celebra"},L:{x:3,y:8,r:-18-14*sh,p:"celebra"},face:["joy","happy","wink"],look:null}}};
+ var PO={raf:0,t0:0,k:"",H:null,fi:0,fT:0,sq:0};
+ function poEls(){var av=document.querySelector("#pv .pv-av");if(!av)return null;return {av:av,rb:av.querySelector(".pv-pk .rb"),R:av.querySelector(".pv-gl-pt"),L:av.querySelector(".pv-gl-grip")}}
+ function poSet(el,h){el.style.left=h.x.toFixed(2)+"%";el.style.top=h.y.toFixed(2)+"%";el.style.transform="translate(-50%,-81%) rotate("+h.r.toFixed(1)+"deg)"}
+ function poStart(){var E=poEls();if(!E||typeof RUMBO==="undefined"||!RUMBO.handTo)return;var pv=document.querySelector("#pv"),k=pv.getAttribute("data-k")||"n",F=POSE[k]||POSE.n;
+  PO.k=k;PO.t0=performance.now();PO.fi=0;PO.fT=0;
+  /* mirada de la escena */
+  if(E.rb){var f0=F(0,0);if(f0.look)E.rb.setAttribute("data-look",f0.look);else E.rb.removeAttribute("data-look");E.rb.classList.toggle("g-u",!!f0.up)}
+  if(!PO.H){var f1=F(0,0);PO.H={R:{x:f1.R.x,y:f1.R.y+30,r:f1.R.r,vx:0,vy:0,vr:0,p:""},L:{x:f1.L.x,y:f1.L.y+30,r:f1.L.r,vx:0,vy:0,vr:0,p:""}}}
+  if(rm()){var f2=F(0,0);["R","L"].forEach(function(s){var h=f2[s],el=E[s];if(!el)return;poSet(el,h);RUMBO.handTo(el.querySelector(".rbh"),h.p,0)});return}
+  if(!PO.raf)PO.raf=requestAnimationFrame(poFrame)}
+ function poFrame(now){PO.raf=0;var E=poEls();if(!E||!E.rb){PO.H=null;return}
+  var t=(now-PO.t0)/1000,F=POSE[PO.k]||POSE.n,tk=E.rb.classList.contains("talking"),tg=F(t,tk),dt=Math.min(.05,(now-(PO.last||now))/1000);PO.last=now;
+  ["R","L"].forEach(function(s){var h=PO.H[s],g=tg[s],el=E[s];if(!el)return;
+   /* al hablar, la mano que gesticula marca el ritmo (sube un poco con cada frase) */
+   var gy=g.y+(s==="R"&&tk&&PO.k!=="fin"?-2.4*Math.abs(wv(t,.42)):0),gr=g.r+(s==="R"&&tk?4*wv(t,.84):0);
+   /* la de la orilla: apretón cada tanto */
+   var gp=g.p;if(s==="L"&&g.p==="agarre"&&(t%5.2)>4.6)gp="apretar";
+   /* resortes: rigidez distinta en cada mano, así nunca se mueven igual */
+   var K=s==="R"?150:120,C=s==="R"?13:12;
+   h.vx+=(-K*(h.x-g.x)-C*h.vx)*dt;h.x+=h.vx*dt;h.vy+=(-K*(h.y-gy)-C*h.vy)*dt;h.y+=h.vy*dt;h.vr+=(-K*(h.r-gr)-C*h.vr)*dt;h.r+=h.vr*dt;
+   poSet(el,h);if(h.p!==gp){h.p=gp;RUMBO.handTo(el.querySelector(".rbh"),gp,gp==="apretar"||g.p===gp&&gp.indexOf("pensar")===0?160:300)}});
+  /* cara: gestos de la escena, uno cada ~3.5 s, sin pisar lo que dice */
+  if(!tk&&t-PO.fT>3.4){PO.fT=t;var L=tg.face,m=L[PO.fi++%L.length];if(typeof mood==="function")try{mood(E.rb,m,PO.fi%2?"nod":null)}catch(e){}}
+  PO.raf=requestAnimationFrame(poFrame)}
+ function poStop(){if(PO.raf){cancelAnimationFrame(PO.raf);PO.raf=0}PO.H=null}
  /* el logo de la app: la V de manecillas. mono = todo en un color, para grabarlo en dorado sobre la tapa */
  function vlogo(cls,mono){var t1=mono?'currentColor" fill-opacity=".55':'#9FB3C4',t2=mono?'currentColor" fill-opacity=".85':'#2F80ED',hub=mono?'none':'#1C5FC0';
   return '<svg class="'+cls+'" viewBox="44 62 388 388" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="'+t1+'"/><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="'+t2+'"/></g><circle cx="238" cy="378" r="41" fill="'+hub+'" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg>'}

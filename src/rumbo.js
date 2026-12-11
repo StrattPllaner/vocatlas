@@ -1025,7 +1025,10 @@ var RUMBO=(function(){
     con un resorte (cada dedo a su ritmo, el pulgar primero), igual que en el personaje. ---------- */
  var HPS={relajada:{c:[.14,.22,.3,.4],s:.98,t:-62,v:-1},saludo:{c:[0,0,0,0],s:1.25,t:-74,v:1},"señalar":{c:[.7,0,1,1],s:.9,t:-20,v:-1},pulgar:{c:[0,1,1,1],s:.8,t:-92,v:1},
   "puño":{c:[.6,1,1,1],s:.8,t:-24,v:-1},uno:{c:[.7,0,1,1],s:.9,t:-20,v:1},abierta:{c:[.05,.04,.06,.1],s:1.45,t:-80,v:1},
-  agarre:{c:[.6,.78,.84,.9],s:1,t:-30,v:-1},apretar:{c:[.75,.92,.95,.98],s:.96,t:-24,v:-1}};
+  agarre:{c:[.3,.38,.44,.5],s:.92,t:-40,v:-1},apretar:{c:[.45,.55,.6,.66],s:.88,t:-34,v:-1},
+  dos:{c:[.7,0,0,1],s:1.1,t:-20,v:1},tres:{c:[.7,0,0,0],s:1.1,t:-20,v:1},cuatro:{c:[1,0,0,0],s:1.15,t:-10,v:1},
+  pensar:{c:[.35,.12,.55,.7],s:.9,t:-44,v:-1},pensar2:{c:[.35,.42,.55,.7],s:.9,t:-44,v:-1},visera:{c:[.12,0,0,.02],s:.62,t:-24,v:-1},
+  celebra:{c:[0,0,0,0],s:1.5,t:-86,v:1}};
  var HN=0;
  function hand(pose,mirror){var id="rbhs"+(++HN);return '<svg class="rbh" viewBox="-10 -17 20 21" aria-hidden="true" data-pose="'+(pose||"relajada")+'"><g transform="scale('+(mirror?-1:1)+' 1)">'+handRig(id,mirror?-1:1)+'</g></svg>'}
  function hset(el,c,t,s,v){if(!el)return;var Q=function(q){return el.querySelector("."+q)},f2=function(n){return Math.round(n*100)/100};
@@ -1053,6 +1056,8 @@ var RUMBO=(function(){
  function skin(k){if(k!==undefined)skinCur=SKINS[k]?k:null;return skinCur}
  return {hand:hand,handTo:handTo,HPS:HPS,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
+/* para revisar poses desde la consola (y las pruebas): window.__RUMBO */
+if(typeof window!=="undefined")window.__RUMBO=RUMBO;
 /* Rumbo en 3D en toda la app (vendor/3d/rumbo3d.js). Si el navegador no tiene WebGL, se queda el dibujo plano. */
 /* diciembre: apagado. En teléfono trababa la app (cada Rumbo se calculaba dos veces y se copiaba de WebGL a un lienzo en
    cada cuadro) y al caminar volteaba de lado. Para volver a prenderlo basta con R3D_ON=true. */
