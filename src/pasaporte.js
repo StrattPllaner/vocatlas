@@ -43,7 +43,7 @@ var FX=(function(){
 var PAS=(function(){
  var SC=[
   {k:"n",t:"Nombre",c:"#2F80ED",req:1,ic:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>'},
-  {k:"e",t:"Estado",c:"#2F86C6",ic:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'},
+  {k:"e",t:"Ubicación",c:"#2F86C6",ic:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'},
   {k:"g",t:"Grado",c:"#2E9E62",req:1,ic:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.4 2.2 3 5 3s5-1.6 5-3v-4"/>'},
   {k:"a",t:"Edad",c:"#C98A0B",ic:'<rect x="5" y="11" width="14" height="8" rx="2"/><path d="M12 11V8"/><path d="M12 4.5c.9 1 .9 2 0 2.6-.9-.6-.9-1.6 0-2.6z"/>'},
   {k:"v",t:"Estudiar",c:"#8A5CC7",ic:'<path d="M6 21V4"/><path d="M6 5h11l-3 4 3 4H6"/>'}
@@ -86,30 +86,45 @@ var PAS=(function(){
    '<button type="button" class="pv-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button>'+
   '</div>';
  }
+ /* el logo de la app: la V de manecillas. mono = todo en un color, para grabarlo en dorado sobre la tapa */
+ function vlogo(cls,mono){var t1=mono?'currentColor" fill-opacity=".55':'#9FB3C4',t2=mono?'currentColor" fill-opacity=".85':'#2F80ED',hub=mono?'none':'#1C5FC0';
+  return '<svg class="'+cls+'" viewBox="44 62 388 388" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="'+t1+'"/><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="'+t2+'"/></g><circle cx="238" cy="378" r="41" fill="'+hub+'" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg>'}
+ /* el guante de Rumbo (la misma silueta que usa el personaje), girado para pellizcar la orilla de la tapa */
+ function gloveHTML(){var G="M-3.4 3.6L-3.6 .6C-5.6 .4 -6.8 -1.4 -5.8 -2.8C-5 -3.8 -3.8 -3.4 -3.3 -2.4L-3.2 -5.4C-3.2 -7.4 -.8 -7.4 -.8 -5.4L-.8 -6.6C-.8 -8.8 1.8 -8.8 1.8 -6.6L1.8 -5.8C1.8 -7.8 4.4 -7.8 4.4 -5.8L4.4 -3.2C4.8 -4.6 6.8 -4.2 6.4 -2.6L5.2 1.6C4.8 3 4.2 3.6 3.6 3.6Z";
+  return '<i class="pvi-hand"><svg viewBox="-9.5 -8 17 16"><g transform="rotate(-90)" stroke="#4B2A13" stroke-linejoin="round" stroke-linecap="round"><path d="'+G+'" fill="#FFFFFF" stroke-width=".8"/><path d="M-.8 -4.8V-2.4M1.8 -4.4V-2.2M4.4 -2.6V-1" stroke="#D9D6D0" stroke-width=".8"/><rect x="-3.8" y="3" width="8" height="2.6" rx="1.3" fill="#E4E2DE" stroke-width=".75"/></g></svg></i>'}
  /* ---------- al abrirlo desde Yo: el pasaporte cae sobre la mesa, la tapa se abre y la cámara entra a la página ---------- */
  function introHTML(){var ph=typeof skinImg==="function"?skinImg(S.skin||""):(typeof rumboEl==="function"?rumboEl("happy"):'');
   return '<div class="pv-intro" id="pvIntro" aria-hidden="true"><i class="pvi-light"></i><div class="pvi-book">'+
-   '<div class="pvi-pg"><span class="pvi-ph">'+ph+'</span><i class="pvi-ln"></i><i class="pvi-ln"></i><i class="pvi-ln is-s"></i><i class="pvi-ln is-s"></i><span class="pvi-stp"></span></div>'+
-   '<div class="pvi-cv"><div class="pvi-f"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c-9 8-9 40 0 48M32 8c9 8 9 40 0 48"/></svg><b>Pasaporte</b><small>Vocatlas</small>'+(nk()?'<em>'+esc(nk())+'</em>':'')+'</div><div class="pvi-b"></div></div></div></div>'}
- function intro(done){var el=$p("#pvIntro");if(!el){done();return}var fin=false;
-  function end(){if(fin)return;fin=true;done();el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},620)}
-  setTimeout(function(){if(!fin)sf("whoosh")},560);
-  el.onclick=end;setTimeout(end,1500)}
+   '<div class="pvi-pg"><div class="pvi-top"><span class="pvi-ph">'+ph+'</span><span class="pvi-lns"><i class="pvi-ln is-s"></i><i class="pvi-ln is-b"></i><i class="pvi-ln"></i><i class="pvi-ln is-s"></i></span></div><i class="pvi-mrz"></i><i class="pvi-mrz"></i><span class="pvi-stp"></span></div>'+
+   '<div class="pvi-cv"><div class="pvi-f">'+vlogo("pvi-v",1)+'<b>Pasaporte</b><small>de explorador</small>'+(nk()?'<em>'+esc(nk())+'</em>':'')+'</div><div class="pvi-b"></div>'+gloveHTML()+'</div></div></div>'}
+ function intro(done){var el=$p("#pvIntro");if(!el){done();return}var fin=false,T=[];
+  function end(){if(fin)return;fin=true;T.forEach(clearTimeout);done();el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},620)}
+  T.push(setTimeout(function(){sf("tap")},820),setTimeout(function(){sf("whoosh")},950),setTimeout(function(){sf("stamp")},1760));
+  el.onclick=end;T.push(setTimeout(end,2300))}
  function dockUpd(){var d=$p("#pvDock");if(!d)return;d.innerHTML=dock();bindDock()}
  function bindDock(){each(document.querySelectorAll(".pv-slot"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(i!==cur&&!closing&&!wiping){busy=false;go(i)}}})}
 
  /* ---------- el sello vuela desde lo que elegiste hasta su lugar arriba ---------- */
+ /* el sellador: mango de madera, base y el hule entintado del color del sello */
+ function stamperHTML(c){return '<svg viewBox="0 0 80 100" aria-hidden="true"><g stroke="#3A2416" stroke-width="2.2" stroke-linejoin="round"><path d="M32 30h16l3 32H29Z" fill="#8F5A33"/><circle cx="40" cy="19" r="15" fill="#B47744"/><ellipse cx="34.5" cy="13.5" rx="5" ry="3.4" fill="#D9A06C" stroke="none"/>'+
+  '<rect x="17" y="59" width="46" height="9" rx="3" fill="#1C3A5E"/><rect x="9" y="66" width="62" height="18" rx="4" fill="#24507F"/><rect x="11" y="84" width="58" height="7" rx="2" fill="'+c+'"/></g><path d="M14 70h52" stroke="rgba(255,255,255,.25)" stroke-width="2.5" stroke-linecap="round"/></svg>'}
+ /* baja sobre el lugar, presiona (ahí aparece la tinta), y se levanta */
+ function press(host,el,c,w,cb){if(!el||!host)return;var hr=host.getBoundingClientRect(),r=el.getBoundingClientRect(),t=document.createElement("span");t.className="pv-stamper";t.innerHTML=stamperHTML(c);
+  t.style.left=(r.left-hr.left+r.width/2)+"px";t.style.top=(r.top-hr.top+r.height/2+w*.1)+"px";t.style.width=w+"px";host.appendChild(t);
+  var an=t.animate([{transform:"translate(-50%,-190%) rotate(-12deg)",opacity:0},{transform:"translate(-50%,-135%) rotate(4deg)",opacity:1,offset:.32},{transform:"translate(-50%,-100%) scale(1.04,.9)",offset:.52},{transform:"translate(-50%,-100%) scale(1.04,.9)",offset:.64},{transform:"translate(-50%,-150%) rotate(-6deg)",opacity:1,offset:.84},{transform:"translate(-40%,-200%) rotate(-14deg)",opacity:0}],{duration:820,easing:"cubic-bezier(.45,0,.35,1)"});
+  setTimeout(function(){if(el.isConnected)cb&&cb()},430);an.onfinish=function(){t.remove()};setTimeout(function(){if(t.isConnected)t.remove()},1300)}
  function earn(i,from){
   var slot=$p('.pv-slot[data-i="'+i+'"]');dockUpd();slot=$p('.pv-slot[data-i="'+i+'"]');if(!slot)return;
   if(rm()||!from){sf("stamp");return}
-  var a=from.getBoundingClientRect(),b=slot.getBoundingClientRect(),s=document.createElement("span");s.className="pv-flystamp";s.style.setProperty("--c",SC[i].c);s.innerHTML=ico(i);
+  var a=from.getBoundingClientRect(),b=slot.getBoundingClientRect(),s=document.createElement("span");s.className="pv-flystamp";s.style.setProperty("--c",SC[i].c);s.innerHTML=stamperHTML(SC[i].c);
   var sz=64;s.style.cssText+=";left:"+(a.left+a.width/2-sz/2)+"px;top:"+(a.top+a.height/2-sz/2)+"px;width:"+sz+"px;height:"+sz+"px";document.body.appendChild(s);
   slot.classList.add("wait");
-  var dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),k=b.width/sz;
-  var an=s.animate([{transform:"translate(0,0) scale(.3) rotate(-30deg)",opacity:0},{transform:"translate(0,-30px) scale(1.25) rotate(8deg)",opacity:1,offset:.28},{transform:"translate("+dx*.5+"px,"+(dy*.5-60)+"px) scale(1) rotate(-6deg)",offset:.6},{transform:"translate("+dx+"px,"+dy+"px) scale("+k+") rotate(0)",opacity:1}],{duration:820,easing:"cubic-bezier(.4,0,.3,1)"});
+  var dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2)-sz*.42,k=Math.max(.7,b.width/sz);
+  var an=s.animate([{transform:"translate(0,0) scale(.3) rotate(-30deg)",opacity:0},{transform:"translate(0,-30px) scale(1.2) rotate(8deg)",opacity:1,offset:.22},{transform:"translate("+dx*.55+"px,"+(dy*.5-70)+"px) scale(1) rotate(-8deg)",offset:.5},{transform:"translate("+dx+"px,"+(dy-34)+"px) scale("+k+") rotate(0)",offset:.72},{transform:"translate("+dx+"px,"+dy+"px) scale("+k*1.05+","+k*.88+")",offset:.86},{transform:"translate("+dx+"px,"+(dy-40)+"px) scale("+k+")",opacity:0}],{duration:1050,easing:"cubic-bezier(.4,0,.3,1)"});
+  setTimeout(function(){slot.classList.remove("wait");slot.classList.remove("pop");void slot.offsetWidth;slot.classList.add("pop");sf("stamp");FX.buzz(14);FX.burst(slot,[SC[i].c,"#F6B53D","#FFFFFF"],14,.7);FX.rise(slot,"+1",SC[i].c)},900);
   sf("pop");
-  an.onfinish=function(){s.remove();slot.classList.remove("wait");slot.classList.remove("pop");void slot.offsetWidth;slot.classList.add("pop");sf("stamp");FX.buzz(14);FX.burst(slot,[SC[i].c,"#F6B53D","#FFFFFF"],14,.7);FX.rise(slot,"+1",SC[i].c)};
-  setTimeout(function(){if(s.isConnected)s.remove()},1300)}
+  an.onfinish=function(){s.remove()};
+  setTimeout(function(){if(s.isConnected)s.remove();slot.classList.remove("wait")},1500)}
 
  /* ---------- cambiar de escena: pasan nubes por enfrente ---------- */
  function wipe(mid){
@@ -136,7 +151,7 @@ var PAS=(function(){
   if(i===0)return first?null:talk(n?"¿Cambiamos tu nombre?":"¿Cómo te llamo?","idle","look");
   if(i===1)return talk(n?"¡Despegamos, "+n+"! ¿Dónde vives? Toca tu estado.":"¿Dónde vives? Toca tu estado.","happy","look");
   if(i===2)return talk("¿En qué parada del camino vas?","think","look");
-  if(i===3)return talk("¿Cuántos años tienes? Desliza los números.","idle","tilt");
+  if(i===3)return talk("A ver… ¿cuántos años tienes? Desliza los números.","curious","tilt");
   if(i===4)return talk("¿Dónde te ves estudiando? Planta tu bandera.","happy","look");
   return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.",ready()?"happy":"think",ready()?"jump":null)}
  function advance(from,d){var n=nextOpen(from);setTimeout(function(){if(cur===from&&!closing)go(n)},rm()?200:(d||900))}
@@ -144,7 +159,7 @@ var PAS=(function(){
  /* ---------- escenas ---------- */
  function scene(i){
   if(i>=SC.length)return finale();var k=SC[i].k;
-  if(k==="n")return '<section class="pv-s pv-cover-s" aria-labelledby="pvQ"><div class="pv-book" id="pvBook"><div class="pv-cover"><svg class="pv-emb" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="19"/><path d="M32 12l5 20h-10z"/><path d="M32 52l-5-20h10z" opacity=".55"/></svg>'+
+  if(k==="n")return '<section class="pv-s pv-cover-s" aria-labelledby="pvQ"><div class="pv-book" id="pvBook"><div class="pv-cover">'+vlogo("pv-emb",1)+''+
    '<b class="pv-ct">Pasaporte</b><small>de explorador · Vocatlas</small><span class="pv-gold" id="pvGold">'+esc(nk()||"")+'</span></div></div>'+
    '<div class="pv-card pv-card-n"><h2 class="pv-q" id="pvQ">¿Cómo te llamo?</h2><label class="sr" for="pgNick">Tu nombre o apodo</label>'+
    '<input id="pgNick" class="pv-in pv-focus" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Escribe tu nombre o apodo" value="'+esc(S.nick||"")+'">'+
@@ -156,7 +171,7 @@ var PAS=(function(){
    '<span class="pv-hop" id="pvHop" aria-hidden="true">'+(typeof rumboEl==="function"?rumboEl("happy"):'')+'</span></div>'+
    '<button type="button" class="pv-link" data-g="otro" aria-pressed="'+(S.grado==="otro")+'">Otro grado</button></section>';
   if(k==="a")return '<section class="pv-s pv-age-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">¿Cuántos años tienes?</h2>'+
-   '<div class="pv-big" aria-hidden="true"><b id="pvAgeBig">'+(typeof S.edad==="number"?(S.edad>=22?"22+":S.edad):"15")+'</b><small>años</small></div>'+
+   '<div class="pv-big" aria-hidden="true"><b id="pvAgeBig">'+(typeof S.edad==="number"?(S.edad>=22?"22+":S.edad):"15")+'</b><small>años</small></div><p class="pv-cap" id="pvAgeCap" aria-hidden="true">'+ageCap(typeof S.edad==="number"?S.edad:15)+'</p>'+
    '<div class="pv-rib-w"><div class="pv-rib" id="pvRib" tabindex="0" role="spinbutton" aria-labelledby="pvQ" aria-valuemin="12" aria-valuemax="22"><i class="pv-rpad"></i>'+AGES.map(function(n){return '<span class="pv-ri" data-a="'+n+'">'+(n===22?'22+':n)+'</span>'}).join("")+'<i class="pv-rpad"></i></div><i class="pv-lens" aria-hidden="true"></i></div>'+
    '<div class="pv-card pv-card-a"><button type="button" class="pv-go" id="pvGo">Esa es mi edad'+ARW+'</button><button type="button" class="pv-link" id="pgNoAge" aria-pressed="'+(S.edad==="no")+'">Prefiero no decirlo</button></div></section>';
   return finale();
@@ -166,19 +181,21 @@ var PAS=(function(){
  /* ---------- el mapa gigante ---------- */
  function geo(){return typeof CAT!=="undefined"&&CAT.mx?CAT.mx:null}
  function nb(){return typeof CAT!=="undefined"&&CAT.mxv?CAT.mxv:null}
- var STC=["#BFE3B0","#CDE7A8","#A8D8B4","#D6E8A6","#B4DDBE","#C4E2A0"];
+ var STC=["#9BD585","#A8DB8D","#8DCB7B","#B2DE94","#94D07F","#A2D689"];
  function mapScene(k){var G=geo(),V=nb();if(!G)return '<section class="pv-s"><p>Sin mapa.</p></section>';
   var box=V?V.box:[0,0,G.w,G.h],live=k==="e";
   var ct=V?Object.keys(V.p).map(function(c){return '<path class="pv-ctry" data-c="'+c+'" d="'+V.p[c].d+'"/>'}).join(""):'';
   var st=Object.keys(G.e).map(function(id,n){return '<path class="pv-st'+(edoOk(id)?' ok':'')+'" data-id="'+id+'" style="--f:'+STC[(id.charCodeAt(0)+id.charCodeAt(1)+id.charCodeAt(2))%STC.length]+'" d="'+G.e[id].d+'"/>'}).join("");
+  var cst=Object.keys(G.e).map(function(id){return '<path d="'+G.e[id].d+'"/>'}).join("");
+  var sn=Object.keys(G.e).map(function(id){var e=edoById(id),c=G.e[id].c;return e?'<text class="pv-sn" data-id="'+id+'" x="'+c[0]+'" y="'+c[1]+'">'+esc(id==="CMX"?"CDMX":e.n)+'</text>':''}).join("");
   var lb=V?Object.keys(V.p).map(function(c){var p=V.p[c],o=LBO[c]||[0,0];return '<text class="pv-cn'+(c==="USA"?' big':/^(GTM|CUB)$/.test(c)?'':' sm')+'" x="'+(p.c[0]+o[0])+'" y="'+(p.c[1]+o[1])+'">'+p.n+'</text>'}).join("")+V.mar.map(function(m){return '<text class="pv-sea" x="'+m[1]+'" y="'+m[2]+'">'+m[0]+'</text>'}).join(""):'';
   return '<section class="pv-s pv-map-s" data-mode="'+k+'" aria-labelledby="pvQ"><div class="pv-map" id="pvMap"><svg class="pv-svg" id="pvSvg" viewBox="'+box.join(" ")+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
    '<defs><pattern id="pvWave" width="34" height="16" patternUnits="userSpaceOnUse"><path d="M2 9c4-4 8-4 12 0s8 4 12 0" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/></pattern>'+
    '<filter id="pvSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0B3B5A" flood-opacity=".45"/></filter></defs>'+
    '<rect class="pv-sea-r" x="'+box[0]+'" y="'+box[1]+'" width="'+box[2]+'" height="'+box[3]+'"/><rect x="'+box[0]+'" y="'+box[1]+'" width="'+box[2]+'" height="'+box[3]+'" fill="url(#pvWave)"/>'+
-   '<g class="pv-cts">'+ct+'</g><g class="pv-sts" id="pvSts">'+st+'</g><g class="pv-lbs">'+lb+'</g></svg>'+
+   '<g class="pv-cts">'+ct+'</g><g class="pv-cst" aria-hidden="true">'+cst+'</g><g class="pv-dep" aria-hidden="true">'+cst+'</g><g class="pv-sts" id="pvSts">'+st+'</g><g class="pv-sns">'+sn+'</g><g class="pv-lbs">'+lb+'</g></svg>'+
    '<div class="pv-ov" id="pvOv"></div></div>'+
-   (live?'<div class="pv-card pv-card-m"><h2 class="pv-q pv-focus" id="pvQ" tabindex="-1">¿En qué estado vives?</h2><p class="pv-pick" id="pvPick" aria-live="polite">'+(S.edo?pickLine(S.edo):'Toca tu estado en el mapa, o búscalo.')+'</p>'+
+   (live?'<div class="pv-card pv-card-m"><h2 class="pv-q pv-focus" id="pvQ" tabindex="-1">¿Dónde vives?</h2><p class="pv-pick" id="pvPick" aria-live="polite">'+(S.edo?pickLine(S.edo):'Toca tu estado en el mapa, o búscalo.')+'</p>'+
     '<div class="pv-find"><label class="sr" for="mxQ">Busca tu estado</label><input id="mxQ" class="pv-in pv-sm" type="search" placeholder="Busca tu estado" autocomplete="off" aria-controls="mxL"><div class="pv-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
     '<div class="pv-row"><button type="button" class="pv-link" id="pgAbroad" aria-pressed="'+(S.edo===EDO_NONE)+'">Vivo fuera de México</button><button type="button" class="pv-go pv-go-s" id="pvGo"'+(S.edo?'':' hidden')+'>Seguir'+ARW+'</button></div><small class="pv-cred">Mapa: Natural Earth</small></div>'
    :'<div class="pv-card pv-card-m"><h2 class="pv-q pv-focus" id="pvQ" tabindex="-1">¿Dónde te gustaría estudiar?</h2><p class="pv-pick">Por ahora tengo escuelas en estos dos. Planta tu bandera en uno o en los dos.</p>'+
@@ -195,7 +212,7 @@ var PAS=(function(){
   var home=k==="v"?fitBox(regionGo(),1):fitBox([-160,-300,1260,900],1);
   if(k==="e"&&S.edo&&G.e[S.edo]){home=fitBox(grow(G.e[S.edo].b,3.2),1);lift(S.edo)}
   setVB(home);MP.home=home;
-  if(k==="e"&&S.edo&&G.e[S.edo])pin(S.edo,true);
+  if(k==="e"&&S.edo&&G.e[S.edo]){pin(S.edo,true);MP.last=S.edo}
   if(k==="v"){EDO2.forEach(function(e){beacon(e.id);if((S.edoGo||[]).indexOf(e.id)>-1)flag(e.id,true,true)})}
   /* arrastrar, pellizcar, rueda; tocar = elegir */
   var P={},down=null,moved=0;
@@ -217,7 +234,7 @@ var PAS=(function(){
  function clampVB(v){var B=MP.box,w=Math.min(v[2],B[2]),h=v[3]*(w/v[2]);if(h>B[3]){h=B[3];w=v[2]*(h/v[3])}
   var x=Math.max(B[0],Math.min(B[0]+B[2]-w,v[0]+(v[2]-w)/2)),y=Math.max(B[1],Math.min(B[1]+B[3]-h,v[1]+(v[3]-h)/2));return [x,y,w,h]}
  function setVB(v){MP.vb=v;MP.svg.setAttribute("viewBox",v.map(function(x){return x.toFixed(1)}).join(" "));
-  var kk=v[2]/Math.max(1,MP.el.clientWidth);MP.svg.style.setProperty("--k",kk.toFixed(3));MP.el.classList.toggle("far",kk>1.6);place()}
+  var kk=v[2]/Math.max(1,MP.el.clientWidth);MP.svg.style.setProperty("--k",kk.toFixed(3));MP.el.classList.toggle("far",kk>1.6);MP.el.classList.toggle("near",kk<.75);place()}
  function sc(){return MP.el.clientWidth/MP.vb[2]}
  function pan(dx,dy){var s=sc();setVB(clampVB([MP.vb[0]-dx/s,MP.vb[1]-dy/s,MP.vb[2],MP.vb[3]]))}
  function zoomAt(px,py,f){var r=MP.el.getBoundingClientRect(),s=sc(),wx=MP.vb[0]+(px-r.left)/s,wy=MP.vb[1]+(py-r.top)/s,w=Math.max(60,Math.min(MP.box[2],MP.vb[2]*f)),h=MP.vb[3]*(w/MP.vb[2]);
@@ -231,23 +248,36 @@ var PAS=(function(){
   var t=document.elementFromPoint(e.clientX,e.clientY),id=best||(t&&t.getAttribute&&t.getAttribute("data-id"));
   if(id&&G.e[id]){if(MP.k==="e")pickEdo(id,e);else if(edoOk(id))toggleGo(id,e);return}
   var c=t&&t.getAttribute&&t.getAttribute("data-c");if(c&&MP.k==="e"){var ab=$p("#pgAbroad");talk((nb().p[c]||{}).n?"¿"+nb().p[c].n+"? Si vives fuera de México, toca «Vivo fuera de México».":"","think","tilt")}}
- function lift(id){var g=$p("#pvSts");if(!g)return;each(g.querySelectorAll(".pv-st.on"),function(p){p.classList.remove("on")});var p=g.querySelector('[data-id="'+id+'"]');if(!p)return;g.appendChild(p);p.classList.add("on");MP.el.classList.add("pick")}
+ function lift(id){each(document.querySelectorAll(".pv-sn.on"),function(t){t.classList.remove("on")});var tn=document.querySelector('.pv-sn[data-id="'+id+'"]');if(tn)tn.classList.add("on");var g=$p("#pvSts");if(!g)return;each(g.querySelectorAll(".pv-st.on"),function(p){p.classList.remove("on")});var p=g.querySelector('[data-id="'+id+'"]');if(!p)return;g.appendChild(p);p.classList.add("on");MP.el.classList.add("pick")}
  function pin(id,still){var o=MP.ov.querySelector(".pv-pin");if(!o){o=document.createElement("span");o.className="pv-pin";o.innerHTML='<i><svg viewBox="0 0 32 44"><path d="M16 43C16 43 3 27 3 16a13 13 0 0 1 26 0c0 11-13 27-13 27Z"/><circle cx="16" cy="16" r="5.2"/></svg></i><b class="pv-tag"></b>';MP.ov.appendChild(o)}
   o.setAttribute("data-id",id);var e=edoById(id);o.querySelector(".pv-tag").textContent=e?(id==="CMX"?"CDMX":e.n):"";place();
   if(!still&&!rm()){o.classList.remove("drop");void o.offsetWidth;o.classList.add("drop")}}
- function plane(id){if(rm()||typeof TORRE==="undefined"||!TORRE.planeHTML)return;var G=geo(),p=toScr(G.e[id].c[0],G.e[id].c[1]),pl=document.createElement("span");pl.className="pv-plane";
-  pl.innerHTML='<div class="tw-ship is-flying">'+TORRE.planeHTML(rumboEl())+'</div>';MP.ov.appendChild(pl);var W=MP.el.clientWidth;
-  var an=pl.animate([{transform:"translate("+(-160)+"px,"+(p[1]-120)+"px) scale(.9)"},{transform:"translate("+(p[0]-120)+"px,"+(p[1]-90)+"px) scale(1)",offset:.55},{transform:"translate("+(p[0]+40)+"px,"+(p[1]-110)+"px) scale(.95)",offset:.8},{transform:"translate("+(W+180)+"px,"+(p[1]-200)+"px) scale(.8)"}],{duration:2100,easing:"cubic-bezier(.3,.1,.4,1)"});
-  an.onfinish=function(){pl.remove()}}
+ /* la avioneta: vuela desde donde estabas (o desde la orilla) hasta el estado nuevo, dejando una estela punteada */
+ var PLN='<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M17 0c0-1.5-1.3-2.4-2.8-2.4H6.4L-3.6-15.5h-4.2L-3.2-2.4h-8.6l-3.4-4.2h-3.2l2.3 6.6-2.3 6.6h3.2l3.4-4.2h8.6L-7.8 15.5h4.2L6.4 2.4h7.8C15.7 2.4 17 1.5 17 0Z" fill="#fff" stroke="#14396A" stroke-width="1.8" stroke-linejoin="round"/><path d="M-3.2-2.4L-1 0l-2.2 2.4M6.4-2.4L8 0 6.4 2.4" fill="none" stroke="#2F80ED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ function plane(id,cb){if(rm()||!MP){cb&&cb();return}var G=geo(),to=toScr(G.e[id].c[0],G.e[id].c[1]),W=MP.el.clientWidth,H=MP.el.clientHeight,from;
+  if(MP.last&&MP.last!==id&&G.e[MP.last]){from=toScr(G.e[MP.last].c[0],G.e[MP.last].c[1]);from=[Math.max(-60,Math.min(W+60,from[0])),Math.max(-60,Math.min(H+60,from[1]))]}else from=[-50,Math.min(H*.7,to[1]+H*.12)];
+  to=[to[0],to[1]-34];if(Math.hypot(to[0]-from[0],to[1]-from[1])<170)from=[-50,Math.min(H*.7,to[1]+H*.12)];var d=Math.hypot(to[0]-from[0],to[1]-from[1]);
+  var c=[(from[0]+to[0])/2,Math.max(150,(from[1]+to[1])/2-Math.min(120,d*.3))],m=MP;
+  var tr=document.createElementNS("http://www.w3.org/2000/svg","svg");tr.setAttribute("class","pv-trail");tr.setAttribute("width",W);tr.setAttribute("height",H);
+  tr.innerHTML='<path/>';MP.ov.appendChild(tr);var path=tr.firstChild;
+  var pl=document.createElement("span");pl.className="pv-plane";pl.innerHTML=PLN;MP.ov.appendChild(pl);
+  var t0=performance.now(),D=Math.min(1500,800+d*1.3);sf("whoosh");
+  function B(u,i){return (1-u)*(1-u)*from[i]+2*(1-u)*u*c[i]+u*u*to[i]}
+  (function f(now){if(MP!==m||!pl.isConnected){tr.remove();pl.remove();return}var t=Math.min(1,(now-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,
+   x=B(e,0),y=B(e,1),dx=2*(1-e)*(c[0]-from[0])+2*e*(to[0]-c[0]),dy=2*(1-e)*(c[1]-from[1])+2*e*(to[1]-c[1]),a=Math.atan2(dy,dx)*180/Math.PI,s=1+.35*Math.sin(Math.PI*e),
+   q1=[from[0]+(c[0]-from[0])*e,from[1]+(c[1]-from[1])*e];
+   path.setAttribute("d","M"+from[0].toFixed(1)+" "+from[1].toFixed(1)+"Q"+q1[0].toFixed(1)+" "+q1[1].toFixed(1)+" "+x.toFixed(1)+" "+y.toFixed(1));
+   pl.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) rotate("+(t<1?a:0).toFixed(1)+"deg) scale("+s.toFixed(3)+")";
+   if(t<1)requestAnimationFrame(f);else{pl.classList.add("land");tr.classList.add("out");cb&&cb();setTimeout(function(){pl.remove();tr.remove()},900)}})(t0)}
  function pickEdo(id,ev){
   if(busy)return;var G=geo(),e=edoById(id);if(!e||!G.e[id])return;busy=true;var first=!S.edo;
   S.edo=id;save();
   mark(".pv-r","aria-pressed",function(b){return b.getAttribute("data-id")===id});var ab=$p("#pgAbroad");if(ab)ab.setAttribute("aria-pressed","false");
   lift(id);sf("tap");
-  camTo(fitBox(grow(G.e[id].b,3.2),1),function(){pin(id);plane(id);sf("pop");FX.buzz(10);
+  camTo(fitBox(grow(G.e[id].b,3.2),1),function(){plane(id,function(){pin(id);if(MP)MP.last=id;sf("pop");FX.buzz(10)});
    var pk=$p("#pvPick");if(pk){pk.innerHTML=pickLine(id);FX.bump(pk,"pv-new")}var g=$p("#pvGo");if(g)g.hidden=false;
    talk(edoOk(id)?"¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahí tengo escuelas para ti.":"¡"+e.n+"! Todavía no tengo escuelas ahí, pero ya vienen.","happy","jump");
-   setTimeout(function(){earn(1,MP&&MP.ov.querySelector(".pv-pin"));busy=false},rm()?0:650)},1000)}
+   setTimeout(function(){earn(1,MP&&MP.ov.querySelector(".pv-pin"));busy=false},rm()?0:1600)},1000)}
  function beacon(id){var b=document.createElement("button");b.type="button";b.className="pv-beacon";b.setAttribute("data-id",id);b.style.setProperty("--fc",FLAG[id]);b.setAttribute("aria-label",(id==="CMX"?"CDMX":"Morelos"));
   b.innerHTML='<i></i><span>'+(id==="CMX"?"CDMX":"Morelos")+'</span>';b.onclick=function(e){toggleGo(id,e)};MP.ov.appendChild(b);place()}
  function flag(id,on,still){var f=MP.ov.querySelector('.pv-flag[data-id="'+id+'"]');
@@ -283,10 +313,14 @@ var PAS=(function(){
 
  /* ---------- cinta de edad ---------- */
  var RW=76;
+ /* una pista corta según la edad, para que el número diga algo */
+ function ageCap(a){return a<=14?"Edad de secundaria":a<=17?"Edad de prepa":a<=21?"Edad de universidad":"Nunca es tarde para estudiar"}
  function ribbon(){var w=$p("#pvRib");if(!w)return;var items=[].slice.call(w.querySelectorAll(".pv-ri")),last=-1,raf=0,big=$p("#pvAgeBig");
   function idx(){return Math.max(0,Math.min(AGES.length-1,Math.round(w.scrollLeft/RW)))}
   function paint(){raf=0;var c=w.scrollLeft/RW;items.forEach(function(it,n){var d=Math.abs(n-c),a=Math.min(1,d/3);it.style.transform="scale("+(1.35-a*.6).toFixed(3)+")";it.style.opacity=(1-a*.7).toFixed(2)});
    var i=idx();if(i!==last){if(last>-1){sf("tap");FX.buzz(4)}last=i;big.textContent=AGES[i]===22?"22+":AGES[i];if(!rm()){big.classList.remove("tick");void big.offsetWidth;big.classList.add("tick")}
+    var cap=$p("#pvAgeCap");if(cap)cap.textContent=ageCap(AGES[i]);
+    if(last>-1&&!rm()){var av=$p(".pv-av");if(av){av.classList.remove("nod");void av.offsetWidth;av.classList.add("nod")}}
     w.setAttribute("aria-valuenow",AGES[i]);w.setAttribute("aria-valuetext",AGES[i]===22?"22 años o más":AGES[i]+" años")}}
   w.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
   function to(i,sm){i=Math.max(0,Math.min(AGES.length-1,i));w.scrollTo({left:i*RW,behavior:sm&&!rm()?"smooth":"auto"})}
@@ -337,8 +371,8 @@ var PAS=(function(){
   var row=function(i,lab,val){return '<button type="button" class="pv-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"+ Agregar")+'</b></button>'};
   return '<section class="pv-s pv-fin-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">'+(r?'¡Tu pasaporte!':'Te falta poquito')+'</h2>'+
    '<svg class="pv-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="pvInkF" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="3" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>'+
-   '<div class="pv-open'+(r?'':' is-miss')+'" id="pvOpen">'+
-    '<div class="pv-pg pv-pgl"><header class="pp-hd"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c-9 8-9 40 0 48M32 8c9 8 9 40 0 48"/></svg><b>Pasaporte de explorador</b><span>Vocatlas</span></header>'+
+   '<div class="pv-open'+(r?'':' is-miss')+(rm()?'':' pv-unf')+'" id="pvOpen">'+
+    '<div class="pv-pg pv-pgl"><header class="pp-hd">'+vlogo("pp-v")+'<b>Pasaporte de explorador</b><span>Vocatlas</span></header>'+
      '<div class="pp-main"><span class="pv-ph">'+ph+'<i class="pp-emb" aria-hidden="true"></i></span>'+
      '<div class="pv-id">'+row(0,"Nombre",nk())+row(2,"Grado",gradoTxt())+row(3,"Edad",edadTxt())+row(1,"Vive en",edoTxt())+row(4,"Quiere estudiar en",goTxt())+'</div></div>'+
      '<pre class="pp-mrz" aria-hidden="true">'+esc(mrz())+'</pre></div>'+
@@ -366,8 +400,9 @@ var PAS=(function(){
   if(k==="a"){ribbon();g.onclick=ageOk;$p("#pgNoAge").onclick=function(){if(busy)return;S.edad="no";save();this.setAttribute("aria-pressed","true");talk("Sin problema.","happy","tilt");earn(3,this);advance(3,900)}}
   if(k==="fin"){each(document.querySelectorAll(".pv-f,.pv-stp-e"),function(b){b.onclick=function(){go(+b.getAttribute("data-i"))}});
    g.onclick=function(){if(!ready()){go(done(0)?2:0);return}finish()};
-   if(ready()&&!rm()){var st=document.querySelectorAll(".pv-stp");each(st,function(s,n){setTimeout(function(){if(!s.isConnected)return;s.classList.add("in");sf("stamp");FX.buzz(8)},250+n*180)});
-    var seal=$p("#pvSeal");if(seal)setTimeout(function(){if(!seal.isConnected)return;seal.classList.add("in");setTimeout(function(){sf("win");FX.buzz([20,30,20]);FX.burst(seal,["#2F80ED","#F6B53D","#FFFFFF","#2F86C6"],26,1.1);FX.rain(FX.PARTY,60)},260)},300+st.length*180)}
+   if(!rm()){var st=document.querySelectorAll(".pv-stp"),host=$p("#pvOpen"),b0=$p(".pv-unf")?1000:300,gap=430;
+    each(st,function(el,n){setTimeout(function(){if(!el.isConnected)return;press(host,el,INK[+el.className.match(/pv-stp(\d)/)[1]],Math.min(130,el.offsetWidth*.82),function(){el.classList.add("in");sf("stamp");FX.buzz(10)})},b0+n*gap)});
+    var seal=$p("#pvSeal");if(seal)setTimeout(function(){if(!seal.isConnected)return;press(host,seal,SEAL,Math.min(170,seal.offsetWidth*.72),function(){seal.classList.add("in");sf("stamp");FX.buzz([20,30,20]);setTimeout(function(){sf("win");FX.burst(seal,["#2F80ED","#C2334D","#FFFFFF","#2E9E62"],26,1.1);FX.rain(FX.PARTY,60)},200)})},b0+st.length*gap+150)}
    else each(document.querySelectorAll(".pv-stp,.pv-seal"),function(s){s.classList.add("in","still")})}
  }
  function nameOk(){var e=$p("#pgErr");if(busy)return;

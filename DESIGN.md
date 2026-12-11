@@ -425,8 +425,8 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 
 ## 12. Sonido y vibración
 
-- **Ocho sonidos** sintetizados con WebAudio, de 60 a 400 ms y volumen bajo: toque, selección, acierto, error, completado, sello, deslizamiento y desbloqueo.
-- **Apagados de forma predeterminada.** El interruptor vive en Ajustes (el engrane de Yo).
+- **Dieciséis sonidos grabados**, no sintetizados: madera para los toques, un pestillo para los interruptores, tela para deslizar, papel y tabla para el sello, monedas, cristal y cuerdas en pizzicato para acertar, subir y ganar. Salen de los paquetes CC0 de Kenney (www.kenney.nl) y se arman con `tools/sonidos-kenney.py`. Las campanitas sintetizadas de antes sonaban a computadora; no volver a ellas.
+- **Encendidos de forma predeterminada;** quien los apaga los sigue teniendo apagados. El interruptor vive en Ajustes (el engrane de Yo).
 - **Vibración** con `navigator.vibrate` donde exista: 10 ms al tocar, un patrón corto en acierto y uno doble suave en error. La app nunca depende de ella.
 
 ## 13. Gamificación
@@ -462,7 +462,7 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 14. **Pestañas:**
     - **Probar.**
     - **Atlas:** progreso, sellos por área, tus tres mejores e informe.
-    - **Yo:** el camarote (armario, medallas, pasaporte), rango y números. El engrane abre Ajustes: perfil, metas, estados, sonido, tema y privacidad.
+    - **Yo:** el camarote (armario, trofeos, pasaporte), rango y números. El engrane abre Ajustes: perfil, metas, estados, sonido, tema y privacidad.
 15. **Estados:** vacío, error y sin conexión.
 
 ### 14.1 El mapa en celular

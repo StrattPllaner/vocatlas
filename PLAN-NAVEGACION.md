@@ -92,3 +92,20 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - **Hoja de sellos:** cada respuesta es un sello de tinta con su forma (rectángulo con fecha, círculo con el estado escrito alrededor, óvalo, octágono, destino con avión), girado y con un filtro de ruido que gasta la tinta. Los que faltan son huecos punteados con la misma forma. «Listo para zarpar» es un sello rojo de aprobado.
 - **Rango:** una línea sin caja: insignia, nombre, cuántas lecciones faltan y una barra.
 - Sin naranja: el sello de edad es magenta. Funciona en día y noche, con movimiento reducido (los sellos aparecen ya puestos) y en escritorio.
+
+## v107: Rumbo abre el pasaporte, sellador, ubicación, edad, trofeos y sonidos grabados
+
+- **Pasaporte:**
+  - La tapa lleva la V de la app y tu nombre en dorado plano, con la misma letra que «Pasaporte».
+  - El guante de Rumbo (la misma silueta del personaje) entra, pellizca la orilla, jala y abre la tapa.
+  - La hoja que se ve al abrir ya se parece a la de adentro: foto, renglones y línea de máquina.
+  - Al entrar, la hoja de sellos se despliega desde el doblez.
+- **Sellador:** cada sello lo pone un sellador de madera que baja, presiona (ahí aparece la tinta) y se levanta. Pasa en el pasaporte abierto y cuando ganas un sello en cada escena; al final estampa «Listo para zarpar».
+- **Rumbo de cerca:** en cada escena se ve en primer plano y desde otro ángulo, así se nota que mueve la boca cuando habla (ya lo hacía, pero en el circulito no se veía). En la edad sale en un círculo grande, girado y agachado viendo los números, y asiente cuando cambias el número.
+- **Ubicación (antes «Estado"):**
+  - El país se ve como isla, con playa y grosor de tierra.
+  - Al acercarte salen los nombres de los estados, y el elegido se levanta en azul.
+  - La avioneta vieja se cambió por una nueva que vuela dejando una estela punteada.
+- **Edad:** azul en vez de ocre, una regla bajo los números y una pista corta según la edad.
+- **Trofeos (antes medallas):** cada una de las 51 carreras tiene su escultura dorada sobre un pedestal de madera con placa: corazón con estetoscopio, átomo, balanza, claqueta, gorro de chef, etc. Las que faltan se ven apagadas, como antes.
+- **Sonidos:** todos cambiados por grabaciones reales CC0 (ver DESIGN.md §12).
