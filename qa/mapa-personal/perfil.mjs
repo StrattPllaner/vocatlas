@@ -11,9 +11,9 @@ const info=await p.evaluate(()=>{const v=document.querySelector('#v-yo');return 
 await p.evaluate(()=>{document.querySelector('#v-yo').scrollTop=560});await p.waitForTimeout(500);await p.screenshot({path:out+'yo-'+tag+'-2.png'});
 await p.evaluate(()=>{document.querySelector('#v-yo').scrollTop=1400});await p.waitForTimeout(500);await p.screenshot({path:out+'yo-'+tag+'-3.png'});
 await p.evaluate(()=>{document.querySelector('#v-yo').scrollTop=300});
-await p.click('.pf-hg[data-k="medicina"]',{force:true});await p.waitForTimeout(900);await p.screenshot({path:out+'yo-'+tag+'-sheet.png'});
+await p.click('#pfAll',{force:true});await p.waitForTimeout(1200);await p.click('.pf-sub .pf-sk[data-k="medicina"]',{force:true});await p.waitForTimeout(900);await p.screenshot({path:out+'yo-'+tag+'-sheet.png'});
 await p.click(await p.locator('.pf-sheet [data-a=use]').count()?'.pf-sheet [data-a=use]':'.pf-sheet [data-a=x]');await p.waitForTimeout(1200);await p.screenshot({path:out+'yo-'+tag+'-4.png'});
-await p.click('#pfAll');await p.waitForTimeout(1200);await p.screenshot({path:out+'yo-'+tag+'-all.png'});
+await p.waitForTimeout(300);await p.screenshot({path:out+'yo-'+tag+'-all.png'});
 await p.click('.pf-sub .pf-sk[data-k="cine"]');await p.waitForTimeout(900);await p.screenshot({path:out+'yo-'+tag+'-lock.png'});
 await p.click('.pf-sheet [data-a=x]');await p.waitForTimeout(500);
 await p.click('.pf-sub .at-x');await p.waitForTimeout(600);

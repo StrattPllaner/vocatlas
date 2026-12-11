@@ -39,12 +39,14 @@
 
 ## v103 — Yo como tarjeta de jugador, adiós al naranja
 
-- **Yo**, inspirado en un perfil de juego (sin amigos ni seguidores):
-  - Arriba va una banda de color (el de tu carrera principal) de orilla a orilla con Rumbo grande, burbujas de luz que suben, tu nombre al centro, la racha a la izquierda y, a la derecha, el armario y un engrane que baja a Ajustes.
-  - Debajo: tu rango (se toca para ver la escalera), la barra hacia el siguiente rango y tres números (carreras, lecciones y claridad).
-  - Luego, un botón gordo «Editar mi perfil» y otro de día/noche en el que el sol se hunde y sale la luna.
-  - Después viene la misión: una tarjeta azul noche con el siguiente traje que puedes ganar y cuántas lecciones te faltan.
-  - Al final, un «Resumen» en dos columnas con iconos de color: racha, rango, probadas, medallas, sellos y trajes.
+- **Yo es el camarote de Rumbo** (el usuario eligió «escena viva»: le chocaban lo repetido, lo plano, lo largo y la banda de color):
+  - Una escena ilustrada de orilla a orilla: pared de tablas claras, banderitas con los colores de tus carreras, un ojo de buey con el mar (de noche se ven luna y estrellas), piso de madera y un tapete del color de tu carrera.
+  - Cada objeto se toca y muestra su número en una etiqueta:
+    - El armario abre sus puertas solo y deja ver tres trajes colgados; al tocarlo abre la colección.
+    - La repisa muestra tus medallas y abre una hoja con todas.
+    - El pasaporte de la mesa, junto a la lámpara (que alumbra de noche), abre tu perfil.
+  - Debajo solo queda tu rango con su barra, tres números (racha, lecciones y claridad) y los Ajustes. El engrane de arriba baja hasta ellos.
+  - Se quitaron la misión, el resumen, el riel del armario, la sección de medallas y el pasaporte grande: todo eso vive ahora en la escena.
 - **Atlas**: «Empieza por aquí» ahora es un cartel del color de la carrera, con su edificio flotando, un camino de bolitas (una por lección; la siguiente late) y un botón blanco gordo.
 - **Paleta**: la terracota pasa a azul océano (`#2F80ED`; botones `#1F6FD9`) e Ingenierías pasa a turquesa. Detalle en DESIGN.md §4.3.
 - **Rumbo** ya no tiene sombra en el piso en ninguna animación.

@@ -5193,106 +5193,17 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .pf-stage::after{display:none!important}
 /* sin rayas que separen: el aire y los títulos ya dividen */
 .pf-pp{border-bottom:0}
-/* 1. la banda de color, de orilla a orilla en celular */
-.py-hero{--hb:color-mix(in srgb,var(--pc) 34%,#EEF4F2);position:relative;overflow:hidden;isolation:isolate;
- margin:calc(-22px - var(--sat)) calc(-20px - var(--sar)) 0 calc(-20px - var(--sal));padding:calc(8px + var(--sat)) calc(12px + var(--sar)) 0 calc(12px + var(--sal));
- background:radial-gradient(120% 80% at 50% 105%,color-mix(in srgb,#fff 45%,transparent),transparent 60%),var(--hb)}
-@media (prefers-color-scheme:dark){.py-hero{--hb:color-mix(in srgb,var(--pc) 34%,#0C1E26)}}
-/* burbujas de luz que suben despacio detrás de Rumbo */
-.py-bub{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.py-bub b{position:absolute;bottom:-60px;width:var(--s,90px);height:var(--s,90px);border-radius:50%;background:rgba(255,255,255,.22);animation:pyBub var(--t,14s) linear var(--d,0s) infinite}
-.py-bub b:nth-child(1){left:6%;--s:70px;--t:13s;--d:-2s}
-.py-bub b:nth-child(2){left:72%;--s:110px;--t:17s;--d:-9s}
-.py-bub b:nth-child(3){left:38%;--s:44px;--t:11s;--d:-5s}
-.py-bub b:nth-child(4){left:86%;--s:36px;--t:9s;--d:-1s}
-.py-bub b:nth-child(5){left:18%;--s:130px;--t:21s;--d:-14s;background:rgba(255,255,255,.14)}
-@keyframes pyBub{0%{transform:translateY(0) scale(.8);opacity:0}12%{opacity:1}100%{transform:translateY(-420px) scale(1.1);opacity:0}}
-.py-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px}
-.py-top h2{margin:0;font:900 25px/1.1 var(--ff);letter-spacing:-.01em;color:var(--c-ink);text-align:center;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.py-top-l{justify-self:start}.py-top-r{justify-self:end;display:flex;gap:2px}
+/* restos que aún usa el camarote */
 .py-tb{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--c-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--spring),background .2s}
 .py-tb svg{width:27px;height:27px}
 .py-tb:hover{background:rgba(255,255,255,.3)}.py-tb:active{transform:scale(.88)}
 #pfGear:hover svg{transform:rotate(60deg)}#pfGear svg{transition:transform .5s var(--spring)}
-#pfWardGo:hover svg{animation:pyHang .7s ease-in-out}
-@keyframes pyHang{30%{transform:rotate(14deg)}65%{transform:rotate(-9deg)}}
 .py-tb:focus-visible{outline:3px solid var(--c-focus);outline-offset:1px}
-.py-fire{display:inline-flex;align-items:center;gap:3px;padding:0 6px;font:900 18px/1 var(--ff);color:#E2473A}
-.py-fire svg{width:24px;height:24px;color:#FF6B5A;animation:pyFlick 1.6s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes pyFlick{50%{transform:scale(1.08,.94) rotate(-3deg)}}
-.py-stage.pf-stage{height:244px;display:grid;place-items:end center;margin:0}
-.py-stage.pf-stage .rb{width:212px;height:212px;margin:0 0 -6px}
-/* 2. rango, avance y tres números */
-.py-body{padding:18px 2px 6px}
-.py-rk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font:900 14px/1.2 var(--ff);letter-spacing:.09em;text-transform:uppercase;color:var(--c-ink-3)}
-.py-rk .pf-bdg{width:28px;height:28px;flex:none;position:static!important;inset:auto!important;translate:none!important}
-.py-rk .ui-ico{width:16px;height:16px;transition:transform .2s}
-.py-rk:hover .ui-ico{transform:translateX(3px)}
 .py-xp{height:12px;border-radius:99px;background:var(--c-sunken);overflow:hidden;margin:6px 0 6px}
 .py-xp i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#F6C453,#F2B544);transform-origin:left;transform:scaleX(var(--v,0));transition:transform 1.2s var(--spring);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
 .py-xpt{margin:0 0 16px;font:700 14px/1.3 var(--ff);color:var(--c-ink-2)}.py-xpt b{color:var(--c-ink)}
-.py-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px}
-.py-3{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0;border:0;background:none;color:var(--c-ink);text-align:left;font-family:var(--ff)}
-button.py-3{cursor:pointer}
-.py-3v{display:flex;align-items:center;gap:6px;min-height:38px;font:900 30px/1 var(--ff)}
-.py-3 small{font:700 15px/1.2 var(--ff);color:var(--c-ink-3)}
-.py-cars i{display:grid;place-items:center;width:40px;height:38px;border-radius:11px;background:var(--c);font:900 17px/1 var(--ff);font-style:normal;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
-.py-cars i img{width:30px;height:30px}
-.py-cars em{display:grid;place-items:center;min-width:38px;height:34px;padding:0 6px;border-radius:10px;background:var(--c-sunken);font:900 15px/1 var(--ff);font-style:normal;color:var(--c-ink-2)}
-.py-acts{display:flex;gap:12px}
-.py-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 16px;border:0;border-radius:16px;background:var(--c-sunken);box-shadow:inset 0 -4px 0 rgba(20,50,63,.1);color:#1F6FD9;font:900 15px/1 var(--ff);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s}
-.py-btn .ui-ico{width:20px;height:20px}
-.py-btn:active{transform:translateY(3px);box-shadow:inset 0 -1px 0 rgba(20,50,63,.1)}
-.py-btn.py-sq{flex:none;width:62px;padding:0}.py-sq .pf-bdg{width:30px;height:30px;position:static!important;inset:auto!important;translate:none!important}
-@media (prefers-color-scheme:dark){.py-btn{color:#8DBBFF;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}}
-/* 3. la misión: tarjeta azul noche con el traje que sigue */
-.py-mis{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr 128px;grid-template-areas:"t a" "b b";align-items:center;gap:6px 8px;margin:14px 0 26px;padding:22px 20px 20px;border-radius:26px;
- background:radial-gradient(90% 90% at 92% 20%,color-mix(in srgb,var(--mc,#2F80ED) 55%,transparent),transparent 62%),linear-gradient(160deg,#173F86,#10295A);color:#fff}
-.py-mis-t{grid-area:t}.py-mis-art{grid-area:a;height:128px;display:grid;place-items:center}
-.py-mis-art img{width:122px;height:122px;animation:pyMisBob 3.2s ease-in-out infinite}
 @keyframes pyMisBob{50%{transform:translateY(-7px) rotate(3deg)}}
-.py-mis h3{margin:0 0 6px;font:900 23px/1.15 var(--ff);color:#fff}
-.py-mis p{margin:0;font:700 15px/1.35 var(--ff);color:rgba(255,255,255,.82)}.py-mis p b{color:#F6C453}
-.py-mis-go{grid-area:b;min-height:54px;margin-top:10px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 -4px 0 #C9D6EA;color:#1F6FD9;font:900 15px/1 var(--ff);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s}
-.py-mis-go:active{transform:translateY(3px);box-shadow:inset 0 -1px 0 #C9D6EA}
-.py-mis.is-goal .ui-prog{display:none}
-.py-mis-sp{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.py-mis-sp b{position:absolute;width:7px;height:7px;border-radius:50%;background:#8FD3FF;animation:pyTw 2.6s ease-in-out var(--d,0s) infinite}
-.py-mis-sp b:nth-child(1){left:58%;top:14%;--d:-.3s}.py-mis-sp b:nth-child(2){left:94%;top:30%;--d:-1.1s;width:5px;height:5px}
-.py-mis-sp b:nth-child(3){left:62%;top:62%;--d:-1.8s;width:4px;height:4px}.py-mis-sp b:nth-child(4){left:88%;top:8%;--d:-.7s;border-radius:2px;rotate:45deg;background:#F6C453}
-.py-mis-sp b:nth-child(5){left:70%;top:38%;--d:-2.2s;width:3px;height:12px;border-radius:2px;rotate:35deg}.py-mis-sp b:nth-child(6){left:97%;top:66%;--d:-1.5s;width:4px;height:4px;background:#F6C453}
-@keyframes pyTw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
-/* 4. resumen en dos columnas */
-.py-sum{margin-bottom:10px}
-.py-rsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px 2px 0}
-.py-rs{display:flex;align-items:center;gap:12px;min-width:0}
-.py-rs-i{flex:none;width:36px;height:36px;display:grid;place-items:center}
-.py-rs-i svg{width:34px;height:34px}.py-rs-i .pf-bdg{width:34px;height:34px;position:static!important;inset:auto!important;translate:none!important}
-.py-rs b{display:block;font:900 21px/1.1 var(--ff);color:var(--c-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.py-rs small{display:block;font:700 14px/1.2 var(--ff);color:var(--c-ink-3)}
-.py-rs-i{transition:transform .3s var(--spring)}.py-rs:hover .py-rs-i{transform:scale(1.12) rotate(-6deg)}
-@media (max-width:370px){.py-3v{font-size:25px}.py-cars i{width:34px;height:34px}.py-mis{grid-template-columns:1fr 100px}.py-mis-art img{width:98px;height:98px}}
-/* escritorio: la banda es un cartel redondeado; a la izquierda tú, la misión y tus cosas; a la derecha el resumen y los ajustes */
-@media (min-width:900px){
- .py-hero{margin:0;padding:10px 16px 0;border-radius:30px}
- .py-stage.pf-stage{height:270px}.py-stage.pf-stage .rb{width:236px;height:236px}
- .py-top h2{font-size:30px}
-}
-@media (min-width:1024px){
- .pf.vwrap>*{grid-row:auto!important}
- .pf.vwrap>.py-hero{grid-column:1 / -1;margin-bottom:6px}
- .pf.vwrap>.py-body,.pf.vwrap>.pf-pp,.pf.vwrap>.pf-col,.pf.vwrap>.pf-meds,.pf.vwrap>.es-yo{grid-column:1}
- .pf.vwrap>.py-mis,.pf.vwrap>.py-sum,.pf.vwrap>.pf-aj{grid-column:2}
- .pf.vwrap>.py-mis{margin-top:24px}
-}
-@media (prefers-reduced-motion:reduce){.py-bub b,.py-fire svg,.py-mis-art img,.py-mis-sp b{animation:none}.py-bub b{opacity:.6}}
-.pf.vwrap>.pf-pp{margin-top:18px}
-/* día o noche al toque: el sol se hunde y sale la luna */
-.py-dn{position:relative;overflow:hidden}
-.py-dn i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;transition:transform .55s var(--spring),opacity .3s}
-.py-dn-s{background:radial-gradient(circle,#FFD45C 0 55%,transparent 57%);box-shadow:0 0 0 4px rgba(246,196,83,.25)}
-.py-dn-m{background:#C9D6EA;box-shadow:inset -7px -3px 0 #8FA6C8;transform:translateY(44px) rotate(-40deg);opacity:0}
-.py-dn.is-night .py-dn-s{transform:translateY(44px);opacity:0}.py-dn.is-night .py-dn-m{transform:none;opacity:1}
 /* ---------- v103: Atlas, la siguiente lección como cartel del color de la carrera ---------- */
 .at-nx2{--c:#2F80ED;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"t a" "p p" "b b";gap:4px 10px;align-items:center;margin-bottom:26px;padding:22px 20px 20px;border-radius:28px;color:#fff;
  background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,#fff 26%,transparent),transparent 60%),linear-gradient(155deg,color-mix(in srgb,var(--c) 88%,#fff),color-mix(in srgb,var(--c) 78%,#0B2A3A));
@@ -5332,6 +5243,135 @@ button.py-3{cursor:pointer}
 .cl-don,.cl-ghost,.cl-ic,.at-tile{border:0!important;box-shadow:0 14px 30px -20px rgba(20,50,63,.35)!important}
 .cl-ic{box-shadow:none!important}
 @media (prefers-color-scheme:dark){.cl-don,.cl-ghost,.at-tile{box-shadow:0 14px 30px -18px rgba(0,0,0,.7)!important}}
+
+/* ================= v103b: Yo es el camarote de Rumbo ================= */
+.cb{--wall:#DCEAF1;--wall2:#CFE1EA;--floor:#E3D2B4;--floor2:#D6C3A2;--wood:#2F6E8E;--wood2:#245A75;--wood3:#3C82A6;--plank:#B98A52;--ink:#14323F;
+ position:relative;overflow:hidden;isolation:isolate;margin:calc(-22px - var(--sat)) calc(-20px - var(--sar)) 0 calc(-20px - var(--sal));padding:calc(6px + var(--sat)) calc(16px + var(--sar)) 0 calc(16px + var(--sal));
+ background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(20,50,63,.035) 46px 48px),linear-gradient(180deg,var(--wall),var(--wall2))}
+@media (prefers-color-scheme:dark){.cb{--wall:#17323F;--wall2:#122A35;--floor:#2C3D45;--floor2:#24343B;--wood:#1F4A60;--wood2:#173A4C;--wood3:#2A5D78;--plank:#7A5E3E}}
+.cb-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.cb-top h2{margin:0;font:900 27px/1.1 var(--ff);letter-spacing:-.01em;color:var(--c-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb-bunt{position:absolute;left:0;right:0;top:calc(50px + var(--sat));width:100%;height:40px;color:rgba(20,50,63,.35);z-index:1;pointer-events:none}
+.cb-fl{animation:cbFl 3.4s ease-in-out calc(var(--k)*-.4s) infinite}
+@keyframes cbFl{50%{transform:rotate(7deg)}}
+@media (prefers-color-scheme:dark){.cb-bunt{color:rgba(246,239,226,.3)}}
+.cb-room{position:relative;z-index:2;max-width:560px;margin:0 auto;aspect-ratio:10/8.6}
+.cb-floor{position:absolute;left:-60vw;right:-60vw;top:72%;bottom:-40px;z-index:-1;
+ background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(0,0,0,.05) 78px 80px),linear-gradient(180deg,var(--floor2),var(--floor) 30%)}
+.cb-floor::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--wood2);opacity:.55}
+/* ojo de buey: el mar se mueve, pasa un barquito; de noche, luna y estrellas */
+.cb-win{position:absolute;left:40%;top:3%;width:20%;aspect-ratio:1;border-radius:50%;padding:7%;background:radial-gradient(circle at 35% 30%,#F3D98F,#C9A24E 70%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.cb-sea{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#9FD6F2 0 55%,#3E9ED6 55%)}
+.cb-sea b{position:absolute;display:block}
+.cb-wv{left:-50%;width:200%;top:54%;height:14%;background:radial-gradient(circle at 10px -2px,transparent 9px,#6FC0EA 10px) 0 0/20px 100% repeat-x;animation:cbWv 3s linear infinite}
+.cb-wv2{top:70%;opacity:.6;animation-duration:4.5s;animation-direction:reverse}
+@keyframes cbWv{to{transform:translateX(20px)}}
+.cb-boat{left:-20%;top:40%;width:22%;height:14%;background:#fff;clip-path:polygon(50% 0,50% 60%,100% 60%,85% 100%,15% 100%,0 60%,45% 60%,45% 10%,10% 55%,45% 55%);animation:cbBoat 16s linear infinite}
+@keyframes cbBoat{0%{transform:translateX(0)}100%{transform:translateX(600%)}}
+.cb-cl{left:10%;top:16%;width:34%;height:12%;border-radius:99px;background:#fff;opacity:.9;animation:cbCl 22s linear infinite}
+@keyframes cbCl{from{transform:translateX(-160%)}to{transform:translateX(300%)}}
+.cb-moon{display:none!important;right:16%;top:12%;width:22%;height:22%;border-radius:50%;background:#F6EFE2;box-shadow:inset -4px -2px 0 #C9D6EA}
+@media (prefers-color-scheme:dark){.cb-sea{background:radial-gradient(1px 1px at 20% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 35%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 40% 12%,#fff 50%,transparent 51%),linear-gradient(180deg,#0F2846 0 55%,#123B5C 55%)}
+ .cb-moon{display:block!important}.cb-cl{opacity:.12}.cb-boat{background:#F6C453}.cb-wv{background-image:radial-gradient(circle at 10px -2px,transparent 9px,#1E5578 10px)}}
+/* objetos que se tocan */
+.cb-obj{position:absolute;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:var(--ff);transition:transform .3s var(--spring)}
+.cb-obj:hover{transform:translateY(-3px)}
+.cb-obj:focus-visible{outline:3px solid var(--c-focus);outline-offset:4px;border-radius:14px}
+.cb-obj.is-tap{animation:cbTap .45s var(--spring)}
+@keyframes cbTap{30%{transform:scale(1.08,.92)}60%{transform:scale(.96,1.05)}}
+.cb-tag{position:absolute;z-index:3;padding:4px 9px;border-radius:99px;background:var(--ink);color:#fff;font:900 12.5px/1 var(--ff);font-style:normal;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);animation:cbTagIn .5s var(--spring) .5s both}
+@keyframes cbTagIn{from{transform:scale(0)}}
+@media (prefers-color-scheme:dark){.cb-tag{background:#F6EFE2;color:#14323F}}
+/* armario con dos puertas que se abren solas al entrar */
+.cb-ward{left:2%;top:12%;width:31%;height:62%;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,var(--wood3),var(--wood));box-shadow:inset 0 -6px 0 var(--wood2),0 4px 0 var(--wood2);perspective:500px}
+.cb-ward::before{content:"";position:absolute;left:-5%;right:-5%;top:-5%;height:9%;border-radius:8px;background:var(--wood2)}
+.cb-ward::after{content:"";position:absolute;left:8%;right:8%;bottom:-8%;height:8%;background:linear-gradient(90deg,var(--wood2) 0 14%,transparent 14% 86%,var(--wood2) 86%)}
+.cb-ward-in{position:absolute;inset:8% 7% 10%;border-radius:6px;background:linear-gradient(180deg,#0E2A38,#173C4E);overflow:hidden}
+.cb-rod{position:absolute;left:4%;right:4%;top:9%;height:4px;border-radius:9px;background:#C9D6DF}
+.cb-hg{position:absolute;top:9%;width:52%;left:calc(var(--k)*24% - 2%);transform-origin:50% 0;animation:cbHg 3s ease-in-out calc(var(--k)*-.7s) infinite}
+.cb-hg:nth-child(3){z-index:2}
+.cb-hook{display:block;width:30%;height:10px;margin:0 auto -2px;border:2px solid #C9D6DF;border-bottom:0;border-radius:8px 8px 0 0}
+.cb-hg img{display:block;width:100%;height:auto;-webkit-user-drag:none;pointer-events:none}
+@keyframes cbHg{50%{transform:rotate(4deg)}}
+.cb-door{position:absolute;top:8%;bottom:10%;left:7%;width:43%;border-radius:6px;background:linear-gradient(180deg,var(--wood3),var(--wood));box-shadow:inset 0 0 0 3px rgba(255,255,255,.08);transform-origin:0 50%;transform:rotateY(-72deg);animation:cbDoor .9s var(--spring) .2s both}
+.cb-door i{position:absolute;right:10%;top:48%;width:8%;height:10%;border-radius:9px;background:#F3D98F}
+.cb-door2{left:auto;right:7%;transform-origin:100% 50%;transform:rotateY(72deg);animation-name:cbDoor2}
+.cb-door2 i{right:auto;left:10%}
+@keyframes cbDoor{from{transform:rotateY(0)}}
+@keyframes cbDoor2{from{transform:rotateY(0)}}
+.cb-ward.is-tap .cb-door{animation:cbDoorB .45s ease}
+.cb-ward.is-tap .cb-door2{animation:cbDoorB2 .45s ease}
+@keyframes cbDoorB{50%{transform:rotateY(-88deg)}}@keyframes cbDoorB2{50%{transform:rotateY(88deg)}}
+.cb-ward .cb-tag{left:50%;bottom:-6%;translate:-50% 0}
+/* repisa con medallas */
+.cb-shelf{right:2%;top:17%;width:34%;height:20%}
+.cb-mds{position:absolute;left:4%;right:4%;bottom:14%;display:flex;justify-content:space-around;align-items:flex-end}
+.cb-md{width:31%;transform-origin:50% 100%;animation:cbMd .6s var(--spring) calc(var(--k)*.12s + .35s) both}
+.cb-md .pf-md-art{position:relative;display:block;width:100%}
+.cb-md svg{display:block;width:100%;height:auto}
+.cb-md:not(.is-on){opacity:.55;filter:grayscale(1)}
+@keyframes cbMd{from{transform:translateY(-30px) scale(.6);opacity:0}}
+.cb-plank{position:absolute;left:0;right:0;bottom:0;height:14%;border-radius:4px;background:var(--wood);box-shadow:0 5px 0 var(--wood2)}
+.cb-shelf .cb-tag{right:-2%;top:-14%}
+/* mesa con pasaporte y lámpara */
+.cb-desk{right:1%;top:47%;width:38%;height:32%}
+.cb-table{position:absolute;left:0;right:0;top:52%;height:12%;border-radius:6px;background:var(--wood3);box-shadow:0 5px 0 var(--wood2)}
+.cb-table::before,.cb-table::after{content:"";position:absolute;top:100%;width:9%;height:210%;background:var(--wood2)}
+.cb-table::before{left:9%}.cb-table::after{right:9%}
+.cb-book{position:absolute;left:14%;bottom:48%;width:40%;aspect-ratio:.72;border-radius:4px 7px 7px 4px;background:linear-gradient(90deg,#0E2F5A 0 9%,#16427A 9%);box-shadow:3px 3px 0 #0A2240;display:grid;place-items:center;align-content:center;gap:2px;transform:rotate(-8deg);transition:transform .35s var(--spring)}
+.cb-book b{font:900 7px/1 var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#F3D98F}
+.cb-globe{width:42%;aspect-ratio:1;border-radius:50%;border:2px solid #F3D98F;background:linear-gradient(90deg,transparent 46%,#F3D98F 46% 54%,transparent 54%),linear-gradient(0deg,transparent 46%,#F3D98F 46% 54%,transparent 54%)}
+.cb-desk:hover .cb-book,.cb-desk.is-tap .cb-book{transform:rotate(4deg) translateY(-6px)}
+.cb-lamp{position:absolute;right:12%;bottom:48%;width:24%;height:62%}
+.cb-lamp::before{content:"";position:absolute;left:44%;bottom:0;width:12%;height:62%;background:#8FA6B5}
+.cb-lamp::after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:8%;border-radius:4px;background:#8FA6B5}
+.cb-lamp i{position:absolute;left:0;right:0;top:0;height:42%;border-radius:40% 40% 6px 6px;background:#F6C453;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){.cb-lamp i::after{content:"";position:absolute;left:-90%;right:-90%;top:90%;height:240%;background:radial-gradient(50% 60% at 50% 0%,rgba(246,196,83,.35),transparent);pointer-events:none;animation:cbGlow 4s ease-in-out infinite}}
+@keyframes cbGlow{50%{opacity:.7}}
+.cb-desk .cb-tag{left:0;top:2%}
+/* tapete y Rumbo */
+.cb-rug{position:absolute;left:28%;right:28%;bottom:5%;height:13%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--pc) 70%,#fff) 0 55%,var(--pc) 56% 70%,color-mix(in srgb,var(--pc) 70%,#fff) 71%)}
+.cb-rb.pf-stage{position:absolute;left:31%;right:31%;bottom:9%;height:auto;aspect-ratio:1;display:block;margin:0;z-index:2}
+.cb-rb.pf-stage .rb{width:100%;height:100%;margin:0}
+/* rango y números */
+.cb-st{padding:18px 2px 8px}
+.cb-rk{display:flex;align-items:center;gap:14px;width:100%;padding:6px 0;border:0;background:none;cursor:pointer;text-align:left;font-family:var(--ff);color:var(--c-ink)}
+.cb-rk .pf-bdg{width:46px;height:46px;flex:none;position:static!important;inset:auto!important;translate:none!important}
+.cb-rk-t{flex:1;min-width:0}.cb-rk-t b{display:block;font:900 20px/1.1 var(--ff)}
+.cb-rk-t .py-xp{margin:6px 0 4px}
+.cb-rk-t small{font:700 13.5px/1.2 var(--ff);color:var(--c-ink-3)}
+.cb-rk-go{width:20px;height:20px;color:var(--c-ink-3);transition:transform .2s}.cb-rk:hover .cb-rk-go{transform:translateX(3px)}
+.cb-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.cb-n{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cb-n svg{width:30px;height:30px;margin-bottom:2px;transition:transform .3s var(--spring)}
+.cb-n:hover svg{transform:scale(1.15) rotate(-8deg)}
+.cb-n-f svg{animation:pyFlick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.cb-n b{font:900 24px/1 var(--ff);color:var(--c-ink)}
+.cb-n small{font:700 13px/1.2 var(--ff);color:var(--c-ink-3)}
+/* hoja de medallas */
+.pf-mdsh .pf-meds .at-sh{display:none}.pf-mdsh .pf-meds{margin:6px 0 0}.pf-mdsh h3 .pf-count{margin-left:6px}
+.pf-mdsh .pf-mds{max-height:56vh;overflow:auto}
+@media (min-width:900px){.cb{margin:0;border-radius:30px;padding:10px 24px 0}.cb-bunt{top:56px}}
+@media (min-width:1024px){
+ .pf.vwrap>.cb{grid-column:1 / -1}
+ .pf.vwrap>.cb-st{grid-column:1}
+ .pf.vwrap>.pf-aj{grid-column:2;margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.cb-fl,.cb-wv,.cb-boat,.cb-cl,.cb-hg,.cb-door,.cb-door2,.cb-md,.cb-tag,.cb-n-f svg,.cb-lamp i::after{animation:none!important}}
+.cb-win{padding:0}.cb-sea{position:absolute;inset:9%;width:auto;height:auto}
+.cb-md .pf-md-art{height:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+.cb-md .pf-md-art>*:not(svg){display:none}
+.cb-hg{width:66%;left:calc(var(--k)*17% - 3%)}
+.cb-ward-in{background:radial-gradient(80% 60% at 50% 30%,#21506A,#0E2A38)}
+.cb-rk-t .py-xp{display:block;height:10px}.cb-rk-t .py-xp i{display:block}
+.cb-ward{top:20%;height:54%}
+.cb-hg{width:84%;left:calc(var(--k)*13% - 16%);top:8%}
+.cb-hg:nth-child(2){z-index:3}.cb-hg:nth-child(3){z-index:2}.cb-hg:nth-child(4){z-index:1}
+.cb-hg{width:48%;left:calc(var(--k)*27% - 2%);top:8%}
+.cb-ward-in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,var(--wood3),var(--wood));box-shadow:inset 0 3px 0 rgba(255,255,255,.12)}
+.cb-ward-in::before{content:"";position:absolute;left:44%;width:12%;bottom:9%;height:5%;border-radius:9px;background:#F3D98F;z-index:1}
+.pf-mdsh .pf-mds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;overflow-x:hidden;padding:4px 2px 8px;margin:0}
+.pf-mdsh .pf-md{width:auto!important;min-width:0}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -15899,13 +15939,20 @@ function pfMedalArt(c,on){
  var img=typeof SIMB!=="undefined"&&SIMB.has&&SIMB.has(c.id)?SIMB.icon(c.id,"a",Math.round(sl[2]*1.25)).replace('class="sy"','class="sy pf-md-sy"'+(on?'':' data-sp="0"')):'<b class="pf-md-in">'+esc(c.name.charAt(0))+'</b>';
  img=img.replace('<img ','<img style="left:'+sl[0]+'%;top:'+f(sl[1]/120*100)+'%;width:'+f(sl[2]*1.25)+'px;height:'+f(sl[2]*1.25)+'px" ').replace('<b class="pf-md-in">','<b class="pf-md-in" style="left:'+sl[0]+'%;top:'+f(sl[1]/120*100)+'%">');
  return '<span class="pf-md-art pf-mt'+T+'"><svg viewBox="0 0 100 120" aria-hidden="true">'+defs+svg+'<path class="md-gl" d="M10 0L30 0L70 120L50 120Z" fill="#FFFFFF" opacity="0"/></svg>'+img+'</span>'}
-function pfMedals(){
- var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,Math.max(3,8-won.length));
+function pfMedals(all){
+ var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,all?99:Math.max(3,8-won.length));
  if(!M.length)return "";
  var md=function(m,on){var left=m.p.total-m.p.done;return '<button type="button" class="pf-md'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--v:'+m.p.p.toFixed(3)+'" aria-label="Medalla de '+esc(m.c.name)+(on?', ganada':', te faltan '+left+' lecciones')+'">'+pfMedalArt(m.c,on)+
   '<b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
  return '<section class="at-sec at-in pf-meds" style="--i:5"><div class="at-sh"><h3>Tus medallas <span class="pf-count num">'+won.length+'/'+M.length+'</span></h3></div>'+
   '<div class="pf-mds">'+won.map(function(m){return md(m,1)}).join("")+near.map(function(m){return md(m,0)}).join("")+'</div></section>'}
+/* todas tus medallas, en una hoja que sube desde la repisa del camarote */
+function openMedals(){var el=document.createElement("div");el.className="ui-sheet pf-mdsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","pfMdT");
+ var M=MC(),w=M.filter(function(c){return progOf(c.id).p>=1}).length;
+ el.innerHTML='<div class="grab"></div><h3 id="pfMdT">Tus medallas <span class="pf-count num">'+w+'/'+M.length+'</span></h3>'+pfMedals(1)+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
+ var close=uiLayer(el,true);el.querySelector("[data-a]").onclick=close;
+ each(el.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id)){close();setTimeout(function(){openCareer(id)},250)}}});
+ setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 /* ---------- rangos: qué son y cómo se sube ---------- */
 var PF_RK_TXT=["Apenas subes al barco: estás conociendo las carreras.","Ya sabes moverte en cubierta: conoces lo básico de varias carreras.","Lees el mapa: sabes de qué tratan tus carreras y en qué se parecen.","Llevas el timón: conoces a fondo varias carreras.","Dominas el mar: exploraste muchísimo y sabes lo que buscas."];
 function pfLadder(n){var r=pfRank(n);
@@ -15916,67 +15963,41 @@ function openRanks(){var n=pfLessons(),r=pfRank(n);if(typeof sfx==="function")sf
   '<p class="pf-rks-n">'+(r.next?'Llevas <b>'+n+'</b> '+(n===1?'lección':'lecciones')+'. Te '+(r.left===1?'falta <b>1</b>':'faltan <b>'+r.left+'</b>')+' para <b>'+r.next+'</b>.':'Llegaste al rango más alto. ¡Leyenda!')+'</p><div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Entendido</button></div>';
  var close=uiLayer(el,true);el.querySelector("[data-a]").onclick=close;setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 function renderYo(keep){
- var v=$("#v-yo"),sc=keep?v.scrollTop:0,rl0=keep&&v.querySelector(".pf-rail")?v.querySelector(".pf-rail").scrollLeft:-1,NP=S.pick.length,Y=yoMeta(),en=edoName(),nt=S.interests.length+S.custom.length;
+ var v=$("#v-yo"),sc=keep?v.scrollTop:0,NP=S.pick.length,Y=yoMeta(),en=edoName(),nt=S.interests.length+S.custom.length;
  var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN),DAYS=typeof LEC!=="undefined"&&LEC.streak?LEC.streak():0;
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
- /* 1. portada al estilo de una tarjeta de jugador: una banda de color de pared a pared con Rumbo grande,
-    tu nombre arriba y, a la derecha, el armario y los ajustes. Sin isla, sin sombra en el piso y sin orillas difuminadas. */
- var PC=(MC()[0]||{}).color||"#2F80ED";
- var HG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1c0 1.2-2.1 1.5-2.1 3l8.6 6.1c.9.7.5 2.1-.7 2.1H4.1c-1.2 0-1.6-1.4-.7-2.1L12 8.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ /* 1. el camarote de Rumbo: una escena viva en vez de secciones. Cada objeto se toca:
+    el armario abre tus trajes, la repisa tus medallas y el pasaporte de la mesa tu perfil.
+    Por el ojo de buey se ve el mar; arriba cuelgan banderitas con los colores de tus carreras. */
+ var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return progOf(c.id).p>=1}).length;
  var GR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
- h+='<section class="py-hero at-in" style="--i:0;--pc:'+PC+'"><i class="py-bub" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>'+
-  '<div class="py-top"><span class="py-top-l">'+(DAYS?'<span class="py-fire" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+'</span>':'')+'</span>'+
-  '<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><span class="py-top-r"><button type="button" class="py-tb" id="pfWardGo" aria-label="Tu armario">'+HG+'</button><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></span></div>'+
-  '<div class="pf-stage py-stage">'+rumboEl()+'</div></section>';
- /* 2. debajo de la banda: tu rango (se toca para ver la escalera), cuánto te falta y tres números grandes */
- var tops=MC().slice(0,1);
- h+='<div class="py-body at-in" style="--i:1"><button type="button" class="py-rk" id="pfRk" aria-label="Rango '+RK.n+', '+(RK.i+1)+' de '+PF_RANKS.length+'. Ver cómo subir">'+pfBadge(RK.i,26)+'<span>'+RK.n+' · Rango '+(RK.i+1)+' de '+PF_RANKS.length+'</span>'+ico("next")+'</button>'+
-  '<div class="py-xp"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><p class="py-xpt">'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</p>'+
-  '<div class="py-three">'+
-   '<button type="button" class="py-3" id="py3Car"><span class="py-3v py-cars">'+tops.map(function(c){return '<i style="--c:'+c.color+'">'+(SIMB.has(c.id)?SIMB.icon(c.id,"a",30):esc(c.name.charAt(0)))+'</i>'}).join("")+(NP>1?'<em>+'+(NP-1)+'</em>':'')+'</span><small>Carreras</small></button>'+
-   '<div class="py-3"><b class="py-3v num" data-to="'+LN+'">'+LN+'</b><small>Lecciones</small></div>'+
-   '<div class="py-3"><b class="py-3v num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>Claridad</small></div></div>'+
-  '<div class="py-acts"><button type="button" class="py-btn" id="edPerf2">'+ico("flag")+'Editar mi perfil</button><button type="button" class="py-btn py-sq py-dn'+(TEMA.dark()?' is-night':'')+'" id="pfDN" aria-label="'+(TEMA.dark()?'Cambiar a modo día':'Cambiar a modo noche')+'"><i class="py-dn-s" aria-hidden="true"></i><i class="py-dn-m" aria-hidden="true"></i></button></div></div>';
- /* 3. la misión: el siguiente traje que puedes ganar (o tu meta si ya no hay trajes cerca) */
- var nk0=skinOrder().filter(function(k){return k&&!skinOn(k)&&picked(k)})[0];
- if(nk0){var nc=byId[nk0],U=estOf(nk0).unidades,lf=0;[0,1].forEach(function(ui){if(U[ui])U[ui].lecciones.forEach(function(l){if(!lessDone(nk0,l[0]))lf++})});
-  h+='<section class="py-mis at-in" style="--i:2;--mc:'+nc.color+'"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t"><h3>¡Gana a '+esc(skinName(nk0))+'!</h3><p>'+(lf?(lf===1?'Te falta <b>1 lección</b>':'Te faltan <b>'+lf+' lecciones</b>')+' de '+esc(shortName(nc)):'Termina '+esc(shortName(nc)))+'</p></div>'+
-   '<span class="py-mis-art" aria-hidden="true">'+skinImg(nk0,false)+'</span><button type="button" class="py-mis-go" id="pfMisGo" data-id="'+nk0+'">Ir a la lección</button></section>'}
- else h+='<section class="py-mis is-goal at-in" style="--i:2"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t">'+Y.meta+'</div><span class="py-mis-art" aria-hidden="true">'+skinImg(S.skin||"",false)+'</span>'+(Y.pr<1?'<button type="button" class="py-mis-go" id="pfGoMap">Ir al mapa</button>':'')+'</section>';
- /* 4. resumen: iconos de color con su número, en dos columnas, sin cajas */
- var MW=MC().filter(function(c){return progOf(c.id).p>=1}).length;
- var rs=function(ic,v,t){return '<div class="py-rs"><span class="py-rs-i">'+ic+'</span><span><b class="num">'+v+'</b><small>'+t+'</small></span></div>'};
- h+='<section class="at-sec at-in py-sum" style="--i:3"><div class="at-sh"><h3>Resumen</h3></div><div class="py-rsg">'+
-  rs('<svg viewBox="0 0 24 24"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg>',DAYS+' '+(DAYS===1?'día':'días'),'Racha')+
-  rs(pfBadge(RK.i,30),RK.n,'Rango')+
-  rs('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',Y.done+'/'+NP,'Probadas')+
-  rs('<svg viewBox="0 0 24 24"><path d="M7 2h10l-2.6 6h-4.8Z" fill="#2F80ED"/><path d="M9.6 8h4.8" stroke="#1C5FC0" stroke-width="1.4"/><circle cx="12" cy="15" r="7" fill="#F6C453"/><circle cx="12" cy="15" r="4.6" fill="#E3A82E"/><path d="m12 12.2.9 1.9 2 .2-1.5 1.3.5 2-1.9-1.1-1.9 1.1.5-2-1.5-1.3 2-.2Z" fill="#FFF3C4"/></svg>',MW,'Medallas')+
-  rs('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#2E9E62"/><circle cx="12" cy="11" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8.5 17h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',stamps,'Sellos')+
-  rs('<svg viewBox="0 0 24 24"><path d="M12 3.5c-2.6 0-5 2-5 4.7 0 1.4.5 2 .5 3.2 0 1.6-2.5 2.8-2.5 5.2C5 19.4 8 21 12 21s7-1.6 7-4.4c0-2.4-2.5-3.6-2.5-5.2 0-1.2.5-1.8.5-3.2 0-2.7-2.4-4.7-5-4.7Z" fill="#9B6BD6"/><circle cx="9.6" cy="10" r="1.3" fill="#fff"/><circle cx="14.4" cy="10" r="1.3" fill="#fff"/></svg>',won+'/'+tot,'Trajes')+
- '</div></section>';
- /* 3. tu pasaporte, en chiquito: tocarlo lo abre para cambiar lo que quieras */
- var ps=[["Nombre",!!S.nick],["Estado",!!S.edo],["Grado",!!S.grado],["Edad",S.edad!=null&&S.edad!==""],["Estudiar",(S.edoGo||[]).length>0]],pd=ps.filter(function(x){return x[1]}).length;
- var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
- /* el pasaporte abierto: a la izquierda tu foto y tu nombre (con la franja de letras de los pasaportes de verdad);
-    a la derecha, un sello de tinta por cada dato que ya llenaste */
- var edS=function(k){var e=typeof edoById==="function"&&edoById(k);return e?(e.tag||(e.n.length>11?e.id:e.n)):""},goN=(S.edoGo||[]).map(edS).filter(Boolean)[0],hereN=S.edo?edS(S.edo):"";
- var stp=function(on,txt,sh,c,r,top,left){return '<span class="pf-stp '+sh+(on?'':' is-off')+'" style="--c:'+c+';--r:'+r+'deg;top:'+top+'%;left:'+left+'%">'+(on?esc(txt):'?')+'</span>'};
- var nk=(S.nick||"Explorador").toUpperCase().replace(/[^A-ZÁÉÍÓÚÑ]/g,"");
- h+='<button type="button" class="pf-pp at-in" style="--i:2" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editarlo">'+
-  '<span class="pf-bk2" aria-hidden="true"><span class="pf-pg pf-pg-l"><i class="pf-pg-ph">'+esc((S.nick||"?").charAt(0).toUpperCase())+'</i><span class="pf-pg-d"><small>Nombre</small><b>'+(S.nick?esc(S.nick):"—")+'</b><small>Nacionalidad</small><b>Mexicana</b></span>'+
-  '<i class="pf-pg-mrz">P&lt;MEX&lt;'+esc(nk.slice(0,8))+'&lt;&lt;&lt;&lt;&lt;&lt;&lt;</i></span>'+
-  '<span class="pf-pg pf-pg-r">'+stp(!!hereN,hereN,'s-ov',"#C23B5A",-8,10,6)+stp(!!S.grado,S.grado?gradoName(S.grado):"",'s-rc',"#2F6FB0",6,46,30)+stp(typeof S.edad==="number",S.edad+" años",'s-ci',"#2E8B57",-4,8,58)+stp(!!goN,goN||"",'s-db',"#7A4FC0",4,64,4)+'</span></span>'+
-  '<span class="pf-pp-t"><b>Mi pasaporte</b><small>'+pd+' de 5 sellos</small><em class="pf-pp-e">'+(pd<5?"Completar":"Editar")+ico("next")+'</em></span>'+
-  '<span class="pf-pp-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
- /* 4. tu armario: los trajes de Rumbo colgados en ganchos; se desliza de lado y se mecen */
- h+='<section class="at-sec at-in pf-col" style="--i:3"><div class="at-sh"><h3>Tu armario <span class="pf-count num">'+won+'/'+tot+'</span></h3><button type="button" class="at-link" id="pfAll">Ver todos</button></div>'+
-pfWard(skinOrder())+'</section>';
- /* 5. medallas: la medalla de la cima de cada torre, cuando terminas todas las lecciones de una carrera */
- h+=pfMedals();
+ var ps=[!!S.nick,!!S.edo,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
+ /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
+ var FL=MS.slice(0,9),bunt='<svg class="cb-bunt" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 4Q200 34 410 4" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
+  FL.map(function(c,i){var t=(i+.5)/FL.length,x=-10+420*t,y=4+30*4*t*(1-t)*.98;return '<path class="cb-fl" style="--k:'+i+';transform-origin:'+x.toFixed(1)+'px '+y.toFixed(1)+'px" d="M'+(x-9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+(x+9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+x.toFixed(1)+' '+(y+17).toFixed(1)+'Z" fill="'+c.color+'"/>'}).join("")+'</svg>';
+ /* el armario: tres trajes colgados (el que traes puesto primero) */
+ var hk=[S.skin||""].concat(skinOrder().filter(function(k){return k!==(S.skin||"")})).slice(0,3);
+ var ward='<button type="button" class="cb-obj cb-ward" id="pfAll" aria-label="Tu armario: '+won+' de '+tot+' trajes"><span class="cb-ward-in"><i class="cb-rod"></i>'+
+  hk.map(function(k,i){return '<span class="cb-hg" style="--k:'+i+'"><i class="cb-hook"></i>'+skinImg(k,!skinOn(k))+'</span>'}).join("")+'</span><span class="cb-door"><i></i></span><span class="cb-door cb-door2"><i></i></span><em class="cb-tag">'+won+'/'+tot+'</em></button>';
+ /* la repisa: tus medallas ganadas primero y luego las más cercanas */
+ var mk=MS.map(function(c){return {c:c,p:progOf(c.id).p}}).sort(function(x,y){return (y.p>=1)-(x.p>=1)||y.p-x.p}).slice(0,3);
+ var shelf='<button type="button" class="cb-obj cb-shelf" id="pfMeds" aria-label="Tus medallas: '+MW+' de '+MS.length+'"><span class="cb-mds">'+
+  mk.map(function(m,i){return '<span class="cb-md'+(m.p>=1?' is-on':'')+'" style="--k:'+i+'">'+pfMedalArt(m.c,m.p>=1).replace(/<img [^>]*>/,"").replace(/<b class="pf-md-in"[^>]*>.*?<\/b>/,"")+'</span>'}).join("")+'</span><i class="cb-plank"></i><em class="cb-tag">'+MW+'/'+MS.length+'</em></button>';
+ /* la mesa: el pasaporte (sus sellos son tus datos) y una lámpara */
+ var desk='<button type="button" class="cb-obj cb-desk" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editar tu perfil"><span class="cb-lamp"><i></i></span><span class="cb-book"><i class="cb-globe"></i><b>Pasaporte</b></span><i class="cb-table"></i><em class="cb-tag">'+pd+'/5</em></button>';
+ h+='<section class="cb at-in" style="--i:0;--pc:'+PC+'"><div class="cb-top"><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></div>'+bunt+
+  '<div class="cb-room"><i class="cb-floor" aria-hidden="true"></i><span class="cb-win" aria-hidden="true"><i class="cb-sea"><b class="cb-cl"></b><b class="cb-wv"></b><b class="cb-wv cb-wv2"></b><b class="cb-boat"></b><b class="cb-moon"></b></i></span>'+
+  ward+shelf+desk+'<i class="cb-rug" aria-hidden="true"></i><div class="pf-stage cb-rb">'+rumboEl()+'</div></div></section>';
+ /* 2. debajo, solo lo que cambia: tu rango con su barra y tres números */
+ h+='<div class="cb-st at-in" style="--i:1"><button type="button" class="cb-rk" id="pfRk" aria-label="Rango '+RK.n+'. Ver cómo subir">'+pfBadge(RK.i,40)+'<span class="cb-rk-t"><b>'+RK.n+'</b><span class="py-xp"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></span><small>'+(RK.next?RK.left+' '+(RK.left===1?'lección':'lecciones')+' para '+RK.next:'Rango máximo')+'</small></span>'+ico("next","cb-rk-go")+'</button>'+
+  '<div class="cb-3"><div class="cb-n cb-n-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg><b class="num" data-to="'+DAYS+'">'+DAYS+'</b><small>'+(DAYS===1?'día':'días')+'</small></div>'+
+  '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?'ón':'ones')+'</small></div>'+
+  '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2E9E62"/><path d="M12 5.5 14 12l-2 6.5L10 12Z" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#2E9E62"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>claridad</small></div></div></div>';
  /* 6. ajustes: filas sueltas con su ícono de color, sin cajas; el día o noche y los sonidos se cambian ahí mismo */
  var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
  h+='<section class="at-sec at-in pf-aj" id="pfAj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
+  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
   r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
   r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
   r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
@@ -15989,26 +16010,24 @@ pfWard(skinOrder())+'</section>';
   '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'+'</section></div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
- if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
+ if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".cb-st .py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
  $("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
  /* el pasaporte: suena a libro, la tapa se cierra un instante y se abre la edición */
- $("#edPerf").onclick=function(){var b=this;if(typeof sfx==="function")sfx("book");b.classList.add("is-tap");setTimeout(function(){showFlow("perfil",1,"edit")},RM()?0:380)};
  $("#edPick").onclick=function(){openPicker("edit")};
  $("#fmOpen").onclick=FAM.open;
  if($("#ctOut"))$("#ctOut").onclick=CUENTA.confirmOut;
  if($("#ctPrem"))$("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  $("#chg").onclick=function(){appToQuiz()};
  $("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");renderYo(true)};
- $("#pfAll").onclick=openSkins;$("#pfRk").onclick=openRanks;$("#pfDN").onclick=function(){var b=this;if(typeof sfx==="function")sfx("toggle");b.classList.toggle("is-night");setTimeout(function(){TEMA.set(TEMA.dark()?"light":"dark");themeChanged();renderYo(true)},RM()?0:420)};$("#pfWardGo").onclick=openSkins;
- $("#py3Car").onclick=function(){openPicker("edit")};
+ /* cada objeto del camarote se mueve al tocarlo y luego abre lo suyo */
+ var tapObj=function(el,snd,fn){el.onclick=function(){if(typeof sfx==="function")sfx(snd);el.classList.remove("is-tap");void el.offsetWidth;el.classList.add("is-tap");setTimeout(fn,RM()?0:340)}};
+ tapObj($("#pfAll"),"whoosh",openSkins);tapObj($("#pfMeds"),"shine",openMedals);
+ tapObj($("#edPerf"),"book",function(){showFlow("perfil",1,"edit")});
+ $("#pfRk").onclick=openRanks;
  /* el engrane baja con suavidad hasta los ajustes */
  $("#pfGear").onclick=function(){var a=$("#pfAj");if(!a)return;if(typeof sfx==="function")sfx("swipe");v.scrollTo({top:a.offsetTop-12,behavior:RM()?"auto":"smooth"})};
- if($("#pfMisGo"))$("#pfMisGo").onclick=function(){var id=this.getAttribute("data-id");if(typeof sfx==="function")sfx("tap");openCareer(id)};
- each(v.querySelectorAll(".pf-hg"),function(b){b.onclick=function(){openSkin(b.getAttribute("data-k"))}});var rl=v.querySelector(".pf-rail");if(rl0>=0&&rl)rl.scrollLeft=rl0;pfSwing(rl,rl0>=0);
- each(v.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id))openCareer(id)}});
- if($("#pfGoMap"))$("#pfGoMap").onclick=function(){showView("map")};
  [].forEach.call(v.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();renderYo(true)}});
 }
 

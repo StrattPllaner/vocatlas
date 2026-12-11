@@ -176,13 +176,20 @@ function pfMedalArt(c,on){
  var img=typeof SIMB!=="undefined"&&SIMB.has&&SIMB.has(c.id)?SIMB.icon(c.id,"a",Math.round(sl[2]*1.25)).replace('class="sy"','class="sy pf-md-sy"'+(on?'':' data-sp="0"')):'<b class="pf-md-in">'+esc(c.name.charAt(0))+'</b>';
  img=img.replace('<img ','<img style="left:'+sl[0]+'%;top:'+f(sl[1]/120*100)+'%;width:'+f(sl[2]*1.25)+'px;height:'+f(sl[2]*1.25)+'px" ').replace('<b class="pf-md-in">','<b class="pf-md-in" style="left:'+sl[0]+'%;top:'+f(sl[1]/120*100)+'%">');
  return '<span class="pf-md-art pf-mt'+T+'"><svg viewBox="0 0 100 120" aria-hidden="true">'+defs+svg+'<path class="md-gl" d="M10 0L30 0L70 120L50 120Z" fill="#FFFFFF" opacity="0"/></svg>'+img+'</span>'}
-function pfMedals(){
- var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,Math.max(3,8-won.length));
+function pfMedals(all){
+ var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,all?99:Math.max(3,8-won.length));
  if(!M.length)return "";
  var md=function(m,on){var left=m.p.total-m.p.done;return '<button type="button" class="pf-md'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--v:'+m.p.p.toFixed(3)+'" aria-label="Medalla de '+esc(m.c.name)+(on?', ganada':', te faltan '+left+' lecciones')+'">'+pfMedalArt(m.c,on)+
   '<b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
  return '<section class="at-sec at-in pf-meds" style="--i:5"><div class="at-sh"><h3>Tus medallas <span class="pf-count num">'+won.length+'/'+M.length+'</span></h3></div>'+
   '<div class="pf-mds">'+won.map(function(m){return md(m,1)}).join("")+near.map(function(m){return md(m,0)}).join("")+'</div></section>'}
+/* todas tus medallas, en una hoja que sube desde la repisa del camarote */
+function openMedals(){var el=document.createElement("div");el.className="ui-sheet pf-mdsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","pfMdT");
+ var M=MC(),w=M.filter(function(c){return progOf(c.id).p>=1}).length;
+ el.innerHTML='<div class="grab"></div><h3 id="pfMdT">Tus medallas <span class="pf-count num">'+w+'/'+M.length+'</span></h3>'+pfMedals(1)+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
+ var close=uiLayer(el,true);el.querySelector("[data-a]").onclick=close;
+ each(el.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id)){close();setTimeout(function(){openCareer(id)},250)}}});
+ setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 /* ---------- rangos: qué son y cómo se sube ---------- */
 var PF_RK_TXT=["Apenas subes al barco: estás conociendo las carreras.","Ya sabes moverte en cubierta: conoces lo básico de varias carreras.","Lees el mapa: sabes de qué tratan tus carreras y en qué se parecen.","Llevas el timón: conoces a fondo varias carreras.","Dominas el mar: exploraste muchísimo y sabes lo que buscas."];
 function pfLadder(n){var r=pfRank(n);
@@ -193,67 +200,41 @@ function openRanks(){var n=pfLessons(),r=pfRank(n);if(typeof sfx==="function")sf
   '<p class="pf-rks-n">'+(r.next?'Llevas <b>'+n+'</b> '+(n===1?'lección':'lecciones')+'. Te '+(r.left===1?'falta <b>1</b>':'faltan <b>'+r.left+'</b>')+' para <b>'+r.next+'</b>.':'Llegaste al rango más alto. ¡Leyenda!')+'</p><div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Entendido</button></div>';
  var close=uiLayer(el,true);el.querySelector("[data-a]").onclick=close;setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 function renderYo(keep){
- var v=$("#v-yo"),sc=keep?v.scrollTop:0,rl0=keep&&v.querySelector(".pf-rail")?v.querySelector(".pf-rail").scrollLeft:-1,NP=S.pick.length,Y=yoMeta(),en=edoName(),nt=S.interests.length+S.custom.length;
+ var v=$("#v-yo"),sc=keep?v.scrollTop:0,NP=S.pick.length,Y=yoMeta(),en=edoName(),nt=S.interests.length+S.custom.length;
  var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN),DAYS=typeof LEC!=="undefined"&&LEC.streak?LEC.streak():0;
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
- /* 1. portada al estilo de una tarjeta de jugador: una banda de color de pared a pared con Rumbo grande,
-    tu nombre arriba y, a la derecha, el armario y los ajustes. Sin isla, sin sombra en el piso y sin orillas difuminadas. */
- var PC=(MC()[0]||{}).color||"#2F80ED";
- var HG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1c0 1.2-2.1 1.5-2.1 3l8.6 6.1c.9.7.5 2.1-.7 2.1H4.1c-1.2 0-1.6-1.4-.7-2.1L12 8.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ /* 1. el camarote de Rumbo: una escena viva en vez de secciones. Cada objeto se toca:
+    el armario abre tus trajes, la repisa tus medallas y el pasaporte de la mesa tu perfil.
+    Por el ojo de buey se ve el mar; arriba cuelgan banderitas con los colores de tus carreras. */
+ var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return progOf(c.id).p>=1}).length;
  var GR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
- h+='<section class="py-hero at-in" style="--i:0;--pc:'+PC+'"><i class="py-bub" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>'+
-  '<div class="py-top"><span class="py-top-l">'+(DAYS?'<span class="py-fire" title="Días seguidos con al menos una lección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.5 5 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.9.9-3.1 1.8-4 .2 1.6 1 2.4 1.9 2.6C11 8.4 11 5.4 12 2.5Z" fill="currentColor"/></svg>'+DAYS+'</span>':'')+'</span>'+
-  '<h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><span class="py-top-r"><button type="button" class="py-tb" id="pfWardGo" aria-label="Tu armario">'+HG+'</button><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></span></div>'+
-  '<div class="pf-stage py-stage">'+rumboEl()+'</div></section>';
- /* 2. debajo de la banda: tu rango (se toca para ver la escalera), cuánto te falta y tres números grandes */
- var tops=MC().slice(0,1);
- h+='<div class="py-body at-in" style="--i:1"><button type="button" class="py-rk" id="pfRk" aria-label="Rango '+RK.n+', '+(RK.i+1)+' de '+PF_RANKS.length+'. Ver cómo subir">'+pfBadge(RK.i,26)+'<span>'+RK.n+' · Rango '+(RK.i+1)+' de '+PF_RANKS.length+'</span>'+ico("next")+'</button>'+
-  '<div class="py-xp"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></div><p class="py-xpt">'+(RK.next?'<b class="num">'+RK.left+'</b> '+(RK.left===1?'lección':'lecciones')+' para <b>'+RK.next+'</b>':'Rango máximo. ¡Leyenda!')+'</p>'+
-  '<div class="py-three">'+
-   '<button type="button" class="py-3" id="py3Car"><span class="py-3v py-cars">'+tops.map(function(c){return '<i style="--c:'+c.color+'">'+(SIMB.has(c.id)?SIMB.icon(c.id,"a",30):esc(c.name.charAt(0)))+'</i>'}).join("")+(NP>1?'<em>+'+(NP-1)+'</em>':'')+'</span><small>Carreras</small></button>'+
-   '<div class="py-3"><b class="py-3v num" data-to="'+LN+'">'+LN+'</b><small>Lecciones</small></div>'+
-   '<div class="py-3"><b class="py-3v num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>Claridad</small></div></div>'+
-  '<div class="py-acts"><button type="button" class="py-btn" id="edPerf2">'+ico("flag")+'Editar mi perfil</button><button type="button" class="py-btn py-sq py-dn'+(TEMA.dark()?' is-night':'')+'" id="pfDN" aria-label="'+(TEMA.dark()?'Cambiar a modo día':'Cambiar a modo noche')+'"><i class="py-dn-s" aria-hidden="true"></i><i class="py-dn-m" aria-hidden="true"></i></button></div></div>';
- /* 3. la misión: el siguiente traje que puedes ganar (o tu meta si ya no hay trajes cerca) */
- var nk0=skinOrder().filter(function(k){return k&&!skinOn(k)&&picked(k)})[0];
- if(nk0){var nc=byId[nk0],U=estOf(nk0).unidades,lf=0;[0,1].forEach(function(ui){if(U[ui])U[ui].lecciones.forEach(function(l){if(!lessDone(nk0,l[0]))lf++})});
-  h+='<section class="py-mis at-in" style="--i:2;--mc:'+nc.color+'"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t"><h3>¡Gana a '+esc(skinName(nk0))+'!</h3><p>'+(lf?(lf===1?'Te falta <b>1 lección</b>':'Te faltan <b>'+lf+' lecciones</b>')+' de '+esc(shortName(nc)):'Termina '+esc(shortName(nc)))+'</p></div>'+
-   '<span class="py-mis-art" aria-hidden="true">'+skinImg(nk0,false)+'</span><button type="button" class="py-mis-go" id="pfMisGo" data-id="'+nk0+'">Ir a la lección</button></section>'}
- else h+='<section class="py-mis is-goal at-in" style="--i:2"><i class="py-mis-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><div class="py-mis-t">'+Y.meta+'</div><span class="py-mis-art" aria-hidden="true">'+skinImg(S.skin||"",false)+'</span>'+(Y.pr<1?'<button type="button" class="py-mis-go" id="pfGoMap">Ir al mapa</button>':'')+'</section>';
- /* 4. resumen: iconos de color con su número, en dos columnas, sin cajas */
- var MW=MC().filter(function(c){return progOf(c.id).p>=1}).length;
- var rs=function(ic,v,t){return '<div class="py-rs"><span class="py-rs-i">'+ic+'</span><span><b class="num">'+v+'</b><small>'+t+'</small></span></div>'};
- h+='<section class="at-sec at-in py-sum" style="--i:3"><div class="at-sh"><h3>Resumen</h3></div><div class="py-rsg">'+
-  rs('<svg viewBox="0 0 24 24"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg>',DAYS+' '+(DAYS===1?'día':'días'),'Racha')+
-  rs(pfBadge(RK.i,30),RK.n,'Rango')+
-  rs('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',Y.done+'/'+NP,'Probadas')+
-  rs('<svg viewBox="0 0 24 24"><path d="M7 2h10l-2.6 6h-4.8Z" fill="#2F80ED"/><path d="M9.6 8h4.8" stroke="#1C5FC0" stroke-width="1.4"/><circle cx="12" cy="15" r="7" fill="#F6C453"/><circle cx="12" cy="15" r="4.6" fill="#E3A82E"/><path d="m12 12.2.9 1.9 2 .2-1.5 1.3.5 2-1.9-1.1-1.9 1.1.5-2-1.5-1.3 2-.2Z" fill="#FFF3C4"/></svg>',MW,'Medallas')+
-  rs('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#2E9E62"/><circle cx="12" cy="11" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8.5 17h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',stamps,'Sellos')+
-  rs('<svg viewBox="0 0 24 24"><path d="M12 3.5c-2.6 0-5 2-5 4.7 0 1.4.5 2 .5 3.2 0 1.6-2.5 2.8-2.5 5.2C5 19.4 8 21 12 21s7-1.6 7-4.4c0-2.4-2.5-3.6-2.5-5.2 0-1.2.5-1.8.5-3.2 0-2.7-2.4-4.7-5-4.7Z" fill="#9B6BD6"/><circle cx="9.6" cy="10" r="1.3" fill="#fff"/><circle cx="14.4" cy="10" r="1.3" fill="#fff"/></svg>',won+'/'+tot,'Trajes')+
- '</div></section>';
- /* 3. tu pasaporte, en chiquito: tocarlo lo abre para cambiar lo que quieras */
- var ps=[["Nombre",!!S.nick],["Estado",!!S.edo],["Grado",!!S.grado],["Edad",S.edad!=null&&S.edad!==""],["Estudiar",(S.edoGo||[]).length>0]],pd=ps.filter(function(x){return x[1]}).length;
- var who=[S.grado?gradoName(S.grado):"",typeof S.edad==="number"?S.edad+" años":"",en||""].filter(Boolean);
- /* el pasaporte abierto: a la izquierda tu foto y tu nombre (con la franja de letras de los pasaportes de verdad);
-    a la derecha, un sello de tinta por cada dato que ya llenaste */
- var edS=function(k){var e=typeof edoById==="function"&&edoById(k);return e?(e.tag||(e.n.length>11?e.id:e.n)):""},goN=(S.edoGo||[]).map(edS).filter(Boolean)[0],hereN=S.edo?edS(S.edo):"";
- var stp=function(on,txt,sh,c,r,top,left){return '<span class="pf-stp '+sh+(on?'':' is-off')+'" style="--c:'+c+';--r:'+r+'deg;top:'+top+'%;left:'+left+'%">'+(on?esc(txt):'?')+'</span>'};
- var nk=(S.nick||"Explorador").toUpperCase().replace(/[^A-ZÁÉÍÓÚÑ]/g,"");
- h+='<button type="button" class="pf-pp at-in" style="--i:2" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editarlo">'+
-  '<span class="pf-bk2" aria-hidden="true"><span class="pf-pg pf-pg-l"><i class="pf-pg-ph">'+esc((S.nick||"?").charAt(0).toUpperCase())+'</i><span class="pf-pg-d"><small>Nombre</small><b>'+(S.nick?esc(S.nick):"—")+'</b><small>Nacionalidad</small><b>Mexicana</b></span>'+
-  '<i class="pf-pg-mrz">P&lt;MEX&lt;'+esc(nk.slice(0,8))+'&lt;&lt;&lt;&lt;&lt;&lt;&lt;</i></span>'+
-  '<span class="pf-pg pf-pg-r">'+stp(!!hereN,hereN,'s-ov',"#C23B5A",-8,10,6)+stp(!!S.grado,S.grado?gradoName(S.grado):"",'s-rc',"#2F6FB0",6,46,30)+stp(typeof S.edad==="number",S.edad+" años",'s-ci',"#2E8B57",-4,8,58)+stp(!!goN,goN||"",'s-db',"#7A4FC0",4,64,4)+'</span></span>'+
-  '<span class="pf-pp-t"><b>Mi pasaporte</b><small>'+pd+' de 5 sellos</small><em class="pf-pp-e">'+(pd<5?"Completar":"Editar")+ico("next")+'</em></span>'+
-  '<span class="pf-pp-go">'+(pd<5?"Completar":"Editar")+ico("next")+'</span></button>';
- /* 4. tu armario: los trajes de Rumbo colgados en ganchos; se desliza de lado y se mecen */
- h+='<section class="at-sec at-in pf-col" style="--i:3"><div class="at-sh"><h3>Tu armario <span class="pf-count num">'+won+'/'+tot+'</span></h3><button type="button" class="at-link" id="pfAll">Ver todos</button></div>'+
-pfWard(skinOrder())+'</section>';
- /* 5. medallas: la medalla de la cima de cada torre, cuando terminas todas las lecciones de una carrera */
- h+=pfMedals();
+ var ps=[!!S.nick,!!S.edo,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
+ /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
+ var FL=MS.slice(0,9),bunt='<svg class="cb-bunt" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 4Q200 34 410 4" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
+  FL.map(function(c,i){var t=(i+.5)/FL.length,x=-10+420*t,y=4+30*4*t*(1-t)*.98;return '<path class="cb-fl" style="--k:'+i+';transform-origin:'+x.toFixed(1)+'px '+y.toFixed(1)+'px" d="M'+(x-9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+(x+9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+x.toFixed(1)+' '+(y+17).toFixed(1)+'Z" fill="'+c.color+'"/>'}).join("")+'</svg>';
+ /* el armario: tres trajes colgados (el que traes puesto primero) */
+ var hk=[S.skin||""].concat(skinOrder().filter(function(k){return k!==(S.skin||"")})).slice(0,3);
+ var ward='<button type="button" class="cb-obj cb-ward" id="pfAll" aria-label="Tu armario: '+won+' de '+tot+' trajes"><span class="cb-ward-in"><i class="cb-rod"></i>'+
+  hk.map(function(k,i){return '<span class="cb-hg" style="--k:'+i+'"><i class="cb-hook"></i>'+skinImg(k,!skinOn(k))+'</span>'}).join("")+'</span><span class="cb-door"><i></i></span><span class="cb-door cb-door2"><i></i></span><em class="cb-tag">'+won+'/'+tot+'</em></button>';
+ /* la repisa: tus medallas ganadas primero y luego las más cercanas */
+ var mk=MS.map(function(c){return {c:c,p:progOf(c.id).p}}).sort(function(x,y){return (y.p>=1)-(x.p>=1)||y.p-x.p}).slice(0,3);
+ var shelf='<button type="button" class="cb-obj cb-shelf" id="pfMeds" aria-label="Tus medallas: '+MW+' de '+MS.length+'"><span class="cb-mds">'+
+  mk.map(function(m,i){return '<span class="cb-md'+(m.p>=1?' is-on':'')+'" style="--k:'+i+'">'+pfMedalArt(m.c,m.p>=1).replace(/<img [^>]*>/,"").replace(/<b class="pf-md-in"[^>]*>.*?<\/b>/,"")+'</span>'}).join("")+'</span><i class="cb-plank"></i><em class="cb-tag">'+MW+'/'+MS.length+'</em></button>';
+ /* la mesa: el pasaporte (sus sellos son tus datos) y una lámpara */
+ var desk='<button type="button" class="cb-obj cb-desk" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editar tu perfil"><span class="cb-lamp"><i></i></span><span class="cb-book"><i class="cb-globe"></i><b>Pasaporte</b></span><i class="cb-table"></i><em class="cb-tag">'+pd+'/5</em></button>';
+ h+='<section class="cb at-in" style="--i:0;--pc:'+PC+'"><div class="cb-top"><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></div>'+bunt+
+  '<div class="cb-room"><i class="cb-floor" aria-hidden="true"></i><span class="cb-win" aria-hidden="true"><i class="cb-sea"><b class="cb-cl"></b><b class="cb-wv"></b><b class="cb-wv cb-wv2"></b><b class="cb-boat"></b><b class="cb-moon"></b></i></span>'+
+  ward+shelf+desk+'<i class="cb-rug" aria-hidden="true"></i><div class="pf-stage cb-rb">'+rumboEl()+'</div></div></section>';
+ /* 2. debajo, solo lo que cambia: tu rango con su barra y tres números */
+ h+='<div class="cb-st at-in" style="--i:1"><button type="button" class="cb-rk" id="pfRk" aria-label="Rango '+RK.n+'. Ver cómo subir">'+pfBadge(RK.i,40)+'<span class="cb-rk-t"><b>'+RK.n+'</b><span class="py-xp"><i style="--v:'+(keep?RK.p.toFixed(3):0)+'" data-v="'+RK.p.toFixed(3)+'"></i></span><small>'+(RK.next?RK.left+' '+(RK.left===1?'lección':'lecciones')+' para '+RK.next:'Rango máximo')+'</small></span>'+ico("next","cb-rk-go")+'</button>'+
+  '<div class="cb-3"><div class="cb-n cb-n-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg><b class="num" data-to="'+DAYS+'">'+DAYS+'</b><small>'+(DAYS===1?'día':'días')+'</small></div>'+
+  '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?'ón':'ones')+'</small></div>'+
+  '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2E9E62"/><path d="M12 5.5 14 12l-2 6.5L10 12Z" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#2E9E62"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>claridad</small></div></div></div>';
  /* 6. ajustes: filas sueltas con su ícono de color, sin cajas; el día o noche y los sonidos se cambian ahí mismo */
  var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
  h+='<section class="at-sec at-in pf-aj" id="pfAj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
+  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
   r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
   r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
   r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
@@ -266,25 +247,23 @@ pfWard(skinOrder())+'</section>';
   '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'+'</section></div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
- if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
+ if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".cb-st .py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
  $("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
  /* el pasaporte: suena a libro, la tapa se cierra un instante y se abre la edición */
- $("#edPerf").onclick=function(){var b=this;if(typeof sfx==="function")sfx("book");b.classList.add("is-tap");setTimeout(function(){showFlow("perfil",1,"edit")},RM()?0:380)};
  $("#edPick").onclick=function(){openPicker("edit")};
  $("#fmOpen").onclick=FAM.open;
  if($("#ctOut"))$("#ctOut").onclick=CUENTA.confirmOut;
  if($("#ctPrem"))$("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  $("#chg").onclick=function(){appToQuiz()};
  $("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");renderYo(true)};
- $("#pfAll").onclick=openSkins;$("#pfRk").onclick=openRanks;$("#pfDN").onclick=function(){var b=this;if(typeof sfx==="function")sfx("toggle");b.classList.toggle("is-night");setTimeout(function(){TEMA.set(TEMA.dark()?"light":"dark");themeChanged();renderYo(true)},RM()?0:420)};$("#pfWardGo").onclick=openSkins;
- $("#py3Car").onclick=function(){openPicker("edit")};
+ /* cada objeto del camarote se mueve al tocarlo y luego abre lo suyo */
+ var tapObj=function(el,snd,fn){el.onclick=function(){if(typeof sfx==="function")sfx(snd);el.classList.remove("is-tap");void el.offsetWidth;el.classList.add("is-tap");setTimeout(fn,RM()?0:340)}};
+ tapObj($("#pfAll"),"whoosh",openSkins);tapObj($("#pfMeds"),"shine",openMedals);
+ tapObj($("#edPerf"),"book",function(){showFlow("perfil",1,"edit")});
+ $("#pfRk").onclick=openRanks;
  /* el engrane baja con suavidad hasta los ajustes */
  $("#pfGear").onclick=function(){var a=$("#pfAj");if(!a)return;if(typeof sfx==="function")sfx("swipe");v.scrollTo({top:a.offsetTop-12,behavior:RM()?"auto":"smooth"})};
- if($("#pfMisGo"))$("#pfMisGo").onclick=function(){var id=this.getAttribute("data-id");if(typeof sfx==="function")sfx("tap");openCareer(id)};
- each(v.querySelectorAll(".pf-hg"),function(b){b.onclick=function(){openSkin(b.getAttribute("data-k"))}});var rl=v.querySelector(".pf-rail");if(rl0>=0&&rl)rl.scrollLeft=rl0;pfSwing(rl,rl0>=0);
- each(v.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id))openCareer(id)}});
- if($("#pfGoMap"))$("#pfGoMap").onclick=function(){showView("map")};
  [].forEach.call(v.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();renderYo(true)}});
 }
