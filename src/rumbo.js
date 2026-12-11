@@ -742,6 +742,12 @@ var RUMBO=(function(){
    /* expresión efectiva: las coreografías pueden poner una por un momento */
    var A=st.act,ovm=null;
    if(A){var pa=A.t/A.d;ovm=A.k==="yes"||A.k==="cheer"?"joy":A.k==="wave"?"happy":A.k==="oops"?(pa<.45?"sad":"sadhope"):A.k==="yawn"?(pa>.12&&pa<.8?"yawn":null):A.k==="look"||A.k==="compass"?"curious":A.k==="stretch"?(pa>.15&&pa<.7?"yawn":"happy"):A.k==="bounce"||A.k==="tap"||A.k==="shuffle"||A.k==="turn"||A.k==="nod"?"happy":A.k==="peek"?"curious":null;if(ovm)st.ov={m:ovm,until:t+.35}}
+   /* gestos espontáneos: en reposo (o contento) y callado, cada 3 a 6 s pone otra cara un momento
+      (sonrisa, risa, curiosidad, guiño, sorpresa, duda) y a veces la acompaña con un movimiento; nunca repite la anterior */
+   if((dm==="idle"||dm==="happy")&&!wr.__talk&&!wr.hasAttribute("data-noexpr")&&!(st.ov&&t<st.ov.until)){st.exIn=(st.exIn==null?rnd(2,4):st.exIn)-dt;
+    if(st.exIn<=0){var XO=dm==="happy"?["joy","wink","wow","curious","joy","happy"]:["happy","joy","curious","wink","wow","think","happy","joy"],xm;do{xm=XO[Math.floor(Math.random()*XO.length)]}while(xm===st.exLast&&XO.length>1);
+     st.exLast=xm;st.ov={m:xm,until:t+rnd(1.5,3)};st.exIn=rnd(3,6);
+     if(!A&&!rm&&Math.random()<.4){var XA={joy:"bounce",wow:"jump",curious:"tilt",think:"look",wink:"nod",happy:"nod"}[xm];if(XA&&DUR[XA]&&loop==="idle")act(st,XA)}}}
    var mood=st.ov&&t<st.ov.until?st.ov.m:dm;if(!EP[mood])mood=EP[dm]?dm:"idle";
    /* hablando: va encima del ánimo. La boca sigue el horario del texto (o la forma que mande VOZ) y ojos y cejas siguen el ánimo */
    var TK=wr.__talk,tk=0,tko=0,tkw=1;if(TK){var tel=(now-TK.t0)/1000;if(tel<0){TK=null}else if(tel>=TK.d+.12){wr.__talk=null;TK=null;cls.remove("talking")}

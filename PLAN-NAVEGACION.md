@@ -132,3 +132,6 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - **Manos del ojo de buey:** inercia (se ladean al moverse), un pequeño inflado al cambiar de pose y dedos vivos (cada tanto uno se dobla y regresa).
 - **Ruta de la carrera (torre):** lo que queda detrás de la torre ya no se ve como botones fantasma: puertas y etiquetas de atrás se ocultan y los nodos de atrás quedan casi transparentes.
 - **Barra de abajo en celular:** pegada al borde inferior de orilla a orilla (su fondo cubre la zona del indicador de inicio). Antes flotaba a 12px + zona segura (~46px en iPhone) y el contenido se veía por debajo. Choca con la barra flotante de DESIGN.md; se cambia en celular vertical por pedido del usuario; en tableta y computadora sigue igual.
+
+## v112: Rumbo cambia de gesto solo
+- En toda la app, cuando Rumbo está en reposo (o contento) y callado, cada 3 a 6 s pone otra cara por 1.5 a 3 s (sonrisa, risa, curiosidad, guiño, sorpresa, duda), nunca la misma dos veces seguidas, y a veces la acompaña con un movimiento (rebote, saltito, ladeo, mirada, asentir). Lo que pida la app (ánimo, hablar) manda sobre esto. Un Rumbo con `data-noexpr` no lo hace.
