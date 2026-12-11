@@ -135,3 +135,9 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 
 ## v112: Rumbo cambia de gesto solo
 - En toda la app, cuando Rumbo está en reposo (o contento) y callado, cada 3 a 6 s pone otra cara por 1.5 a 3 s (sonrisa, risa, curiosidad, guiño, sorpresa, duda), nunca la misma dos veces seguidas, y a veces la acompaña con un movimiento (rebote, saltito, ladeo, mirada, asentir). Lo que pida la app (ánimo, hablar) manda sobre esto. Un Rumbo con `data-noexpr` no lo hace.
+
+## v113: caras sin piezas encimadas
+- Las bocas eran más anchas que la cara (pisaban pecas y marcas de la carátula): ahora son más angostas en todos los gestos (tristeza, enojo y duda aún más).
+- Las cejas cruzaban los ojos: van en la orilla del gorro con un borde crema, suben y giran menos, y cuando aparecen los ojos bajan un poco y se encogen para dejarles espacio.
+- En sorpresa los ojos ya no se estiran hasta meterse bajo el gorro.
+- Las chapitas van debajo de las pecas.
