@@ -302,16 +302,49 @@ var PAS=(function(){
  /* ---------- final: el pasaporte abierto con todos los sellos ---------- */
  /* tu rango de explorador: se explica aquí, al crear el pasaporte, para que el de Yo no sea un misterio */
  function rankBox(){if(typeof PF_RANKS==="undefined"||typeof pfLessons!=="function")return "";var n=pfLessons(),r=pfRank(n);
-  return '<div class="pv-rank"><div class="pv-rk-h"><span class="pv-rk-pill">'+ICO_STAR+'<b>'+r.n+'</b></span><p>Tu <b>rango</b> sube según lo que sabes de las carreras: cada lección que terminas cuenta.</p></div>'+
-   '<ol class="pv-rk-l">'+PF_RANKS.map(function(x,i){return '<li class="'+(i<r.i?'is-done':i===r.i?'is-cur':'')+'" style="--k:'+i+'"><i>'+(i<=r.i?ICO_STAR:x[0])+'</i><b>'+x[1]+'</b><small>'+(i?x[0]+' lecc.':'Inicio')+'</small></li>'}).join("")+'</ol></div>'}
+  return '<div class="pv-rank"><span class="pv-rk-b">'+ICO_STAR+'</span><div class="pv-rk-t"><b>'+r.n+'</b><small>'+(r.next?'Tu rango sube con cada lección. Te '+(r.left===1?'falta 1':'faltan '+r.left)+' para '+r.next+'.':'Llegaste al rango más alto.')+'</small>'+
+   '<i class="pv-rk-bar" role="progressbar" aria-label="Avance a '+(r.next||r.n)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(r.p*100)+'"><i style="--p:'+r.p.toFixed(3)+'"></i></i></div></div>'}
  var ICO_STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z" fill="currentColor"/></svg>';
- function finale(){var r=ready();
-  var row=function(i,lab,val){return '<button type="button" class="pv-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"Falta")+'</b></button>'};
+
+ /* sellos de tinta: cada uno con su forma, su color y lo que contestaste; un filtro de ruido les da el borde gastado */
+ var INK=["#2A5DB0","#17807A","#2E7D4F","#A23B72","#6E46B5"],SEAL="#C2334D";
+ var POS=[[4,5,41,-7],[58,3,31,9],[7,39,44,-4],[63,37,26,10],[3,71,40,-6]];
+ function up(t){return String(t||"").toUpperCase()}
+ function hoy(){var d=new Date();return d.getDate()+" "+["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"][d.getMonth()]+" "+d.getFullYear()}
+ /* texto que no se sale del sello: si es largo se aprieta */
+ function tx(x,y,t,fs,max,w,ex){var len=String(t).length*fs*.62,fit=len>max?' textLength="'+max+'" lengthAdjust="spacingAndGlyphs"':'';
+  return '<text x="'+x+'" y="'+y+'" font-size="'+fs+'" font-weight="'+(w||800)+'" text-anchor="middle"'+fit+(ex||'')+'>'+esc(t)+'</text>'}
+ var PLANE='<path d="M21 12c0-.8-.7-1.4-1.5-1.4H15L10 3H8l2.5 7.6H6L4.5 8.6H3l1 3.4-1 3.4h1.5L6 13.4h4.5L8 21h2l5-7.6h4.5c.8 0 1.5-.6 1.5-1.4z"/>';
+ function stampSVG(i){var c=INK[i],v,g;
+  if(i===0){v=up(nk());g='<svg viewBox="0 0 140 92"><g filter="url(#pvInkF)" fill="none" stroke="'+c+'"><rect x="4" y="4" width="132" height="84" rx="9" stroke-width="3.6"/><rect x="10.5" y="10.5" width="119" height="71" rx="5" stroke-width="1.3"/><line x1="24" x2="116" y1="64" y2="64" stroke-width="1.2"/></g>'+
+   '<g filter="url(#pvInkF)" fill="'+c+'">'+tx(70,27,"A BORDO · VOCATLAS",9,100,800,' letter-spacing="1"')+tx(70,55,v,v.length>7?19:24,104,900)+tx(70,77,hoy(),9,90,800,' letter-spacing="1"')+'</g></svg>'}
+  else if(i===1){v=up(edoTxt());var ring="VIVE EN ✦ "+v+" ✦ ";if(ring.length<22)ring+=ring;g='<svg viewBox="0 0 120 120"><defs><path id="pvRingP" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><g filter="url(#pvInkF)" fill="none" stroke="'+c+'"><circle cx="60" cy="60" r="56" stroke-width="3.6"/><circle cx="60" cy="60" r="35" stroke-width="1.4"/></g>'+
+   '<g filter="url(#pvInkF)" fill="'+c+'"><text font-size="'+(ring.length>34?9:11)+'" font-weight="900"><textPath href="#pvRingP" startOffset="0" textLength="276" lengthAdjust="'+(ring.length>40?'spacingAndGlyphs':'spacing')+'">'+esc(ring)+'</textPath></text>'+
+   '<g transform="translate(43 38) scale(1.45)" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+SC[1].ic+'</g>'+tx(60,82,"MX",9,40,900,' letter-spacing="2"')+'</g></svg>'}
+  else if(i===2){v=up(gradoTxt());g='<svg viewBox="0 0 150 96"><g filter="url(#pvInkF)" fill="none" stroke="'+c+'"><ellipse cx="75" cy="48" rx="71" ry="44" stroke-width="3.6"/><ellipse cx="75" cy="48" rx="62" ry="35" stroke-width="1.3"/></g>'+
+   '<g filter="url(#pvInkF)" fill="'+c+'">'+tx(75,30,"GRADO",9.5,60,900,' letter-spacing="2"')+tx(75,56,v,v.length>10?14:17,104,900)+tx(75,73,"★ ★ ★",8,40,700)+'</g></svg>'}
+  else if(i===3){var e=S.edad;g='<svg viewBox="0 0 120 112"><g filter="url(#pvInkF)" fill="none" stroke="'+c+'"><path d="M20 4h80l16 16v72l-16 16H20L4 92V20Z" stroke-width="3.6" stroke-linejoin="round"/><path d="M23 11h74l12 12v66l-12 12H23l-12-12V23Z" stroke-width="1.3" stroke-dasharray="4 3"/></g>'+
+   '<g filter="url(#pvInkF)" fill="'+c+'">'+tx(60,32,"EDAD",10,60,900,' letter-spacing="2"')+(typeof e==="number"?tx(60,72,e>=22?"22+":String(e),38,80,900)+tx(60,90,"AÑOS",10,60,900,' letter-spacing="2"'):tx(60,66,"SECRETO",16,80,900))+'</g></svg>'}
+  else{v=up(goTxt().replace(" y "," · "));g='<svg viewBox="0 0 150 86"><g filter="url(#pvInkF)" fill="none" stroke="'+c+'"><rect x="4" y="4" width="142" height="78" rx="4" stroke-width="3.6"/><rect x="11" y="11" width="128" height="64" rx="2" stroke-width="1.3" stroke-dasharray="5 3"/></g>'+
+   '<g filter="url(#pvInkF)" fill="'+c+'"><g transform="translate(16 25) scale(1.5)">'+PLANE+'</g>'+tx(94,31,"DESTINO",9.5,60,900,' letter-spacing="2"')+tx(94,52,v,v.length>8?13:16,84,900)+tx(94,68,hoy(),8,70,800,' letter-spacing="1"')+'</g></svg>'}
+  return g}
+ /* la línea de máquina de abajo, como en los pasaportes de verdad */
+ function mrzClean(t){return up(t).normalize?up(t).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Z0-9]+/g,"<"):up(t).replace(/[^A-Z0-9]+/g,"<")}
+ function mrz(){function pad(t){t=t.slice(0,30);while(t.length<30)t+="<";return t}
+  var gr=S.grado?mrzClean(gradoTxt()).replace(/</g,""):"",go=(S.edoGo||[]).join("<");
+  return pad("P<VOC<"+(mrzClean(nk())||"")+"<<")+"\n"+pad((typeof S.edad==="number"?S.edad:"")+"<"+(S.edo||"")+"<"+gr+"<"+go+"<<")}
+ function finale(){var r=ready(),ph=typeof skinImg==="function"?skinImg(S.skin||""):(typeof rumboEl==="function"?rumboEl("happy"):'');
+  var row=function(i,lab,val){return '<button type="button" class="pv-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"+ Agregar")+'</b></button>'};
   return '<section class="pv-s pv-fin-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">'+(r?'¡Tu pasaporte!':'Te falta poquito')+'</h2>'+
-   '<div class="pv-open'+(r?'':' is-miss')+'" id="pvOpen"><div class="pv-pg pv-pgl"><span class="pv-ph">'+(typeof rumboEl==="function"?rumboEl("happy"):'')+'</span>'+
-    '<div class="pv-id">'+row(0,"Nombre",nk())+row(2,"Grado",gradoTxt())+row(3,"Edad",edadTxt())+row(1,"Vive en",edoTxt())+row(4,"Quiere estudiar en",goTxt())+'</div></div>'+
-    '<div class="pv-pg pv-pgr"><span class="pv-pgt">Sellos</span><div class="pv-stamps">'+SC.map(function(x,i){return done(i)?'<span class="pv-stp" style="--c:'+x.c+';--r:'+[-12,8,-5,14,-9][i]+'deg;--d:'+(i*180)+'ms">'+ico(i)+'<small>'+x.t+'</small></span>':'<button type="button" class="pv-stp-e" data-i="'+i+'">'+ico(i)+'<small>'+x.t+'</small></button>'}).join("")+'</div>'+
-    (r?'<span class="pv-seal" id="pvSeal" aria-hidden="true"><b>Listo para</b><b>zarpar</b></span>':'')+'</div></div>'+
+   '<svg class="pv-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="pvInkF" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="3" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>'+
+   '<div class="pv-open'+(r?'':' is-miss')+'" id="pvOpen">'+
+    '<div class="pv-pg pv-pgl"><header class="pp-hd"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c-9 8-9 40 0 48M32 8c9 8 9 40 0 48"/></svg><b>Pasaporte de explorador</b><span>Vocatlas</span></header>'+
+     '<div class="pp-main"><span class="pv-ph">'+ph+'<i class="pp-emb" aria-hidden="true"></i></span>'+
+     '<div class="pv-id">'+row(0,"Nombre",nk())+row(2,"Grado",gradoTxt())+row(3,"Edad",edadTxt())+row(1,"Vive en",edoTxt())+row(4,"Quiere estudiar en",goTxt())+'</div></div>'+
+     '<pre class="pp-mrz" aria-hidden="true">'+esc(mrz())+'</pre></div>'+
+    '<div class="pv-pg pv-pgr"><div class="pv-stamps">'+SC.map(function(x,i){var q=POS[i],st='--c:'+INK[i]+';--x:'+q[0]+'%;--y:'+q[1]+'%;--w:'+q[2]+'%;--r:'+q[3]+'deg;--d:'+(i*180)+'ms';
+      return done(i)?'<span class="pv-stp pv-stp'+i+'" style="'+st+'" role="img" aria-label="Sello: '+x.t+'">'+stampSVG(i)+'</span>':'<button type="button" class="pv-stp-e pv-stp'+i+'" data-i="'+i+'" style="'+st+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x.ic+'</svg><small>'+x.t+'</small></button>'}).join("")+'</div>'+
+    (r?'<span class="pv-seal" id="pvSeal" aria-hidden="true"><svg viewBox="0 0 230 84"><g filter="url(#pvInkF)" fill="none" stroke="'+SEAL+'"><rect x="4" y="4" width="222" height="76" rx="10" stroke-width="4.5"/><rect x="12" y="12" width="206" height="60" rx="5" stroke-width="1.6"/></g><g filter="url(#pvInkF)" fill="'+SEAL+'">'+tx(115,47,"LISTO PARA ZARPAR",22,188,900,' letter-spacing="1"')+tx(115,64,"✦ APROBADO ✦",9,90,900,' letter-spacing="3"')+'</g></svg></span>':'')+'</div></div>'+
    rankBox()+
    '<div class="pv-card pv-card-f"><button type="button" class="pv-go" id="pvGo">'+(r?(ed?'Guardar y seguir':'¡Zarpar!'):(!done(0)?'Poner mi nombre':'Elegir mi grado'))+ARW+'</button></div></section>'}
 

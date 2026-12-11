@@ -82,3 +82,13 @@
   - A la izquierda va el logo (la V de las manecillas y «ocatlas»).
   - La claridad es un anillo con su número, junto al menú de la derecha.
   - El aviso de «Toca un edificio…» sale solo una vez, se va a los 9 segundos y no regresa (`vocatlas_hint`).
+
+## v106: el pasaporte por dentro parece un pasaporte
+
+La página final del pasaporte se veía como una tarjeta oscura genérica: etiquetas en mayúsculas espaciadas, sellos como círculos de contorno y el rango en una caja con escalera. Ahora:
+
+- **Libro abierto** con la tapa azul (la misma de la animación de entrada) asomando alrededor y un doblez entre las dos hojas: arriba y abajo en el teléfono, lado a lado en pantallas anchas.
+- **Hoja de datos:** papel con líneas onduladas de seguridad, foto del Rumbo puesto con un brillo que pasa una vez y un sello en relieve en la esquina, etiquetas en minúsculas y la línea de máquina (`P<VOC<NOMBRE<<…`) abajo. Los datos que faltan dicen «+ Agregar» y llevan a su escena.
+- **Hoja de sellos:** cada respuesta es un sello de tinta con su forma (rectángulo con fecha, círculo con el estado escrito alrededor, óvalo, octágono, destino con avión), girado y con un filtro de ruido que gasta la tinta. Los que faltan son huecos punteados con la misma forma. «Listo para zarpar» es un sello rojo de aprobado.
+- **Rango:** una línea sin caja: insignia, nombre, cuántas lecciones faltan y una barra.
+- Sin naranja: el sello de edad es magenta. Funciona en día y noche, con movimiento reducido (los sellos aparecen ya puestos) y en escritorio.
