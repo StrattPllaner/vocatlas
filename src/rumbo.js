@@ -1020,6 +1020,30 @@ var RUMBO=(function(){
  function talk(el,text,o){var rb=rbOf(el);if(!rb)return 0;o=o||{};var P=plan(text,o.cps);if(o.d)(function(){var k=o.d/P.d;P.s.forEach(function(x){x.t*=k});P.d=o.d})();
   P.t0=performance.now()+(o.delay||0);P.n=String(text||"").length;rb.__talk=P;rb.classList.add("talking");if(MOT)MOT.go();return P.d}
  function stopTalk(el){var rb=rbOf(el);if(rb&&rb.__talk){rb.__talk.d=Math.min(rb.__talk.d,(performance.now()-rb.__talk.t0)/1000)}}
+ /* ---------- manos sueltas (las mismas manos con articulaciones del modelo U) para usarlas fuera del personaje,
+    p. ej. agarradas del ojo de buey del pasaporte. hand(pose) da el SVG; handTo(el,pose,ms) mueve los dedos a la pose
+    con un resorte (cada dedo a su ritmo, el pulgar primero), igual que en el personaje. ---------- */
+ var HPS={relajada:{c:[.14,.22,.3,.4],s:.98,t:-62,v:-1},saludo:{c:[0,0,0,0],s:1.25,t:-74,v:1},"señalar":{c:[.7,0,1,1],s:.9,t:-20,v:-1},pulgar:{c:[0,1,1,1],s:.8,t:-92,v:1},
+  "puño":{c:[.6,1,1,1],s:.8,t:-24,v:-1},uno:{c:[.7,0,1,1],s:.9,t:-20,v:1},abierta:{c:[.05,.04,.06,.1],s:1.45,t:-80,v:1},
+  agarre:{c:[.6,.78,.84,.9],s:1,t:-30,v:-1},apretar:{c:[.75,.92,.95,.98],s:.96,t:-24,v:-1}};
+ var HN=0;
+ function hand(pose,mirror){var id="rbhs"+(++HN);return '<svg class="rbh" viewBox="-10 -17 20 21" aria-hidden="true" data-pose="'+(pose||"relajada")+'"><g transform="scale('+(mirror?-1:1)+' 1)">'+handRig(id,mirror?-1:1)+'</g></svg>'}
+ function hset(el,c,t,s,v){if(!el)return;var Q=function(q){return el.querySelector("."+q)},f2=function(n){return Math.round(n*100)/100};
+  var fl=Q("hk-flip");if(fl)fl.setAttribute("transform","scale("+f2(Math.abs(v)<.05?(v<0?-.05:.05):v)+" 1)");
+  var st=Q("hk-stitch"),cr=Q("hk-crease");if(st)st.setAttribute("opacity",f2(Math.max(0,Math.min(1,-v*2))));if(cr)cr.setAttribute("opacity",f2(Math.max(0,Math.min(1,v*2))));
+  ["t","i","m","r"].forEach(function(n,k){var p=Q("hk-"+n+"1"),d=Q("hk-"+n+"2");if(!p)return;var px=+p.getAttribute("data-px"),py=+p.getAttribute("data-py"),a0=+p.getAttribute("data-a"),L=+p.getAttribute("data-l");
+   var cc=c[k],sg=k===3?-1:1,base=k===0?t:a0*s,r=base+cc*sg*(k?6:30),y=k?cc*L*.45:0,sy=k?1-cc*.3:1;
+   p.setAttribute("transform","translate("+f2(px)+" "+f2(py+y)+") rotate("+f2(r)+") scale(1 "+f2(sy)+") translate("+(-px)+" "+(-py)+")");
+   if(d){var dpy=+d.getAttribute("data-py"),dr=k?0:cc*40,dsy=k?Math.max(.08,1-cc*.92):1;d.setAttribute("transform","translate(0 "+f2(dpy)+") rotate("+f2(dr)+") scale(1 "+f2(dsy)+") translate(0 "+(-dpy)+")")}})}
+ function handTo(svg,pose,ms){if(!svg)return;var Q=typeof pose==="string"?HPS[pose]||HPS.relajada:pose,cur=svg.__h||{c:Q.c.slice(),t:Q.t,s:Q.s,v:Q.v};
+  if(svg.__raf)cancelAnimationFrame(svg.__raf);var from={c:cur.c.slice(),t:cur.t,s:cur.s,v:cur.v},t0=performance.now(),D=ms==null?320:ms;
+  var rmq=false;try{rmq=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  /* resorte con un poco de rebote; cada dedo arranca un poquito después del anterior */
+  var sp=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.exp(-6*x)*Math.cos(8.5*x)*(1-x)-(x>=1?0:0)};
+  function fr(now){var e=(now-t0)/(D||1),c=[0,1,2,3].map(function(k){var q=rmq||!D?1:sp(e-k*.07);return from.c[k]+(Q.c[k]-from.c[k])*q}),q0=rmq||!D?1:sp(e);
+   cur={c:c,t:from.t+(Q.t-from.t)*q0,s:from.s+(Q.s-from.s)*q0,v:from.v+(Q.v-from.v)*Math.min(1,q0*1.4)};svg.__h=cur;hset(svg,cur.c,cur.t,cur.s,cur.v);
+   if(e<1.3&&!rmq&&D)svg.__raf=requestAnimationFrame(fr);else{svg.__raf=0;cur={c:Q.c.slice(),t:Q.t,s:Q.s,v:Q.v};svg.__h=cur;hset(svg,cur.c,cur.t,cur.s,cur.v)}}
+  fr(t0+(rmq||!D?1e9:0))}
  var NAMES={U:"U · Manos con articulaciones",T:"T · Cara de la referencia",S:"S · Libro simplificado",P:"P · Original con brújula",O:"O · Original mejorado",R:"R · Boceto",v1:"Actual (v1)",A:"A · Globo",B:"B · Brújula",C:"C · Híbrido"};
  var cur=null;try{cur=localStorage.getItem("vocatlas_rumbo");
   /* noviembre: Rumbo final (modelo U) en toda la app; se reinicia una vez la elección guardada antes */
@@ -1027,7 +1051,7 @@ var RUMBO=(function(){
  function pick(m){if(m){cur=m;try{localStorage.setItem("vocatlas_rumbo",m)}catch(e){}}return cur||"U"}
  function svg(m,ek,fx,sk){m=m||pick();return m==="v1"?rumboSVG():build(m,ek,fx,sk)}
  function skin(k){if(k!==undefined)skinCur=SKINS[k]?k:null;return skinCur}
- return {talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
+ return {hand:hand,handTo:handTo,HPS:HPS,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
 /* Rumbo en 3D en toda la app (vendor/3d/rumbo3d.js). Si el navegador no tiene WebGL, se queda el dibujo plano. */
 /* diciembre: apagado. En teléfono trababa la app (cada Rumbo se calculaba dos veces y se copiaba de WebGL a un lienzo en

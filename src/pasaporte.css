@@ -479,12 +479,12 @@
 .pv .hb-rb.pv-av{--d:70px;width:var(--d);height:var(--d);overflow:visible;border-radius:0;background:none;box-shadow:none;transition:width .5s cubic-bezier(.3,1.3,.5,1),height .5s cubic-bezier(.3,1.3,.5,1)}
 .pv-rumbo{gap:calc(var(--d,70px)*.62);margin-top:22px}
 .pv-po-bk,.pv-po-fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pv-po-bk{filter:drop-shadow(0 8px 12px rgba(20,50,63,.3))}
+.pv-po-bk{filter:drop-shadow(0 8px 14px rgba(20,50,63,.28))}
 .pv-po-fr{z-index:2;pointer-events:none}
 /* el recorte: un círculo del tamaño del aro unido con todo lo que queda arriba de su centro */
 .pv-pk{position:absolute;z-index:1;left:-50%;width:200%;top:-100%;height:200%;
- -webkit-mask-image:radial-gradient(circle closest-side at 50% 75%,#000 95%,transparent 96%),linear-gradient(#000 75%,transparent 75%);
- mask-image:radial-gradient(circle closest-side at 50% 75%,#000 95%,transparent 96%),linear-gradient(#000 75%,transparent 75%)}
+ -webkit-mask-image:radial-gradient(circle closest-side at 50% 75%,#000 95%,transparent 96%),linear-gradient(#000 74%,transparent 82%);
+ mask-image:radial-gradient(circle closest-side at 50% 75%,#000 95%,transparent 96%),linear-gradient(#000 74%,transparent 82%)}
 .pv .pv-pk .rb{position:absolute;left:7%;right:auto;top:21%;bottom:auto;width:86%;height:auto;aspect-ratio:1;animation:none;
  transform-origin:50% 92%;transform:perspective(260px) rotateY(var(--ry,16deg)) rotate(var(--rr,0deg));transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .pv-pk .rk-handL,.pv-pk .rk-handR,.pv-pk .rk-shadow,.pv-pk .rk-legL,.pv-pk .rk-legR{display:none}
@@ -493,20 +493,21 @@
 @keyframes pkLean{0%,100%{translate:-2% 0;rotate:-2.5deg}50%{translate:2% -1.5%;rotate:2.5deg}}
 .pv .pv-av.rise .pv-pk .rb{animation:pkRise .8s cubic-bezier(.25,1.35,.45,1) backwards,pkLean 5.2s ease-in-out .8s infinite}
 @keyframes pkRise{0%{translate:0 46%;scale:.9 1.08}55%{translate:0 -7%;scale:1.04 .96}78%{translate:0 2%;scale:.98 1.02}100%{translate:0 0;scale:1}}
-.pv-gl{position:absolute;z-index:3;overflow:visible;filter:drop-shadow(0 3px 2px rgba(20,40,60,.25))}
-.pv-gl-grip{left:-14%;top:66%;width:44%;rotate:40deg;transform-origin:50% 40%}
-.pv-av.rise .pv-gl-grip{animation:glGrab .55s cubic-bezier(.3,1.5,.5,1) .38s backwards}
-@keyframes glGrab{0%{translate:18% -70%;scale:.5;opacity:0}60%{translate:0 6%;scale:1.08 .86;opacity:1}100%{translate:0 0;scale:1}}
-.pv-gl-pt{left:84%;top:26%;width:54%;transform-origin:10% 55%;animation:glPoint 2.8s ease-in-out 1.2s infinite}
-.pv-av.rise .pv-gl-pt{animation:glOut .6s cubic-bezier(.3,1.5,.5,1) .55s backwards,glPoint 2.8s ease-in-out 1.4s infinite}
-@keyframes glOut{0%{translate:-60% 30%;scale:.3;rotate:30deg;opacity:0}100%{translate:0 0;scale:1;rotate:0deg;opacity:1}}
-/* señala: dos piquetes hacia la frase y descansa */
-@keyframes glPoint{0%,46%,100%{translate:0 0;rotate:0deg}12%{translate:14% -4%;rotate:-6deg}22%{translate:2% 0;rotate:0deg}32%{translate:12% -3%;rotate:-5deg}}
-/* mientras habla la mano acompaña cada frase con ademanes */
-.pv-av:has(.rb.talking) .pv-gl-pt{animation:glTalk .95s ease-in-out infinite}
-@keyframes glTalk{0%,100%{translate:0 0;rotate:0deg}30%{translate:8% -10%;rotate:-14deg}60%{translate:3% 4%;rotate:6deg}}
-.pv-av:has(.rb.talking) .pv-gl-grip{animation:glTap .5s ease-in-out infinite alternate}
-@keyframes glTap{to{scale:1.03 .95}}
+.pv-gl{position:absolute;z-index:3;display:block;filter:drop-shadow(0 2px 1.5px rgba(20,40,60,.22))}
+.pv-gl .rbh{display:block;width:100%;height:auto;overflow:visible}
+.pv-po-bk circle{stroke:var(--surface,#FFFBF2);stroke-width:5}
+.pv-po-lip{stroke:var(--surface,#FFFBF2)}
+/* mano de la orilla: abajo a la izquierda, con los dedos colgando por fuera */
+.pv-gl-grip{left:-14%;top:40%;width:58%;rotate:-140deg;transform-origin:50% 60%}
+.pv .pv-av.rise .pv-gl-grip{animation:glGrab .55s cubic-bezier(.3,1.5,.5,1) .38s backwards}
+@keyframes glGrab{0%{translate:20% -60%;scale:.5;opacity:0}60%{translate:0 4%;scale:1.08 .9;opacity:1}100%{translate:0 0;scale:1}}
+/* mano que señala: afuera a la derecha, con los dedos hacia la frase */
+.pv-gl-pt{left:74%;top:4%;width:60%;rotate:90deg;transform-origin:50% 80%;animation:glPoint 2.8s ease-in-out 1.2s infinite}
+.pv .pv-av.rise .pv-gl-pt{animation:glOut .6s cubic-bezier(.3,1.5,.5,1) .55s backwards,glPoint 2.8s ease-in-out 1.4s infinite}
+@keyframes glOut{0%{translate:-70% 30%;scale:.3;opacity:0}100%{translate:0 0;scale:1;opacity:1}}
+@keyframes glPoint{0%,46%,100%{translate:0 0}12%{translate:14% -3%}22%{translate:2% 0}32%{translate:12% -2%}}
+.pv-av:has(.rb.talking) .pv-gl-pt{animation:glTalk 1.1s ease-in-out infinite}
+@keyframes glTalk{0%,100%{translate:0 0}35%{translate:8% -10%}65%{translate:3% 5%}}
 /* cada escena: otro ángulo */
 .pv[data-k=n] .pv-av{--ry:18deg;--rr:-3deg}
 .pv[data-k=e] .pv-av{--ry:-14deg;--rr:4deg}
@@ -515,8 +516,9 @@
 .pv[data-k=fin] .pv-av{--ry:8deg;--rr:0deg}
 /* edad: el aro crece y Rumbo se agacha a ver los números, con la mano señalando hacia abajo */
 .pv[data-k=a] .hb-rb.pv-av{--d:118px}
-.pv[data-k=a] .pv-av{--ry:26deg;--rr:10deg}
-.pv[data-k=a] .pv-gl-pt{left:74%;top:70%;width:44%;rotate:52deg}
+.pv[data-k=a] .pv-av{--ry:16deg;--rr:2deg}
+.pv[data-k=a] .pv-pk .rb{left:12%;width:76%;top:25%}
+.pv[data-k=a] .pv-gl-pt{left:74%;top:52%;width:50%;rotate:140deg}
 .pv .pv-av.nod .pv-pk .rb{animation:avNod .45s cubic-bezier(.3,1.5,.5,1),pkLean 5.2s ease-in-out infinite}
 @keyframes avNod{40%{rotate:-7deg}}
 @media (min-width:900px){.pv .hb-rb.pv-av{--d:84px}}

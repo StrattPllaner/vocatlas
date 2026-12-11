@@ -811,7 +811,7 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .cb-table::before{left:9%}.cb-table::after{right:9%}
 .cb-book{position:absolute;left:14%;bottom:48%;width:40%;aspect-ratio:.72;border-radius:4px 7px 7px 4px;background:linear-gradient(90deg,#0E2F5A 0 9%,#16427A 9%);box-shadow:3px 3px 0 #0A2240;display:grid;place-items:center;align-content:center;gap:2px;transform:rotate(-8deg);transition:transform .35s var(--spring)}
 .cb-book b{font:900 7px/1 var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#F3D98F}
-.cb-globe{width:42%;aspect-ratio:1;border-radius:50%;border:2px solid #F3D98F;background:linear-gradient(90deg,transparent 46%,#F3D98F 46% 54%,transparent 54%),linear-gradient(0deg,transparent 46%,#F3D98F 46% 54%,transparent 54%)}
+.cb-globe{width:42%;aspect-ratio:1;color:#F3D98F;overflow:visible}
 .cb-desk:hover .cb-book,.cb-desk.is-tap .cb-book{transform:rotate(4deg) translateY(-6px)}
 .cb-lamp{position:absolute;right:12%;bottom:48%;width:24%;height:62%}
 .cb-lamp::before{content:"";position:absolute;left:44%;bottom:0;width:12%;height:62%;background:#8FA6B5}
@@ -991,3 +991,16 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .tf-spk{transform-box:fill-box;transform-origin:center;animation:tfSpk 2.8s ease-in-out infinite;scale:0}
 @keyframes tfSpk{0%,100%{scale:0}40%{scale:1}60%{scale:.85}}
 @media (prefers-reduced-motion:reduce){.tf-sheen,.tf-spk{animation:none}.tf-spk{scale:.8}}
+/* oro: halo de rayos que gira despacio detrás del trofeo */
+.tf-halo{transform-box:view-box;transform-origin:50px 48px;animation:tfHalo 24s linear infinite}
+@keyframes tfHalo{to{rotate:360deg}}
+.md-it:not(.is-on) .tf-halo,.pf-md:not(.is-on) .tf-halo,.cb-md:not(.is-on) .tf-halo{display:none}
+@media (prefers-reduced-motion:reduce){.tf-halo{animation:none}}
+/* niveles: los tres trofeos de una carrera (bronce, plata, oro) en fila; los que faltan, apagados */
+.tf-evo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,330px);margin:6px auto 10px}
+.tf-evo-i{display:grid;justify-items:center;gap:2px;font:700 11.5px/1.2 var(--ff);color:var(--ink-3)}
+.tf-evo-i .pf-md-art{width:72%}
+.tf-evo-i:not(.is-on) .pf-md-art{filter:grayscale(1);opacity:.4}
+.tf-evo-i.is-next .pf-md-art{opacity:.65}
+.tf-evo-i.is-on small{color:var(--ink)}
+.tf-tn{font-style:normal;font-weight:800}

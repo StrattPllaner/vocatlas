@@ -203,57 +203,99 @@ var TROF=(function(){
  /* el objeto se pinta tres veces: su grosor (una copia oscura corrida), el objeto, y encima luz y sombra recortadas a su silueta */
  function solid(str,f,k){return str.replace(/fill="(?!none)[^"]*"/g,'fill="'+f+'"').replace(/stroke="(?!none)[^"]*"/g,'stroke="'+k+'"').replace(/fill-opacity="[^"]*"/g,'').replace(/ opacity="[^"]*"/g,'')}
  function spark(x,y,r,d){return '<path class="tf-spk" style="animation-delay:'+d+'s" d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="#FFF6D0"/>'}
- function art(c,uid,on){var col=c.color||"#2F80ED",A=pfShade(col,-.12),AD=pfShade(col,-.45),G="url(#"+uid+"g)";
-  var defs='<defs><linearGradient id="'+uid+'g" gradientUnits="userSpaceOnUse" x1="22" y1="8" x2="70" y2="92"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".3" stop-color="#F7CF5C"/><stop offset=".7" stop-color="#E0A92E"/><stop offset="1" stop-color="#B07A14"/></linearGradient>'+
-   '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#3A2000" stop-opacity="0"/><stop offset="1" stop-color="#3A2000" stop-opacity=".34"/></linearGradient>'+
+ /* metales por nivel de evolución: 1 bronce (fase 1), 2 plata (fase 2), 3 oro (fase 3, la carrera completa) */
+ var MET={1:{g:["#FFE4C8","#E9A873","#B96C3B","#7C3F1A"],o:"#5E2E12",d:["#7A4020","#55280F"],hi:"#FFE9D2",sh:"#3A1A06",n:"Bronce"},
+  2:{g:["#FFFFFF","#E6ECF2","#AFBAC8","#6E7B8E"],o:"#45505F",d:["#6D7889","#4A5566"],hi:"#FFFFFF",sh:"#1E2633",n:"Plata"},
+  3:{g:["#FFF6D2","#F7CF5C","#E0A92E","#B07A14"],o:"#7A4E0C",d:["#8A5A10","#6B420A"],hi:"#FFF8DC",sh:"#3A2000",n:"Oro"}};
+ function star(x,y,r,f){var p="",k;for(k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;p+=(k?"L":"M")+(x+rr*Math.cos(a)).toFixed(2)+" "+(y+rr*Math.sin(a)).toFixed(2)}return '<path d="'+p+'Z" fill="'+f+'"/>'}
+ /* rama de laurel: hojas a lo largo de un arco que abraza al objeto (lado −1 izquierda, 1 derecha) */
+ function laurel(side,G,O,n){/* G aquí es un color sólido del metal */
+  var cx=50,cy=60,R=38,s='',pt=function(t){var x=cx+R*Math.cos(t),y=cy+R*Math.sin(t);return [side<0?x:100-x,y]};
+  var t0=96*Math.PI/180,t1=(n>4?212:196)*Math.PI/180,d="";
+  for(var k=0;k<=24;k++){var q=pt(t0+(t1-t0)*k/24);d+=(k?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}
+  s+='<path d="'+d+'" fill="none" stroke="'+O+'" stroke-width="1.5" stroke-linecap="round"/>';
+  var leaf=function(x,y,ang,L){var w=(L*.42).toFixed(1);return '<path d="M0 0C-'+w+' -'+(L*.3).toFixed(1)+' -'+w+' -'+(L*.78).toFixed(1)+' 0 -'+L+'C'+w+' -'+(L*.78).toFixed(1)+' '+w+' -'+(L*.3).toFixed(1)+' 0 0Z" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+ang.toFixed(0)+')"/>'};
+  s+='<g fill="'+G+'" stroke="'+O+'" stroke-width=".8" stroke-linejoin="round">';
+  for(k=0;k<n;k++){var u=(k+.6)/(n+.2),t=t0+(t1-t0)*u,q=pt(t),dx=-Math.sin(t),dy=Math.cos(t);if(side>0)dx=-dx;
+   var base=Math.atan2(dx,-dy)*57.3,L=10.5-3.5*u;
+   s+=leaf(q[0],q[1],base-40*(side<0?1:-1),L)+leaf(q[0],q[1],base+40*(side<0?1:-1),L)}
+  /* hoja de la punta */
+  var e=pt(t1),ex=-Math.sin(t1),ey=Math.cos(t1);if(side>0)ex=-ex;s+=leaf(e[0],e[1],Math.atan2(ex,-ey)*57.3,7.5);
+  return s+'</g>'}
+ function art(c,uid,on,tier){var col=c.color||"#2F80ED",A=pfShade(col,-.12),AD=pfShade(col,-.45),G="url(#"+uid+"g)",lv=tier>=1&&tier<=3?tier:3,M=MET[lv],O=M.o;
+  var defs='<defs><linearGradient id="'+uid+'g" gradientUnits="userSpaceOnUse" x1="22" y1="8" x2="70" y2="92"><stop offset="0" stop-color="'+M.g[0]+'"/><stop offset=".3" stop-color="'+M.g[1]+'"/><stop offset=".7" stop-color="'+M.g[2]+'"/><stop offset="1" stop-color="'+M.g[3]+'"/></linearGradient>'+
+   '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="'+M.sh+'" stop-opacity="0"/><stop offset="1" stop-color="'+M.sh+'" stop-opacity=".34"/></linearGradient>'+
    '<linearGradient id="'+uid+'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
    '<linearGradient id="'+uid+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A643C"/><stop offset=".55" stop-color="#6E4224"/><stop offset="1" stop-color="#4E2D16"/></linearGradient>'+
-   '<linearGradient id="'+uid+'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+pfShade(col,-.25)+'"/><stop offset="1" stop-color="'+pfShade(col,-.55)+'"/></linearGradient></defs>';
-  var body=(S[c.id]||CUP).replace(/\{G\}/g,G).replace(/\{AD\}/g,AD).replace(/\{A\}/g,A);
-  var raw=(S[c.id]||CUP).replace(/\{G\}|\{AD\}|\{A\}/g,"#000");
+   '<linearGradient id="'+uid+'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+pfShade(col,-.25)+'"/><stop offset="1" stop-color="'+pfShade(col,-.55)+'"/></linearGradient>'+
+   '<radialGradient id="'+uid+'h"><stop offset="0" stop-color="#FFE48A" stop-opacity=".75"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient></defs>';
+  var src=S[c.id]||CUP,body=src.replace(/\{G\}/g,G).replace(/\{AD\}/g,AD).replace(/\{A\}/g,A).replace(/#7A4E0C/g,O);
+  var raw=src.replace(/\{G\}|\{AD\}|\{A\}/g,"#000");
   var ST=' stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';var rim=raw.replace(/<path[^>]*fill="none"[^>]*\/>/g,'').replace(/<path(?![^>]*fill=)[^>]*\/>/g,'').replace(/ stroke-width="[^"]*"/g,'');
-  /* pedestal: collar dorado, tapa biselada del color de la carrera, bloque de madera con su luz, placa con estrella y base */
-  var ped='<ellipse cx="50" cy="118.2" rx="34" ry="2.2" fill="#1B1206" opacity=".22"/>'+
-   '<path d="M33 86H67L65 92H35Z" fill="'+G+'" stroke="#7A4E0C" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 87.6H60" stroke="#FFF6D2" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>'+
-   '<path d="M24 92H76L79 98H21Z" fill="url(#'+uid+'p)"/><path d="M25 93.2H75" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>'+
-   '<rect x="24" y="98" width="52" height="13" fill="url(#'+uid+'w)"/><path d="M24 98H76" stroke="#C08A5A" stroke-width="1"/><path d="M27 100V109M73 100V109" stroke="#3A200E" stroke-opacity=".35" stroke-width="1.2"/>'+
-   '<rect x="37" y="100.6" width="26" height="8" rx="1.6" fill="'+G+'" stroke="#7A4E0C" stroke-width=".8"/><path d="M50 102.2L50.9 104L52.9 104.2L51.4 105.5L51.8 107.4L50 106.4L48.2 107.4L48.6 105.5L47.1 104.2L49.1 104Z" fill="#9A6614"/>'+
-   '<path d="M40 102.4H45M55 102.4H60" stroke="#FFF6D2" stroke-width=".9" stroke-linecap="round"/>'+
-   '<path d="M19 111H81L83 118H17Z" fill="url(#'+uid+'p)"/><path d="M20 112.2H80" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>';
-  var mask='<mask id="'+uid+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+'>'+solid(raw,"#fff","#fff")+'</g></mask>';
-  var depth='<g transform="translate(1.6 2.2)"'+ST+'>'+solid(raw,"#8A5A10","#6B420A")+'</g>';
-  var obj='<g class="tf-obj" stroke="#7A4E0C"'+ST+'>'+body+'</g>';
-  var light='<g mask="url(#'+uid+'k)" class="tf-lit"><rect x="0" y="0" width="100" height="92" fill="url(#'+uid+'s)"/><g transform="translate(1.1 1.4)" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none","#3A2000").replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".28"')+'</g><g transform="translate(-.9 -1.1)" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none","#FFF8DC").replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".75"')+'</g>'+(on?'<rect class="tf-sheen" x="-40" y="0" width="22" height="92" fill="url(#'+uid+'b)" transform="skewX(-18)"/>':'')+'</g>';
-  var sp=on?'<g class="tf-spks">'+spark(16,22,4,0)+spark(86,34,3,.9)+spark(80,12,2.4,1.7)+spark(20,62,2.2,2.3)+'</g>':'';
-  return defs+mask+ped+depth+obj+light+sp}
- return {art:art,has:function(id){return !!S[id]},ids:Object.keys(S)};
+  /* el objeto crece con cada nivel (se escala desde su base) y el pedestal se vuelve más grande y más rico */
+  var sc=[0,.8,.9,1][lv],tf='translate(50 88) scale('+sc+') translate(-50 -88)';
+  var stars='';for(var k=0;k<3;k++){var x=50+(k-1)*7;stars+=star(x,104.6,2.6,k<lv?M.d[1]:"rgba(0,0,0,.18)")}
+  var ped='<ellipse cx="50" cy="118.2" rx="'+[0,26,31,35][lv]+'" ry="2.2" fill="#1B1206" opacity=".22"/>';
+  if(lv===1){/* bronce: un bloque de madera sencillo con su placa */
+   ped+='<path d="M36 86.5H64L62 91H38Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.1" stroke-linejoin="round"/>'+
+    '<rect x="30" y="91" width="40" height="21" rx="1.5" fill="url(#'+uid+'w)"/><path d="M30 91.6H70" stroke="#C08A5A" stroke-width="1"/>'+
+    '<rect x="37" y="99.8" width="26" height="9" rx="1.6" fill="'+G+'" stroke="'+O+'" stroke-width=".8"/>'+stars+
+    '<path d="M26 112H74L76 118H24Z" fill="#4E2D16"/>'}
+  else{/* plata y oro: collar, tapa del color de la carrera, madera, placa y base; el oro suma molduras doradas */
+   ped+='<path d="M33 86H67L65 92H35Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 87.6H60" stroke="'+M.hi+'" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>'+
+    '<path d="M24 92H76L79 98H21Z" fill="url(#'+uid+'p)"/><path d="M25 93.2H75" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>'+
+    '<rect x="24" y="98" width="52" height="13" fill="url(#'+uid+'w)"/><path d="M24 98H76" stroke="#C08A5A" stroke-width="1"/><path d="M27 100V109M73 100V109" stroke="#3A200E" stroke-opacity=".35" stroke-width="1.2"/>'+
+    '<rect x="36" y="100" width="28" height="9.4" rx="1.6" fill="'+G+'" stroke="'+O+'" stroke-width=".8"/>'+stars+
+    '<path d="M19 111H81L83 118H17Z" fill="url(#'+uid+'p)"/><path d="M20 112.2H80" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>'+
+    (lv===3?'<rect x="21" y="96.6" width="58" height="2.4" rx="1.2" fill="'+G+'" stroke="'+O+'" stroke-width=".6"/><rect x="18" y="109.8" width="64" height="2.4" rx="1.2" fill="'+G+'" stroke="'+O+'" stroke-width=".6"/>'+
+     '<circle cx="28.5" cy="104.5" r="2.2" fill="'+A+'" stroke="'+O+'" stroke-width=".7"/><circle cx="71.5" cy="104.5" r="2.2" fill="'+A+'" stroke="'+O+'" stroke-width=".7"/>':'')}
+  /* detrás: laurel (plata y oro) y un halo que gira (oro) */
+  var back=(lv===3?'<g class="tf-halo"><circle cx="50" cy="48" r="44" fill="url(#'+uid+'h)"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){return '<path d="M50 48L'+(50+46*Math.cos(i*Math.PI/6-.09)).toFixed(1)+' '+(48+46*Math.sin(i*Math.PI/6-.09)).toFixed(1)+'L'+(50+46*Math.cos(i*Math.PI/6+.09)).toFixed(1)+' '+(48+46*Math.sin(i*Math.PI/6+.09)).toFixed(1)+'Z" fill="#FFE48A" opacity=".28"/>'}).join("")+'</g>':'')+
+   (lv>=2?laurel(-1,M.g[1],O,lv===3?7:5)+laurel(1,M.g[1],O,lv===3?7:5):'');
+  var mask='<mask id="'+uid+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+' transform="'+tf+'">'+solid(raw,"#fff","#fff")+'</g></mask>';
+  var depth='<g transform="'+tf+' translate(1.6 2.2)"'+ST+'>'+solid(raw,M.d[0],M.d[1])+'</g>';
+  var obj='<g class="tf-obj" stroke="'+O+'"'+ST+' transform="'+tf+'">'+body+'</g>';
+  var light='<g mask="url(#'+uid+'k)" class="tf-lit"><rect x="0" y="0" width="100" height="92" fill="url(#'+uid+'s)"/><g transform="'+tf+'"><g transform="translate(1.1 1.4)" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none",M.sh).replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".28"')+'</g><g transform="translate(-.9 -1.1)" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none",M.hi).replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".75"')+'</g></g>'+(on?'<rect class="tf-sheen" x="-40" y="0" width="22" height="92" fill="url(#'+uid+'b)" transform="skewX(-18)"/>':'')+'</g>';
+  var sp=on&&lv>=2?'<g class="tf-spks">'+spark(16,22,4,0)+spark(86,34,3,.9)+(lv===3?spark(80,12,2.4,1.7)+spark(20,62,2.2,2.3):'')+'</g>':'';
+  return defs+back+mask+ped+depth+obj+light+sp}
+ return {art:art,MET:MET,has:function(id){return !!S[id]},ids:Object.keys(S)};
 })();
 var TFN=0;
-function pfMedalArt(c,on){var uid="tf"+pfHash(c.id).toString(36)+(++TFN).toString(36);
- return '<span class="pf-md-art pf-tf'+(on?' is-won':'')+'"><svg viewBox="0 0 100 120" aria-hidden="true">'+TROF.art(c,uid,on)+'</svg></span>'}
+/* nivel del trofeo: las lecciones de cada carrera van en 3 fases (tercios, en orden); cada fase completa sube un nivel.
+   0 sin trofeo, 1 bronce, 2 plata, 3 oro. Si las lecciones traen su fase (l.fase o l[3] = 1, 2 o 3) se usa esa. */
+function pfTier(id){var L=typeof lessList==="function"?lessList(id):[],n=L.length;if(!n)return 0;
+ var ph=function(l,i){var f=l&&(l.fase||(typeof l[3]==="number"?l[3]:0));return f>=1&&f<=3?f:i<Math.ceil(n/3)?1:i<Math.ceil(2*n/3)?2:3};
+ var all=[0,0,0,0],dn=[0,0,0,0];L.forEach(function(l,i){var f=ph(l,i);all[f]++;if(lessDone(id,l[0]))dn[f]++});
+ var t=0;for(var k=1;k<=3;k++){if(all[k]&&dn[k]>=all[k])t=k;else if(all[k])break}return t}
+/* lecciones que faltan para el siguiente nivel (la fase que sigue) */
+function pfNextLeft(id){var L=typeof lessList==="function"?lessList(id):[],n=L.length,t=pfTier(id);if(t>=3||!n)return 0;
+ var k=0;L.forEach(function(l,i){var f=l&&(l.fase||(typeof l[3]==="number"?l[3]:0));f=f>=1&&f<=3?f:i<Math.ceil(n/3)?1:i<Math.ceil(2*n/3)?2:3;if(f===t+1&&!lessDone(id,l[0]))k++});return k}
+function pfTierName(t){return ["","Bronce","Plata","Oro"][t]||""}
+function pfMedalArt(c,on,tier){var uid="tf"+pfHash(c.id).toString(36)+(++TFN).toString(36),t=tier==null?(on?3:Math.max(1,pfTier(c.id))):tier;
+ return '<span class="pf-md-art pf-tf tf-l'+t+(on?' is-won':'')+'"><svg viewBox="0 0 100 120" aria-hidden="true">'+TROF.art(c,uid,on,t)+'</svg></span>'}
 function pfMedals(all){
- var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,all?99:Math.max(3,8-won.length));
+ var M=MC().map(function(c){return {c:c,p:progOf(c.id),t:pfTier(c.id)}}).sort(function(a,b){return b.t-a.t}),won=M.filter(function(m){return m.t>=1}),near=M.filter(function(m){return m.t<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,all?99:Math.max(3,8-won.length));
  if(!M.length)return "";
- var md=function(m,on){var left=m.p.total-m.p.done;return '<button type="button" class="pf-md'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--v:'+m.p.p.toFixed(3)+'" aria-label="Trofeo de '+esc(m.c.name)+(on?', ganada':', te faltan '+left+' lecciones')+'">'+pfMedalArt(m.c,on)+
-  '<b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
+ var md=function(m,on){var left=m.p.total-m.p.done;return '<button type="button" class="pf-md'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--v:'+m.p.p.toFixed(3)+'" aria-label="Trofeo de '+esc(m.c.name)+(on?', '+pfTierName(m.t):'')+(m.t<3?', te faltan '+left+' lecciones':'')+'">'+pfMedalArt(m.c,on,Math.max(1,m.t))+
+  '<b>'+esc(shortName(m.c))+'</b><small>'+(m.t>=3?'¡Oro!':(on?'<em class="tf-tn">'+pfTierName(m.t)+'</em>':'')+'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
  return '<section class="at-sec at-in pf-meds" style="--i:5"><div class="at-sh"><h3>Tus trofeos <span class="pf-count num">'+won.length+'/'+M.length+'</span></h3></div>'+
   '<div class="pf-mds">'+won.map(function(m){return md(m,1)}).join("")+near.map(function(m){return md(m,0)}).join("")+'</div></section>'}
 /* ---------- vitrina de medallas (v105) ----------
    Una pantalla propia: arriba la medalla que tienes más cerca, grande y girando despacio, con lo que te falta;
    abajo una vitrina con repisas de madera, tres medallas por repisa. Las ganadas brillan a todo color;
    las que faltan se ven en su color pero apagadas, con una barrita de avance. Al tocar una, sale sola y da una vuelta. */
-function mdList(){return MC().map(function(c){return {c:c,p:progOf(c.id)}}).sort(function(a,b){return (b.p.p>=1)-(a.p.p>=1)||b.p.p-a.p.p||(a.p.total-a.p.done)-(b.p.total-b.p.done)})}
+function mdList(){return MC().map(function(c){return {c:c,p:progOf(c.id),t:pfTier(c.id)}}).sort(function(a,b){return b.t-a.t||b.p.p-a.p.p||(a.p.total-a.p.done)-(b.p.total-b.p.done)})}
 function mdLeft(m){var l=m.p.total-m.p.done;return l===1?"Te falta 1 lección":"Te faltan "+l+" lecciones"}
-function mdItem(m,i){var on=m.p.p>=1;
- return '<button type="button" class="md-it'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--k:'+i+'" aria-label="Trofeo de '+esc(m.c.name)+(on?', ganada':', '+m.p.done+' de '+m.p.total+' lecciones')+'">'+
-  '<span class="md-art">'+pfMedalArt(m.c,on)+'</span><b>'+esc(shortName(m.c))+'</b>'+
-  (on?'<small class="md-ok">'+ico("check")+'Ganada</small>':'<i class="md-pr" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(m.p.p*100))+'%"></i></i>')+'</button>'}
+function mdItem(m,i){var on=m.t>=1;
+ return '<button type="button" class="md-it'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--k:'+i+'" aria-label="Trofeo de '+esc(m.c.name)+(on?', '+pfTierName(m.t):'')+', '+m.p.done+' de '+m.p.total+' lecciones">'+
+  '<span class="md-art">'+pfMedalArt(m.c,on,Math.max(1,m.t))+'</span><b>'+esc(shortName(m.c))+'</b>'+
+  (m.t>=3?'<small class="md-ok">'+ico("check")+'Oro</small>':(on?'<small class="md-ok tf-tn">'+pfTierName(m.t)+'</small>':'')+'<i class="md-pr" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(m.p.p*100))+'%"></i></i>')+'</button>'}
 function openMedals(){
- var L=mdList(),w=L.filter(function(m){return m.p.p>=1}).length,nx=L.filter(function(m){return m.p.p<1})[0],rows="";
+ var L=mdList(),w=L.filter(function(m){return m.t>=1}).length,nx=L.filter(function(m){return m.t<3}).sort(function(a,b){return b.p.p-a.p.p})[0],rows="";
  for(var i=0;i<L.length;i+=3)rows+='<div class="md-row" style="--r:'+(i/3)+'">'+L.slice(i,i+3).map(function(m,j){return mdItem(m,i+j)}).join("")+'<i class="md-plank" aria-hidden="true"></i></div>';
  var hero=!L.length?'<section class="md-hero is-none"><div class="md-hero-t"><h3>Aún no hay trofeos</h3><p>Cada carrera de tu mapa tiene su trofeo. Agrega una para empezar.</p><button type="button" class="md-go" data-a="add">Agregar carrera'+ico("plus")+'</button></div></section>':
-  nx?'<section class="md-hero" style="--c:'+nx.c.color+'"><span class="md-hero-art" data-id="'+nx.c.id+'">'+pfMedalArt(nx.c,true)+'</span><div class="md-hero-t"><small>Tu siguiente trofeo</small><h3>'+esc(nx.c.name)+'</h3>'+
-   '<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(nx.p.p*100))+'%"></i></i><p>'+mdLeft(nx)+'</p><button type="button" class="md-go" data-go="'+nx.c.id+'">Ir a ganarla'+ico("next")+'</button></div></section>':
+  nx?'<section class="md-hero" style="--c:'+nx.c.color+'"><span class="md-hero-art" data-id="'+nx.c.id+'">'+pfMedalArt(nx.c,true,Math.min(3,nx.t+1))+'</span><div class="md-hero-t"><small>Tu siguiente trofeo · '+pfTierName(Math.min(3,nx.t+1))+'</small><h3>'+esc(nx.c.name)+'</h3>'+
+   '<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(nx.p.p*100))+'%"></i></i><p>'+(function(k){return (k===1?'Te falta 1 lección':'Te faltan '+k+' lecciones')+' para el de '+pfTierName(nx.t+1).toLowerCase()})(pfNextLeft(nx.c.id))+'</p><button type="button" class="md-go" data-go="'+nx.c.id+'">Ir a ganarla'+ico("next")+'</button></div></section>':
   '<section class="md-hero is-all"><div class="md-hero-t"><small>Vitrina completa</small><h3>¡Ganaste todas!</h3><p>Agrega otra carrera a tu mapa para seguir coleccionando.</p></div></section>';
  var el=atSub("Trofeos",'<div class="md">'+hero+(L.length?'<div class="md-case">'+rows+'</div>':'')+'</div>',"md-sub");
  var h2=el.querySelector(".at-subh h2");if(h2)h2.insertAdjacentHTML("beforeend",' <span class="pf-count num">'+w+'/'+L.length+'</span>');
@@ -264,10 +306,11 @@ function openMedals(){
  if(w&&typeof sfx==="function")setTimeout(function(){sfx("shine")},RM()?0:500);
 }
 /* una medalla sola: sale de la vitrina, da una vuelta completa y se queda flotando */
-function openMedal(id,closeAll){var c=byId[id];if(!c)return;var p=progOf(id),on=p.p>=1;
+function openMedal(id,closeAll){var c=byId[id];if(!c)return;var p=progOf(id),t=pfTier(id),on=t>=3;
  var el=document.createElement("div");el.className="ui-sheet md-one"+(on?" is-on":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","mdOneT");el.style.setProperty("--c",c.color);
- el.innerHTML='<div class="grab"></div><span class="md-one-art"><i class="md-one-glow" aria-hidden="true"></i>'+pfMedalArt(c,true)+'</span><h3 id="mdOneT">'+esc(c.name)+'</h3>'+
-  (on?'<p class="md-one-ok">'+ico("check")+'¡Ganada! Completaste sus '+p.total+' lecciones.</p>':'<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(p.p*100))+'%"></i></i><p>'+p.done+' de '+p.total+' lecciones · '+mdLeft({p:p}).toLowerCase()+'</p>')+
+ el.innerHTML='<div class="grab"></div><span class="md-one-art"><i class="md-one-glow" aria-hidden="true"></i>'+pfMedalArt(c,true,Math.max(1,t))+'</span><h3 id="mdOneT">'+esc(c.name)+'</h3>'+
+  '<div class="tf-evo" aria-label="Niveles del trofeo: '+(t?pfTierName(t):'ninguno todavía')+'">'+[1,2,3].map(function(k){return '<span class="tf-evo-i'+(k<=t?' is-on':'')+(k===t+1?' is-next':'')+'">'+pfMedalArt(c,k<=t,k)+'<small>Fase '+k+' · '+pfTierName(k)+'</small></span>'}).join("")+'</div>'+
+  (on?'<p class="md-one-ok">'+ico("check")+'¡Oro! Completaste sus '+p.total+' lecciones.</p>':'<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(p.p*100))+'%"></i></i><p>'+p.done+' de '+p.total+' lecciones · '+(function(k){return 'para '+pfTierName(t+1).toLowerCase()+(k===1?' te falta 1':' te faltan '+k)})(pfNextLeft(id))+'</p>')+
   '<div class="acts"><button type="button" class="ui-btn is-block" data-a="go">'+(on?'Ver '+esc(shortName(c)):'Ir a ganarla')+ico("next")+'</button><button type="button" class="ui-btn is-block is-ghost" data-a="x">Cerrar</button></div>';
  var close=uiLayer(el,true);if(typeof sfx==="function")sfx(on?"shine":"tap");
  el.querySelector('[data-a="x"]').onclick=close;
@@ -290,7 +333,7 @@ function renderYo(keep){
  /* 1. el camarote de Rumbo: una escena viva en vez de secciones. Cada objeto se toca:
     el armario abre tus trajes, la repisa tus medallas y el pasaporte de la mesa tu perfil.
     Por el ojo de buey se ve el mar; arriba cuelgan banderitas con los colores de tus carreras. */
- var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return progOf(c.id).p>=1}).length;
+ var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return pfTier(c.id)>=1}).length;
  var GR=PF_GEAR;
  var ps=[!!S.nick,!!S.edo,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
  /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
@@ -301,11 +344,11 @@ function renderYo(keep){
  var ward='<button type="button" class="cb-obj cb-ward" id="pfAll" aria-label="Tu armario: '+won+' de '+tot+' trajes"><span class="cb-ward-in"><i class="cb-rod"></i>'+
   hk.map(function(k,i){return '<span class="cb-hg" style="--k:'+i+'"><i class="cb-hook"></i>'+skinImg(k,!skinOn(k))+'</span>'}).join("")+'</span><span class="cb-door"><i></i></span><span class="cb-door cb-door2"><i></i></span><em class="cb-tag">'+won+'/'+tot+'</em></button>';
  /* la repisa: tus medallas ganadas primero y luego las más cercanas */
- var mk=MS.map(function(c){return {c:c,p:progOf(c.id).p}}).sort(function(x,y){return (y.p>=1)-(x.p>=1)||y.p-x.p}).slice(0,3);
+ var mk=MS.map(function(c){return {c:c,p:progOf(c.id).p,t:pfTier(c.id)}}).sort(function(x,y){return y.t-x.t||y.p-x.p}).slice(0,3);
  var shelf='<button type="button" class="cb-obj cb-shelf" id="pfMeds" aria-label="Tus trofeos: '+MW+' de '+MS.length+'"><span class="cb-mds">'+
-  mk.map(function(m,i){return '<span class="cb-md'+(m.p>=1?' is-on':'')+'" style="--k:'+i+'">'+pfMedalArt(m.c,m.p>=1).replace(/<img [^>]*>/,"").replace(/<b class="pf-md-in"[^>]*>.*?<\/b>/,"")+'</span>'}).join("")+'</span><i class="cb-plank"></i><em class="cb-tag">'+MW+'/'+MS.length+'</em></button>';
+  mk.map(function(m,i){return '<span class="cb-md'+(m.t>=1?' is-on':'')+'" style="--k:'+i+'">'+pfMedalArt(m.c,m.t>=1,Math.max(1,m.t)).replace(/<img [^>]*>/,"").replace(/<b class="pf-md-in"[^>]*>.*?<\/b>/,"")+'</span>'}).join("")+'</span><i class="cb-plank"></i><em class="cb-tag">'+MW+'/'+MS.length+'</em></button>';
  /* la mesa: el pasaporte (sus sellos son tus datos) y una lámpara */
- var desk='<button type="button" class="cb-obj cb-desk" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editar tu perfil"><span class="cb-lamp"><i></i></span><span class="cb-book"><i class="cb-globe"></i><b>Pasaporte</b></span><i class="cb-table"></i><em class="cb-tag">'+pd+'/5</em></button>';
+ var desk='<button type="button" class="cb-obj cb-desk" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editar tu perfil"><span class="cb-lamp"><i></i></span><span class="cb-book"><svg class="cb-globe" viewBox="44 62 388 388" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="currentColor" fill-opacity=".55"/><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="currentColor" fill-opacity=".85"/></g><circle cx="238" cy="378" r="41" fill="none" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg><b>Pasaporte</b></span><i class="cb-table"></i><em class="cb-tag">'+pd+'/5</em></button>';
  h+='<section class="cb at-in" style="--i:0;--pc:'+PC+'"><div class="cb-top"><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><button type="button" class="cb-gear" id="pfGear" aria-label="Ajustes">'+GR+'</button></div>'+bunt+
   '<div class="cb-room"><i class="cb-floor" aria-hidden="true"></i><span class="cb-win" aria-hidden="true"><i class="cb-sea"><b class="cb-cl"></b><b class="cb-wv"></b><b class="cb-wv cb-wv2"></b><b class="cb-boat"></b><b class="cb-moon"></b></i></span>'+
   ward+shelf+desk+'<i class="cb-rug" aria-hidden="true"></i><div class="pf-stage cb-rb">'+rumboEl()+'</div></div></section>';
