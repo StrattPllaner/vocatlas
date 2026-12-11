@@ -535,7 +535,7 @@ var RUMBO=(function(){
   s+='<g class="rk-fbl" opacity="0"><ellipse cx="62" cy="116" rx="14" ry="7.4" fill="#F08A84" opacity=".5"/><ellipse cx="168" cy="112" rx="12" ry="7" fill="#F08A84" opacity=".5"/></g>';
   s+='<g class="rk-ff">'+P.fl.map(function(d){return F(d)}).join("")+P.fr.map(function(d){return F(d)}).join("")+'</g>';
   /* cara de duda: ceja izquierda alta, derecha fruncida y boca torcida de lado («mmm…») */
-  s+='<g class="rk-fthink" opacity="0"><path d="M54 34Q78 18 102 30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M136 46Q158 44 182 30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M100 146Q116 138 134 136Q138 135.4 140 138" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g>';
+  s+='<g class="rk-fthink" opacity="0"><path d="M100 146Q116 138 134 136Q138 135.4 140 138" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g>';
   s+='<ellipse class="rk-fO" cx="114" cy="140" rx="8" ry="10" fill="currentColor" opacity="0"/>';
   /* cejas (solo aparecen en gestos fuertes) y chapitas */
   /* boca hablando: misma tinta que la cara, abierta en D con lengua; se abre y cierra desde arriba */

@@ -141,3 +141,7 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Las cejas cruzaban los ojos: van en la orilla del gorro con un borde crema, suben y giran menos, y cuando aparecen los ojos bajan un poco y se encogen para dejarles espacio.
 - En sorpresa los ojos ya no se estiran hasta meterse bajo el gorro.
 - Las chapitas van debajo de las pecas.
+
+## v114: revisión de caras
+- En «duda» había dos pares de cejas: un estilo viejo (`.rb[data-mood=think] .rk-fthink`) mostraba sus propias cejas encima de las nuevas. Se quitaron las viejas; queda su boca torcida.
+- Hablando con cara de duda salían dos bocas (la torcida y la que habla): ahora solo la que habla.
