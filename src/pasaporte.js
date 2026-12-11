@@ -121,7 +121,9 @@ var PAS=(function(){
    var sh=wv(t,.5);return {R:{x:97,y:8,r:18+14*sh,p:"celebra"},L:{x:3,y:8,r:-18-14*sh,p:"celebra"},face:["joy","happy","wink"],look:null}}};
  var PO={raf:0,t0:0,k:"",H:null,fi:0,fT:0,sq:0};
  function poEls(){var av=document.querySelector("#pv .pv-av");if(!av)return null;return {av:av,rb:av.querySelector(".pv-pk .rb"),R:av.querySelector(".pv-gl-pt"),L:av.querySelector(".pv-gl-grip")}}
- function poSet(el,h){el.style.left=h.x.toFixed(2)+"%";el.style.top=h.y.toFixed(2)+"%";el.style.transform="translate(-50%,-81%) rotate("+h.r.toFixed(1)+"deg)"}
+ function poSet(el,h){var dr=Math.max(-16,Math.min(16,-(h.vx||0)*.55)),sc=1+(h.sc||0);el.style.left=h.x.toFixed(2)+"%";el.style.top=h.y.toFixed(2)+"%";
+  /* inercia: la mano se ladea hacia atrás cuando se mueve de lado; y se infla y se encoge un instante al cambiar de pose */
+  el.style.transform="translate(-50%,-81%) rotate("+(h.r+dr).toFixed(1)+"deg) scale("+(sc*(1-(h.sc||0)*.3)).toFixed(3)+","+(sc).toFixed(3)+")"}
  function poStart(){var E=poEls();if(!E||typeof RUMBO==="undefined"||!RUMBO.handTo)return;var pv=document.querySelector("#pv"),k=pv.getAttribute("data-k")||"n",F=POSE[k]||POSE.n;
   PO.k=k;PO.t0=performance.now();PO.fi=0;PO.fT=0;
   /* mirada de la escena */
@@ -139,7 +141,11 @@ var PAS=(function(){
    /* resortes: rigidez distinta en cada mano, así nunca se mueven igual */
    var K=s==="R"?150:120,C=s==="R"?13:12;
    h.vx+=(-K*(h.x-g.x)-C*h.vx)*dt;h.x+=h.vx*dt;h.vy+=(-K*(h.y-gy)-C*h.vy)*dt;h.y+=h.vy*dt;h.vr+=(-K*(h.r-gr)-C*h.vr)*dt;h.r+=h.vr*dt;
-   poSet(el,h);if(h.p!==gp){h.p=gp;RUMBO.handTo(el.querySelector(".rbh"),gp,gp==="apretar"||g.p===gp&&gp.indexOf("pensar")===0?160:300)}});
+   h.sv=(h.sv||0)+(-300*(h.sc||0)-14*(h.sv||0))*dt;h.sc=(h.sc||0)+h.sv*dt;
+   poSet(el,h);if(h.p!==gp){if(h.p&&gp!=="apretar"&&h.p!=="apretar"&&gp.indexOf("pensar")<0)h.sv+=2.2;h.p=gp;h.jt=t+1.5;RUMBO.handTo(el.querySelector(".rbh"),gp,gp==="apretar"||gp.indexOf("pensar")===0?160:300)}
+   /* dedos vivos: si la pose se queda quieta, cada tanto un dedo se dobla un poco y regresa */
+   else if(t>(h.jt||0)&&RUMBO.HPS&&RUMBO.HPS[gp]){h.jt=t+1.8+Math.random()*2.2;var Q=RUMBO.HPS[gp],c=Q.c.slice(),k2=Math.floor(Math.random()*4);c[k2]=Math.min(1,c[k2]+.22);var sv2=el.querySelector(".rbh");
+    RUMBO.handTo(sv2,{c:c,s:Q.s*(1+(Math.random()-.5)*.08),t:Q.t+(Math.random()-.5)*10,v:Q.v},260);setTimeout(function(){if(h.p===gp)RUMBO.handTo(sv2,gp,320)},300)}});
   /* cara: gestos de la escena, uno cada ~3.5 s, sin pisar lo que dice */
   if(!tk&&t-PO.fT>3.4){PO.fT=t;var L=tg.face,m=L[PO.fi++%L.length];if(typeof mood==="function")try{mood(E.rb,m,PO.fi%2?"nod":null)}catch(e){}}
   PO.raf=requestAnimationFrame(poFrame)}

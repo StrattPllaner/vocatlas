@@ -423,7 +423,9 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 
 **Movimiento reducido:** todo se convierte en desvanecimientos de 150 ms y Rumbo se queda quieto, con parpadeo.
 
-**Trofeos (v108–v109):** objeto metálico con volumen (grosor, luz y sombra a su silueta, bisel) sobre pedestal con placa. Tres niveles por carrera, uno por fase de lecciones: bronce (chico, bloque sencillo), plata (pedestal completo, laurel) y oro (laurel tupido, molduras, halo). Brillo y destellos solo en los ganados.
+**Trofeos (v108–v109):** objeto metálico con volumen (grosor, luz y sombra a su silueta, bisel) sobre pedestal con placa. Tres niveles por carrera, uno por fase de lecciones, y cambian de forma: bronce = escudo con el objeto en relieve, plata = copa con medallón del color de la carrera, oro = la escultura completa con laurel y halo. Brillo y destellos solo en los ganados.
+
+**Barra de navegación en celular (v111):** pegada al borde de abajo, de orilla a orilla; nada se asoma por debajo.
 
 **Rumbo que se asoma (v108):** en burbujas de cerca, Rumbo no se inclina dentro de un círculo: se asoma por un círculo sencillo, sin aro de latón (cabeza fuera del círculo por arriba, manos de siempre con articulaciones, cara que cambia de gesto, una mano en la orilla y la otra señalando lo que dice), con giro en perspectiva por escena.
 

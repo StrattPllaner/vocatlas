@@ -252,6 +252,43 @@ var TROF=(function(){
   /* detrás: laurel (plata y oro) y un halo que gira (oro) */
   var back=(lv===3?'<g class="tf-halo"><circle cx="50" cy="48" r="44" fill="url(#'+uid+'h)"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){return '<path d="M50 48L'+(50+46*Math.cos(i*Math.PI/6-.09)).toFixed(1)+' '+(48+46*Math.sin(i*Math.PI/6-.09)).toFixed(1)+'L'+(50+46*Math.cos(i*Math.PI/6+.09)).toFixed(1)+' '+(48+46*Math.sin(i*Math.PI/6+.09)).toFixed(1)+'Z" fill="#FFE48A" opacity=".28"/>'}).join("")+'</g>':'')+
    (lv>=2?laurel(-1,M.g[1],O,lv===3?7:5)+laurel(1,M.g[1],O,lv===3?7:5):'');
+  /* ===== evolución: fase 1 placa de escudo (bronce), fase 2 copa (plata), fase 3 escultura (oro) ===== */
+  var LW=' stroke-linejoin="round" stroke-linecap="round"';
+  var emb=function(cx,cy,k){var bb=src.replace(/\{G\}/g,lv===1?M.g[2]:M.g[1]).replace(/\{A\}/g,lv===1?M.g[2]:A).replace(/\{AD\}/g,lv===1?M.d[1]:AD).replace(/#7A4E0C/g,O),w=(1.25/k).toFixed(2);
+   return '<g transform="translate('+cx+' '+cy+') scale('+k+') translate(-50 -48)"><g transform="translate(2 2.6)" stroke-width="'+w+'"'+LW+'>'+solid(raw,M.d[1],M.d[1])+'</g><g stroke="'+O+'" stroke-width="'+w+'"'+LW+'>'+bb+'</g></g>'};
+  var rib=function(y){return '<path d="M15 '+(y+1)+'L23 '+(y-1)+'L22 '+(y+5)+'L26 '+(y+11)+'L14 '+(y+10)+'L17 '+(y+5)+'Z" fill="'+AD+'" stroke="'+O+'" stroke-width="1"/><path d="M85 '+(y+1)+'L77 '+(y-1)+'L78 '+(y+5)+'L74 '+(y+11)+'L86 '+(y+10)+'L83 '+(y+5)+'Z" fill="'+AD+'" stroke="'+O+'" stroke-width="1"/>'+
+   '<path d="M20 '+y+'Q50 '+(y-5)+' 80 '+y+'L80 '+(y+8)+'Q50 '+(y+3)+' 20 '+(y+8)+'Z" fill="'+A+'" stroke="'+O+'" stroke-width="1.1"/><path d="M23 '+(y+2)+'Q50 '+(y-2.6)+' 77 '+(y+2)+'" stroke="#fff" stroke-opacity=".35" stroke-width="1" fill="none"/>'};
+  if(lv===1){
+   var SHD="M21 10H79V48C79 72 66 86 50 96C34 86 21 72 21 48Z";
+   var plq='<ellipse cx="50" cy="117" rx="24" ry="2.2" fill="#1B1206" opacity=".22"/>'+
+    '<path d="M42 94L37 115H63L58 94Z" fill="#4E2D16" stroke="#2E1A0B" stroke-width="1.2" stroke-linejoin="round"/><rect x="33" y="112" width="34" height="5" rx="2" fill="#6E4224" stroke="#2E1A0B" stroke-width="1.1"/>'+
+    '<path d="'+SHD+'" transform="translate(1.6 2.4)" fill="#2E1A0B" opacity=".35"/>'+
+    '<path d="'+SHD+'" fill="url(#'+uid+'w)" stroke="#2E1A0B" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 13H76" stroke="#C08A5A" stroke-width="1.2" stroke-linecap="round"/>'+
+    '<path d="'+SHD+'" transform="translate(50 50) scale(.8) translate(-50 -50)" fill="'+G+'" stroke="'+O+'" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<path d="'+SHD+'" transform="translate(50 50) scale(.8) translate(-50 -50)" fill="url(#'+uid+'s)"/>'+
+    '<path d="M29 17V46C29 62 37 74 50 82" transform="translate(50 50) scale(.92) translate(-50 -50)" stroke="'+M.hi+'" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>'+
+    emb(50,42,.5)+
+    [[25.5,15],[74.5,15],[50,91]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.8" fill="'+M.g[1]+'" stroke="#2E1A0B" stroke-width=".8"/>'}).join("")+
+    rib(70)+star(50,73.6,3,M.g[1]);
+   return defs+plq+(on?'<g class="tf-lit"><path d="'+SHD+'" transform="translate(50 50) scale(.8) translate(-50 -50)" fill="none"/></g>':'')}
+  if(lv===2){
+   var BOWL="M23 14H77C77 45 65 60 50 62C35 60 23 45 23 14Z";
+   var cup='<ellipse cx="50" cy="118.2" rx="31" ry="2.2" fill="#1B1206" opacity=".22"/>'+laurel(-1,M.g[1],O,5)+laurel(1,M.g[1],O,5)+
+    /* asas: contorno grueso y metal encima */
+    '<path d="M25 20C9 18 9 46 33 51M75 20C91 18 91 46 67 51" stroke="'+O+'" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="M25 20C9 18 9 46 33 51M75 20C91 18 91 46 67 51" stroke="'+M.g[2]+'" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M23 21.5C13 22 13 40 28 47M77 21.5C87 22 87 40 72 47" stroke="'+M.hi+'" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/>'+
+    '<path d="'+BOWL+'" transform="translate(1.6 2.2)" fill="'+M.d[1]+'"/><path d="'+BOWL+'" fill="'+G+'" stroke="'+O+'" stroke-width="1.6" stroke-linejoin="round"/><path d="'+BOWL+'" fill="url(#'+uid+'s)"/>'+
+    '<path d="M29 18C29 38 35 50 44 56" stroke="'+M.hi+'" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>'+
+    '<ellipse cx="50" cy="14" rx="27" ry="5" fill="'+M.d[0]+'" stroke="'+O+'" stroke-width="1.5"/><ellipse cx="50" cy="13.4" rx="23" ry="3.4" fill="'+M.d[1]+'"/>'+
+    /* medallón del color de la carrera con el objeto en relieve */
+    '<circle cx="50" cy="36" r="15.5" fill="url(#'+uid+'p)" stroke="'+O+'" stroke-width="1.4"/><circle cx="50" cy="36" r="13.4" fill="none" stroke="'+M.g[1]+'" stroke-width="1.1"/>'+emb(50,36.6,.29)+
+    '<path d="M44 61H56L53.5 70H46.5Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="50" cy="71" rx="7.4" ry="2.8" fill="'+G+'" stroke="'+O+'" stroke-width="1.3"/>'+
+    '<path d="M41 74H59L64 83H36Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M43 76H55" stroke="'+M.hi+'" stroke-width="1.1" stroke-linecap="round"/>'+
+    /* moño del color de la carrera atado al asa */
+    '<path d="M14 30L9 46L14 43L16 48L18 32Z" fill="'+AD+'" stroke="'+O+'" stroke-width=".9" stroke-linejoin="round"/><circle cx="15" cy="30" r="3" fill="'+A+'" stroke="'+O+'" stroke-width=".9"/>';
+   return defs+cup+ped+(on?'<g class="tf-spks">'+spark(84,10,3,.3)+spark(14,62,2.4,1.4)+'</g>':'')}
+  /* oro: la escultura completa, con roseta del color de la carrera en el pedestal */
+  ped+='<circle cx="50" cy="104.6" r="6" fill="'+A+'" stroke="'+O+'" stroke-width=".9"/><circle cx="50" cy="104.6" r="3.6" fill="'+G+'" stroke="'+O+'" stroke-width=".7"/>'+star(50,104.6,2.3,M.d[1])+
+   '<path d="M46 109L44 116L47 114.6L49 117L50 110M54 109L56 116L53 114.6L51 117L50 110" fill="'+AD+'" stroke="'+O+'" stroke-width=".7" stroke-linejoin="round"/>';
   var mask='<mask id="'+uid+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+' transform="'+tf+'">'+solid(raw,"#fff","#fff")+'</g></mask>';
   var depth='<g transform="'+tf+' translate(1.6 2.2)"'+ST+'>'+solid(raw,M.d[0],M.d[1])+'</g>';
   var obj='<g class="tf-obj" stroke="'+O+'"'+ST+' transform="'+tf+'">'+body+'</g>';

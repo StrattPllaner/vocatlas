@@ -42,3 +42,14 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
    Antes iban con display:none y cada cambio de pestaña volvía a calcular y acomodar la pestaña entera; así además
    cada una conserva dónde la dejaste. */
 #app .view:not(#v-map):not(.on):not(.out){display:block;content-visibility:hidden;visibility:hidden;pointer-events:none}
+
+/* v111: en celular vertical la barra va pegada abajo (de orilla a orilla, su fondo cubre la zona del indicador de inicio).
+   Antes flotaba a 12px + la zona segura (≈46px en iPhone): se veía muy arriba y el mapa se asomaba por debajo. */
+@media (max-width:1023px) and (orientation:portrait){
+ #nav{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:24px 24px 0 0;border-bottom:0;border-left:0;border-right:0;
+  padding:6px calc(10px + var(--sar)) calc(6px + var(--sab)*.72) calc(10px + var(--sal));background:color-mix(in srgb,var(--surface,#FFFBF2) 96%,transparent)}
+ #nav .ind{left:10px;bottom:auto;height:56px;width:calc((100% - 20px - var(--sar) - var(--sal)) / 5);margin-left:var(--sal)}
+ #app.enter #nav{animation-name:navInB}
+}
+@keyframes navInB{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@media (max-width:1023px) and (orientation:portrait) and (prefers-color-scheme:dark){#nav{background:color-mix(in srgb,#14323F 96%,transparent)}}
