@@ -44,7 +44,7 @@ for (const size of (process.env.ONLY ? process.env.ONLY.split(',') : Object.keys
   ok(inTest, 'abre el test'); await back(); ok(!(await p.evaluate(() => !!document.querySelector('.ipsf,.ip-run'))) && await vt('curView') === 'probar', 'atrás cierra el test');
   if (await p.$('.at-sub')) { await back() }
   // 10. el pasaporte (perfil) desde Yo: sin barra; regresar vuelve a Yo
-  await tab('yo'); await p.locator('#edPerf2').click(); await p.waitForTimeout(1200);
+  await tab('yo'); await p.locator('#edPerf').click(); await p.waitForTimeout(1600);
   ok(await p.evaluate(() => document.getElementById('flow').classList.contains('on')), 'abre el pasaporte');
   ok(!(await p.evaluate(() => document.body.classList.contains('nv-on'))), 'sin barra en el pasaporte');
   await back(); ok(!(await p.evaluate(() => document.getElementById('flow').classList.contains('on'))) && await vt('curView') === 'yo', 'atrás regresa a Yo');

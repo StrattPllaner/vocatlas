@@ -4231,6 +4231,51 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .hb-say{translate:0 -50%;max-height:calc(100% - 16px);overflow:hidden}
 @media (max-width:420px){.hb-say{font-size:14px;padding:9px 12px}}
 
+
+/* ================= v105: el pasaporte se abre sobre la mesa y te mete adentro ================= */
+/* adentro: papel de pasaporte con su trama fina de líneas */
+.pv[data-ed]{background:radial-gradient(120% 70% at 50% 0,rgba(47,128,237,.08),transparent 60%),repeating-linear-gradient(135deg,rgba(47,128,237,.045) 0 1.5px,transparent 1.5px 12px),repeating-linear-gradient(45deg,rgba(46,158,98,.035) 0 1.5px,transparent 1.5px 12px),#F7F1E3}
+@media (prefers-color-scheme:dark){.pv[data-ed]{background:radial-gradient(120% 70% at 50% 0,rgba(141,187,255,.1),transparent 60%),repeating-linear-gradient(135deg,rgba(141,187,255,.05) 0 1.5px,transparent 1.5px 12px),repeating-linear-gradient(45deg,rgba(92,201,140,.04) 0 1.5px,transparent 1.5px 12px),#0F2129}}
+/* la mesa vista desde arriba: madera azul del camarote, con la luz de la lámpara */
+.pv-intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;cursor:pointer;perspective:1400px;
+ background:repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.07) 92px 95px),linear-gradient(180deg,#3C82A6,#2F6E8E);transition:opacity .55s ease}
+.pvi-light{position:absolute;left:50%;top:38%;width:160vmax;height:160vmax;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,240,200,.35),transparent 55%);pointer-events:none}
+.pvi-book{--bw:min(56vw,240px);position:relative;width:var(--bw);height:calc(var(--bw)*1.4);transform-style:preserve-3d;
+ animation:pviDrop .55s cubic-bezier(.2,1.3,.4,1) both,pviShift .6s cubic-bezier(.4,0,.2,1) .55s both;transition:transform .6s cubic-bezier(.6,0,.4,1)}
+@keyframes pviDrop{from{transform:translateY(60vh) rotate(-18deg) scale(.8)}70%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes pviShift{to{transform:translateX(calc(var(--bw)*.5))}}
+.pvi-pg,.pvi-cv{position:absolute;inset:0;border-radius:6px 14px 14px 6px}
+.pvi-pg{background:repeating-linear-gradient(135deg,rgba(47,128,237,.06) 0 1.5px,transparent 1.5px 10px),#FBF6EA;box-shadow:0 26px 40px -18px rgba(0,0,0,.55);padding:14% 12%;display:flex;flex-direction:column;gap:7%}
+.pvi-ph{display:block;width:46%;aspect-ratio:.82;border-radius:8px;background:radial-gradient(120% 90% at 50% 0%,#CFEAF7,#A9D6EE);overflow:hidden}
+.pvi-ph img,.pvi-ph .rb{display:block;width:96%;margin:10% auto 0}
+.pvi-ln{display:block;height:5%;border-radius:99px;background:rgba(20,50,63,.14)}.pvi-ln.is-s{width:62%}
+.pvi-stp{position:absolute;right:10%;bottom:10%;width:36%;aspect-ratio:1;border-radius:50%;border:3px solid rgba(46,158,98,.65);rotate:-14deg;opacity:0;scale:1.6;animation:pviStp .35s cubic-bezier(.2,1.5,.4,1) 1.05s forwards}
+@keyframes pviStp{to{opacity:1;scale:1}}
+/* la tapa gira sobre su lomo y deja ver la página */
+.pvi-cv{transform-origin:0 50%;transform-style:preserve-3d;animation:pviOpen .7s cubic-bezier(.5,0,.3,1) .6s both}
+@keyframes pviOpen{to{transform:rotateY(-178deg)}}
+.pvi-f,.pvi-b{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pvi-f{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;color:#F3D98F;background:linear-gradient(90deg,#0E2F5A 0 7%,#16427A 7%);box-shadow:0 26px 40px -18px rgba(0,0,0,.55),inset -4px 0 0 rgba(0,0,0,.12)}
+.pvi-f svg{width:42%;fill:none;stroke:currentColor;stroke-width:2.6}
+.pvi-f b{font:900 calc(var(--bw)*.085)/1 var(--ff);letter-spacing:.14em;text-transform:uppercase}
+.pvi-f small{font:800 calc(var(--bw)*.05)/1 var(--ff);letter-spacing:.1em;opacity:.75}
+.pvi-f em{margin-top:6%;font:900 calc(var(--bw)*.07)/1 var(--ff);font-style:normal;color:#FFF3C4}
+.pvi-b{transform:rotateY(180deg);background:repeating-linear-gradient(135deg,rgba(47,128,237,.06) 0 1.5px,transparent 1.5px 10px),#F3ECDC;border-radius:14px 6px 6px 14px;box-shadow:inset -10px 0 16px -10px rgba(0,0,0,.25)}
+/* entrar: la cámara se mete a la página y la mesa se desvanece */
+.pv-intro.out{opacity:0;pointer-events:none}
+.pv-intro.out .pvi-book{animation:none;transform:translateX(calc(var(--bw)*.5)) scale(3.4)}
+.pv-intro.out .pvi-cv{animation:none;transform:rotateY(-178deg)}
+.pv-intro.out .pvi-stp{animation:none;opacity:1;scale:1}
+@media (prefers-color-scheme:dark){.pv-intro{background:repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.12) 92px 95px),linear-gradient(180deg,#1F4A60,#173A4C)}.pvi-light{background:radial-gradient(closest-side,rgba(246,196,83,.28),transparent 55%)}}
+@media (prefers-reduced-motion:reduce){.pv-intro{display:none}}
+/* la cara de la tapa cambia justo a la mitad del giro (sin depender de backface-visibility, que algunos navegadores ignoran) */
+.pvi-book{--bw:min(40vw,200px)}
+.pvi-b{visibility:hidden;animation:pviFace 0s linear .95s forwards}
+.pvi-f{animation:pviFaceOff 0s linear .95s forwards}
+@keyframes pviFace{to{visibility:visible}}
+@keyframes pviFaceOff{to{visibility:hidden}}
+.pv-intro.out .pvi-b{visibility:visible}.pv-intro.out .pvi-f{visibility:hidden}
+.pvi-book{--bw:min(40vw,32vh,250px)}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -5372,6 +5417,126 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .cb-ward-in::before{content:"";position:absolute;left:44%;width:12%;bottom:9%;height:5%;border-radius:9px;background:#F3D98F;z-index:1}
 .pf-mdsh .pf-mds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;overflow-x:hidden;padding:4px 2px 8px;margin:0}
 .pf-mdsh .pf-md{width:auto!important;min-width:0}
+
+/* ================= v105: mapa con el logo a la izquierda y la claridad junto al menú ================= */
+/* el logo: la V de las manecillas de la brújula y «ocatlas»; blanco sobre el mar, con un relieve suave */
+.mlogo{position:absolute;left:calc(14px + var(--sal));top:calc(14px + var(--sat));z-index:4;display:flex;align-items:flex-end;gap:0;height:44px;color:#FFFFFF;pointer-events:none;
+ filter:drop-shadow(0 2px 0 rgba(12,52,86,.35)) drop-shadow(0 6px 12px rgba(12,52,86,.25));animation:mlogoIn .7s cubic-bezier(.2,1.2,.4,1) .2s both}
+.mlogo svg{width:40px;height:40px;flex:none;overflow:visible}
+.mlogo span{font:900 30px/1 Nunito,var(--font),system-ui,sans-serif;letter-spacing:-.02em;margin-left:-5px;padding-bottom:1px}
+@keyframes mlogoIn{from{opacity:0;transform:translateY(-10px) scale(.9)}}
+/* la claridad: solo un anillo con su número adentro, a la izquierda del menú */
+#v-map .clar,.clar{left:auto;right:calc(12px + 48px + 10px + var(--sar));top:calc(12px + var(--sat));width:52px;height:52px;min-height:0;padding:0;gap:0;justify-content:center;border-radius:50%;position:absolute}
+.clar .ring{width:52px;height:52px;position:absolute;inset:0;margin:auto}
+.clar .ring-track{stroke:rgba(20,50,63,.12);stroke-width:4.5}
+.clar .ring-arc{stroke:#2E9E62;stroke-width:4.5;stroke-linecap:butt}
+.clar #pct{position:relative;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1}
+@media (prefers-color-scheme:dark){.clar .ring-track{stroke:rgba(255,255,255,.14)}.clar .ring-arc{stroke:#5CC98C}.mlogo{filter:drop-shadow(0 2px 0 rgba(0,0,0,.35)) drop-shadow(0 6px 12px rgba(0,0,0,.3))}}
+@media (min-width:1024px),(max-height:480px) and (orientation:landscape){.mlogo{left:calc(124px + var(--sal))}.clar{left:auto}}
+@media (prefers-reduced-motion:reduce){.mlogo{animation:none}}
+.clar #pct i{font-style:normal;font-size:10px;font-weight:800;margin-left:1px}
+
+/* ================= v105: Atlas sin saludo; la claridad va en la brújula ================= */
+.bru-cl{display:flex;align-items:center;gap:10px;margin-top:14px}
+.bru-cl>span{font-size:13px;font-weight:800;color:var(--c-ink-2)}
+.bru-clb{flex:1;display:block;height:10px;border-radius:99px;background:var(--c-sunken);overflow:hidden}
+#atArc{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#5CC98C,#2E9E62);transform-origin:left center;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bru-cl b{font-size:18px;font-weight:800;min-width:44px;text-align:right}.bru-cl b i{font-style:normal;font-size:12px}
+.bru-t .at-gain{display:inline-block;margin-top:8px}
+@media (prefers-color-scheme:dark){#atArc{background:linear-gradient(90deg,#7FDCA6,#4CBF80)}}
+@media (prefers-reduced-motion:reduce){#atArc{transition:none}}
+@media (min-width:1024px){
+ .at:not(.pf).vwrap>.at-c1,.at:not(.pf).vwrap>.at-c2{grid-row:1}
+ .at:not(.pf).vwrap>.at-cars{grid-row:2}
+ .at:not(.pf).vwrap>.at-more{grid-row:3}
+}
+
+/* ================= v105: Yo con el nombre al centro y el engrane nuevo ================= */
+.cb-top{justify-content:center;min-height:64px;padding:0 52px}
+.cb-top h2{font-size:34px;letter-spacing:-.02em;text-align:center;max-width:100%;animation:cbName .6s var(--spring) .05s both}
+@keyframes cbName{from{opacity:0;transform:translateY(-8px) scale(.94)}}
+.cb-gear{position:absolute;right:0;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.62);color:var(--c-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 14px -8px rgba(20,50,63,.45);transition:transform .25s var(--spring),background .2s}
+.cb-gear svg{width:24px;height:24px;transition:transform .6s var(--spring)}
+.cb-gear:hover{background:rgba(255,255,255,.85)}.cb-gear:hover svg{transform:rotate(45deg)}
+.cb-gear:active{transform:scale(.9)}
+.cb-gear.is-spin svg{animation:cbGear .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes cbGear{from{transform:rotate(0)}to{transform:rotate(180deg)}}
+.cb-gear:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+@media (prefers-color-scheme:dark){.cb-gear{background:rgba(255,255,255,.1);color:#F6EFE2}.cb-gear:hover{background:rgba(255,255,255,.18)}}
+.cb-bunt{top:calc(62px + var(--sat))}
+@media (min-width:900px){.cb-bunt{top:70px}}
+/* repisa del camarote: las medallas que faltan se ven en su color, solo más apagadas */
+.cb-md:not(.is-on){opacity:.8;filter:saturate(.35) brightness(1.06)}
+.cb-md.is-on svg{filter:drop-shadow(0 0 6px rgba(246,196,83,.7))}
+/* Yo ya no lleva ajustes: el rango y los números ocupan todo el ancho */
+@media (min-width:1024px){.pf.vwrap>.cb-st{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.cb-3{margin:0}}
+
+/* ================= v105: pantalla de ajustes ================= */
+.at-subh{border-bottom:0!important}
+.aj-sub .at-subin{max-width:620px}
+.aj-h{margin:22px 0 2px;font:900 12.5px/1 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:var(--c-ink-3)}
+.aj-h:first-child{margin-top:0}
+.aj .pf-r2{animation:atIn .45s var(--e-out) both}
+.aj .pf-priv{margin-top:26px}
+.pf-edsh h3{margin:0 0 8px}
+.pf-edsh .edo2{margin:0}
+
+/* ================= v105: vitrina de medallas ================= */
+.md-sub .at-subh h2 .pf-count{margin-left:6px;vertical-align:2px}
+.md-sub .at-subin{max-width:640px}
+.md{font-family:var(--ff);color:var(--c-ink)}
+/* la siguiente medalla: grande, girando despacio, con un halo de su color */
+.md-hero{position:relative;display:flex;align-items:center;gap:18px;padding:18px 18px 18px 8px;margin:0 0 26px;border-radius:28px;isolation:isolate;overflow:hidden;
+ background:radial-gradient(120% 90% at 0% 50%,color-mix(in srgb,var(--c,#2F80ED) 26%,transparent),transparent 70%),var(--c-surface);box-shadow:0 18px 36px -24px color-mix(in srgb,var(--c,#2F80ED) 70%,#000)}
+.md-hero-art{flex:none;width:136px;height:150px;display:grid;place-items:center;cursor:pointer;perspective:600px}
+.md-hero-art .pf-md-art{transform:scale(1.16);animation:mdSpin 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes mdSpin{0%,100%{rotate:y -16deg;translate:0 0}50%{rotate:y 16deg;translate:0 -6px}}
+.md-hero-t{flex:1;min-width:0}
+.md-hero-t small{font:900 12px/1 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:var(--c-ink-3)}
+.md-hero-t h3{margin:6px 0 10px;font:900 24px/1.1 var(--ff);letter-spacing:-.01em}
+.md-hero-t p{margin:8px 0 12px;font:700 14.5px/1.3 var(--ff);color:var(--c-ink-2)}
+.md-hero.is-none,.md-hero.is-all{padding:24px;text-align:left}
+.md-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--c,#1F6FD9);color:#fff;font:900 15px/1 var(--ff);cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--c,#1F6FD9) 70%,#000);transition:transform .15s}
+.md-go svg{width:18px;height:18px}.md-go:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#1F6FD9) 70%,#000)}
+.md-pr{display:block;height:8px;border-radius:99px;background:var(--c-sunken);overflow:hidden}
+.md-pr>i{display:block;height:100%;border-radius:inherit;background:var(--c,#2F80ED);transform-origin:left;animation:mdBar .9s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes mdBar{from{transform:scaleX(0)}}
+.md-pr-b{height:12px}
+/* la vitrina: repisas de madera con luz cálida desde arriba */
+.md-case{position:relative;padding:20px 12px 8px;border-radius:30px;background:linear-gradient(180deg,#1C4157,#132F40);box-shadow:inset 0 0 0 6px #2F6E8E,inset 0 0 0 9px #245A75,0 22px 40px -26px rgba(10,30,45,.8)}
+.md-case::before{content:"";position:absolute;left:12%;right:12%;top:0;height:60px;background:radial-gradient(50% 100% at 50% 0,rgba(255,236,180,.28),transparent);pointer-events:none}
+.md-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:14px 6px 0;margin-bottom:22px}
+.md-plank{position:absolute;left:-4px;right:-4px;bottom:44px;height:12px;border-radius:5px;background:linear-gradient(180deg,#C7955A,#A87A44);box-shadow:0 6px 0 #7E5A31,0 14px 18px -6px rgba(0,0,0,.5);z-index:0}
+.md-it{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;cursor:pointer;font-family:var(--ff);color:#F6EFE2;-webkit-tap-highlight-color:transparent;animation:mdIn .55s var(--spring) both;animation-delay:calc(var(--k)*55ms + 120ms)}
+@keyframes mdIn{from{opacity:0;transform:translateY(-26px) scale(.7)}}
+.md-art{display:block;width:104px;height:125px;margin-bottom:14px;transition:transform .3s var(--spring)}
+.md-it:hover .md-art{transform:translateY(-6px) rotate(-3deg)}
+.md-it:active .md-art{transform:scale(.92)}
+.md-it:not(.is-on) .md-art{filter:saturate(.3) brightness(.92);opacity:.75}
+.md-it.is-on .md-art .pf-md-art{animation:pfMedSw 4s ease-in-out infinite;transform-origin:50% 0}
+.md-it.is-on .md-gl{animation:pfMedGl2 4s ease-in-out infinite}
+.md-it.is-on .md-art::after{content:"";position:absolute}
+.md-it b{font:800 13.5px/1.15 var(--ff);text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md-it .md-pr{width:56px;height:5px;background:rgba(255,255,255,.14)}
+.md-ok{display:inline-flex;align-items:center;gap:3px;font:900 12px/1 var(--ff);color:#F6C453}.md-ok svg{width:13px;height:13px}
+.md-it:focus-visible{outline:3px solid #8DBBFF;outline-offset:2px;border-radius:14px}
+@media (max-width:370px){.md-art{transform:scale(.86);margin:-8px 0 6px}}
+/* una sola medalla: entra dando una vuelta completa */
+.md-one{text-align:center}
+.md-one-art{position:relative;display:grid;place-items:center;width:150px;height:170px;margin:4px auto 6px;perspective:700px}
+.md-one-art .pf-md-art{transform:scale(1.3);animation:mdOneIn 1.1s cubic-bezier(.2,.9,.25,1) both,mdFloat 3.6s ease-in-out 1.1s infinite}
+@keyframes mdOneIn{from{rotate:y -540deg;scale:.3;opacity:0}60%{opacity:1}}
+@keyframes mdFloat{50%{translate:0 -6px}}
+.md-one-glow{position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,transparent),transparent);animation:mdGlow 2.6s ease-in-out infinite}
+.md-one.is-on .md-one-glow{background:radial-gradient(closest-side,rgba(246,196,83,.6),transparent)}
+@keyframes mdGlow{50%{transform:scale(1.12);opacity:.7}}
+.md-one:not(.is-on) .md-one-art .pf-md-art{filter:saturate(.45)}
+.md-one h3{margin:4px 0 10px}
+.md-one .md-pr{max-width:260px;margin:0 auto}
+.md-one p{margin:10px 0 4px;font:700 14.5px/1.35 var(--ff);color:var(--c-ink-2)}
+.md-one-ok{display:inline-flex;align-items:center;gap:6px;color:#2E9E62!important}.md-one-ok svg{width:18px;height:18px}
+@media (prefers-color-scheme:dark){.md-case{background:linear-gradient(180deg,#0F2633,#0A1C26);box-shadow:inset 0 0 0 6px #1F4A60,inset 0 0 0 9px #173A4C,0 22px 40px -26px rgba(0,0,0,.9)}.md-plank{background:linear-gradient(180deg,#8E6A40,#75552F);box-shadow:0 6px 0 #5A3F22,0 14px 18px -6px rgba(0,0,0,.6)}.md-one-ok{color:#5CC98C!important}}
+@media (prefers-reduced-motion:reduce){.md-hero-art .pf-md-art,.md-it,.md-pr>i,.md-it.is-on .md-art .pf-md-art,.md-it.is-on .md-gl,.md-one-art .pf-md-art,.md-one-glow,.cb-top h2,.cb-gear.is-spin svg{animation:none!important}}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -5463,6 +5628,7 @@ img.sy-sp.sy-off{animation-play-state:paused}
         <div id="cwall" aria-hidden="true"><i class="cw-t"></i><i class="cw-b"></i><i class="cw-l"></i><i class="cw-r"></i></div><div id="mlayer"></div>
         <svg id="occl" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="occw"></g></svg>
         <div id="mapskel" class="mapskel" aria-hidden="true"></div>
+        <div class="mlogo" aria-label="Vocatlas" role="img"><svg viewBox="44 62 388 388" aria-hidden="true"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="#9FB3C4"/><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="#2F80ED"/></g><circle cx="238" cy="378" r="41" fill="#1C5FC0" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg><span>ocatlas</span></div>
         <button type="button" class="clar glass" id="clar" aria-label="Claridad vocacional. Abrir tu Atlas">
           <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
             <defs><clipPath id="rcR"><rect x="24" y="0" width="24" height="48"/></clipPath><clipPath id="rcL"><rect x="0" y="0" width="24" height="48"/></clipPath></defs>
@@ -5470,7 +5636,7 @@ img.sy-sp.sy-off{animation-play-state:paused}
             <g clip-path="url(#rcR)"><path id="ringA" class="ring-arc" d="M24 5A19 19 0 0 0 24 43"/></g>
             <g clip-path="url(#rcL)"><path id="ringB" class="ring-arc" d="M24 5A19 19 0 0 1 24 43"/></g>
           </svg>
-          <span class="lab"><span class="eyebrow">Claridad</span><b id="pct" class="num">0%</b></span>
+          <b id="pct" class="num">0%</b>
         </button>
         <div class="zoom">
           <button type="button" id="zin" class="fab glass" aria-label="Acercar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -6916,7 +7082,8 @@ function idleLook(){
 var ptrs=new Map(),down=null,lastD=0,vel={x:0,y:0,t:0},pend=null,pendRaf=0;
 function pts(){return Array.from(ptrs.values())}
 function dist(){var q=pts();return Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y)}
-function hideHint(){$("#hint").classList.add("hide")}
+function hideHint(){$("#hint").classList.add("hide");try{localStorage.setItem("vocatlas_hint","1")}catch(e){}}
+function hintSeen(){try{return localStorage.getItem("vocatlas_hint")==="1"}catch(e){return false}}
 box.addEventListener("pointerdown",function(e){
  if(e.target.closest(".zoom,.clar,.walkbar,.stick,.actbtn,.addc"))return;
  stopAnim();
@@ -8183,7 +8350,9 @@ function enterApp(fromDive,emerge){
  if(!pre){$("#world").innerHTML="";$("#mlayer").innerHTML="";labels=[]}
  mw.classList.remove("mreveal");box.classList.remove("mreveal");
  sk.style.display=emerge?"none":"";sk.classList.remove("gone");
- $("#hint").classList.toggle("hide",!!emerge);
+ var hintOn=!emerge&&!hintSeen();$("#hint").classList.toggle("hide",!hintOn);
+ /* el aviso de cómo moverse sale solo la primera vez: se va solo a los pocos segundos y ya no regresa */
+ if(hintOn){try{localStorage.setItem("vocatlas_hint","1")}catch(e){}clearTimeout(hideHint.t);hideHint.t=setTimeout(hideHint,9000)}
  fontsReady(function(){
   if(!pre)buildMap();refreshMap();centerStart();idleLook();ambSync();
   if(emerge){INTRO.done();emergeMap()}else camIntro();
@@ -15032,9 +15201,6 @@ function renderAtlas(){
  artDefs();
  var v=$("#v-atlas"),cs=MC(),cl=clarity(),nx=contCareer(),top=ranked(),CIRC=314.16;
  var h='<div class="vwrap at">';
- /* 1. saludo y claridad */
- h+='<header class="at-head at-in" style="--i:0"><div class="at-hi"><h2>'+(S.nick?"Hola, "+esc(S.nick):"Hola")+'</h2></div>'+
-  '<div class="at-ring" role="img" aria-label="Claridad vocacional: '+cl+' por ciento"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50"/><circle class="arc" id="atArc" cx="60" cy="60" r="50" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+CIRC+'"/></svg><div class="at-rn"><b class="num" id="atPct">0<i>%</i></b><span>claridad</span></div></div></header>';
  /* 2. columna izquierda: sigue donde te quedaste y la carta del día (src/claridad.js) */
  h+='<div class="at-c1">';
  if(nx){var pg=progOf(nx.id);
@@ -15061,7 +15227,9 @@ function renderAtlas(){
    [["N",0],["E",90],["S",180],["O",270]].map(function(x){var r=x[1]*Math.PI/180;return '<text x="'+(Math.sin(r)*29).toFixed(1)+'" y="'+(-Math.cos(r)*29+4).toFixed(1)+'" class="bru-l">'+x[0]+'</text>'}).join("")+
    '<g class="bru-nd" style="--a:'+ang+'deg"><path d="M0 -40L7 0H-7Z" class="bru-n1"/><path d="M0 40L7 0H-7Z" class="bru-n2"/></g><circle r="7" class="bru-hub"/></svg></div>'+
   '<div class="bru-t">'+(b1?'<small>Apunta hacia</small><b>'+esc(b1.name)+'</b><p>'+esc(whyOf(b1.id))+(top.length<3?' Prueba '+(3-top.length)+' más para completar tu podio.':'')+'</p>':
-   '<b>Todavía no apunta a ningún lado</b><p>Haz el reto de una carrera y di qué te pareció. La aguja se mueve con cada reto.</p><button type="button" class="bru-go" id="atBruGo">Hacer mi primer reto'+ico("next")+'</button>')+'</div></div>';
+   '<b>Todavía no apunta a ningún lado</b><p>Haz el reto de una carrera y di qué te pareció. La aguja se mueve con cada reto.</p><button type="button" class="bru-go" id="atBruGo">Hacer mi primer reto'+ico("next")+'</button>')+
+  /* la claridad vive aquí, junto a la brújula: hacia dónde apunta y qué tan seguro está */
+  '<div class="bru-cl" role="img" aria-label="Claridad vocacional: '+cl+' por ciento"><span>Claridad</span><i class="bru-clb"><i id="atArc"></i></i><b class="num" id="atPct">0<i>%</i></b></div></div></div>';
  /* el podio: 2.º, 1.º y 3.º; los lugares vacíos esperan con un signo de interrogación */
  var pod=[top[1],top[0],top[2]],pl=[2,1,3];
  h+='<div class="bru-pod">'+pod.map(function(c,i){return c?'<button type="button" class="at-tp bru-p p'+pl[i]+'" data-id="'+c.id+'" style="--c:'+c.color+'"><span class="bru-sy">'+(SIMB.has(c.id)?SIMB.icon(c.id,"a",48):'')+'</span><b>'+esc(shortName(c))+'</b><span class="bru-st"><em>'+pl[i]+'</em><span class="num">'+scoreOf(c.id)+'%</span></span></button>':
@@ -15079,13 +15247,13 @@ function renderAtlas(){
  var er=v.querySelector(".at-empty .rb");if(er)wireRumbo(er);
  /* el anillo y las barras se llenan al abrir */
  var arc=$("#atArc"),pct=$("#atPct");
- function fill(){arc.style.strokeDashoffset=(CIRC*(1-Math.min(100,cl)/100)).toFixed(1);each(v.querySelectorAll(".ui-prog"),function(b){b.style.setProperty("--v",b.getAttribute("data-v"))})}
+ function fill(){arc.style.transform="scaleX("+(Math.min(100,cl)/100).toFixed(3)+")";each(v.querySelectorAll(".ui-prog"),function(b){b.style.setProperty("--v",b.getAttribute("data-v"))})}
  var quiet=renderAtlas.quiet;renderAtlas.quiet=0;if(quiet)v.querySelector(".vwrap").classList.add("is-still");
  /* cuánto subió tu claridad desde la última vez que viste el Atlas */
  var prev=null;try{prev=localStorage.getItem("vocatlas_clv");localStorage.setItem("vocatlas_clv",String(cl))}catch(e){}
  var up=prev!=null&&!quiet&&cl>+prev?cl-(+prev):0;
- function gain(){if(!up)return;var hd=v.querySelector(".at-hi");if(!hd)return;var g=document.createElement("span");g.className="at-gain";g.textContent="+"+up+" % desde tu última visita";hd.appendChild(g);
-  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".at-ring"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("ok")}
+ function gain(){if(!up)return;var hd=v.querySelector(".bru-t");if(!hd)return;var g=document.createElement("span");g.className="at-gain";g.textContent="+"+up+" % desde tu última visita";hd.appendChild(g);
+  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".bru-cl"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("ok")}
  if(RM()||quiet){if(quiet)arc.style.transition="none";fill();pct.innerHTML=cl+"<i>%</i>";if(!quiet)gain()}
  else{setTimeout(fill,260);setTimeout(function(){tween(900,function(t){pct.innerHTML=Math.round(cl*(1-Math.pow(1-t,3)))+"<i>%</i>"})},260);setTimeout(gain,1250)}
  var go=$("#atGo");if(go)go.onclick=function(){openCareer(go.getAttribute("data-id"))};
@@ -15946,12 +16114,40 @@ function pfMedals(all){
   '<b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
  return '<section class="at-sec at-in pf-meds" style="--i:5"><div class="at-sh"><h3>Tus medallas <span class="pf-count num">'+won.length+'/'+M.length+'</span></h3></div>'+
   '<div class="pf-mds">'+won.map(function(m){return md(m,1)}).join("")+near.map(function(m){return md(m,0)}).join("")+'</div></section>'}
-/* todas tus medallas, en una hoja que sube desde la repisa del camarote */
-function openMedals(){var el=document.createElement("div");el.className="ui-sheet pf-mdsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","pfMdT");
- var M=MC(),w=M.filter(function(c){return progOf(c.id).p>=1}).length;
- el.innerHTML='<div class="grab"></div><h3 id="pfMdT">Tus medallas <span class="pf-count num">'+w+'/'+M.length+'</span></h3>'+pfMedals(1)+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
- var close=uiLayer(el,true);el.querySelector("[data-a]").onclick=close;
- each(el.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id)){close();setTimeout(function(){openCareer(id)},250)}}});
+/* ---------- vitrina de medallas (v105) ----------
+   Una pantalla propia: arriba la medalla que tienes más cerca, grande y girando despacio, con lo que te falta;
+   abajo una vitrina con repisas de madera, tres medallas por repisa. Las ganadas brillan a todo color;
+   las que faltan se ven en su color pero apagadas, con una barrita de avance. Al tocar una, sale sola y da una vuelta. */
+function mdList(){return MC().map(function(c){return {c:c,p:progOf(c.id)}}).sort(function(a,b){return (b.p.p>=1)-(a.p.p>=1)||b.p.p-a.p.p||(a.p.total-a.p.done)-(b.p.total-b.p.done)})}
+function mdLeft(m){var l=m.p.total-m.p.done;return l===1?"Te falta 1 lección":"Te faltan "+l+" lecciones"}
+function mdItem(m,i){var on=m.p.p>=1;
+ return '<button type="button" class="md-it'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--k:'+i+'" aria-label="Medalla de '+esc(m.c.name)+(on?', ganada':', '+m.p.done+' de '+m.p.total+' lecciones')+'">'+
+  '<span class="md-art">'+pfMedalArt(m.c,on)+'</span><b>'+esc(shortName(m.c))+'</b>'+
+  (on?'<small class="md-ok">'+ico("check")+'Ganada</small>':'<i class="md-pr" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(m.p.p*100))+'%"></i></i>')+'</button>'}
+function openMedals(){
+ var L=mdList(),w=L.filter(function(m){return m.p.p>=1}).length,nx=L.filter(function(m){return m.p.p<1})[0],rows="";
+ for(var i=0;i<L.length;i+=3)rows+='<div class="md-row" style="--r:'+(i/3)+'">'+L.slice(i,i+3).map(function(m,j){return mdItem(m,i+j)}).join("")+'<i class="md-plank" aria-hidden="true"></i></div>';
+ var hero=!L.length?'<section class="md-hero is-none"><div class="md-hero-t"><h3>Aún no hay medallas</h3><p>Cada carrera de tu mapa tiene su medalla. Agrega una para empezar.</p><button type="button" class="md-go" data-a="add">Agregar carrera'+ico("plus")+'</button></div></section>':
+  nx?'<section class="md-hero" style="--c:'+nx.c.color+'"><span class="md-hero-art" data-id="'+nx.c.id+'">'+pfMedalArt(nx.c,true)+'</span><div class="md-hero-t"><small>Tu siguiente medalla</small><h3>'+esc(nx.c.name)+'</h3>'+
+   '<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(nx.p.p*100))+'%"></i></i><p>'+mdLeft(nx)+'</p><button type="button" class="md-go" data-go="'+nx.c.id+'">Ir a ganarla'+ico("next")+'</button></div></section>':
+  '<section class="md-hero is-all"><div class="md-hero-t"><small>Vitrina completa</small><h3>¡Ganaste todas!</h3><p>Agrega otra carrera a tu mapa para seguir coleccionando.</p></div></section>';
+ var el=atSub("Medallas",'<div class="md">'+hero+(L.length?'<div class="md-case">'+rows+'</div>':'')+'</div>',"md-sub");
+ var h2=el.querySelector(".at-subh h2");if(h2)h2.insertAdjacentHTML("beforeend",' <span class="pf-count num">'+w+'/'+L.length+'</span>');
+ var close=function(){var x=el.querySelector(".at-x");if(x)x.click()};
+ each(el.querySelectorAll(".md-it,.md-hero-art"),function(b){b.onclick=function(){openMedal(b.getAttribute("data-id"),close)}});
+ each(el.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var id=b.getAttribute("data-go");close();setTimeout(function(){openCareer(id)},RM()?0:320)}});
+ var ad=el.querySelector('[data-a="add"]');if(ad)ad.onclick=function(){close();setTimeout(function(){openPicker("edit")},RM()?0:320)};
+ if(w&&typeof sfx==="function")setTimeout(function(){sfx("shine")},RM()?0:500);
+}
+/* una medalla sola: sale de la vitrina, da una vuelta completa y se queda flotando */
+function openMedal(id,closeAll){var c=byId[id];if(!c)return;var p=progOf(id),on=p.p>=1;
+ var el=document.createElement("div");el.className="ui-sheet md-one"+(on?" is-on":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","mdOneT");el.style.setProperty("--c",c.color);
+ el.innerHTML='<div class="grab"></div><span class="md-one-art"><i class="md-one-glow" aria-hidden="true"></i>'+pfMedalArt(c,true)+'</span><h3 id="mdOneT">'+esc(c.name)+'</h3>'+
+  (on?'<p class="md-one-ok">'+ico("check")+'¡Ganada! Completaste sus '+p.total+' lecciones.</p>':'<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(p.p*100))+'%"></i></i><p>'+p.done+' de '+p.total+' lecciones · '+mdLeft({p:p}).toLowerCase()+'</p>')+
+  '<div class="acts"><button type="button" class="ui-btn is-block" data-a="go">'+(on?'Ver '+esc(shortName(c)):'Ir a ganarla')+ico("next")+'</button><button type="button" class="ui-btn is-block is-ghost" data-a="x">Cerrar</button></div>';
+ var close=uiLayer(el,true);if(typeof sfx==="function")sfx(on?"shine":"tap");
+ el.querySelector('[data-a="x"]').onclick=close;
+ el.querySelector('[data-a="go"]').onclick=function(){close();if(closeAll)closeAll();setTimeout(function(){openCareer(id)},RM()?0:320)};
  setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 /* ---------- rangos: qué son y cómo se sube ---------- */
 var PF_RK_TXT=["Apenas subes al barco: estás conociendo las carreras.","Ya sabes moverte en cubierta: conoces lo básico de varias carreras.","Lees el mapa: sabes de qué tratan tus carreras y en qué se parecen.","Llevas el timón: conoces a fondo varias carreras.","Dominas el mar: exploraste muchísimo y sabes lo que buscas."];
@@ -15971,7 +16167,7 @@ function renderYo(keep){
     el armario abre tus trajes, la repisa tus medallas y el pasaporte de la mesa tu perfil.
     Por el ojo de buey se ve el mar; arriba cuelgan banderitas con los colores de tus carreras. */
  var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return progOf(c.id).p>=1}).length;
- var GR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+ var GR=PF_GEAR;
  var ps=[!!S.nick,!!S.edo,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
  /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
  var FL=MS.slice(0,9),bunt='<svg class="cb-bunt" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 4Q200 34 410 4" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
@@ -15986,7 +16182,7 @@ function renderYo(keep){
   mk.map(function(m,i){return '<span class="cb-md'+(m.p>=1?' is-on':'')+'" style="--k:'+i+'">'+pfMedalArt(m.c,m.p>=1).replace(/<img [^>]*>/,"").replace(/<b class="pf-md-in"[^>]*>.*?<\/b>/,"")+'</span>'}).join("")+'</span><i class="cb-plank"></i><em class="cb-tag">'+MW+'/'+MS.length+'</em></button>';
  /* la mesa: el pasaporte (sus sellos son tus datos) y una lámpara */
  var desk='<button type="button" class="cb-obj cb-desk" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editar tu perfil"><span class="cb-lamp"><i></i></span><span class="cb-book"><i class="cb-globe"></i><b>Pasaporte</b></span><i class="cb-table"></i><em class="cb-tag">'+pd+'/5</em></button>';
- h+='<section class="cb at-in" style="--i:0;--pc:'+PC+'"><div class="cb-top"><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></div>'+bunt+
+ h+='<section class="cb at-in" style="--i:0;--pc:'+PC+'"><div class="cb-top"><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><button type="button" class="cb-gear" id="pfGear" aria-label="Ajustes">'+GR+'</button></div>'+bunt+
   '<div class="cb-room"><i class="cb-floor" aria-hidden="true"></i><span class="cb-win" aria-hidden="true"><i class="cb-sea"><b class="cb-cl"></b><b class="cb-wv"></b><b class="cb-wv cb-wv2"></b><b class="cb-boat"></b><b class="cb-moon"></b></i></span>'+
   ward+shelf+desk+'<i class="cb-rug" aria-hidden="true"></i><div class="pf-stage cb-rb">'+rumboEl()+'</div></div></section>';
  /* 2. debajo, solo lo que cambia: tu rango con su barra y tres números */
@@ -15994,42 +16190,64 @@ function renderYo(keep){
   '<div class="cb-3"><div class="cb-n cb-n-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg><b class="num" data-to="'+DAYS+'">'+DAYS+'</b><small>'+(DAYS===1?'día':'días')+'</small></div>'+
   '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?'ón':'ones')+'</small></div>'+
   '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2E9E62"/><path d="M12 5.5 14 12l-2 6.5L10 12Z" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#2E9E62"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>claridad</small></div></div></div>';
- /* 6. ajustes: filas sueltas con su ícono de color, sin cajas; el día o noche y los sonidos se cambian ahí mismo */
- var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
- h+='<section class="at-sec at-in pf-aj" id="pfAj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
-  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
-  r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
-  r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
-  r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
-  '<div class="pf-r2 is-tema'+(TEMA.dark()?' is-night':'')+'" style="--tc:'+(TEMA.dark()?'#3A4E8C':'#F6B53D')+'"><span class="pf-r2-ic pf-sm" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i></span><span class="pf-r2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></span><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
-  '<button type="button" class="pf-r2" id="pfSnd" role="switch" aria-checked="'+SFX.on+'" style="--tc:#E0A72E"><span class="pf-r2-ic">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-r2-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
-  '<div class="pf-r2 is-edo" style="--tc:#2E9E62"><span class="pf-r2-ic">'+ico("globe")+'</span><span class="pf-r2-t"><b id="yEdoLab">Mis estados</b><span>Dónde vives y dónde quieres estudiar</span></span></div><div class="pf-edw">'+edoWidget("y","yEdoLab")+'</div>'+
-  (typeof CUENTA!=="undefined"&&CUENTA.on()&&CUENTA.logged()?'<div class="ui-card pf-list pf-cta"><div class="pf-edo"><span class="pf-row-ic">'+ico(CUENTA.premium()?"starF":"user")+'</span><div class="pf-row-t"><b>'+esc(CUENTA.email())+'</b><span>'+(CUENTA.premium()?"Premium":"Versión gratis")+'</span></div></div>'+
-   (CUENTA.premium()?'':row("ctPrem","star","Activar Premium","Todas las lecciones y el panel para tu familia"))+
-   row("ctOut","back","Cerrar sesión","Tu avance queda guardado en tu cuenta")+'</div>':'')+
-  '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'+'</section></div>';
+  h+='</div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
  if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".cb-st .py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
- bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
- $("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
- /* el pasaporte: suena a libro, la tapa se cierra un instante y se abre la edición */
- $("#edPick").onclick=function(){openPicker("edit")};
- $("#fmOpen").onclick=FAM.open;
- if($("#ctOut"))$("#ctOut").onclick=CUENTA.confirmOut;
- if($("#ctPrem"))$("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
- $("#chg").onclick=function(){appToQuiz()};
- $("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");renderYo(true)};
  /* cada objeto del camarote se mueve al tocarlo y luego abre lo suyo */
  var tapObj=function(el,snd,fn){el.onclick=function(){if(typeof sfx==="function")sfx(snd);el.classList.remove("is-tap");void el.offsetWidth;el.classList.add("is-tap");setTimeout(fn,RM()?0:340)}};
  tapObj($("#pfAll"),"whoosh",openSkins);tapObj($("#pfMeds"),"shine",openMedals);
  tapObj($("#edPerf"),"book",function(){showFlow("perfil",1,"edit")});
  $("#pfRk").onclick=openRanks;
- /* el engrane baja con suavidad hasta los ajustes */
- $("#pfGear").onclick=function(){var a=$("#pfAj");if(!a)return;if(typeof sfx==="function")sfx("swipe");v.scrollTo({top:a.offsetTop-12,behavior:RM()?"auto":"smooth"})};
- [].forEach.call(v.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();renderYo(true)}});
+ /* el engrane gira y abre los ajustes en su propia pantalla */
+ $("#pfGear").onclick=function(){var g=this;if(typeof sfx==="function")sfx("tap");g.classList.remove("is-spin");void g.offsetWidth;g.classList.add("is-spin");setTimeout(openAjustes,RM()?0:220)};
 }
+
+/* ---------- ajustes (v105): una pantalla aparte a la que lleva el engrane ----------
+   Lo que no es «tu perfil» (sonidos, día o noche, tus estados, tu cuenta) ya no vive en Yo. */
+var PF_GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill-rule="evenodd" d="M19.96 10.02L22.69 10.5L22.69 13.5L19.96 13.98L19.03 16.22L20.63 18.5L18.5 20.63L16.22 19.03L13.98 19.96L13.5 22.69L10.5 22.69L10.02 19.96L7.78 19.03L5.5 20.63L3.37 18.5L4.97 16.22L4.04 13.98L1.31 13.5L1.31 10.5L4.04 10.02L4.97 7.78L3.37 5.5L5.5 3.37L7.78 4.97L10.02 4.04L10.5 1.31L13.5 1.31L13.98 4.04L16.22 4.97L18.5 3.37L20.63 5.5L19.03 7.78ZM8.2 12a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0Z"/></svg>';
+function ajHTML(){var NP=S.pick.length,nt=S.interests.length+S.custom.length,en=edoName();
+ var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
+ var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
+ var go=(S.edoGo||[]).filter(edoOk).map(function(id){return id==="CMX"?"CDMX":"Morelos"}).join(" y ");
+ return '<p class="aj-h">Tú</p>'+
+  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
+  r2("edoRow","globe","Mis estados",(en?"Vives en "+esc(en):"Sin elegir")+(go?" · estudiar en "+go:""),"#2E9E62")+
+  r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
+  r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
+  r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
+  '<p class="aj-h">La app</p>'+
+  '<div class="pf-r2 is-tema'+(TEMA.dark()?' is-night':'')+'" style="--tc:'+(TEMA.dark()?'#3A4E8C':'#F6B53D')+'"><span class="pf-r2-ic pf-sm" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i></span><span class="pf-r2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></span><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
+  '<button type="button" class="pf-r2" id="pfSnd" role="switch" aria-checked="'+SFX.on+'" style="--tc:#E0A72E"><span class="pf-r2-ic">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-r2-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
+  (typeof CUENTA!=="undefined"&&CUENTA.on()&&CUENTA.logged()?'<p class="aj-h">Tu cuenta</p><div class="ui-card pf-list pf-cta"><div class="pf-edo"><span class="pf-row-ic">'+ico(CUENTA.premium()?"starF":"user")+'</span><div class="pf-row-t"><b>'+esc(CUENTA.email())+'</b><span>'+(CUENTA.premium()?"Premium":"Versión gratis")+'</span></div></div>'+
+   (CUENTA.premium()?'':row("ctPrem","star","Activar Premium","Todas las lecciones y el panel para tu familia"))+
+   row("ctOut","back","Cerrar sesión","Tu avance queda guardado en tu cuenta")+'</div>':'')+
+  '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'}
+var AJSUB=null;
+function openAjustes(){AJSUB=atSub("Ajustes",'<div class="pf-aj aj" id="pfAj">'+ajHTML()+'</div>',"aj-sub");ajBind()}
+function ajRefresh(){if(!AJSUB||!AJSUB.isConnected)return;var b=AJSUB.querySelector(".aj");if(!b)return;b.innerHTML=ajHTML();ajBind()}
+function ajBind(){var el=AJSUB;if(!el)return;var q=function(s){return el.querySelector(s)};
+ var close=function(){var x=el.querySelector(".at-x");if(x)x.click()};
+ /* lo que abre otra pantalla cierra antes los ajustes, para que «regresar» te deje en Yo */
+ var later=function(fn){return function(){close();setTimeout(fn,RM()?0:320)}};
+ q("#edPerf2").onclick=later(function(){showFlow("perfil",1,"edit")});
+ q("#edPick").onclick=later(function(){openPicker("edit")});
+ q("#chg").onclick=later(function(){appToQuiz()});
+ q("#fmOpen").onclick=FAM.open;
+ q("#edoRow").onclick=openEdos;
+ if(q("#ctOut"))q("#ctOut").onclick=CUENTA.confirmOut;
+ if(q("#ctPrem"))q("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
+ q("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");ajRefresh()};
+ each(el.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();ajRefresh();if(curView==="yo")renderYo(true)}});
+}
+/* tus estados: el globo con dónde vives y dónde quieres estudiar, en una hoja */
+function openEdos(){var el=document.createElement("div");el.className="ui-sheet pf-edsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","yEdoLab");
+ el.innerHTML='<div class="grab"></div><h3 id="yEdoLab">Mis estados</h3>'+edoWidget("y","yEdoLab")+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
+ var close=uiLayer(el,true,function(){ajRefresh()});el.querySelector("[data-a]").onclick=close;
+ bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
+ setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
+
 
 /* ================= globo del pasaporte =================
    Franja de cielo con la Tierra asomando por abajo (solo se ve su curvatura) que gira sola. Al elegir dónde vives,
@@ -16229,13 +16447,22 @@ var PAS=(function(){
  function shell(edit){
   ed=!!edit;cur=-1;closing=false;
   var hi=ed?'Cambia lo que quieras. Toca un sello de arriba.':nk()?'¡Hola otra vez, '+esc(nk())+'!':'¡Hola! Soy Rumbo. Vamos a armar tu pasaporte.';
-  return '<div class="pv" id="pv">'+
+  return '<div class="pv" id="pv"'+(ed?' data-ed="1"':'')+'>'+(ed&&!rm()?introHTML():'')+
    '<div class="pv-sc" id="pvSc"></div>'+
    '<nav class="pv-dock" id="pvDock" aria-label="Sellos de tu pasaporte">'+dock()+'</nav>'+
    '<div class="pv-rumbo"><span class="hb-rb pv-av">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
    '<button type="button" class="pv-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button>'+
   '</div>';
  }
+ /* ---------- al abrirlo desde Yo: el pasaporte cae sobre la mesa, la tapa se abre y la cámara entra a la página ---------- */
+ function introHTML(){var ph=typeof skinImg==="function"?skinImg(S.skin||""):(typeof rumboEl==="function"?rumboEl("happy"):'');
+  return '<div class="pv-intro" id="pvIntro" aria-hidden="true"><i class="pvi-light"></i><div class="pvi-book">'+
+   '<div class="pvi-pg"><span class="pvi-ph">'+ph+'</span><i class="pvi-ln"></i><i class="pvi-ln"></i><i class="pvi-ln is-s"></i><i class="pvi-ln is-s"></i><span class="pvi-stp"></span></div>'+
+   '<div class="pvi-cv"><div class="pvi-f"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c-9 8-9 40 0 48M32 8c9 8 9 40 0 48"/></svg><b>Pasaporte</b><small>Vocatlas</small>'+(nk()?'<em>'+esc(nk())+'</em>':'')+'</div><div class="pvi-b"></div></div></div></div>'}
+ function intro(done){var el=$p("#pvIntro");if(!el){done();return}var fin=false;
+  function end(){if(fin)return;fin=true;done();el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},620)}
+  setTimeout(function(){if(!fin)sf("whoosh")},560);
+  el.onclick=end;setTimeout(end,1500)}
  function dockUpd(){var d=$p("#pvDock");if(!d)return;d.innerHTML=dock();bindDock()}
  function bindDock(){each(document.querySelectorAll(".pv-slot"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(i!==cur&&!closing&&!wiping){busy=false;go(i)}}})}
 
@@ -16494,7 +16721,8 @@ var PAS=(function(){
   wire();busy=false;bindDock();
   var fx=$p("#pgFx");if(fx)fx.onclick=function(){var v=!off();try{localStorage.setItem("vocatlas_pas_fx",v?"0":"1")}catch(e){}fx.setAttribute("aria-pressed",String(v))};
   /* quien ya tiene datos ve su pasaporte abierto; quien empieza, la primera escena sin contestar */
-  go(ready()?SC.length:nextOpen(-1));
+  var first=ready()?SC.length:nextOpen(-1);
+  intro(function(){go(first)});
  }
  function drop(){if(MP){cancelAnimationFrame(MP.raf);if(MP.ro)try{MP.ro.disconnect()}catch(e){}}MP=null;closing=false;busy=false;each(document.querySelectorAll(".pv-flystamp,.pv-wipe"),function(x){x.remove()});wiping=false}
  return {shell:shell,start:start,drop:drop,hero:hero,wire:wire,show:function(i){go(i,true)}};

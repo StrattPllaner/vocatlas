@@ -426,7 +426,7 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 ## 12. Sonido y vibración
 
 - **Ocho sonidos** sintetizados con WebAudio, de 60 a 400 ms y volumen bajo: toque, selección, acierto, error, completado, sello, deslizamiento y desbloqueo.
-- **Apagados de forma predeterminada.** El interruptor vive en Yo.
+- **Apagados de forma predeterminada.** El interruptor vive en Ajustes (el engrane de Yo).
 - **Vibración** con `navigator.vibrate` donde exista: 10 ms al tocar, un patrón corto en acierto y uno doble suave en error. La app nunca depende de ella.
 
 ## 13. Gamificación
@@ -462,7 +462,7 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 14. **Pestañas:**
     - **Probar.**
     - **Atlas:** progreso, sellos por área, tus tres mejores e informe.
-    - **Yo:** perfil, metas, estado, sonido, tema y borrar mis datos.
+    - **Yo:** el camarote (armario, medallas, pasaporte), rango y números. El engrane abre Ajustes: perfil, metas, estados, sonido, tema y privacidad.
 15. **Estados:** vacío, error y sin conexión.
 
 ### 14.1 El mapa en celular
@@ -485,7 +485,7 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 - Etiquetas reales en cada campo. Orden de teclado lógico. `Esc` cierra capas y el foco regresa a donde estaba.
 - Cada territorio del mapa tiene nombre accesible ("Medicina, Salud, no probada"). La vista de lista es la ruta principal para lectores de pantalla.
 - Texto al 200 % sin cortes. Nada se comunica solo con color ni solo con movimiento.
-- `prefers-reduced-motion` y `prefers-color-scheme` respetados. El tema también se puede fijar a mano en Yo.
+- `prefers-reduced-motion` y `prefers-color-scheme` respetados. El tema también se puede fijar a mano en Ajustes (engrane de Yo).
 
 ## 16. Móvil, rendimiento e instalación
 

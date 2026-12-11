@@ -328,3 +328,48 @@
 .hb-say{translate:0 -50%;max-height:calc(100% - 16px);overflow:hidden}
 @media (max-width:420px){.hb-say{font-size:14px;padding:9px 12px}}
 
+
+/* ================= v105: el pasaporte se abre sobre la mesa y te mete adentro ================= */
+/* adentro: papel de pasaporte con su trama fina de líneas */
+.pv[data-ed]{background:radial-gradient(120% 70% at 50% 0,rgba(47,128,237,.08),transparent 60%),repeating-linear-gradient(135deg,rgba(47,128,237,.045) 0 1.5px,transparent 1.5px 12px),repeating-linear-gradient(45deg,rgba(46,158,98,.035) 0 1.5px,transparent 1.5px 12px),#F7F1E3}
+@media (prefers-color-scheme:dark){.pv[data-ed]{background:radial-gradient(120% 70% at 50% 0,rgba(141,187,255,.1),transparent 60%),repeating-linear-gradient(135deg,rgba(141,187,255,.05) 0 1.5px,transparent 1.5px 12px),repeating-linear-gradient(45deg,rgba(92,201,140,.04) 0 1.5px,transparent 1.5px 12px),#0F2129}}
+/* la mesa vista desde arriba: madera azul del camarote, con la luz de la lámpara */
+.pv-intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;cursor:pointer;perspective:1400px;
+ background:repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.07) 92px 95px),linear-gradient(180deg,#3C82A6,#2F6E8E);transition:opacity .55s ease}
+.pvi-light{position:absolute;left:50%;top:38%;width:160vmax;height:160vmax;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,240,200,.35),transparent 55%);pointer-events:none}
+.pvi-book{--bw:min(56vw,240px);position:relative;width:var(--bw);height:calc(var(--bw)*1.4);transform-style:preserve-3d;
+ animation:pviDrop .55s cubic-bezier(.2,1.3,.4,1) both,pviShift .6s cubic-bezier(.4,0,.2,1) .55s both;transition:transform .6s cubic-bezier(.6,0,.4,1)}
+@keyframes pviDrop{from{transform:translateY(60vh) rotate(-18deg) scale(.8)}70%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes pviShift{to{transform:translateX(calc(var(--bw)*.5))}}
+.pvi-pg,.pvi-cv{position:absolute;inset:0;border-radius:6px 14px 14px 6px}
+.pvi-pg{background:repeating-linear-gradient(135deg,rgba(47,128,237,.06) 0 1.5px,transparent 1.5px 10px),#FBF6EA;box-shadow:0 26px 40px -18px rgba(0,0,0,.55);padding:14% 12%;display:flex;flex-direction:column;gap:7%}
+.pvi-ph{display:block;width:46%;aspect-ratio:.82;border-radius:8px;background:radial-gradient(120% 90% at 50% 0%,#CFEAF7,#A9D6EE);overflow:hidden}
+.pvi-ph img,.pvi-ph .rb{display:block;width:96%;margin:10% auto 0}
+.pvi-ln{display:block;height:5%;border-radius:99px;background:rgba(20,50,63,.14)}.pvi-ln.is-s{width:62%}
+.pvi-stp{position:absolute;right:10%;bottom:10%;width:36%;aspect-ratio:1;border-radius:50%;border:3px solid rgba(46,158,98,.65);rotate:-14deg;opacity:0;scale:1.6;animation:pviStp .35s cubic-bezier(.2,1.5,.4,1) 1.05s forwards}
+@keyframes pviStp{to{opacity:1;scale:1}}
+/* la tapa gira sobre su lomo y deja ver la página */
+.pvi-cv{transform-origin:0 50%;transform-style:preserve-3d;animation:pviOpen .7s cubic-bezier(.5,0,.3,1) .6s both}
+@keyframes pviOpen{to{transform:rotateY(-178deg)}}
+.pvi-f,.pvi-b{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pvi-f{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;color:#F3D98F;background:linear-gradient(90deg,#0E2F5A 0 7%,#16427A 7%);box-shadow:0 26px 40px -18px rgba(0,0,0,.55),inset -4px 0 0 rgba(0,0,0,.12)}
+.pvi-f svg{width:42%;fill:none;stroke:currentColor;stroke-width:2.6}
+.pvi-f b{font:900 calc(var(--bw)*.085)/1 var(--ff);letter-spacing:.14em;text-transform:uppercase}
+.pvi-f small{font:800 calc(var(--bw)*.05)/1 var(--ff);letter-spacing:.1em;opacity:.75}
+.pvi-f em{margin-top:6%;font:900 calc(var(--bw)*.07)/1 var(--ff);font-style:normal;color:#FFF3C4}
+.pvi-b{transform:rotateY(180deg);background:repeating-linear-gradient(135deg,rgba(47,128,237,.06) 0 1.5px,transparent 1.5px 10px),#F3ECDC;border-radius:14px 6px 6px 14px;box-shadow:inset -10px 0 16px -10px rgba(0,0,0,.25)}
+/* entrar: la cámara se mete a la página y la mesa se desvanece */
+.pv-intro.out{opacity:0;pointer-events:none}
+.pv-intro.out .pvi-book{animation:none;transform:translateX(calc(var(--bw)*.5)) scale(3.4)}
+.pv-intro.out .pvi-cv{animation:none;transform:rotateY(-178deg)}
+.pv-intro.out .pvi-stp{animation:none;opacity:1;scale:1}
+@media (prefers-color-scheme:dark){.pv-intro{background:repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.12) 92px 95px),linear-gradient(180deg,#1F4A60,#173A4C)}.pvi-light{background:radial-gradient(closest-side,rgba(246,196,83,.28),transparent 55%)}}
+@media (prefers-reduced-motion:reduce){.pv-intro{display:none}}
+/* la cara de la tapa cambia justo a la mitad del giro (sin depender de backface-visibility, que algunos navegadores ignoran) */
+.pvi-book{--bw:min(40vw,200px)}
+.pvi-b{visibility:hidden;animation:pviFace 0s linear .95s forwards}
+.pvi-f{animation:pviFaceOff 0s linear .95s forwards}
+@keyframes pviFace{to{visibility:visible}}
+@keyframes pviFaceOff{to{visibility:hidden}}
+.pv-intro.out .pvi-b{visibility:visible}.pv-intro.out .pvi-f{visibility:hidden}
+.pvi-book{--bw:min(40vw,32vh,250px)}

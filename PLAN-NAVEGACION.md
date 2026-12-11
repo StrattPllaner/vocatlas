@@ -54,3 +54,31 @@
 - **Armario fluido**:
   - Cada traje se dibuja una sola vez como imagen (antes eran 21 SVG vivos, unos 5.200 nodos).
   - El vaivén se aplica a cada gancho, no a una variable heredada que obligaba a recalcular todo el armario en cada cuadro.
+
+## v105: Yo sin ajustes, vitrina de medallas, pasaporte que se abre, mapa con logo
+
+- **Yo**:
+  - El nombre va grande y al centro, encima de la escena.
+  - Nuevo engrane relleno (8 dientes) en un círculo suave.
+  - El engrane abre **Ajustes** en su propia pantalla, con dos grupos:
+    - *Tú*: perfil y meta, Mis estados, carreras, temas, familia.
+    - *La app*: día o noche y sonidos.
+    - Después, la cuenta y la privacidad.
+  - Yo ya no muestra ajustes ni el mapa grande de «Mis estados»: ahora es una fila que abre una hoja con el globo.
+- **Medallas**:
+  - Son una pantalla propia. Arriba va «Tu siguiente medalla», grande y girando, con su barra y el botón «Ir a ganarla».
+  - Abajo, una vitrina con repisas de madera y tres medallas por repisa.
+  - Las que faltan se ven en su color, apagadas, con una barrita. Las ganadas brillan.
+  - Al tocar una medalla sale sola y da una vuelta completa.
+  - En la repisa del camarote ya no son grises.
+- **Pasaporte**:
+  - Al tocarlo en la mesa del camarote, cae sobre una mesa azul, la tapa gira y deja ver la página con tu foto, y la cámara entra a la página.
+  - Adentro, el fondo es papel de pasaporte con su trama.
+  - Tocar salta la animación, y con movimiento reducido no aparece.
+- **Atlas**:
+  - Sin «Hola, nombre» ni el anillo grande: empieza directo con la siguiente lección.
+  - La claridad es una barrita dentro de «Tu brújula», que dice hacia dónde apuntas y qué tan claro lo tienes.
+- **Mapa**:
+  - A la izquierda va el logo (la V de las manecillas y «ocatlas»).
+  - La claridad es un anillo con su número, junto al menú de la derecha.
+  - El aviso de «Toca un edificio…» sale solo una vez, se va a los 9 segundos y no regresa (`vocatlas_hint`).

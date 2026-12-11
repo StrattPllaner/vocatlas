@@ -6,15 +6,15 @@ const bg=p=>p.evaluate(()=>getComputedStyle(document.body).backgroundColor+' nig
 for(const sys of [false,true]){
  const p=await page(b,'m390',sys,st);await p.waitForTimeout(4500);
  await p.evaluate(()=>window.__vt('showView("yo")'));await p.waitForTimeout(900);
- await p.evaluate(()=>{document.querySelector('#yTema').scrollIntoView({block:'center'})});
+ await p.click('#pfGear');await p.waitForTimeout(900);
  console.log('sistema',sys?'oscuro':'claro',await bg(p));
  const want=sys?'light':'dark';
  await p.click('#yTema [data-t='+want+']');await p.waitForTimeout(900);console.log(' tras elegir',want,await bg(p));
- await p.screenshot({path:out+'tema-'+want+'-yo.png'});
+ await p.screenshot({path:out+'tema-'+want+'-yo.png'});await p.click('.aj-sub .at-x');await p.waitForTimeout(500);
  await p.evaluate(()=>window.__vt('showView("map")'));await p.waitForTimeout(1500);await p.screenshot({path:out+'tema-'+want+'-map.png'});
  await p.reload();await p.waitForTimeout(4500);console.log(' tras recargar',await bg(p));await p.screenshot({path:out+'tema-'+want+'-re.png'});
  await p.evaluate(()=>window.__vt('showView("yo")'));await p.waitForTimeout(700);
- await p.evaluate(()=>{document.querySelector('#yTema').scrollIntoView({block:'center'})});
+ await p.click('#pfGear');await p.waitForTimeout(900);
  await p.click('#yTema [data-t=auto]');await p.waitForTimeout(700);console.log(' auto',await bg(p),'errs',p.errs.length);
  await p.context().close();
 }

@@ -322,9 +322,6 @@ function renderAtlas(){
  artDefs();
  var v=$("#v-atlas"),cs=MC(),cl=clarity(),nx=contCareer(),top=ranked(),CIRC=314.16;
  var h='<div class="vwrap at">';
- /* 1. saludo y claridad */
- h+='<header class="at-head at-in" style="--i:0"><div class="at-hi"><h2>'+(S.nick?"Hola, "+esc(S.nick):"Hola")+'</h2></div>'+
-  '<div class="at-ring" role="img" aria-label="Claridad vocacional: '+cl+' por ciento"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50"/><circle class="arc" id="atArc" cx="60" cy="60" r="50" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+CIRC+'"/></svg><div class="at-rn"><b class="num" id="atPct">0<i>%</i></b><span>claridad</span></div></div></header>';
  /* 2. columna izquierda: sigue donde te quedaste y la carta del día (src/claridad.js) */
  h+='<div class="at-c1">';
  if(nx){var pg=progOf(nx.id);
@@ -351,7 +348,9 @@ function renderAtlas(){
    [["N",0],["E",90],["S",180],["O",270]].map(function(x){var r=x[1]*Math.PI/180;return '<text x="'+(Math.sin(r)*29).toFixed(1)+'" y="'+(-Math.cos(r)*29+4).toFixed(1)+'" class="bru-l">'+x[0]+'</text>'}).join("")+
    '<g class="bru-nd" style="--a:'+ang+'deg"><path d="M0 -40L7 0H-7Z" class="bru-n1"/><path d="M0 40L7 0H-7Z" class="bru-n2"/></g><circle r="7" class="bru-hub"/></svg></div>'+
   '<div class="bru-t">'+(b1?'<small>Apunta hacia</small><b>'+esc(b1.name)+'</b><p>'+esc(whyOf(b1.id))+(top.length<3?' Prueba '+(3-top.length)+' más para completar tu podio.':'')+'</p>':
-   '<b>Todavía no apunta a ningún lado</b><p>Haz el reto de una carrera y di qué te pareció. La aguja se mueve con cada reto.</p><button type="button" class="bru-go" id="atBruGo">Hacer mi primer reto'+ico("next")+'</button>')+'</div></div>';
+   '<b>Todavía no apunta a ningún lado</b><p>Haz el reto de una carrera y di qué te pareció. La aguja se mueve con cada reto.</p><button type="button" class="bru-go" id="atBruGo">Hacer mi primer reto'+ico("next")+'</button>')+
+  /* la claridad vive aquí, junto a la brújula: hacia dónde apunta y qué tan seguro está */
+  '<div class="bru-cl" role="img" aria-label="Claridad vocacional: '+cl+' por ciento"><span>Claridad</span><i class="bru-clb"><i id="atArc"></i></i><b class="num" id="atPct">0<i>%</i></b></div></div></div>';
  /* el podio: 2.º, 1.º y 3.º; los lugares vacíos esperan con un signo de interrogación */
  var pod=[top[1],top[0],top[2]],pl=[2,1,3];
  h+='<div class="bru-pod">'+pod.map(function(c,i){return c?'<button type="button" class="at-tp bru-p p'+pl[i]+'" data-id="'+c.id+'" style="--c:'+c.color+'"><span class="bru-sy">'+(SIMB.has(c.id)?SIMB.icon(c.id,"a",48):'')+'</span><b>'+esc(shortName(c))+'</b><span class="bru-st"><em>'+pl[i]+'</em><span class="num">'+scoreOf(c.id)+'%</span></span></button>':
@@ -369,13 +368,13 @@ function renderAtlas(){
  var er=v.querySelector(".at-empty .rb");if(er)wireRumbo(er);
  /* el anillo y las barras se llenan al abrir */
  var arc=$("#atArc"),pct=$("#atPct");
- function fill(){arc.style.strokeDashoffset=(CIRC*(1-Math.min(100,cl)/100)).toFixed(1);each(v.querySelectorAll(".ui-prog"),function(b){b.style.setProperty("--v",b.getAttribute("data-v"))})}
+ function fill(){arc.style.transform="scaleX("+(Math.min(100,cl)/100).toFixed(3)+")";each(v.querySelectorAll(".ui-prog"),function(b){b.style.setProperty("--v",b.getAttribute("data-v"))})}
  var quiet=renderAtlas.quiet;renderAtlas.quiet=0;if(quiet)v.querySelector(".vwrap").classList.add("is-still");
  /* cuánto subió tu claridad desde la última vez que viste el Atlas */
  var prev=null;try{prev=localStorage.getItem("vocatlas_clv");localStorage.setItem("vocatlas_clv",String(cl))}catch(e){}
  var up=prev!=null&&!quiet&&cl>+prev?cl-(+prev):0;
- function gain(){if(!up)return;var hd=v.querySelector(".at-hi");if(!hd)return;var g=document.createElement("span");g.className="at-gain";g.textContent="+"+up+" % desde tu última visita";hd.appendChild(g);
-  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".at-ring"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("ok")}
+ function gain(){if(!up)return;var hd=v.querySelector(".bru-t");if(!hd)return;var g=document.createElement("span");g.className="at-gain";g.textContent="+"+up+" % desde tu última visita";hd.appendChild(g);
+  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".bru-cl"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("ok")}
  if(RM()||quiet){if(quiet)arc.style.transition="none";fill();pct.innerHTML=cl+"<i>%</i>";if(!quiet)gain()}
  else{setTimeout(fill,260);setTimeout(function(){tween(900,function(t){pct.innerHTML=Math.round(cl*(1-Math.pow(1-t,3)))+"<i>%</i>"})},260);setTimeout(gain,1250)}
  var go=$("#atGo");if(go)go.onclick=function(){openCareer(go.getAttribute("data-id"))};

@@ -79,13 +79,22 @@ var PAS=(function(){
  function shell(edit){
   ed=!!edit;cur=-1;closing=false;
   var hi=ed?'Cambia lo que quieras. Toca un sello de arriba.':nk()?'¡Hola otra vez, '+esc(nk())+'!':'¡Hola! Soy Rumbo. Vamos a armar tu pasaporte.';
-  return '<div class="pv" id="pv">'+
+  return '<div class="pv" id="pv"'+(ed?' data-ed="1"':'')+'>'+(ed&&!rm()?introHTML():'')+
    '<div class="pv-sc" id="pvSc"></div>'+
    '<nav class="pv-dock" id="pvDock" aria-label="Sellos de tu pasaporte">'+dock()+'</nav>'+
    '<div class="pv-rumbo"><span class="hb-rb pv-av">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
    '<button type="button" class="pv-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button>'+
   '</div>';
  }
+ /* ---------- al abrirlo desde Yo: el pasaporte cae sobre la mesa, la tapa se abre y la cámara entra a la página ---------- */
+ function introHTML(){var ph=typeof skinImg==="function"?skinImg(S.skin||""):(typeof rumboEl==="function"?rumboEl("happy"):'');
+  return '<div class="pv-intro" id="pvIntro" aria-hidden="true"><i class="pvi-light"></i><div class="pvi-book">'+
+   '<div class="pvi-pg"><span class="pvi-ph">'+ph+'</span><i class="pvi-ln"></i><i class="pvi-ln"></i><i class="pvi-ln is-s"></i><i class="pvi-ln is-s"></i><span class="pvi-stp"></span></div>'+
+   '<div class="pvi-cv"><div class="pvi-f"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c-9 8-9 40 0 48M32 8c9 8 9 40 0 48"/></svg><b>Pasaporte</b><small>Vocatlas</small>'+(nk()?'<em>'+esc(nk())+'</em>':'')+'</div><div class="pvi-b"></div></div></div></div>'}
+ function intro(done){var el=$p("#pvIntro");if(!el){done();return}var fin=false;
+  function end(){if(fin)return;fin=true;done();el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},620)}
+  setTimeout(function(){if(!fin)sf("whoosh")},560);
+  el.onclick=end;setTimeout(end,1500)}
  function dockUpd(){var d=$p("#pvDock");if(!d)return;d.innerHTML=dock();bindDock()}
  function bindDock(){each(document.querySelectorAll(".pv-slot"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(i!==cur&&!closing&&!wiping){busy=false;go(i)}}})}
 
@@ -344,7 +353,8 @@ var PAS=(function(){
   wire();busy=false;bindDock();
   var fx=$p("#pgFx");if(fx)fx.onclick=function(){var v=!off();try{localStorage.setItem("vocatlas_pas_fx",v?"0":"1")}catch(e){}fx.setAttribute("aria-pressed",String(v))};
   /* quien ya tiene datos ve su pasaporte abierto; quien empieza, la primera escena sin contestar */
-  go(ready()?SC.length:nextOpen(-1));
+  var first=ready()?SC.length:nextOpen(-1);
+  intro(function(){go(first)});
  }
  function drop(){if(MP){cancelAnimationFrame(MP.raf);if(MP.ro)try{MP.ro.disconnect()}catch(e){}}MP=null;closing=false;busy=false;each(document.querySelectorAll(".pv-flystamp,.pv-wipe"),function(x){x.remove()});wiping=false}
  return {shell:shell,start:start,drop:drop,hero:hero,wire:wire,show:function(i){go(i,true)}};

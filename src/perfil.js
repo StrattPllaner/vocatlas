@@ -183,12 +183,40 @@ function pfMedals(all){
   '<b>'+esc(shortName(m.c))+'</b><small>'+(on?'¡Ganada!':'<i class="pf-md-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></i>'+(left===1?'Falta 1':'Faltan '+left))+'</small></button>'};
  return '<section class="at-sec at-in pf-meds" style="--i:5"><div class="at-sh"><h3>Tus medallas <span class="pf-count num">'+won.length+'/'+M.length+'</span></h3></div>'+
   '<div class="pf-mds">'+won.map(function(m){return md(m,1)}).join("")+near.map(function(m){return md(m,0)}).join("")+'</div></section>'}
-/* todas tus medallas, en una hoja que sube desde la repisa del camarote */
-function openMedals(){var el=document.createElement("div");el.className="ui-sheet pf-mdsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","pfMdT");
- var M=MC(),w=M.filter(function(c){return progOf(c.id).p>=1}).length;
- el.innerHTML='<div class="grab"></div><h3 id="pfMdT">Tus medallas <span class="pf-count num">'+w+'/'+M.length+'</span></h3>'+pfMedals(1)+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
- var close=uiLayer(el,true);el.querySelector("[data-a]").onclick=close;
- each(el.querySelectorAll(".pf-md"),function(b){b.onclick=function(){var id=b.getAttribute("data-id");if(picked(id)){close();setTimeout(function(){openCareer(id)},250)}}});
+/* ---------- vitrina de medallas (v105) ----------
+   Una pantalla propia: arriba la medalla que tienes más cerca, grande y girando despacio, con lo que te falta;
+   abajo una vitrina con repisas de madera, tres medallas por repisa. Las ganadas brillan a todo color;
+   las que faltan se ven en su color pero apagadas, con una barrita de avance. Al tocar una, sale sola y da una vuelta. */
+function mdList(){return MC().map(function(c){return {c:c,p:progOf(c.id)}}).sort(function(a,b){return (b.p.p>=1)-(a.p.p>=1)||b.p.p-a.p.p||(a.p.total-a.p.done)-(b.p.total-b.p.done)})}
+function mdLeft(m){var l=m.p.total-m.p.done;return l===1?"Te falta 1 lección":"Te faltan "+l+" lecciones"}
+function mdItem(m,i){var on=m.p.p>=1;
+ return '<button type="button" class="md-it'+(on?' is-on':'')+'" data-id="'+m.c.id+'" style="--c:'+m.c.color+';--k:'+i+'" aria-label="Medalla de '+esc(m.c.name)+(on?', ganada':', '+m.p.done+' de '+m.p.total+' lecciones')+'">'+
+  '<span class="md-art">'+pfMedalArt(m.c,on)+'</span><b>'+esc(shortName(m.c))+'</b>'+
+  (on?'<small class="md-ok">'+ico("check")+'Ganada</small>':'<i class="md-pr" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(m.p.p*100))+'%"></i></i>')+'</button>'}
+function openMedals(){
+ var L=mdList(),w=L.filter(function(m){return m.p.p>=1}).length,nx=L.filter(function(m){return m.p.p<1})[0],rows="";
+ for(var i=0;i<L.length;i+=3)rows+='<div class="md-row" style="--r:'+(i/3)+'">'+L.slice(i,i+3).map(function(m,j){return mdItem(m,i+j)}).join("")+'<i class="md-plank" aria-hidden="true"></i></div>';
+ var hero=!L.length?'<section class="md-hero is-none"><div class="md-hero-t"><h3>Aún no hay medallas</h3><p>Cada carrera de tu mapa tiene su medalla. Agrega una para empezar.</p><button type="button" class="md-go" data-a="add">Agregar carrera'+ico("plus")+'</button></div></section>':
+  nx?'<section class="md-hero" style="--c:'+nx.c.color+'"><span class="md-hero-art" data-id="'+nx.c.id+'">'+pfMedalArt(nx.c,true)+'</span><div class="md-hero-t"><small>Tu siguiente medalla</small><h3>'+esc(nx.c.name)+'</h3>'+
+   '<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(nx.p.p*100))+'%"></i></i><p>'+mdLeft(nx)+'</p><button type="button" class="md-go" data-go="'+nx.c.id+'">Ir a ganarla'+ico("next")+'</button></div></section>':
+  '<section class="md-hero is-all"><div class="md-hero-t"><small>Vitrina completa</small><h3>¡Ganaste todas!</h3><p>Agrega otra carrera a tu mapa para seguir coleccionando.</p></div></section>';
+ var el=atSub("Medallas",'<div class="md">'+hero+(L.length?'<div class="md-case">'+rows+'</div>':'')+'</div>',"md-sub");
+ var h2=el.querySelector(".at-subh h2");if(h2)h2.insertAdjacentHTML("beforeend",' <span class="pf-count num">'+w+'/'+L.length+'</span>');
+ var close=function(){var x=el.querySelector(".at-x");if(x)x.click()};
+ each(el.querySelectorAll(".md-it,.md-hero-art"),function(b){b.onclick=function(){openMedal(b.getAttribute("data-id"),close)}});
+ each(el.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var id=b.getAttribute("data-go");close();setTimeout(function(){openCareer(id)},RM()?0:320)}});
+ var ad=el.querySelector('[data-a="add"]');if(ad)ad.onclick=function(){close();setTimeout(function(){openPicker("edit")},RM()?0:320)};
+ if(w&&typeof sfx==="function")setTimeout(function(){sfx("shine")},RM()?0:500);
+}
+/* una medalla sola: sale de la vitrina, da una vuelta completa y se queda flotando */
+function openMedal(id,closeAll){var c=byId[id];if(!c)return;var p=progOf(id),on=p.p>=1;
+ var el=document.createElement("div");el.className="ui-sheet md-one"+(on?" is-on":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","mdOneT");el.style.setProperty("--c",c.color);
+ el.innerHTML='<div class="grab"></div><span class="md-one-art"><i class="md-one-glow" aria-hidden="true"></i>'+pfMedalArt(c,true)+'</span><h3 id="mdOneT">'+esc(c.name)+'</h3>'+
+  (on?'<p class="md-one-ok">'+ico("check")+'¡Ganada! Completaste sus '+p.total+' lecciones.</p>':'<i class="md-pr md-pr-b" aria-hidden="true"><i style="width:'+Math.max(4,Math.round(p.p*100))+'%"></i></i><p>'+p.done+' de '+p.total+' lecciones · '+mdLeft({p:p}).toLowerCase()+'</p>')+
+  '<div class="acts"><button type="button" class="ui-btn is-block" data-a="go">'+(on?'Ver '+esc(shortName(c)):'Ir a ganarla')+ico("next")+'</button><button type="button" class="ui-btn is-block is-ghost" data-a="x">Cerrar</button></div>';
+ var close=uiLayer(el,true);if(typeof sfx==="function")sfx(on?"shine":"tap");
+ el.querySelector('[data-a="x"]').onclick=close;
+ el.querySelector('[data-a="go"]').onclick=function(){close();if(closeAll)closeAll();setTimeout(function(){openCareer(id)},RM()?0:320)};
  setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 /* ---------- rangos: qué son y cómo se sube ---------- */
 var PF_RK_TXT=["Apenas subes al barco: estás conociendo las carreras.","Ya sabes moverte en cubierta: conoces lo básico de varias carreras.","Lees el mapa: sabes de qué tratan tus carreras y en qué se parecen.","Llevas el timón: conoces a fondo varias carreras.","Dominas el mar: exploraste muchísimo y sabes lo que buscas."];
@@ -208,7 +236,7 @@ function renderYo(keep){
     el armario abre tus trajes, la repisa tus medallas y el pasaporte de la mesa tu perfil.
     Por el ojo de buey se ve el mar; arriba cuelgan banderitas con los colores de tus carreras. */
  var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return progOf(c.id).p>=1}).length;
- var GR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+ var GR=PF_GEAR;
  var ps=[!!S.nick,!!S.edo,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
  /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
  var FL=MS.slice(0,9),bunt='<svg class="cb-bunt" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 4Q200 34 410 4" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
@@ -223,7 +251,7 @@ function renderYo(keep){
   mk.map(function(m,i){return '<span class="cb-md'+(m.p>=1?' is-on':'')+'" style="--k:'+i+'">'+pfMedalArt(m.c,m.p>=1).replace(/<img [^>]*>/,"").replace(/<b class="pf-md-in"[^>]*>.*?<\/b>/,"")+'</span>'}).join("")+'</span><i class="cb-plank"></i><em class="cb-tag">'+MW+'/'+MS.length+'</em></button>';
  /* la mesa: el pasaporte (sus sellos son tus datos) y una lámpara */
  var desk='<button type="button" class="cb-obj cb-desk" id="edPerf" aria-label="Mi pasaporte: '+pd+' de 5 sellos. Tócalo para editar tu perfil"><span class="cb-lamp"><i></i></span><span class="cb-book"><i class="cb-globe"></i><b>Pasaporte</b></span><i class="cb-table"></i><em class="cb-tag">'+pd+'/5</em></button>';
- h+='<section class="cb at-in" style="--i:0;--pc:'+PC+'"><div class="cb-top"><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><button type="button" class="py-tb" id="pfGear" aria-label="Ajustes">'+GR+'</button></div>'+bunt+
+ h+='<section class="cb at-in" style="--i:0;--pc:'+PC+'"><div class="cb-top"><h2>'+(S.nick?esc(S.nick):"Explorador")+'</h2><button type="button" class="cb-gear" id="pfGear" aria-label="Ajustes">'+GR+'</button></div>'+bunt+
   '<div class="cb-room"><i class="cb-floor" aria-hidden="true"></i><span class="cb-win" aria-hidden="true"><i class="cb-sea"><b class="cb-cl"></b><b class="cb-wv"></b><b class="cb-wv cb-wv2"></b><b class="cb-boat"></b><b class="cb-moon"></b></i></span>'+
   ward+shelf+desk+'<i class="cb-rug" aria-hidden="true"></i><div class="pf-stage cb-rb">'+rumboEl()+'</div></div></section>';
  /* 2. debajo, solo lo que cambia: tu rango con su barra y tres números */
@@ -231,39 +259,61 @@ function renderYo(keep){
   '<div class="cb-3"><div class="cb-n cb-n-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg><b class="num" data-to="'+DAYS+'">'+DAYS+'</b><small>'+(DAYS===1?'día':'días')+'</small></div>'+
   '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?'ón':'ones')+'</small></div>'+
   '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2E9E62"/><path d="M12 5.5 14 12l-2 6.5L10 12Z" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#2E9E62"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>claridad</small></div></div></div>';
- /* 6. ajustes: filas sueltas con su ícono de color, sin cajas; el día o noche y los sonidos se cambian ahí mismo */
- var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
- h+='<section class="at-sec at-in pf-aj" id="pfAj" style="--i:6"><div class="at-sh"><h3>Ajustes</h3></div>'+
-  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
-  r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
-  r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
-  r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
-  '<div class="pf-r2 is-tema'+(TEMA.dark()?' is-night':'')+'" style="--tc:'+(TEMA.dark()?'#3A4E8C':'#F6B53D')+'"><span class="pf-r2-ic pf-sm" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i></span><span class="pf-r2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></span><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
-  '<button type="button" class="pf-r2" id="pfSnd" role="switch" aria-checked="'+SFX.on+'" style="--tc:#E0A72E"><span class="pf-r2-ic">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-r2-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
-  '<div class="pf-r2 is-edo" style="--tc:#2E9E62"><span class="pf-r2-ic">'+ico("globe")+'</span><span class="pf-r2-t"><b id="yEdoLab">Mis estados</b><span>Dónde vives y dónde quieres estudiar</span></span></div><div class="pf-edw">'+edoWidget("y","yEdoLab")+'</div>'+
-  (typeof CUENTA!=="undefined"&&CUENTA.on()&&CUENTA.logged()?'<div class="ui-card pf-list pf-cta"><div class="pf-edo"><span class="pf-row-ic">'+ico(CUENTA.premium()?"starF":"user")+'</span><div class="pf-row-t"><b>'+esc(CUENTA.email())+'</b><span>'+(CUENTA.premium()?"Premium":"Versión gratis")+'</span></div></div>'+
-   (CUENTA.premium()?'':row("ctPrem","star","Activar Premium","Todas las lecciones y el panel para tu familia"))+
-   row("ctOut","back","Cerrar sesión","Tu avance queda guardado en tu cuenta")+'</div>':'')+
-  '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'+'</section></div>';
+  h+='</div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
  if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".cb-st .py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
- bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
- $("#edPerf2").onclick=function(){showFlow("perfil",1,"edit")};
- /* el pasaporte: suena a libro, la tapa se cierra un instante y se abre la edición */
- $("#edPick").onclick=function(){openPicker("edit")};
- $("#fmOpen").onclick=FAM.open;
- if($("#ctOut"))$("#ctOut").onclick=CUENTA.confirmOut;
- if($("#ctPrem"))$("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
- $("#chg").onclick=function(){appToQuiz()};
- $("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");renderYo(true)};
  /* cada objeto del camarote se mueve al tocarlo y luego abre lo suyo */
  var tapObj=function(el,snd,fn){el.onclick=function(){if(typeof sfx==="function")sfx(snd);el.classList.remove("is-tap");void el.offsetWidth;el.classList.add("is-tap");setTimeout(fn,RM()?0:340)}};
  tapObj($("#pfAll"),"whoosh",openSkins);tapObj($("#pfMeds"),"shine",openMedals);
  tapObj($("#edPerf"),"book",function(){showFlow("perfil",1,"edit")});
  $("#pfRk").onclick=openRanks;
- /* el engrane baja con suavidad hasta los ajustes */
- $("#pfGear").onclick=function(){var a=$("#pfAj");if(!a)return;if(typeof sfx==="function")sfx("swipe");v.scrollTo({top:a.offsetTop-12,behavior:RM()?"auto":"smooth"})};
- [].forEach.call(v.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();renderYo(true)}});
+ /* el engrane gira y abre los ajustes en su propia pantalla */
+ $("#pfGear").onclick=function(){var g=this;if(typeof sfx==="function")sfx("tap");g.classList.remove("is-spin");void g.offsetWidth;g.classList.add("is-spin");setTimeout(openAjustes,RM()?0:220)};
 }
+
+/* ---------- ajustes (v105): una pantalla aparte a la que lleva el engrane ----------
+   Lo que no es «tu perfil» (sonidos, día o noche, tus estados, tu cuenta) ya no vive en Yo. */
+var PF_GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill-rule="evenodd" d="M19.96 10.02L22.69 10.5L22.69 13.5L19.96 13.98L19.03 16.22L20.63 18.5L18.5 20.63L16.22 19.03L13.98 19.96L13.5 22.69L10.5 22.69L10.02 19.96L7.78 19.03L5.5 20.63L3.37 18.5L4.97 16.22L4.04 13.98L1.31 13.5L1.31 10.5L4.04 10.02L4.97 7.78L3.37 5.5L5.5 3.37L7.78 4.97L10.02 4.04L10.5 1.31L13.5 1.31L13.98 4.04L16.22 4.97L18.5 3.37L20.63 5.5L19.03 7.78ZM8.2 12a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0Z"/></svg>';
+function ajHTML(){var NP=S.pick.length,nt=S.interests.length+S.custom.length,en=edoName();
+ var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
+ var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
+ var go=(S.edoGo||[]).filter(edoOk).map(function(id){return id==="CMX"?"CDMX":"Morelos"}).join(" y ");
+ return '<p class="aj-h">Tú</p>'+
+  r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
+  r2("edoRow","globe","Mis estados",(en?"Vives en "+esc(en):"Sin elegir")+(go?" · estudiar en "+go:""),"#2E9E62")+
+  r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
+  r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
+  r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
+  '<p class="aj-h">La app</p>'+
+  '<div class="pf-r2 is-tema'+(TEMA.dark()?' is-night':'')+'" style="--tc:'+(TEMA.dark()?'#3A4E8C':'#F6B53D')+'"><span class="pf-r2-ic pf-sm" aria-hidden="true"><i class="pf-s2-sun"></i><i class="pf-s2-moon"></i></span><span class="pf-r2-t"><b id="yTemaLab">Día o noche</b><span>'+(TEMA.get()==="auto"?"Sigue a tu celular":TEMA.dark()?"Modo noche":"Modo día")+'</span></span><div class="ui-seg" id="yTema" role="group" aria-labelledby="yTemaLab">'+[["auto","Auto"],["light","Día"],["dark","Noche"]].map(function(o){return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(TEMA.get()===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
+  '<button type="button" class="pf-r2" id="pfSnd" role="switch" aria-checked="'+SFX.on+'" style="--tc:#E0A72E"><span class="pf-r2-ic">'+ico(SFX.on?"sound":"mute")+'</span><span class="pf-r2-t"><b>Sonidos</b><span>'+(SFX.on?"Encendidos":"Apagados")+'</span></span><i class="pf-sw" aria-hidden="true"></i></button>'+
+  (typeof CUENTA!=="undefined"&&CUENTA.on()&&CUENTA.logged()?'<p class="aj-h">Tu cuenta</p><div class="ui-card pf-list pf-cta"><div class="pf-edo"><span class="pf-row-ic">'+ico(CUENTA.premium()?"starF":"user")+'</span><div class="pf-row-t"><b>'+esc(CUENTA.email())+'</b><span>'+(CUENTA.premium()?"Premium":"Versión gratis")+'</span></div></div>'+
+   (CUENTA.premium()?'':row("ctPrem","star","Activar Premium","Todas las lecciones y el panel para tu familia"))+
+   row("ctOut","back","Cerrar sesión","Tu avance queda guardado en tu cuenta")+'</div>':'')+
+  '<details class="priv pf-priv"><summary>Aviso de privacidad</summary>'+PRIV_FULL+'</details>'}
+var AJSUB=null;
+function openAjustes(){AJSUB=atSub("Ajustes",'<div class="pf-aj aj" id="pfAj">'+ajHTML()+'</div>',"aj-sub");ajBind()}
+function ajRefresh(){if(!AJSUB||!AJSUB.isConnected)return;var b=AJSUB.querySelector(".aj");if(!b)return;b.innerHTML=ajHTML();ajBind()}
+function ajBind(){var el=AJSUB;if(!el)return;var q=function(s){return el.querySelector(s)};
+ var close=function(){var x=el.querySelector(".at-x");if(x)x.click()};
+ /* lo que abre otra pantalla cierra antes los ajustes, para que «regresar» te deje en Yo */
+ var later=function(fn){return function(){close();setTimeout(fn,RM()?0:320)}};
+ q("#edPerf2").onclick=later(function(){showFlow("perfil",1,"edit")});
+ q("#edPick").onclick=later(function(){openPicker("edit")});
+ q("#chg").onclick=later(function(){appToQuiz()});
+ q("#fmOpen").onclick=FAM.open;
+ q("#edoRow").onclick=openEdos;
+ if(q("#ctOut"))q("#ctOut").onclick=CUENTA.confirmOut;
+ if(q("#ctPrem"))q("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
+ q("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");ajRefresh()};
+ each(el.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();ajRefresh();if(curView==="yo")renderYo(true)}});
+}
+/* tus estados: el globo con dónde vives y dónde quieres estudiar, en una hoja */
+function openEdos(){var el=document.createElement("div");el.className="ui-sheet pf-edsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","yEdoLab");
+ el.innerHTML='<div class="grab"></div><h3 id="yEdoLab">Mis estados</h3>'+edoWidget("y","yEdoLab")+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
+ var close=uiLayer(el,true,function(){ajRefresh()});el.querySelector("[data-a]").onclick=close;
+ bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
+ setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
+
