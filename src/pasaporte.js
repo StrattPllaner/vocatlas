@@ -82,10 +82,40 @@ var PAS=(function(){
   return '<div class="pv" id="pv"'+(ed?' data-ed="1"':'')+'>'+(ed&&!rm()?introHTML():'')+
    '<div class="pv-sc" id="pvSc"></div>'+
    '<nav class="pv-dock" id="pvDock" aria-label="Sellos de tu pasaporte">'+dock()+'</nav>'+
-   '<div class="pv-rumbo"><span class="hb-rb pv-av">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
+   '<div class="pv-rumbo">'+portHTML()+'<p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
    '<button type="button" class="pv-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button>'+
   '</div>';
  }
+ /* ---------- Rumbo en el ojo de buey: se asoma por un aro de latón (la cabeza sale por arriba), se agarra de la orilla
+    con una mano y con la otra te señala lo que dice. El aro de atrás va detrás de él y la mitad de abajo, delante. ---------- */
+ function ringSVG(front){var O="#4B2A13",s='<svg class="'+(front?'pv-po-fr':'pv-po-bk')+'" viewBox="0 0 100 100" aria-hidden="true">';
+  var riv=function(a){var r=a*Math.PI/180,x=(50+46*Math.cos(r)).toFixed(1),y=(50+46*Math.sin(r)).toFixed(1);return '<circle cx="'+x+'" cy="'+y+'" r="1.9" fill="#FFE9A6" stroke="'+O+'" stroke-width="1"/>'};
+  if(!front){s+='<defs><radialGradient id="pvPoSky" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#E4F4FC"/><stop offset=".6" stop-color="#B5DCF1"/><stop offset="1" stop-color="#8CC3E4"/></radialGradient></defs>'+
+   '<circle cx="50" cy="50" r="44" fill="url(#pvPoSky)"/><path d="M14 64Q30 58 50 63T86 62" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="50" cy="50" r="46" fill="none" stroke="#E7B54A" stroke-width="8"/><path d="M12 38A40 40 0 0 1 40 10" stroke="#FFF1C4" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="50" cy="50" r="50" fill="none" stroke="'+O+'" stroke-width="1.8"/><circle cx="50" cy="50" r="42" fill="none" stroke="'+O+'" stroke-width="1.6"/>';
+   [-150,-90,-30].forEach(function(a){s+=riv(a)})}
+  else{s+='<path d="M8.6 51A41.4 41.4 0 0 0 91.4 51" stroke="#3A200E" stroke-opacity=".22" stroke-width="3.4" fill="none"/>'+
+   '<path d="M4 50A46 46 0 0 0 96 50" stroke="#E7B54A" stroke-width="8" fill="none"/><path d="M8 63A43 43 0 0 0 30 89" stroke="#FFF1C4" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M71 89A43 43 0 0 0 92 64" stroke="#B5832A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+   '<path d="M0 50A50 50 0 0 0 100 50" stroke="'+O+'" stroke-width="1.8" fill="none"/><path d="M8 50A42 42 0 0 0 92 50" stroke="'+O+'" stroke-width="1.6" fill="none"/>';
+   [30,90,150].forEach(function(a){s+=riv(a)})}
+  return s+'</svg>'}
+ /* guantes de Rumbo (mismos colores que sus manos): uno agarrado de la orilla con los dedos colgando por delante, otro señalando */
+ var GW="#FFFDF8",GS="#D6DCE8",GO='stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round"';
+ function cap(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(Math.min(w,h)/2)+'" fill="'+GW+'" '+GO+'/>'}
+ function gripSVG(){return '<svg class="pv-gl pv-gl-grip" viewBox="0 0 40 34" aria-hidden="true">'+
+  '<path d="M5 17C4 8 11 2.5 20 2.5C29 2.5 36 8 35 17Z" fill="'+GW+'" '+GO+'/><path d="M10 9Q20 4 30 9" stroke="'+GS+'" stroke-width="1.2" fill="none" stroke-linecap="round"/>'+
+  '<g transform="rotate(-6 10 14)">'+cap(6.4,11,7.4,15.5)+'</g>'+cap(13.2,11.5,7.4,17.6)+cap(20,11.5,7.4,17)+'<g transform="rotate(7 31 14)">'+cap(26.8,11,7,14)+'</g>'+
+  '<path d="M18.8 15V25.6M25.6 15V25M11.8 14.6V22.8M32 14V22" stroke="'+GS+'" stroke-width="1.3" stroke-linecap="round"/>'+
+  '<g transform="rotate(-24 35 11)">'+cap(31.6,4,6.6,13)+'</g></svg>'}
+ function pointSVG(){return '<svg class="pv-gl pv-gl-pt" viewBox="0 0 54 34" aria-hidden="true">'+
+  '<rect x="2" y="9" width="11" height="17" rx="3.5" fill="'+GW+'" '+GO+'/><path d="M6 11V24" stroke="'+GS+'" stroke-width="1.4" stroke-linecap="round"/>'+
+  '<rect x="10" y="6.5" width="22" height="23" rx="9.5" fill="'+GW+'" '+GO+'/>'+
+  cap(19,14.6,13.6,6.2)+cap(18.6,19.6,13,6.2)+cap(18,24.4,11.6,5.8)+
+  cap(25,7,27,7.6)+'<path d="M30 12.6H48" stroke="'+GS+'" stroke-width="1.3" stroke-linecap="round"/>'+
+  '<g transform="rotate(-58 17 11)">'+cap(13.6,7.6,13,6.8)+'</g><path d="M14 12Q15 20 13.6 27" stroke="'+GS+'" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>'}
+ function portHTML(){var r=typeof rumboEl==="function"?rumboEl("idle left").replace('data-mood="idle"','data-mood="idle" data-side=".45" data-grin="1"'):'';
+  return '<span class="hb-rb pv-av rise">'+ringSVG(0)+'<span class="pv-pk">'+r+'</span>'+ringSVG(1)+gripSVG()+pointSVG()+'</span>'}
  /* el logo de la app: la V de manecillas. mono = todo en un color, para grabarlo en dorado sobre la tapa */
  function vlogo(cls,mono){var t1=mono?'currentColor" fill-opacity=".55':'#9FB3C4',t2=mono?'currentColor" fill-opacity=".85':'#2F80ED',hub=mono?'none':'#1C5FC0';
   return '<svg class="'+cls+'" viewBox="44 62 388 388" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="'+t1+'"/><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="'+t2+'"/></g><circle cx="238" cy="378" r="41" fill="'+hub+'" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg>'}
@@ -142,6 +172,7 @@ var PAS=(function(){
   var first=cur<0;
   function draw(){cur=i;var sc=$p("#pvSc"),pv=$p("#pv");if(!sc)return;MP=null;
    pv.setAttribute("data-k",i<SC.length?SC[i].k:"fin");
+   var av=$p(".pv-av"),arb=av&&av.querySelector(".rb");if(arb){if(i===3)arb.setAttribute("data-look",".pv-big");else arb.removeAttribute("data-look")}if(av&&!first&&!rm()){av.classList.remove("rise");void av.offsetWidth;av.classList.add("rise")}
    sc.innerHTML=scene(i);dockUpd();bind(i);
    var f=sc.querySelector(".pv-focus");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:420);
    talkFor(i,first)}

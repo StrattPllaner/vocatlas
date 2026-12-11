@@ -4375,21 +4375,56 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 @keyframes pvShine{from{transform:scale(1.18);opacity:.4}to{transform:none;opacity:1}}
 .pvi-f em{background:none;-webkit-text-fill-color:currentColor;color:#E9C46A;filter:none;text-shadow:0 1.5px 0 rgba(4,20,44,.6);font:800 calc(var(--bw)*.085)/1.15 var(--ff);letter-spacing:.18em;text-transform:uppercase}
 
-/* ---- Rumbo de cerca: en cada escena lo ves desde otro ángulo, y al hablar se le mueve la boca ---- */
-.pv .hb-rb.pv-av{width:64px;height:64px;box-shadow:0 0 0 4px var(--surface,#FFFBF2),0 10px 22px -8px rgba(20,50,63,.4);transition:width .5s cubic-bezier(.3,1.3,.5,1),height .5s cubic-bezier(.3,1.3,.5,1)}
-.pv .pv-av .rb{left:50%;top:50%;right:auto;width:175%;transform-origin:50% 56%;transform:translate(-50%,-56%) translate(var(--tx,0%),var(--ty,0%)) rotate(var(--rr,0deg));transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
-.pv[data-k=n] .pv-av{--rr:-9deg;--tx:-4%}
-.pv[data-k=e] .pv-av{--rr:13deg;--tx:6%;--ty:4%}
-.pv[data-k=g] .pv-av{--rr:-15deg;--tx:-6%;--ty:2%}
-.pv[data-k=v] .pv-av{--rr:9deg;--ty:-3%}
-.pv[data-k=fin] .pv-av{--rr:-4deg}
-/* edad: un círculo grande; Rumbo se asoma girado a la derecha y agachado, mirando los números */
-.pv[data-k=a] .hb-rb.pv-av{width:118px;height:118px}
-.pv[data-k=a] .pv-av{--rr:24deg;--tx:14%;--ty:12%}
-.pv[data-k=a] .pv-av .rb{width:200%}
-.pv[data-k=a] .pv-s{padding-top:calc(var(--pv-top) + 206px)}
-.pv-av.nod .rb{animation:avNod .45s cubic-bezier(.3,1.5,.5,1)}
+.pv[data-k=a] .pv-s{padding-top:calc(var(--pv-top) + 236px)}
+/* ---- Rumbo en el ojo de buey (v108): aro de latón; la cabeza y el gorro salen por arriba del aro, la mitad de abajo
+   del aro va delante de él, una mano se agarra de la orilla y la otra señala lo que dice. Cada escena lo gira distinto
+   (perspectiva de verdad, no solo inclinarlo) y al cambiar de escena vuelve a asomarse desde abajo. ---- */
+.pv .hb-rb.pv-av{--d:70px;width:var(--d);height:var(--d);overflow:visible;border-radius:0;background:none;box-shadow:none;transition:width .5s cubic-bezier(.3,1.3,.5,1),height .5s cubic-bezier(.3,1.3,.5,1)}
+.pv-rumbo{gap:calc(var(--d,70px)*.62);margin-top:22px}
+.pv-po-bk,.pv-po-fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pv-po-bk{filter:drop-shadow(0 8px 12px rgba(20,50,63,.3))}
+.pv-po-fr{z-index:2;pointer-events:none}
+/* el recorte: un círculo del tamaño del aro unido con todo lo que queda arriba de su centro */
+.pv-pk{position:absolute;z-index:1;left:-50%;width:200%;top:-100%;height:200%;
+ -webkit-mask-image:radial-gradient(circle closest-side at 50% 75%,#000 95%,transparent 96%),linear-gradient(#000 75%,transparent 75%);
+ mask-image:radial-gradient(circle closest-side at 50% 75%,#000 95%,transparent 96%),linear-gradient(#000 75%,transparent 75%)}
+.pv .pv-pk .rb{position:absolute;left:7%;right:auto;top:21%;bottom:auto;width:86%;height:auto;aspect-ratio:1;animation:none;
+ transform-origin:50% 92%;transform:perspective(260px) rotateY(var(--ry,16deg)) rotate(var(--rr,0deg));transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.pv-pk .rk-handL,.pv-pk .rk-handR,.pv-pk .rk-shadow,.pv-pk .rk-legL,.pv-pk .rk-legR{display:none}
+/* se recarga en la orilla: vaivén lento, como quien se apoya en la ventana */
+.pv .pv-av .pv-pk .rb{animation:pkLean 5.2s ease-in-out infinite}
+@keyframes pkLean{0%,100%{translate:-2% 0;rotate:-2.5deg}50%{translate:2% -1.5%;rotate:2.5deg}}
+.pv .pv-av.rise .pv-pk .rb{animation:pkRise .8s cubic-bezier(.25,1.35,.45,1) backwards,pkLean 5.2s ease-in-out .8s infinite}
+@keyframes pkRise{0%{translate:0 46%;scale:.9 1.08}55%{translate:0 -7%;scale:1.04 .96}78%{translate:0 2%;scale:.98 1.02}100%{translate:0 0;scale:1}}
+.pv-gl{position:absolute;z-index:3;overflow:visible;filter:drop-shadow(0 3px 2px rgba(20,40,60,.25))}
+.pv-gl-grip{left:-14%;top:66%;width:44%;rotate:40deg;transform-origin:50% 40%}
+.pv-av.rise .pv-gl-grip{animation:glGrab .55s cubic-bezier(.3,1.5,.5,1) .38s backwards}
+@keyframes glGrab{0%{translate:18% -70%;scale:.5;opacity:0}60%{translate:0 6%;scale:1.08 .86;opacity:1}100%{translate:0 0;scale:1}}
+.pv-gl-pt{left:84%;top:26%;width:54%;transform-origin:10% 55%;animation:glPoint 2.8s ease-in-out 1.2s infinite}
+.pv-av.rise .pv-gl-pt{animation:glOut .6s cubic-bezier(.3,1.5,.5,1) .55s backwards,glPoint 2.8s ease-in-out 1.4s infinite}
+@keyframes glOut{0%{translate:-60% 30%;scale:.3;rotate:30deg;opacity:0}100%{translate:0 0;scale:1;rotate:0deg;opacity:1}}
+/* señala: dos piquetes hacia la frase y descansa */
+@keyframes glPoint{0%,46%,100%{translate:0 0;rotate:0deg}12%{translate:14% -4%;rotate:-6deg}22%{translate:2% 0;rotate:0deg}32%{translate:12% -3%;rotate:-5deg}}
+/* mientras habla la mano acompaña cada frase con ademanes */
+.pv-av:has(.rb.talking) .pv-gl-pt{animation:glTalk .95s ease-in-out infinite}
+@keyframes glTalk{0%,100%{translate:0 0;rotate:0deg}30%{translate:8% -10%;rotate:-14deg}60%{translate:3% 4%;rotate:6deg}}
+.pv-av:has(.rb.talking) .pv-gl-grip{animation:glTap .5s ease-in-out infinite alternate}
+@keyframes glTap{to{scale:1.03 .95}}
+/* cada escena: otro ángulo */
+.pv[data-k=n] .pv-av{--ry:18deg;--rr:-3deg}
+.pv[data-k=e] .pv-av{--ry:-14deg;--rr:4deg}
+.pv[data-k=g] .pv-av{--ry:22deg;--rr:-6deg}
+.pv[data-k=v] .pv-av{--ry:-10deg;--rr:3deg}
+.pv[data-k=fin] .pv-av{--ry:8deg;--rr:0deg}
+/* edad: el aro crece y Rumbo se agacha a ver los números, con la mano señalando hacia abajo */
+.pv[data-k=a] .hb-rb.pv-av{--d:118px}
+.pv[data-k=a] .pv-av{--ry:26deg;--rr:10deg}
+.pv[data-k=a] .pv-gl-pt{left:74%;top:70%;width:44%;rotate:52deg}
+.pv .pv-av.nod .pv-pk .rb{animation:avNod .45s cubic-bezier(.3,1.5,.5,1),pkLean 5.2s ease-in-out infinite}
 @keyframes avNod{40%{rotate:-7deg}}
+@media (min-width:900px){.pv .hb-rb.pv-av{--d:84px}}
+@media (prefers-color-scheme:dark){.pv-po-bk circle[fill^="url"]{filter:brightness(.72) saturate(1.1)}}
+@media (prefers-reduced-motion:reduce){.pv .pv-pk .rb,.pv .hb-rb.pv-av{transition:none}.pv-av .pv-pk .rb,.pv-av .pv-gl{animation:none!important}}
 /* edad: azul en vez de ocre, una regla bajo los números y una pista */
 .pv-big b{color:#1F6FD9;text-shadow:0 6px 0 rgba(47,128,237,.16)}
 .pv-cap{margin:-2px 0 4px;font:700 15px/1.2 var(--ff);color:var(--ink-2,#4E6470)}
@@ -5682,6 +5717,14 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .md-one-ok{display:inline-flex;align-items:center;gap:6px;color:#2E9E62!important}.md-one-ok svg{width:18px;height:18px}
 @media (prefers-color-scheme:dark){.md-case{background:linear-gradient(180deg,#0F2633,#0A1C26);box-shadow:inset 0 0 0 6px #1F4A60,inset 0 0 0 9px #173A4C,0 22px 40px -26px rgba(0,0,0,.9)}.md-plank{background:linear-gradient(180deg,#8E6A40,#75552F);box-shadow:0 6px 0 #5A3F22,0 14px 18px -6px rgba(0,0,0,.6)}.md-one-ok{color:#5CC98C!important}}
 @media (prefers-reduced-motion:reduce){.md-hero-art .pf-md-art,.md-it,.md-pr>i,.md-it.is-on .md-art .pf-md-art,.md-it.is-on .md-gl,.md-one-art .pf-md-art,.md-one-glow,.cb-top h2,.cb-gear.is-spin svg{animation:none!important}}
+
+/* ===== v108: trofeos con volumen: grosor, luz y sombra, un brillo que los recorre y destellos en los ganados ===== */
+.pf-tf svg{overflow:visible}
+.tf-sheen{animation:tfSheen 4.2s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes tfSheen{0%,55%{translate:0 0}100%{translate:170px 0}}
+.tf-spk{transform-box:fill-box;transform-origin:center;animation:tfSpk 2.8s ease-in-out infinite;scale:0}
+@keyframes tfSpk{0%,100%{scale:0}40%{scale:1}60%{scale:.85}}
+@media (prefers-reduced-motion:reduce){.tf-sheen,.tf-spk{animation:none}.tf-spk{scale:.8}}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -9452,6 +9495,8 @@ var RUMBO=(function(){
    var TK=wr.__talk,tk=0,tko=0,tkw=1;if(TK){var tel=(now-TK.t0)/1000;if(tel<0){TK=null}else if(tel>=TK.d+.12){wr.__talk=null;TK=null;cls.remove("talking")}
     else{tk=Math.min(1,tel/.12,(TK.d+.12-tel)/.16);while(TK.i<TK.s.length-1&&TK.s[TK.i+1].t<=tel)TK.i++;var sg=TK.s[TK.i];if(sg&&tel>=sg.t){tko=sg.o;tkw=sg.w}if(tel>TK.d)tko=0}}
    var talking=!!TK||mood==="talk"||!!wr.__vis;
+   /* data-grin: callado sonríe con la boca abierta (la misma D con lengua, a media altura), como en el ojo de buey */
+   var grin=!talking&&wr.hasAttribute("data-grin")&&/^(idle|happy|joy|curious|wow)$/.test(mood);
    if(st.mood!==mood){if(st.mood!==null&&mood!=="sleep"&&mood!=="joy")blink(st);st.mood=mood}
    /* mezcla suave entre estados (≈200 ms) */
    var a=1-Math.exp(-dt/.07);["idle","walk","cheer"].forEach(function(k){st.w[k]+=((k===loop?1:0)-st.w[k])*a});
@@ -9521,7 +9566,7 @@ var RUMBO=(function(){
    /* aplastar y estirar conservando el volumen */
    B.sx=1/B.sy;
    /* de lado (tres cuartos, mirando a la izquierda): el cuerpo se angosta, cara, gafas y gorro se corren al frente y la orejera de atrás se esconde */
-   st.sd=(st.sd||0)+((cls.contains("side")?1:0)-(st.sd||0))*a;var SD=st.sd;B.sx*=1-.16*SD;
+   var sdT=cls.contains("side")?1:(+wr.getAttribute("data-side")||0);st.sd=(st.sd||0)+(sdT-(st.sd||0))*a;var SD=st.sd;B.sx*=1-.16*SD;
    /* brazos con resorte (pequeño rebote al llegar) */
    /* brazos (modelos con brazo): en reposo un poco abiertos y con el codo suelto; respiran con el cuerpo, cada uno a su ritmo */
    if(!g.handR||g.armL){var bp2=t*2*Math.PI/3.4;aL+=W.idle*(13+2.6*(.5-.5*Math.cos(bp2-.6)));aR-=W.idle*(11+2*(.5-.5*Math.cos(bp2-1.8)))}
@@ -9539,7 +9584,9 @@ var RUMBO=(function(){
    /* el salto mueve todo el personaje; la sombra se queda en el suelo y se encoge */
    var tsx=rm?1:st.turn;if(Math.abs(tsx)<.06)tsx=tsx<0?-.06:.06;T(g.root,{sx:flip*tsx,y:lift});
    var hgt=Math.max(0,-lift);T(g.shadow,{y:-lift,sx:1-hgt/36,sy:1-hgt/36});
-   var KN=(st.kn||[0,0,0,0]).slice();if(st.kni){KN[0]+=st.kni[0];KN[1]+=st.kni[1];KN[2]-=st.kni[0]*.6;KN[3]-=st.kni[1]*.6}if(st.kna)for(var kq=0;kq<4;kq++)KN[kq]+=st.kna[kq];if(rm)KN=[0,0,0,0];
+   if(!rm&&W.idle>.9&&!A&&!cls.contains("drive")){st.toeIn=(st.toeIn==null?rnd(4,9):st.toeIn)-dt;if(st.toeIn<=0){st.toeIn=rnd(6,12);st.toeT=0;st.toeS=Math.random()<.5?0:1;st.toeN=Math.random()<.4?2:1}}
+   var toe=[0,0];if(st.toeT!=null&&st.toeT>=0){st.toeT+=dt;var tq=st.toeT/(.36*st.toeN);if(tq>=1)st.toeT=-1;else toe[st.toeS]=-16*Math.abs(Math.sin(tq*Math.PI*st.toeN))}
+   var KN=(st.kn||[0,0,0,0]).slice();KN[2]+=toe[0];KN[3]+=toe[1];if(st.kni){KN[0]+=st.kni[0];KN[1]+=st.kni[1];KN[2]-=st.kni[0]*.6;KN[3]-=st.kni[1]*.6}if(st.kna)for(var kq=0;kq<4;kq++)KN[kq]+=st.kna[kq];if(rm)KN=[0,0,0,0];
    /* sentado (manejando): muslos hacia adelante (se ven cortos) y rodillas dobladas */
    if(cls.contains("drive")){legL=0;legR=0;lxL=lxR=0;lyL=lyR=-5;KN=[-6,6,0,0]}
    /* pie que sube hacia nosotros: la caña se acorta (la rodilla viene al frente) y la bota crece un poco */
@@ -9585,6 +9632,10 @@ var RUMBO=(function(){
      var oR=cl(Math.max(wv,pt,up),0,1),oL=cl(up,0,1),wl={x:gl[0]-15,y:gl[1]-70+4,r:70+stg},wr2={x:gr[0]-86,y:gr[1]-60+4,r:-70+stg};
      hl={x:wl.x+(hl.x-wl.x)*oL,y:wl.y+(hl.y-wl.y)*oL,r:wl.r+(hl.r-wl.r)*oL};hr={x:wr2.x+(hr.x-wr2.x)*oR,y:wr2.y+(hr.y-wr2.y)*oR,r:wr2.r+(hr.r-wr2.r)*oR};B.r+=stg*.35*(1-oR*.6);
      st.g.wheel=st.g.wheel||svg.querySelector(".rk-wheel");if(st.g.wheel)st.g.wheel.setAttribute("transform","rotate("+f(stg)+" "+WX+" "+WY+")")}
+    /* inercia: cuando el cuerpo sube o baja de golpe, las manos se quedan un instante atrás y luego lo alcanzan */
+    if(!rm){var dvy=cl(-st.vy*.028,-3.2,3.2),dvx=cl(-st.vx*.03,-2.4,2.4);hl.y+=dvy;hr.y+=dvy*.85;hl.x+=dvx;hr.x+=dvx;hl.r+=dvx*3;hr.r+=dvx*3}
+    /* al hablar, la mano marca las sílabas fuertes (sube con cada vocal abierta) */
+    if(TK&&!rm&&!cls.contains("drive")){var bt=Math.max(0,tko-.55)*tk;hr.y+=-4.5*bt;hr.r+=-9*bt;hl.y+=-1.6*bt}
     var by=B.y+lift;hl.y+=by;hr.y+=by;
     var sx2=rm?0:1,HK=150,HC=12;
     T(g.handL,{x:spring(st.sp.hLx,hl.x,dt,HK,HC,40)*sx2,y:spring(st.sp.hLy,hl.y,dt,HK,HC,40)*sx2,r:spring(st.sp.hLr,hl.r,dt,120,11,260)*sx2});
@@ -9632,7 +9683,7 @@ var RUMBO=(function(){
    if(!tg){st.gzIn-=dt;if(st.gzIn<=0){st.gzT=[[-1.9,0],[1.9,0],[.9,-1.2],[-.9,.8],[0,0]][Math.floor(Math.random()*5)];st.gzHold=rnd(.7,1.5);st.gzIn=rnd(2.5,6)}if(st.gzHold>0){st.gzHold-=dt;if(st.gzHold<=0)st.gzT=[0,0]}tg=st.gzT}
    /* micro movimientos al sostener la mirada */
    st.micIn-=dt;if(st.micIn<=0){st.mic=[rnd(-.28,.28),rnd(-.22,.22)];st.micIn=rnd(.35,.9)}
-   var tx=tg[0]+st.mic[0],ty=tg[1]+st.mic[1];
+   var tx=tg[0]+st.mic[0]+(rm?0:cl(st.vr*.035,-1.2,1.2)),ty=tg[1]+st.mic[1]+(rm?0:cl(st.vy*.01,-.6,.6));
    /* sacádico: si el punto cambia mucho, a veces parpadea antes */
    if(Math.hypot(tg[0]-(st.lt||[0,0])[0],tg[1]-(st.lt||[0,0])[1])>1.4&&Math.random()<.45)blink(st);st.lt=tg;
    var ga=rm?1:1-Math.exp(-dt/.028);st.gz[0]+=(tx-st.gz[0])*ga;st.gz[1]+=(ty-st.gz[1])*ga;
@@ -9670,11 +9721,11 @@ var RUMBO=(function(){
     var gx=st.gz[0]*3,gy=st.gz[1]*3;
     [FP.eL,FP.eR].forEach(function(E2,i){if(!E2)return;var c=E2.c,T0=FE[i];for(var q in c)c[q]+=(T0[q]-c[q])*ea;
      var shut=c.op>.5?bl:0;
-     setA(E2.o,"transform","translate("+f(gx+c.dx)+" "+f(gy+c.dy)+")"+(function(){var px=+E2.o.getAttribute("data-px"),py=+E2.o.getAttribute("data-py");return " translate("+px+" "+py+") scale("+f(c.sx)+" "+f(Math.max(.04,c.sy*(1-.92*shut)))+") translate("+(-px)+" "+(-py)+")"})(),E2.last,"o");
+     setA(E2.o,"transform","translate("+f(gx+c.dx)+" "+f(gy+c.dy)+")"+(function(){var px=+E2.o.getAttribute("data-px"),py=+E2.o.getAttribute("data-py");return " translate("+px+" "+py+") scale("+f(c.sx*(1+.03*(st.mo||0)))+" "+f(Math.max(.04,c.sy*(1-.1*(st.mo||0))*(1-.92*shut)))+") translate("+(-px)+" "+(-py)+")"})(),E2.last,"o");
      setA(E2.o,"opacity",f(c.op*(shut>.85?0:1)),E2.last,"oo");
      var tr="translate("+f(gx*.5)+" "+f(gy*.5)+")";setA(E2.up,"transform",tr,E2.last,"ut");setA(E2.dn,"transform",tr,E2.last,"dt");setA(E2.ln,"transform",tr,E2.last,"lt");
      setA(E2.up,"opacity",f(c.up),E2.last,"u");setA(E2.dn,"opacity",f(c.dn),E2.last,"d");setA(E2.ln,"opacity",f(c.op*(shut>.5?(shut-.5)*2:0)),E2.last,"l")});
-    if(talking&&!rm&&mood!=="talk"){FM=Mm({ssx:FM.ssx,ssy:FM.ssy,sop:0,ch:0,O:0})}
+    if(((talking&&!rm)||grin)&&mood!=="talk"){FM=Mm({ssx:FM.ssx,ssy:FM.ssy,sop:0,ch:0,O:0})}
     var m=FP.m;for(var q2 in m)m[q2]+=(FM[q2]-m[q2])*ea;
     T(FP.s,{sx:m.ssx,sy:Math.abs(m.ssy)<.06?(m.ssy<0?-.06:.06):m.ssy});setA(FP.s,"opacity",f(m.sop),FP.last,"so");
     setA(FP.c,"opacity",f(m.ch),FP.last,"co");setA(FP.O,"opacity",f(m.O),FP.last,"Oo");
@@ -9687,15 +9738,18 @@ var RUMBO=(function(){
     bw2.e.setAttribute("transform","translate("+f(e2.cx+st.gz[0]*.15)+" "+f(e2.cy-e2.ry-3.4*st.bk+bw2.dy*st.bk+lift2)+") rotate("+f(bw2.a*(st.bk>1?1.3:1))+") scale("+st.bk+")")});
    /* bocas con fundido corto */
    var fa=rm?1:1-Math.exp(-dt/.05);
-   var mk=talking&&!rm?"talk":mood;
+   var mk=(talking&&!rm)||grin?"talk":mood;
    st.dp.forEach(function(d){var tgt=d.w.indexOf(mk)>-1?1:0;if(d.o<0)d.o=tgt;else d.o+=(tgt-d.o)*fa;var v=Math.round(d.o*100)/100;if(v!==d.last){d.e.style.opacity=v;d.last=v}});
    /* al hablar: si VOZ manda forma de boca (wr.__vis = [ancho, alto]) se usa; si no, abre y cierra con un ritmo */
    /* boca hablando: forma de VOZ (wr.__vis = [ancho, alto]) si la hay; si no, el horario del texto (RUMBO.talk);
       y si solo hay ánimo «talk» sin texto, sílabas al azar con ritmo variable (nunca un metrónomo) */
-   if(g.mouth&&talking&&!rm){var V=wr.__vis,mx=+(g.mouth.getAttribute("cx")||50),my=+g.mouth.getAttribute("cy");st.mv=st.mv||[1,.3];var tg2;
-    if(V)tg2=V;else if(TK)tg2=[tkw,.14+.86*tko*tk];else{st.syT=(st.syT||0)-dt;if(st.syT<=0){var cz=Math.random()<.22;st.sy=[.82+Math.random()*.36,cz?.14:.3+Math.random()*.7];st.syT=cz?rnd(.05,.09):rnd(.08,.17)}tg2=st.sy}
-    var mk2=Math.min(1,dt*30);st.mv[0]+=(tg2[0]-st.mv[0])*mk2;st.mv[1]+=(tg2[1]-st.mv[1])*mk2;
-    g.mouth.setAttribute("transform","translate("+mx+" "+my+") scale("+f(st.mv[0])+" "+f(st.mv[1])+") translate("+(-mx)+" "+(-my)+")")}
+   if(g.mouth&&((talking&&!rm)||grin)){var V=wr.__vis,mx=+(g.mouth.getAttribute("cx")||50),my=+g.mouth.getAttribute("cy");st.mv=st.mv||[1,.3];var tg2;
+    if(grin)tg2=rm?[1,.5]:[1.02+.05*Math.sin(t*1.3),.46+.07*Math.sin(t*2*Math.PI/3.4)+(mood==="wow"?.3:0)];else if(V)tg2=V;else if(TK)tg2=[tkw,.14+.86*tko*tk];else{st.syT=(st.syT||0)-dt;if(st.syT<=0){var cz=Math.random()<.22;st.sy=[.82+Math.random()*.36,cz?.14:.3+Math.random()*.7];st.syT=cz?rnd(.05,.09):rnd(.08,.17)}tg2=st.sy}
+    var mk2=rm?1:Math.min(1,dt*30);st.mv[0]+=(tg2[0]-st.mv[0])*mk2;st.mv[1]+=(tg2[1]-st.mv[1])*mk2;
+    if(TK&&TK.i!==st.mvI){st.mvI=TK.i;st.mxT=tko>.3?rnd(-2.2,2.2):(st.mxT||0)*.4}if(!TK)st.mxT=0;st.mx=(st.mx||0)+((st.mxT||0)-(st.mx||0))*Math.min(1,dt*14);
+    var mrt=TK?(st.mx*.9):0;
+    setA(g.mouth,"transform","translate("+f(mx+st.mx)+" "+my+") rotate("+f(mrt)+") scale("+f(st.mv[0])+" "+f(st.mv[1])+") translate("+(-mx)+" "+(-my)+")",st,"__mt")}
+   st.mo=(talking&&!rm)||grin?(st.mv?st.mv[1]:0):0;
    if(g.zz){var z=(t%2.4)/2.4;g.zz.setAttribute("transform","translate("+f(z*2)+" "+f(2-z*6)+")");g.zz.style.opacity=mood==="sleep"?f(Math.sin(Math.PI*z)):0}
   }
   return {go:go};
@@ -16276,17 +16330,37 @@ var TROF=(function(){
  };
  /* copa para cualquier carrera que todavía no tenga su objeto */
  var CUP='<path d="M28 28C14 28 14 50 32 54M72 28C86 28 86 50 68 54" fill="none" stroke="{G}" stroke-width="5"/><path d="M25 18H75C75 50 65 66 50 68C35 66 25 50 25 18Z" fill="{G}"/><circle cx="50" cy="38" r="10" fill="{A}"/><rect x="45" y="67" width="10" height="13" fill="{G}"/><rect x="36" y="78" width="28" height="8" rx="2" fill="{G}"/>';
- function art(c,uid){var col=c.color||"#2F80ED",A=pfShade(col,-.12),AD=pfShade(col,-.45),G="url(#"+uid+"g)";
-  var defs='<defs><linearGradient id="'+uid+'g" gradientUnits="userSpaceOnUse" x1="22" y1="8" x2="70" y2="92"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".42" stop-color="#F2C14E"/><stop offset="1" stop-color="#C08A1C"/></linearGradient>'+
-   '<linearGradient id="'+uid+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5734"/><stop offset="1" stop-color="#5B361D"/></linearGradient></defs>';
+ /* el objeto se pinta tres veces: su grosor (una copia oscura corrida), el objeto, y encima luz y sombra recortadas a su silueta */
+ function solid(str,f,k){return str.replace(/fill="(?!none)[^"]*"/g,'fill="'+f+'"').replace(/stroke="(?!none)[^"]*"/g,'stroke="'+k+'"').replace(/fill-opacity="[^"]*"/g,'').replace(/ opacity="[^"]*"/g,'')}
+ function spark(x,y,r,d){return '<path class="tf-spk" style="animation-delay:'+d+'s" d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="#FFF6D0"/>'}
+ function art(c,uid,on){var col=c.color||"#2F80ED",A=pfShade(col,-.12),AD=pfShade(col,-.45),G="url(#"+uid+"g)";
+  var defs='<defs><linearGradient id="'+uid+'g" gradientUnits="userSpaceOnUse" x1="22" y1="8" x2="70" y2="92"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".3" stop-color="#F7CF5C"/><stop offset=".7" stop-color="#E0A92E"/><stop offset="1" stop-color="#B07A14"/></linearGradient>'+
+   '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#3A2000" stop-opacity="0"/><stop offset="1" stop-color="#3A2000" stop-opacity=".34"/></linearGradient>'+
+   '<linearGradient id="'+uid+'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+   '<linearGradient id="'+uid+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A643C"/><stop offset=".55" stop-color="#6E4224"/><stop offset="1" stop-color="#4E2D16"/></linearGradient>'+
+   '<linearGradient id="'+uid+'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+pfShade(col,-.25)+'"/><stop offset="1" stop-color="'+pfShade(col,-.55)+'"/></linearGradient></defs>';
   var body=(S[c.id]||CUP).replace(/\{G\}/g,G).replace(/\{AD\}/g,AD).replace(/\{A\}/g,A);
-  var ped='<rect x="34" y="86" width="32" height="7" rx="2" fill="'+G+'" stroke="#7A4E0C" stroke-width="1.4"/><path d="M22 93H78L75 99H25Z" fill="'+AD+'"/><rect x="26" y="98" width="48" height="13" fill="url(#'+uid+'w)"/>'+
-   '<rect x="38" y="101.5" width="24" height="6" rx="1.5" fill="'+G+'" stroke="#7A4E0C" stroke-width=".8"/><rect x="20" y="110" width="60" height="8" rx="2.5" fill="'+AD+'"/>';
-  return defs+ped+'<g class="tf-obj" stroke="#7A4E0C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+body+'</g>'}
+  var raw=(S[c.id]||CUP).replace(/\{G\}|\{AD\}|\{A\}/g,"#000");
+  var ST=' stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';var rim=raw.replace(/<path[^>]*fill="none"[^>]*\/>/g,'').replace(/<path(?![^>]*fill=)[^>]*\/>/g,'').replace(/ stroke-width="[^"]*"/g,'');
+  /* pedestal: collar dorado, tapa biselada del color de la carrera, bloque de madera con su luz, placa con estrella y base */
+  var ped='<ellipse cx="50" cy="118.2" rx="34" ry="2.2" fill="#1B1206" opacity=".22"/>'+
+   '<path d="M33 86H67L65 92H35Z" fill="'+G+'" stroke="#7A4E0C" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 87.6H60" stroke="#FFF6D2" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>'+
+   '<path d="M24 92H76L79 98H21Z" fill="url(#'+uid+'p)"/><path d="M25 93.2H75" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>'+
+   '<rect x="24" y="98" width="52" height="13" fill="url(#'+uid+'w)"/><path d="M24 98H76" stroke="#C08A5A" stroke-width="1"/><path d="M27 100V109M73 100V109" stroke="#3A200E" stroke-opacity=".35" stroke-width="1.2"/>'+
+   '<rect x="37" y="100.6" width="26" height="8" rx="1.6" fill="'+G+'" stroke="#7A4E0C" stroke-width=".8"/><path d="M50 102.2L50.9 104L52.9 104.2L51.4 105.5L51.8 107.4L50 106.4L48.2 107.4L48.6 105.5L47.1 104.2L49.1 104Z" fill="#9A6614"/>'+
+   '<path d="M40 102.4H45M55 102.4H60" stroke="#FFF6D2" stroke-width=".9" stroke-linecap="round"/>'+
+   '<path d="M19 111H81L83 118H17Z" fill="url(#'+uid+'p)"/><path d="M20 112.2H80" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>';
+  var mask='<mask id="'+uid+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+'>'+solid(raw,"#fff","#fff")+'</g></mask>';
+  var depth='<g transform="translate(1.6 2.2)"'+ST+'>'+solid(raw,"#8A5A10","#6B420A")+'</g>';
+  var obj='<g class="tf-obj" stroke="#7A4E0C"'+ST+'>'+body+'</g>';
+  var light='<g mask="url(#'+uid+'k)" class="tf-lit"><rect x="0" y="0" width="100" height="92" fill="url(#'+uid+'s)"/><g transform="translate(1.1 1.4)" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none","#3A2000").replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".28"')+'</g><g transform="translate(-.9 -1.1)" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none","#FFF8DC").replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".75"')+'</g>'+(on?'<rect class="tf-sheen" x="-40" y="0" width="22" height="92" fill="url(#'+uid+'b)" transform="skewX(-18)"/>':'')+'</g>';
+  var sp=on?'<g class="tf-spks">'+spark(16,22,4,0)+spark(86,34,3,.9)+spark(80,12,2.4,1.7)+spark(20,62,2.2,2.3)+'</g>':'';
+  return defs+mask+ped+depth+obj+light+sp}
  return {art:art,has:function(id){return !!S[id]},ids:Object.keys(S)};
 })();
-function pfMedalArt(c,on){var uid="tf"+pfHash(c.id).toString(36);
- return '<span class="pf-md-art pf-tf"><svg viewBox="0 0 100 120" aria-hidden="true">'+TROF.art(c,uid)+'<path class="md-gl" d="M10 0L30 0L70 120L50 120Z" fill="#FFFFFF" opacity="0"/></svg></span>'}
+var TFN=0;
+function pfMedalArt(c,on){var uid="tf"+pfHash(c.id).toString(36)+(++TFN).toString(36);
+ return '<span class="pf-md-art pf-tf'+(on?' is-won':'')+'"><svg viewBox="0 0 100 120" aria-hidden="true">'+TROF.art(c,uid,on)+'</svg></span>'}
 function pfMedals(all){
  var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,all?99:Math.max(3,8-won.length));
  if(!M.length)return "";
@@ -16630,10 +16704,40 @@ var PAS=(function(){
   return '<div class="pv" id="pv"'+(ed?' data-ed="1"':'')+'>'+(ed&&!rm()?introHTML():'')+
    '<div class="pv-sc" id="pvSc"></div>'+
    '<nav class="pv-dock" id="pvDock" aria-label="Sellos de tu pasaporte">'+dock()+'</nav>'+
-   '<div class="pv-rumbo"><span class="hb-rb pv-av">'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
+   '<div class="pv-rumbo">'+portHTML()+'<p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
    '<button type="button" class="pv-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button>'+
   '</div>';
  }
+ /* ---------- Rumbo en el ojo de buey: se asoma por un aro de latón (la cabeza sale por arriba), se agarra de la orilla
+    con una mano y con la otra te señala lo que dice. El aro de atrás va detrás de él y la mitad de abajo, delante. ---------- */
+ function ringSVG(front){var O="#4B2A13",s='<svg class="'+(front?'pv-po-fr':'pv-po-bk')+'" viewBox="0 0 100 100" aria-hidden="true">';
+  var riv=function(a){var r=a*Math.PI/180,x=(50+46*Math.cos(r)).toFixed(1),y=(50+46*Math.sin(r)).toFixed(1);return '<circle cx="'+x+'" cy="'+y+'" r="1.9" fill="#FFE9A6" stroke="'+O+'" stroke-width="1"/>'};
+  if(!front){s+='<defs><radialGradient id="pvPoSky" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#E4F4FC"/><stop offset=".6" stop-color="#B5DCF1"/><stop offset="1" stop-color="#8CC3E4"/></radialGradient></defs>'+
+   '<circle cx="50" cy="50" r="44" fill="url(#pvPoSky)"/><path d="M14 64Q30 58 50 63T86 62" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="50" cy="50" r="46" fill="none" stroke="#E7B54A" stroke-width="8"/><path d="M12 38A40 40 0 0 1 40 10" stroke="#FFF1C4" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="50" cy="50" r="50" fill="none" stroke="'+O+'" stroke-width="1.8"/><circle cx="50" cy="50" r="42" fill="none" stroke="'+O+'" stroke-width="1.6"/>';
+   [-150,-90,-30].forEach(function(a){s+=riv(a)})}
+  else{s+='<path d="M8.6 51A41.4 41.4 0 0 0 91.4 51" stroke="#3A200E" stroke-opacity=".22" stroke-width="3.4" fill="none"/>'+
+   '<path d="M4 50A46 46 0 0 0 96 50" stroke="#E7B54A" stroke-width="8" fill="none"/><path d="M8 63A43 43 0 0 0 30 89" stroke="#FFF1C4" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M71 89A43 43 0 0 0 92 64" stroke="#B5832A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+   '<path d="M0 50A50 50 0 0 0 100 50" stroke="'+O+'" stroke-width="1.8" fill="none"/><path d="M8 50A42 42 0 0 0 92 50" stroke="'+O+'" stroke-width="1.6" fill="none"/>';
+   [30,90,150].forEach(function(a){s+=riv(a)})}
+  return s+'</svg>'}
+ /* guantes de Rumbo (mismos colores que sus manos): uno agarrado de la orilla con los dedos colgando por delante, otro señalando */
+ var GW="#FFFDF8",GS="#D6DCE8",GO='stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round"';
+ function cap(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(Math.min(w,h)/2)+'" fill="'+GW+'" '+GO+'/>'}
+ function gripSVG(){return '<svg class="pv-gl pv-gl-grip" viewBox="0 0 40 34" aria-hidden="true">'+
+  '<path d="M5 17C4 8 11 2.5 20 2.5C29 2.5 36 8 35 17Z" fill="'+GW+'" '+GO+'/><path d="M10 9Q20 4 30 9" stroke="'+GS+'" stroke-width="1.2" fill="none" stroke-linecap="round"/>'+
+  '<g transform="rotate(-6 10 14)">'+cap(6.4,11,7.4,15.5)+'</g>'+cap(13.2,11.5,7.4,17.6)+cap(20,11.5,7.4,17)+'<g transform="rotate(7 31 14)">'+cap(26.8,11,7,14)+'</g>'+
+  '<path d="M18.8 15V25.6M25.6 15V25M11.8 14.6V22.8M32 14V22" stroke="'+GS+'" stroke-width="1.3" stroke-linecap="round"/>'+
+  '<g transform="rotate(-24 35 11)">'+cap(31.6,4,6.6,13)+'</g></svg>'}
+ function pointSVG(){return '<svg class="pv-gl pv-gl-pt" viewBox="0 0 54 34" aria-hidden="true">'+
+  '<rect x="2" y="9" width="11" height="17" rx="3.5" fill="'+GW+'" '+GO+'/><path d="M6 11V24" stroke="'+GS+'" stroke-width="1.4" stroke-linecap="round"/>'+
+  '<rect x="10" y="6.5" width="22" height="23" rx="9.5" fill="'+GW+'" '+GO+'/>'+
+  cap(19,14.6,13.6,6.2)+cap(18.6,19.6,13,6.2)+cap(18,24.4,11.6,5.8)+
+  cap(25,7,27,7.6)+'<path d="M30 12.6H48" stroke="'+GS+'" stroke-width="1.3" stroke-linecap="round"/>'+
+  '<g transform="rotate(-58 17 11)">'+cap(13.6,7.6,13,6.8)+'</g><path d="M14 12Q15 20 13.6 27" stroke="'+GS+'" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>'}
+ function portHTML(){var r=typeof rumboEl==="function"?rumboEl("idle left").replace('data-mood="idle"','data-mood="idle" data-side=".45" data-grin="1"'):'';
+  return '<span class="hb-rb pv-av rise">'+ringSVG(0)+'<span class="pv-pk">'+r+'</span>'+ringSVG(1)+gripSVG()+pointSVG()+'</span>'}
  /* el logo de la app: la V de manecillas. mono = todo en un color, para grabarlo en dorado sobre la tapa */
  function vlogo(cls,mono){var t1=mono?'currentColor" fill-opacity=".55':'#9FB3C4',t2=mono?'currentColor" fill-opacity=".85':'#2F80ED',hub=mono?'none':'#1C5FC0';
   return '<svg class="'+cls+'" viewBox="44 62 388 388" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="'+t1+'"/><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="'+t2+'"/></g><circle cx="238" cy="378" r="41" fill="'+hub+'" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg>'}
@@ -16690,6 +16794,7 @@ var PAS=(function(){
   var first=cur<0;
   function draw(){cur=i;var sc=$p("#pvSc"),pv=$p("#pv");if(!sc)return;MP=null;
    pv.setAttribute("data-k",i<SC.length?SC[i].k:"fin");
+   var av=$p(".pv-av"),arb=av&&av.querySelector(".rb");if(arb){if(i===3)arb.setAttribute("data-look",".pv-big");else arb.removeAttribute("data-look")}if(av&&!first&&!rm()){av.classList.remove("rise");void av.offsetWidth;av.classList.add("rise")}
    sc.innerHTML=scene(i);dockUpd();bind(i);
    var f=sc.querySelector(".pv-focus");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:420);
    talkFor(i,first)}

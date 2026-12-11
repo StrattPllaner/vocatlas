@@ -423,6 +423,10 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 
 **Movimiento reducido:** todo se convierte en desvanecimientos de 150 ms y Rumbo se queda quieto, con parpadeo.
 
+**Trofeos (v108):** objeto dorado con volumen (grosor, luz y sombra a su silueta, bisel) sobre pedestal de madera con placa. Brillo y destellos solo en los ganados.
+
+**Rumbo que se asoma (v108):** en burbujas de cerca, Rumbo no se inclina dentro de un círculo: se asoma por un ojo de buey (cabeza fuera del aro por arriba, una mano en la orilla y la otra señalando lo que dice), con giro en perspectiva por escena.
+
 ## 12. Sonido y vibración
 
 - **Dieciséis sonidos grabados**, no sintetizados: madera para los toques, un pestillo para los interruptores, tela para deslizar, papel y tabla para el sello, monedas, cristal y cuerdas en pizzicato para acertar, subir y ganar. Salen de los paquetes CC0 de Kenney (www.kenney.nl) y se arman con `tools/sonidos-kenney.py`. Las campanitas sintetizadas de antes sonaban a computadora; no volver a ellas.

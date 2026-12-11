@@ -200,17 +200,37 @@ var TROF=(function(){
  };
  /* copa para cualquier carrera que todavía no tenga su objeto */
  var CUP='<path d="M28 28C14 28 14 50 32 54M72 28C86 28 86 50 68 54" fill="none" stroke="{G}" stroke-width="5"/><path d="M25 18H75C75 50 65 66 50 68C35 66 25 50 25 18Z" fill="{G}"/><circle cx="50" cy="38" r="10" fill="{A}"/><rect x="45" y="67" width="10" height="13" fill="{G}"/><rect x="36" y="78" width="28" height="8" rx="2" fill="{G}"/>';
- function art(c,uid){var col=c.color||"#2F80ED",A=pfShade(col,-.12),AD=pfShade(col,-.45),G="url(#"+uid+"g)";
-  var defs='<defs><linearGradient id="'+uid+'g" gradientUnits="userSpaceOnUse" x1="22" y1="8" x2="70" y2="92"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".42" stop-color="#F2C14E"/><stop offset="1" stop-color="#C08A1C"/></linearGradient>'+
-   '<linearGradient id="'+uid+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5734"/><stop offset="1" stop-color="#5B361D"/></linearGradient></defs>';
+ /* el objeto se pinta tres veces: su grosor (una copia oscura corrida), el objeto, y encima luz y sombra recortadas a su silueta */
+ function solid(str,f,k){return str.replace(/fill="(?!none)[^"]*"/g,'fill="'+f+'"').replace(/stroke="(?!none)[^"]*"/g,'stroke="'+k+'"').replace(/fill-opacity="[^"]*"/g,'').replace(/ opacity="[^"]*"/g,'')}
+ function spark(x,y,r,d){return '<path class="tf-spk" style="animation-delay:'+d+'s" d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="#FFF6D0"/>'}
+ function art(c,uid,on){var col=c.color||"#2F80ED",A=pfShade(col,-.12),AD=pfShade(col,-.45),G="url(#"+uid+"g)";
+  var defs='<defs><linearGradient id="'+uid+'g" gradientUnits="userSpaceOnUse" x1="22" y1="8" x2="70" y2="92"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".3" stop-color="#F7CF5C"/><stop offset=".7" stop-color="#E0A92E"/><stop offset="1" stop-color="#B07A14"/></linearGradient>'+
+   '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#3A2000" stop-opacity="0"/><stop offset="1" stop-color="#3A2000" stop-opacity=".34"/></linearGradient>'+
+   '<linearGradient id="'+uid+'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+   '<linearGradient id="'+uid+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A643C"/><stop offset=".55" stop-color="#6E4224"/><stop offset="1" stop-color="#4E2D16"/></linearGradient>'+
+   '<linearGradient id="'+uid+'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+pfShade(col,-.25)+'"/><stop offset="1" stop-color="'+pfShade(col,-.55)+'"/></linearGradient></defs>';
   var body=(S[c.id]||CUP).replace(/\{G\}/g,G).replace(/\{AD\}/g,AD).replace(/\{A\}/g,A);
-  var ped='<rect x="34" y="86" width="32" height="7" rx="2" fill="'+G+'" stroke="#7A4E0C" stroke-width="1.4"/><path d="M22 93H78L75 99H25Z" fill="'+AD+'"/><rect x="26" y="98" width="48" height="13" fill="url(#'+uid+'w)"/>'+
-   '<rect x="38" y="101.5" width="24" height="6" rx="1.5" fill="'+G+'" stroke="#7A4E0C" stroke-width=".8"/><rect x="20" y="110" width="60" height="8" rx="2.5" fill="'+AD+'"/>';
-  return defs+ped+'<g class="tf-obj" stroke="#7A4E0C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+body+'</g>'}
+  var raw=(S[c.id]||CUP).replace(/\{G\}|\{AD\}|\{A\}/g,"#000");
+  var ST=' stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';var rim=raw.replace(/<path[^>]*fill="none"[^>]*\/>/g,'').replace(/<path(?![^>]*fill=)[^>]*\/>/g,'').replace(/ stroke-width="[^"]*"/g,'');
+  /* pedestal: collar dorado, tapa biselada del color de la carrera, bloque de madera con su luz, placa con estrella y base */
+  var ped='<ellipse cx="50" cy="118.2" rx="34" ry="2.2" fill="#1B1206" opacity=".22"/>'+
+   '<path d="M33 86H67L65 92H35Z" fill="'+G+'" stroke="#7A4E0C" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 87.6H60" stroke="#FFF6D2" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>'+
+   '<path d="M24 92H76L79 98H21Z" fill="url(#'+uid+'p)"/><path d="M25 93.2H75" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>'+
+   '<rect x="24" y="98" width="52" height="13" fill="url(#'+uid+'w)"/><path d="M24 98H76" stroke="#C08A5A" stroke-width="1"/><path d="M27 100V109M73 100V109" stroke="#3A200E" stroke-opacity=".35" stroke-width="1.2"/>'+
+   '<rect x="37" y="100.6" width="26" height="8" rx="1.6" fill="'+G+'" stroke="#7A4E0C" stroke-width=".8"/><path d="M50 102.2L50.9 104L52.9 104.2L51.4 105.5L51.8 107.4L50 106.4L48.2 107.4L48.6 105.5L47.1 104.2L49.1 104Z" fill="#9A6614"/>'+
+   '<path d="M40 102.4H45M55 102.4H60" stroke="#FFF6D2" stroke-width=".9" stroke-linecap="round"/>'+
+   '<path d="M19 111H81L83 118H17Z" fill="url(#'+uid+'p)"/><path d="M20 112.2H80" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>';
+  var mask='<mask id="'+uid+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+'>'+solid(raw,"#fff","#fff")+'</g></mask>';
+  var depth='<g transform="translate(1.6 2.2)"'+ST+'>'+solid(raw,"#8A5A10","#6B420A")+'</g>';
+  var obj='<g class="tf-obj" stroke="#7A4E0C"'+ST+'>'+body+'</g>';
+  var light='<g mask="url(#'+uid+'k)" class="tf-lit"><rect x="0" y="0" width="100" height="92" fill="url(#'+uid+'s)"/><g transform="translate(1.1 1.4)" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none","#3A2000").replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".28"')+'</g><g transform="translate(-.9 -1.1)" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none","#FFF8DC").replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".75"')+'</g>'+(on?'<rect class="tf-sheen" x="-40" y="0" width="22" height="92" fill="url(#'+uid+'b)" transform="skewX(-18)"/>':'')+'</g>';
+  var sp=on?'<g class="tf-spks">'+spark(16,22,4,0)+spark(86,34,3,.9)+spark(80,12,2.4,1.7)+spark(20,62,2.2,2.3)+'</g>':'';
+  return defs+mask+ped+depth+obj+light+sp}
  return {art:art,has:function(id){return !!S[id]},ids:Object.keys(S)};
 })();
-function pfMedalArt(c,on){var uid="tf"+pfHash(c.id).toString(36);
- return '<span class="pf-md-art pf-tf"><svg viewBox="0 0 100 120" aria-hidden="true">'+TROF.art(c,uid)+'<path class="md-gl" d="M10 0L30 0L70 120L50 120Z" fill="#FFFFFF" opacity="0"/></svg></span>'}
+var TFN=0;
+function pfMedalArt(c,on){var uid="tf"+pfHash(c.id).toString(36)+(++TFN).toString(36);
+ return '<span class="pf-md-art pf-tf'+(on?' is-won':'')+'"><svg viewBox="0 0 100 120" aria-hidden="true">'+TROF.art(c,uid,on)+'</svg></span>'}
 function pfMedals(all){
  var M=MC().map(function(c){return {c:c,p:progOf(c.id)}}),won=M.filter(function(m){return m.p.p>=1}),near=M.filter(function(m){return m.p.p<1}).sort(function(a,b){return b.p.p-a.p.p||a.p.total-a.p.done-(b.p.total-b.p.done)}).slice(0,all?99:Math.max(3,8-won.length));
  if(!M.length)return "";

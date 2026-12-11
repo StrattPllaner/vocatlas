@@ -983,3 +983,11 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .md-one-ok{display:inline-flex;align-items:center;gap:6px;color:#2E9E62!important}.md-one-ok svg{width:18px;height:18px}
 @media (prefers-color-scheme:dark){.md-case{background:linear-gradient(180deg,#0F2633,#0A1C26);box-shadow:inset 0 0 0 6px #1F4A60,inset 0 0 0 9px #173A4C,0 22px 40px -26px rgba(0,0,0,.9)}.md-plank{background:linear-gradient(180deg,#8E6A40,#75552F);box-shadow:0 6px 0 #5A3F22,0 14px 18px -6px rgba(0,0,0,.6)}.md-one-ok{color:#5CC98C!important}}
 @media (prefers-reduced-motion:reduce){.md-hero-art .pf-md-art,.md-it,.md-pr>i,.md-it.is-on .md-art .pf-md-art,.md-it.is-on .md-gl,.md-one-art .pf-md-art,.md-one-glow,.cb-top h2,.cb-gear.is-spin svg{animation:none!important}}
+
+/* ===== v108: trofeos con volumen: grosor, luz y sombra, un brillo que los recorre y destellos en los ganados ===== */
+.pf-tf svg{overflow:visible}
+.tf-sheen{animation:tfSheen 4.2s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes tfSheen{0%,55%{translate:0 0}100%{translate:170px 0}}
+.tf-spk{transform-box:fill-box;transform-origin:center;animation:tfSpk 2.8s ease-in-out infinite;scale:0}
+@keyframes tfSpk{0%,100%{scale:0}40%{scale:1}60%{scale:.85}}
+@media (prefers-reduced-motion:reduce){.tf-sheen,.tf-spk{animation:none}.tf-spk{scale:.8}}
