@@ -1043,22 +1043,22 @@ var RUMBO=(function(){
      setA(E2.up,"opacity",f(c.up),E2.last,"u");setA(E2.dn,"opacity",f(c.dn),E2.last,"d");setA(E2.ln,"opacity",f(c.op*(shut>.5?(shut-.5)*2:0)),E2.last,"l")});
     /* ===== LA boca =====
        [w medio ancho, c comisuras (+ sonrisa, − enojo), o apertura 0–1, sk de lado (+ sube la derecha), wv ondas, tg lengua de fuera] */
-    if(FP.M1){var MB=X.mo||FX.idle.mo,Mt={w:MB[0]*1.28,c:MB[1],o:MB[2]||0,sk:MB[3]||0,wv:MB[4]||0,tg:MB[5]||0,th:0},speak=(talking&&!rm)||grin;
+    if(FP.M1){var MB=X.mo||FX.idle.mo,Mt={w:MB[0]*1.42,c:MB[1],o:MB[2]||0,sk:MB[3]||0,wv:MB[4]||0,tg:MB[5]||0,th:0},speak=(talking&&!rm)||grin;
      if(speak){var to=0,tw=1,vk="D";
       if(wr.__vis){tw=wr.__vis[0];to=wr.__vis[1]}
       else if(TK){var sg3=TK.s[TK.i];vk=tk<.25||!sg3?"M":sg3.v||"D";to=tko*tk;tw=tkw;if(vk==="D"&&to<.2)vk="M"}
       else if(grin){to=mood==="joy"?.62+.06*Math.sin(t*9):.42+.05*Math.sin(t*2.1);tw=1.04}
       else{st.syT=(st.syT||0)-dt;if(st.syT<=0){var cz=Math.random()<.22;st.sy=[.82+Math.random()*.36,cz?0:.25+Math.random()*.7];st.syT=cz?rnd(.05,.09):rnd(.08,.17)}tw=st.sy[0];to=st.sy[1]}
       var cB=Mt.c;Mt.wv=0;Mt.tg=0;Mt.sk*=.4;
-      if(vk==="M"){Mt.o=0;Mt.w=Math.min(Mt.w,22)*.95;Mt.c=cB*.7}
-      else if(vk==="O"){Mt.w=Math.max(10,Math.min(Mt.w,24)*.5*tw);Mt.o=.32+.6*to;Mt.c=-.55}
-      else if(vk==="F"){Mt.o=.24;Mt.w=Math.min(Mt.w,24)*.95;Mt.c=cB*.5;Mt.th=1}
-      else{Mt.w=Math.max(14,Math.min(Mt.w,27))*(.78+.26*tw);Mt.o=Math.max(Mt.o*.5,.12+.8*to);Mt.c=cB*.6}}
+      if(vk==="M"){Mt.o=0;Mt.w=Math.min(Mt.w,27)*.95;Mt.c=cB*.7}
+      else if(vk==="O"){Mt.w=Math.max(12,Math.min(Mt.w,28)*.55*tw);Mt.o=.32+.6*to;Mt.c=-.55}
+      else if(vk==="F"){Mt.o=.24;Mt.w=Math.min(Mt.w,28)*.95;Mt.c=cB*.5;Mt.th=1}
+      else{Mt.w=Math.max(19,Math.min(Mt.w,33))*(.9+.18*tw);Mt.o=Math.max(Mt.o*.5,.12+.8*to);Mt.c=cB*.6}}
      var mp=FP.M1.p||(FP.M1.p={w:Mt.w,c:Mt.c,o:Mt.o,sk:Mt.sk,wv:Mt.wv,tg:Mt.tg,th:0}),mq=rm?1:Math.min(1,dt*(speak?30:9));
      for(var mk3 in Mt)mp[mk3]+=(Mt[mk3]-mp[mk3])*mq;
      st.mo=speak?mp.o:0;
      /* temblor de la boca ondulada (susto, asco): las ondas se mueven un poco */
-     var wvp=rm?0:t*9,X0=114,Y0=136,H=38,N=8,TP=[],BT2=[];
+     var wvp=rm?0:t*9,X0=114,Y0=136,H=speak?29:36,N=8,TP=[],BT2=[];
      var topY=function(u){return Y0+mp.c*3-mp.c*9*u*u-mp.sk*7*(u+1)/2+mp.wv*2.4*Math.sin((u+1)*Math.PI*2.5+wvp*.0+Math.sin(wvp)*.35)*(1-.3*u*u)};
      for(var ii=0;ii<=N;ii++){var u=-1+2*ii/N;TP.push([X0+u*mp.w,topY(u)])}
      for(var jj=N-1;jj>=1;jj--){var u2=-1+2*jj/N;BT2.push([X0+u2*mp.w,topY(u2)+Math.max(0,mp.o)*H*Math.pow(Math.max(0,1-u2*u2),.7)])}

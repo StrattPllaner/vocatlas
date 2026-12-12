@@ -195,3 +195,6 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Datos: hoja de datos con foto (brillo holográfico), campos numerados bilingües, línea de máquina y «Listo para zarpar». En compu el libro va abierto a dos páginas: datos (en vivo) a la izquierda y la pregunta a la derecha.
 - Al cambiar algo que ya tenías te quedas en la página con «Guardado · Ver mis datos».
 - Clases nuevas con prefijo lb- (pb- ya lo usa Probar; .stick es el joystick de la plaza; nav tiene estilos globales).
+
+## v123: boca de Rumbo otra vez alargada
+- La boca paramétrica (v119) había quedado angosta y alta al hablar. Vuelve a ser ancha y bajita como la de antes: más ancho base, más ancho al hablar (D, M, F, O) y menos profunda al abrirse.
