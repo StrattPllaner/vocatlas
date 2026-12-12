@@ -37,8 +37,8 @@ var FX=(function(){
    limpia que se llena con lo que contestaste, con el sello «Listo para zarpar».
    Guarda en los mismos campos de siempre: S.nick, S.grado, S.edad, S.edo y S.edoGo (solo MOR y CMX). */
 var PAS=(function(){
- var STEPS=["Nombre","Vives","Grado","Edad","Visas","Pasaporte"];
- var SC=[{k:"n",t:"Nombre",req:1},{k:"e",t:"Residencia"},{k:"g",t:"Estudios",req:1},{k:"a",t:"Edad"},{k:"v",t:"Visas"}];
+ var STEPS=["Nombre","Lugares","Grado","Edad","Pasaporte"];
+ var SC=[{k:"n",t:"Nombre",req:1},{k:"e",t:"Lugares"},{k:"g",t:"Estudios",req:1},{k:"a",t:"Edad"}];
  var NP=SC.length+1;
  var GRADES=[["sec3","3.º de secu","Secundaria"],["p1","1.º de prepa","Prepa"],["p2","2.º de prepa","Prepa"],["p3","3.º de prepa","Prepa"],["fin","Terminé la prepa","Ya salí"],["uni","Ya en la uni","Universidad"]];
  var AGES=[12,13,14,15,16,17,18,19,20,21,22];
@@ -53,9 +53,9 @@ var PAS=(function(){
  function edoTxt(){var e=edoById(S.edo);return e?(e.id==="CMX"?"CDMX":e.n):S.edo===EDO_NONE?"Fuera de México":""}
  function edadTxt(){return typeof S.edad==="number"?(S.edad>=22?"22 o más":S.edad+" años"):S.edad==="no"?"Reservada":""}
  function gradoTxt(){return S.grado==="otro"?"Otro grado":S.grado?gradoName(S.grado):""}
- function goName(id){return id==="CMX"?"CDMX":"Morelos"}
- function goTxt(){return (S.edoGo||[]).filter(edoOk).map(goName).join(" y ")}
- function done(i){if(i>=SC.length)return ready();var k=SC[i].k;return k==="n"?!!nk():k==="g"?!!S.grado:k==="a"?S.edad!=null&&S.edad!=="":k==="e"?!!S.edo:(S.edoGo||[]).length>0}
+ function goName(id){var e=edoById(id);return id==="CMX"?"CDMX":e?e.n:id}
+ function goTxt(){var g=(S.edoGo||[]).filter(function(x){return !!edoById(x)}).map(goName);return g.length>2?g.slice(0,-1).join(", ")+" y "+g[g.length-1]:g.join(" y ")}
+ function done(i){if(i>=SC.length)return ready();var k=SC[i].k;return k==="n"?!!nk():k==="g"?!!S.grado:k==="a"?S.edad!=null&&S.edad!=="":!!S.edo||(S.edoGo||[]).length>0}
  function ready(){return done(0)&&done(2)}
  function nextOpen(from){for(var i=from+1;i<SC.length;i++)if(!done(i))return i;for(var j=0;j<SC.length;j++)if(!done(j)&&SC[j].req)return j;return SC.length}
  function up(t){return String(t||"").toUpperCase()}
@@ -102,17 +102,24 @@ var PAS=(function(){
   return '<span class="hb-rb pv-av pv-peek rise">'+ringSVG(0)+'<span class="pv-pk">'+rumboEl("idle").replace('data-mood="idle"','data-mood="joy"')+'</span>'+handBox("pv-gl-grip","agarre",1)+handBox("pv-gl-pt","señalar",0)+'</span>'}
  /* Rumbo en su ojo de buey: una mano se agarra del aro y la otra hace lo de cada pregunta.
     Coordenadas en % de la caja de Rumbo; x,y = muñeca; r = giro (0 dedos arriba, 180 abajo). */
- var GRIP={x:27,y:88,r:-168,p:"agarre"};
+ var GRIP={x:13,y:44,r:-28,p:"agarre"};
  function wv(t,per){return Math.sin(t*2*Math.PI/per)}
  function burst(t,on,off){var c=t%(on+off);return c<on?Math.sin(Math.PI*c/on):0}
+ /* v130: poses rehechas. Cada escena es una secuencia de «tiempos»: casi siempre las dos manos agarradas de la orilla
+    (como las ilustraciones de personaje en ventana) y, por turnos, la derecha (o las dos) hace un gesto completo y regresa.
+    Así cambia de pose seguido sin quedarse con una mano tapándole la cara. */
+ var GR={x:87,y:44,r:28,p:"agarre"};
+ function seq(B,t){var T=0;B.forEach(function(b){T+=b.d});var c=t%T,k=0;while(c>B[k].d){c-=B[k].d;k++}var b=B[k];
+  var R=b.R||GR,L=b.L||GRIP;if(R.p==="saludo")R={x:R.x,y:R.y,r:R.r+18*wv(t,.55),p:R.p};return {R:R,L:L}}
+ function mk(B,face,look){return function(t){var o=seq(B,t);o.face=face;o.look=look||null;return o}}
+ var HI={x:92,y:14,r:16,p:"saludo"},THUMB={x:90,y:24,r:6,p:"pulgar"},UPL={x:8,y:8,r:-22,p:"celebra"},UPR={x:92,y:8,r:22,p:"celebra"};
  var POSE={
-  n:function(t,tk){var w=burst(t,2.2,2.6);return {R:{x:93,y:34-3*w,r:12+20*w*wv(t,.62),p:"saludo"},L:GRIP,face:["joy","wink","excited","joy"],look:null}},
-  e:function(t,tk){var tp=Math.max(0,wv(t,.5))*burst(t,1.6,1.8);return {R:{x:88,y:60+4*tp,r:148-6*tp,p:"uno"},L:{x:21,y:72,r:-140,p:"agarre"},face:["joy","wow","excited","happy"],look:"#pvMap"}},
-  g:function(t,tk){var tap=Math.floor(t/.34)%2&&burst(t,2,1.6)>0;return {R:{x:72,y:84,r:-38+3*wv(t,3),p:tap?"pensar2":"pensar"},L:GRIP,face:["joy","wink","excited","happy"],look:null}},
-  a:function(t,tk){var Q=["uno","dos","tres","cuatro","abierta"],i=Math.floor(t/1.1)%6,b=Math.max(0,1-(t%1.1)/.25);return {R:{x:95,y:36-3*b,r:8+6*b,p:i<5?Q[i]:"relajada"},L:GRIP,face:["joy","wow","excited"],look:".ob-ages"}},
-  v:function(t,tk){return {R:{x:83,y:15+1.5*wv(t,3.2),r:-84+6*wv(t,4.4),p:"visera"},L:GRIP,face:["joy","amazed","excited","happy"],look:null,up:1}},
-  fin:function(t,tk){if(!ready()){var tp=Math.max(0,wv(t,.5))*burst(t,1.4,2);return {R:{x:90,y:66+3*tp,r:160,p:"uno"},L:GRIP,face:["joy","wink","excited","happy"],look:null}}
-   var sh=Math.max(0,wv(t,.7))*burst(t,1.4,1.6);return {R:{x:92,y:40-5*sh,r:14+10*sh,p:"pulgar"},L:GRIP,face:["excited","proud","laugh","joy"],look:null}}};
+  n:mk([{d:1.2,R:HI},{d:1.6},{d:1.6,R:THUMB},{d:1.6}],["joy","wink","excited","joy"]),
+  e:mk([{d:1.4},{d:2.4,R:{x:92,y:72,r:126,p:"señalar"}},{d:1.4},{d:1.3,R:UPR,L:UPL}],["joy","wow","excited","happy"],"#pvMap"),
+  g:mk([{d:1.4},{d:2,R:{x:70,y:70,r:-26,p:"pensar"}},{d:1.2},{d:1.6,R:THUMB}],["joy","wink","excited","happy"]),
+  a:mk([{d:1},{d:.8,R:{x:92,y:16,r:8,p:"uno"}},{d:.8,R:{x:92,y:16,r:8,p:"dos"}},{d:.8,R:{x:92,y:16,r:8,p:"tres"}},{d:1.1,R:{x:92,y:16,r:8,p:"abierta"}},{d:1.4}],["joy","wow","excited"],".ob-ages"),
+  fin:function(t){if(!ready())return mk([{d:1.6},{d:2,R:{x:92,y:72,r:126,p:"señalar"}}],["joy","wink","happy"])(t);
+   return mk([{d:1.8,R:UPR,L:UPL},{d:1.4},{d:1.8,R:THUMB}],["excited","joy","laugh","proud"])(t)}};
  var PO={raf:0,t0:0,k:"",H:null,fi:0,fT:0};
  function poEls(){var av=document.querySelector("#pv .pv-av");if(!av)return null;return {av:av,rb:av.querySelector(".rb"),R:av.querySelector(".pv-gl-pt"),L:av.querySelector(".pv-gl-grip")}}
  function poSet(el,h){var dr=Math.max(-16,Math.min(16,-(h.vx||0)*.55)),sc=1+(h.sc||0);el.style.left=h.x.toFixed(2)+"%";el.style.top=h.y.toFixed(2)+"%";
@@ -128,7 +135,7 @@ var PAS=(function(){
   ["R","L"].forEach(function(s){var h=PO.H[s],g=tg[s],el=E[s];if(!el)return;
    var gy=g.y+(s==="R"&&tk&&PO.k!=="fin"?-2.4*Math.abs(wv(t,.42)):0),gr=g.r+(s==="R"&&tk?4*wv(t,.84):0);
    var gp=g.p;if(s==="L"&&g.p==="agarre"&&(t%5.2)>4.6)gp="apretar";
-   var K=s==="R"?150:120,C=s==="R"?13:12;
+   var K=s==="R"?130:120,C=s==="R"?20:19;
    h.vx+=(-K*(h.x-g.x)-C*h.vx)*dt;h.x+=h.vx*dt;h.vy+=(-K*(h.y-gy)-C*h.vy)*dt;h.y+=h.vy*dt;h.vr+=(-K*(h.r-gr)-C*h.vr)*dt;h.r+=h.vr*dt;
    h.sv=(h.sv||0)+(-300*(h.sc||0)-14*(h.sv||0))*dt;h.sc=(h.sc||0)+h.sv*dt;
    poSet(el,h);
@@ -171,37 +178,62 @@ var PAS=(function(){
  /* una respuesta: renglón grande con su texto, una línea chiquita y la marca a la derecha */
  function opt(cls,attrs,on,label,sub,multi){return '<button type="button" class="ob-o '+cls+'" '+attrs+' role="'+(multi?'checkbox':'radio')+'" aria-checked="'+on+'"><span class="ob-o-t"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><i class="ob-mk'+(multi?' sq':'')+'" aria-hidden="true">'+CHK+'</i></button>'}
 
- /* ---------- residencia: mapa sencillo + recuadro del centro + buscador ---------- */
+ /* ---------- v130: lugares — un solo mapa para dónde vives y dónde quieres estudiar ----------
+    Se ve México con lo que lo rodea (mar, Estados Unidos, Centroamérica y el Caribe: datos/geo/vecinos.json, misma proyección),
+    no un México flotando. Arriba eliges qué marcas: «Vivo aquí» (uno) o «Quiero estudiar aquí» (los que quieras, cualquier estado).
+    El recuadro del centro agranda CDMX, Edomex, Morelos y Tlaxcala. Escuelas por ahora: CDMX y Morelos (Rumbo lo dice). */
  function geo(){return typeof CAT!=="undefined"&&CAT.mx?CAT.mx:null}
- var ZOOM=["CMX","MOR","MEX","TLA"];
+ function vec(){return typeof CAT!=="undefined"&&CAT.mxv&&CAT.mxv.p?CAT.mxv.p:null}
+ var ZOOM=["CMX","MOR","MEX","TLA"],MM="live";
+ var HOME='<path d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',CAP='<path d="M2 9.5L12 5l10 4.5L12 14Z"/><path d="M6 11.6v4.4c2 2 10 2 12 0v-4.4M21 10v5"/>';
  function bbox(ids){var G=geo(),b=[1e9,1e9,-1e9,-1e9];ids.forEach(function(id){var q=G.e[id].b;b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])]});return b}
  function zbox(){var Z=bbox(ZOOM),zc=[(Z[0]+Z[2])/2,(Z[1]+Z[3])/2],zw=(Z[2]-Z[0])*1.22,zh=(Z[3]-Z[1])*1.22;return [zc[0]-zw/2,zc[1]-zh/2,zw,zh]}
- function stP(ids){var G=geo();return ids.map(function(id){return '<path class="ob-st'+(S.edo===id?' on':'')+'" data-id="'+id+'" d="'+G.e[id].d+'"><title>'+esc(id==="CMX"?"CDMX":(edoById(id)||{}).n||id)+'</title></path>'}).join("")}
- function mapSVG(){var G=geo();if(!G)return '';var all=Object.keys(G.e),B=bbox(all),pad=8,vb=[B[0]-pad,B[1]-pad,B[2]-B[0]+pad*2,B[3]-B[1]+pad*2],R=zbox();
-  return '<svg class="ob-map-s" id="pvSvg" viewBox="'+vb.map(function(x){return x.toFixed(0)}).join(" ")+'" role="group" aria-label="Mapa de México: toca tu estado">'+stP(all)+
-   '<rect class="ob-zr" x="'+R[0]+'" y="'+R[1]+'" width="'+R[2]+'" height="'+R[3]+'" rx="4" aria-hidden="true"/></svg>'}
+ function stCls(id){var go=(S.edoGo||[]).indexOf(id)>-1;return 'ob-st'+(S.edo===id?' on':'')+(go?' go':'')}
+ function stP(ids){var G=geo();return ids.map(function(id){return '<path class="'+stCls(id)+'" data-id="'+id+'" d="'+G.e[id].d+'"><title>'+esc(goName(id))+'</title></path>'}).join("")}
+ function pins(){var G=geo(),h="";if(!G)return h;
+  (S.edoGo||[]).forEach(function(id){var e=G.e[id];if(!e||id===S.edo)return;h+='<g class="ob-pin is-go" transform="translate('+e.c[0]+' '+e.c[1]+')"><circle r="21"/><svg x="-13" y="-13" width="26" height="26" viewBox="0 0 24 24">'+CAP+'</svg></g>'});
+  var L=G.e[S.edo];if(L)h+='<g class="ob-pin is-live" transform="translate('+L.c[0]+' '+L.c[1]+')"><circle r="23"/><svg x="-14" y="-15" width="28" height="28" viewBox="0 0 24 24">'+HOME+'</svg></g>';return h}
+ var WIN=[-40,-70,1100,800];
+ function mapSVG(){var G=geo();if(!G)return '';var V=vec(),R=zbox(),all=Object.keys(G.e),land="";
+  if(V)Object.keys(V).forEach(function(k){land+='<path class="ob-cty" d="'+V[k].d+'"/>'});
+  var lab='<text class="ob-ctyt" x="560" y="-20">ESTADOS UNIDOS</text><text class="ob-sea-t" x="250" y="640">Océano Pacífico</text><text class="ob-sea-t" x="830" y="300">Golfo de México</text>'+
+   '<text class="ob-ctyt is-s" x="990" y="715">GUATEMALA</text>';
+  return '<svg class="ob-map-s" id="pvSvg" viewBox="'+WIN.join(" ")+'" role="group" aria-label="Mapa de México y lo que lo rodea: toca un estado">'+
+   '<rect class="ob-sea" x="'+WIN[0]+'" y="'+WIN[1]+'" width="'+WIN[2]+'" height="'+WIN[3]+'"/>'+land+lab+'<g id="obSts">'+stP(all)+'</g>'+
+   '<rect class="ob-zr" x="'+R[0]+'" y="'+R[1]+'" width="'+R[2]+'" height="'+R[3]+'" rx="4" aria-hidden="true"/><g id="obPins">'+pins()+'</g></svg>'}
  function zoomSVG(){var G=geo();if(!G)return '';var R=zbox(),all=Object.keys(G.e),inZ=all.filter(function(id){var q=G.e[id].b;return q[2]>R[0]&&q[0]<R[0]+R[2]&&q[3]>R[1]&&q[1]<R[1]+R[3]});
   return '<svg class="ob-zin" id="pvZm" viewBox="'+R.map(function(x){return x.toFixed(1)}).join(" ")+'" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Centro del país, en grande">'+stP(inZ)+
    ZOOM.map(function(id){var c=G.e[id].c,n=id==="CMX"?"CDMX":id==="MEX"?"Edomex":(edoById(id)||{}).n||id;return '<text class="ob-zt" x="'+c[0]+'" y="'+(c[1]+(id==="MEX"?-11:id==="CMX"?1.5:2))+'">'+esc(n)+'</text>'}).join("")+'</svg>'}
- function pageE(){var lab=edoTxt();
-  return head("¿Dónde vives?","Toca tu estado en el mapa o escríbelo.")+
+ function sumHTML(){var l=edoTxt(),g=goTxt();
+  return '<button type="button" class="ob-sum'+(MM==="live"?' is-on':'')+'" data-m="live"><i class="is-live"><svg viewBox="0 0 24 24">'+HOME+'</svg></i><span>'+(l?'Vives en <b>'+esc(l)+'</b>':'¿Dónde vives?')+'</span></button>'+
+   '<button type="button" class="ob-sum'+(MM==="go"?' is-on':'')+'" data-m="go"><i class="is-go"><svg viewBox="0 0 24 24">'+CAP+'</svg></i><span>'+(g?'Quieres estudiar en <b>'+esc(g)+'</b>':'¿Dónde te gustaría estudiar?')+'</span></button>'}
+ function pageE(){MM=S.edo?"go":"live";
+  return head("¿Dónde vives y dónde quieres estudiar?","Elige arriba qué marcas y toca el estado en el mapa.")+
+   '<div class="ob-mode" role="radiogroup" aria-label="Qué marcas en el mapa"><button type="button" role="radio" data-m="live" aria-checked="'+(MM==="live")+'"><svg viewBox="0 0 24 24">'+HOME+'</svg>Vivo aquí</button><button type="button" role="radio" data-m="go" aria-checked="'+(MM==="go")+'"><svg viewBox="0 0 24 24">'+CAP+'</svg>Quiero estudiar</button></div>'+
    '<div class="ob-mapw"><div class="ob-map" id="pvMap">'+mapSVG()+'</div><div class="ob-zoom">'+zoomSVG()+'<small>Centro</small></div></div>'+
-   '<p class="ob-pick" id="obPick"'+(lab?'':' hidden')+'>'+CHK+'<span>Vives en <b id="pvEdo">'+esc(lab)+'</b></span></p>'+
-   '<div class="ob-find"><label class="sr" for="mxQ">Busca tu estado</label><input id="mxQ" class="ob-field" type="search" placeholder="Escribe tu estado" autocomplete="off" aria-controls="mxL"><div class="ob-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
+   '<div class="ob-sums" id="obSums">'+sumHTML()+'</div>'+
+   '<div class="ob-find"><label class="sr" for="mxQ">Busca un estado</label><input id="mxQ" class="ob-field" type="search" placeholder="Escribe un estado" autocomplete="off" aria-controls="mxL"><div class="ob-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
    '<button type="button" class="ob-link" id="pgAbroad" aria-pressed="'+(S.edo===EDO_NONE)+'">Vivo fuera de México</button>'+
-   act('',goBtn(S.edo?'Continuar':'Saltar'))}
- function showEdo(t){var p=$p("#obPick"),b=$p("#pvEdo");if(b)b.textContent=t;if(p){p.hidden=false;p.classList.remove("in");void p.offsetWidth;if(!rm())p.classList.add("in")}var g=$p("#pvGo");if(g)g.firstChild.nodeValue="Continuar"}
- function pickEdo(id){if(busy)return;var G=geo(),e=edoById(id);if(!e||!G.e[id])return;var first=!S.edo;S.edo=id;save();
-  each(document.querySelectorAll(".ob-st"),function(p){p.classList.toggle("on",p.getAttribute("data-id")===id)});
+   act('',goBtn(done(1)?'Continuar':'Saltar'))}
+ function setMode(m,say2){MM=m;each(document.querySelectorAll(".ob-mode [data-m]"),function(b){b.setAttribute("aria-checked",String(b.getAttribute("data-m")===m))});refresh();
+  if(say2)talk(m==="live"?"¿En qué estado vives?":"¿Dónde te gustaría estudiar? Elige los que quieras.","happy","look");var q=$p("#mxQ");if(q)q.placeholder=m==="live"?"Escribe dónde vives":"Escribe dónde quieres estudiar"}
+ function refresh(){each(document.querySelectorAll(".ob-st"),function(p){p.setAttribute("class",stCls(p.getAttribute("data-id")))});var P=$p("#obPins");if(P)P.innerHTML=pins();
+  var sm=$p("#obSums");if(sm){sm.innerHTML=sumHTML();each(sm.querySelectorAll("[data-m]"),function(b){b.onclick=function(){setMode(b.getAttribute("data-m"),true)}})}
+  var g=$p("#pvGo");if(g)g.firstChild.nodeValue=done(1)?"Continuar":"Saltar";prog()}
+ function showEdo(){refresh()}
+ function pickEdo(id){if(busy)return;var G=geo(),e=edoById(id);if(!e||!G.e[id])return;if(MM==="go"){toggleStudy(id);return}var first=!S.edo;S.edo=id;save();
   var ab=$p("#pgAbroad");if(ab)ab.setAttribute("aria-pressed","false");
-  sf("pop");FX.buzz(8);showEdo(id==="CMX"?"CDMX":e.n);prog();
-  talk(edoOk(id)?"¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahí tengo escuelas para ti.":"¡"+e.n+"! Todavía no tengo escuelas ahí, pero ya vienen.","happy","jump");
-  if(edDone||!first)savedMaybe(1)}
+  sf("pop");FX.buzz(8);refresh();
+  talk("¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahora dime: ¿dónde te gustaría estudiar?","happy","jump");
+  setTimeout(function(){if(cur===1)setMode("go",false)},rm()?0:900)}
+ function toggleStudy(id){var e=edoById(id),g=(S.edoGo||[]).slice(),k=g.indexOf(id);if(k>-1)g.splice(k,1);else g.push(id);S.edoGo=g;save();refresh();
+  if(k>-1){sf("pop");talk("Quitado.","happy");return}
+  sf("note");FX.buzz(8);talk(edoOk(id)?"¡"+goName(id)+"! Ahí ya tengo escuelas para ti.":"¡"+goName(id)+"! Anotado. Todavía no tengo escuelas ahí, pero ya vienen.","happy","jump")}
  function listFill(q){var L=$p("#mxL");if(!L)return;if(!q){L.innerHTML="";return}var r=edoSearch(q).slice(0,5);
   L.innerHTML=r.map(function(e){return '<button type="button" class="ob-rs" data-id="'+e.id+'">'+esc(e.n)+(edoOk(e.id)?'<small>con escuelas</small>':'')+'</button>'}).join("")||'<p class="ob-none">No encontré ese estado.</p>';
   each(L.querySelectorAll("[data-id]"),function(b){b.onclick=function(){var q2=$p("#mxQ");if(q2){q2.value="";q2.blur()}L.innerHTML="";pickEdo(b.getAttribute("data-id"))}})}
  function mapTap(e){var t=e.target,id=t&&t.getAttribute&&t.getAttribute("data-id");if(id){pickEdo(id);return}
-  var svg=e.currentTarget,G=geo();if(!svg||!svg.getScreenCTM)return;var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svg.getScreenCTM().inverse()),best=null,bd=svg.id==="pvZm"?14:26;
+  var svg=e.currentTarget,G=geo();if(!svg||!svg.getScreenCTM)return;var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svg.getScreenCTM().inverse()),best=null,bd=svg.id==="pvZm"?14:22;
   Object.keys(G.e).forEach(function(k){var c=G.e[k].c,d=Math.hypot(q.x-c[0],q.y-c[1]);if(d<bd){bd=d;best=k}});if(best)pickEdo(best)}
 
  /* ---------- estudios: seis respuestas grandes ---------- */
@@ -230,18 +262,6 @@ var PAS=(function(){
   talk(v==="no"?"Sin problema, queda reservada.":v<=14?"¡Empiezas temprano, qué bien!":v<=17?"¡Buena edad para explorar!":"¡Nunca es tarde para elegir bien!","happy",v==="no"?"tilt":"jump");
   sf("pop");FX.buzz(8);var go=$p("#pvGo");if(go)go.removeAttribute("aria-disabled");prog();busy=true;setTimeout(function(){busy=false},250);advance(3,800)}
 
- /* ---------- visas: dónde te gustaría estudiar (una o las dos) ---------- */
- var VIC={MOR:'<path d="M3 20L10 8l3 4 2-3 6 11Z"/><path d="M8.6 10.4l1.4-2.4 1.6 2.1"/>',CMX:'<path d="M4 20V10h4v10M10 20V5h5v15M17 20v-8h3v8M3 20h18"/>'};
- function pageV(){var G=S.edoGo||[];
-  return head("¿Dónde te gustaría estudiar?","Por ahora tengo escuelas en estos dos lugares. Puedes elegir los dos.")+
-   '<div class="ob-list" role="group" aria-labelledby="pvQ">'+EDO2.map(function(e){var on=G.indexOf(e.id)>-1;
-    return '<button type="button" class="ob-o ob-v" data-go="'+e.id+'" role="checkbox" aria-checked="'+on+'"><i class="ob-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+VIC[e.id]+'</svg></i><span class="ob-o-t"><b>'+goName(e.id)+'</b><small>'+(e.id==="CMX"?"Ciudad de México":"Estado de Morelos")+'</small></span><i class="ob-mk sq" aria-hidden="true">'+CHK+'</i></button>'}).join("")+'</div>'+
-   act('',goBtn(G.length?'Continuar':'Después'))}
- function toggleGo(b){var id=b.getAttribute("data-go");if(!edoOk(id))return;var g=(S.edoGo||[]).slice(),i=g.indexOf(id),had=g.length>0;if(i>-1)g.splice(i,1);else g.push(id);S.edoGo=g;save();
-  var on=i<0;b.setAttribute("aria-checked",String(on));if(on&&!rm()){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
-  var gb=$p("#pvGo");if(gb)gb.firstChild.nodeValue=g.length?"Continuar":"Después";prog();
-  if(on){sf("pop");FX.buzz(8);talk(had?"¡Las dos! Buena idea.":"¡"+goName(id)+"! Anotado.","happy","jump")}else talk("Quitado.","idle")}
-
  /* ---------- el final: tu pasaporte, una sola hoja limpia ---------- */
  function tx(x,y,t,fs,max,w,ex){var len=String(t).length*fs*.62,fit=len>max?' textLength="'+max+'" lengthAdjust="spacingAndGlyphs"':'';
   return '<text x="'+x+'" y="'+y+'" font-size="'+fs+'" font-weight="'+(w||800)+'" text-anchor="middle"'+fit+(ex||'')+'>'+esc(t)+'</text>'}
@@ -256,7 +276,7 @@ var PAS=(function(){
    '<div class="ob-pass" id="pvData"><div class="ob-pass-h">'+vlogo("ob-pv",1)+'<b>Pasaporte de explorador</b>'+(passNo()?'<span title="Tu número de alumno">Alumno No. '+passNo()+'</span>':'<span class="ob-nonum">Sin número de alumno</span>')+'</div>'+
    '<div class="ob-pass-b"><button type="button" class="ob-ph" data-i="0" aria-label="Cambiar tu nombre">'+ph+'</button>'+
    '<div class="ob-pass-n">'+field(0,"Nombre",nk())+'</div></div>'+
-   '<div class="ob-fs">'+field(2,"Grado",gradoTxt())+field(3,"Edad",edadTxt())+field(1,"Vive en",edoTxt())+field(4,"Quiere estudiar en",goTxt())+'</div>'+
+   '<div class="ob-fs">'+field(2,"Grado",gradoTxt())+field(3,"Edad",edadTxt())+field(1,"Vive en",edoTxt())+field(1,"Quiere estudiar en",goTxt())+'</div>'+
    '<pre class="ob-mrz" aria-hidden="true">'+esc(mrz())+'</pre>'+(r?'<i class="ob-zarpar" id="pvSeal">'+zarparSeal()+'</i>':'')+'</div>'+
    rankLine()+act('',goBtn(r?(ed?'Guardar y seguir':'¡Zarpar!'):(!done(0)?'Poner mi nombre':'Elegir mi grado')))}
 
@@ -270,7 +290,7 @@ var PAS=(function(){
    (back?'<button type="button" class="pv-link pv-back" id="pvToBk">Abrir mi pasaporte</button>':'')+'</div></section>'}
 
  /* ================= navegación ================= */
- function sceneHTML(i){var k=i<SC.length?SC[i].k:"fin";return '<section class="ob-s" data-k="'+k+'" aria-labelledby="pvQ"><div class="ob-in">'+(k==="e"?pageE():k==="g"?pageG():k==="a"?pageA():k==="v"?pageV():pageF())+'</div></section>'}
+ function sceneHTML(i){var k=i<SC.length?SC[i].k:"fin";return '<section class="ob-s" data-k="'+k+'" aria-labelledby="pvQ"><div class="ob-in">'+(k==="e"?pageE():k==="g"?pageG():k==="a"?pageA():pageF())+'</div></section>'}
  function setK(i){var pv=$p("#pv");if(pv){pv.setAttribute("data-k",i<SC.length?SC[i].k:"fin");pv.setAttribute("data-mode",i===0?"cover":"q")}}
  /* la barra: cuánto llevas (las preguntas contestadas) */
  function prog(){var stp=$p("#obSteps");if(stp)stp.style.setProperty("--p",Math.max(0,Math.min(1,cur/(STEPS.length-1))).toFixed(3));each(document.querySelectorAll("#obSteps .ob-sg"),function(b){var i=+b.getAttribute("data-i");b.classList.toggle("ok",i<SC.length?!!done(i):ready());
@@ -292,11 +312,10 @@ var PAS=(function(){
   bindScene(i);rumboUp(false);talkFor(i,false);focusQ(false);prog()}
  function focusQ(first){var f=$p("#pvSc .ob-s:last-child .pv-focus")||$p("#pvSc .pv-focus");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:400)}
  function talkFor(i,first){var n=nk();
-  if(i===0)return first?null:talk(n?"¿Cambiamos tu nombre?":"¿Cómo te llamo?","idle","look");
-  if(i===1)return talk(n?"¡Mucho gusto, "+n+"! ¿Dónde vives?":"¿Dónde vives?","happy","look");
+  if(i===0)return first?null:talk(n?"¿Cambiamos tu nombre?":"¿Cómo te llamo?","joy","look");
+  if(i===1)return talk(S.edo?"¿Dónde te gustaría estudiar? Toca los estados que quieras.":n?"¡Mucho gusto, "+n+"! ¿Dónde vives?":"¿Dónde vives?","happy","look");
   if(i===2)return talk("¿En qué grado vas?","happy","look");
-  if(i===3)return talk("¿Y cuántos años tienes?","curious","tilt");
-  if(i===4)return talk("¿Dónde te ves estudiando?","happy","look");
+  if(i===3)return talk("¿Y cuántos años tienes?","happy","tilt");
   return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.","happy",ready()?"jump":null)}
  /* al contestar algo nuevo pasa sola a la siguiente; al CAMBIAR algo que ya tenías se queda y avisa «guardado» */
  function advance(from,d){var n=edDone?from+1:nextOpen(from);if(edDone)talk(["¡Listo, cambiado!","Quedó guardado.","¡Hecho! Ya lo cambié."][Math.floor(Math.random()*3)],"happy","nod");setTimeout(function(){if(cur===from&&!closing&&!moving)go(n)},rm()?200:(d||800))}
@@ -313,14 +332,14 @@ var PAS=(function(){
   if(!nk())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},rm()?0:500)}
  function bindScene(i){busy=false;var k=i<SC.length?SC[i].k:"fin",g=$p("#pvGo");
   if(k==="e"){each(document.querySelectorAll("#pvSvg,#pvZm"),function(m){m.addEventListener("click",mapTap)});
+   each(document.querySelectorAll(".ob-mode [data-m]"),function(b){b.onclick=function(){sf("toggle");setMode(b.getAttribute("data-m"),true)}});refresh();
    var q=$p("#mxQ");q.addEventListener("input",function(){listFill(q.value)});q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$p("#mxL [data-id]");if(b)b.click()}});
    $p("#pgAbroad").onclick=function(){var first=S.edo!==EDO_NONE;S.edo=EDO_NONE;save();this.setAttribute("aria-pressed","true");each(document.querySelectorAll(".ob-st.on"),function(p){p.classList.remove("on")});
     showEdo("Fuera de México");prog();sf("pop");talk("¡Bienvenido desde lejos! Igual te acompaño.","happy","tilt");if(first&&edDone)savedMaybe(1)};
    g.onclick=function(){go(ed||edDone?2:nextOpen(1))}}
   if(k==="g"){each(document.querySelectorAll(".ob-g"),function(b){b.onclick=function(){pickGrado(b)}});g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu grado primero.","think","tilt");return}go(ed||edDone?3:nextOpen(2))}}
   if(k==="a"){each(document.querySelectorAll(".ob-age"),function(b){b.onclick=function(){ageSet(+b.getAttribute("data-a"),b)}});var nb=$p("#pgNoAge");nb.onclick=function(){ageSet("no",nb)};
-   g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu edad o «Prefiero no decirlo».","think","tilt");return}go(ed||edDone?4:nextOpen(3))}}
-  if(k==="v"){each(document.querySelectorAll(".ob-v"),function(b){b.onclick=function(){toggleGo(b)}});g.onclick=function(){go(SC.length)}}
+   g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu edad o «Prefiero no decirlo».","think","tilt");return}go(ed||edDone?SC.length:nextOpen(3))}}
   if(k==="fin"){var phr=$p("#pvSc .ob-s:last-child .ob-phrb");if(phr&&typeof wireRumbo==="function")try{wireRumbo(phr)}catch(e){}
    each(document.querySelectorAll(".ob-f,.ob-ph"),function(b){b.onclick=function(){var j=+b.getAttribute("data-i");if(j!==cur)go(j)}});
    g.onclick=function(){if(!ready()){go(done(0)?2:0);return}finish()};

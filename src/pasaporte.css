@@ -652,3 +652,52 @@
 .ob-sg[aria-current] span{color:#2F80ED;font-weight:900}
 .ob-sg:hover i{transform:scale(1.12)}
 @media (prefers-reduced-motion:reduce){.ob-steps::after,.ob-sg i{transition:none}}
+
+/* ===== v130: un solo mapa «dónde vives / dónde quieres estudiar», con México en su mundo ===== */
+.ob-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:2px 0 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.ob-mode button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:700 14px/1.1 var(--ff);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.ob-mode button svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ob-mode button[aria-checked="true"][data-m="live"]{background:#2F80ED;color:#fff;box-shadow:0 2px 0 #1C5FC0}
+.ob-mode button[aria-checked="true"][data-m="go"]{background:#7B5CE0;color:#fff;box-shadow:0 2px 0 #5A3FB8}
+.ob-mapw{border-radius:18px;overflow:hidden;border:1.5px solid color-mix(in srgb,#2F6F9F 30%,transparent);padding-bottom:0}
+.ob-map-s{background:#BFE3F5}
+.ob-sea{fill:#BFE3F5}
+.ob-cty{fill:#E9E3D3;stroke:#B9AF98;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
+.ob-ctyt{font:800 34px/1 var(--ff);letter-spacing:.18em;fill:#9C927B;text-anchor:middle;pointer-events:none}
+.ob-ctyt.is-s{font-size:19px;letter-spacing:.12em}
+.ob-sea-t{font:italic 700 30px/1 var(--ff);fill:#5F93B4;text-anchor:middle;pointer-events:none}
+.ob-st{fill:#FFFBF2;stroke:#7E8E86;stroke-opacity:.8}
+@media (hover:hover){.ob-st:hover{fill:#DCEBFF}}
+.ob-st.go,.ob-st.go:hover{fill:#C9B8FF;stroke:#5A3FB8;stroke-opacity:1}
+.ob-st.on,.ob-st.on:hover{fill:#2F80ED;stroke:#1C5FC0;stroke-opacity:1}
+.ob-zr{stroke:#14323F}
+.ob-pin{pointer-events:none}
+.ob-pin circle{stroke:#fff;stroke-width:3.5}
+.ob-pin.is-live circle{fill:#1C5FC0}
+.ob-pin.is-go circle{fill:#5A3FB8}
+.ob-pin svg{overflow:visible}
+.ob-pin path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ob-zoom{left:6px;bottom:6px;width:29%;padding:4px;border-radius:14px;background:rgba(255,255,255,.86);box-shadow:0 2px 8px rgba(20,50,63,.18)}
+.ob-zin{border:0;border-radius:10px;background:#BFE3F5}
+.ob-zoom small{padding:2px 0 0 4px}
+.ob-sums{display:grid;gap:6px;margin:10px 0 6px}
+.ob-sum{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px 8px 8px;border:1.5px solid var(--line-2,rgba(20,50,63,.16));border-radius:14px;background:var(--surface,#FFFBF2);color:var(--ink);font:600 15px/1.25 var(--ff);text-align:left;cursor:pointer}
+.ob-sum b{font-weight:800}
+.ob-sum i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
+.ob-sum i.is-live{background:#2F80ED}.ob-sum i.is-go{background:#7B5CE0}
+.ob-sum i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ob-sum.is-on{border-color:currentColor;box-shadow:0 0 0 2px color-mix(in srgb,#2F80ED 25%,transparent)}
+.ob-sum.is-on[data-m="go"]{box-shadow:0 0 0 2px color-mix(in srgb,#7B5CE0 30%,transparent)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .ob-mode{background:rgba(255,255,255,.08)}
+:root:not([data-theme=light]) .ob-map-s,:root:not([data-theme=light]) .ob-sea,:root:not([data-theme=light]) .ob-zin{background:#16384F;fill:#16384F}
+:root:not([data-theme=light]) .ob-cty{fill:#2A3B44;stroke:#3D525C}
+:root:not([data-theme=light]) .ob-ctyt{fill:#62757E}:root:not([data-theme=light]) .ob-sea-t{fill:#6F9BB8}
+:root:not([data-theme=light]) .ob-st:not(.on):not(.go){fill:#E8E1CF;stroke:#5B6B66}
+:root:not([data-theme=light]) .ob-zoom{background:rgba(14,30,40,.85)}}
+:root[data-theme=dark] .ob-mode{background:rgba(255,255,255,.08)}
+:root[data-theme=dark] .ob-map-s,:root[data-theme=dark] .ob-sea,:root[data-theme=dark] .ob-zin{background:#16384F;fill:#16384F}
+:root[data-theme=dark] .ob-cty{fill:#2A3B44;stroke:#3D525C}
+:root[data-theme=dark] .ob-ctyt{fill:#62757E}:root[data-theme=dark] .ob-sea-t{fill:#6F9BB8}
+:root[data-theme=dark] .ob-st{fill:#E8E1CF;stroke:#5B6B66}
+:root[data-theme=dark] .ob-zoom{background:rgba(14,30,40,.85)}

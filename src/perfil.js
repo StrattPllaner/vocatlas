@@ -242,79 +242,36 @@ var TROF=(function(){
   /* hoja de la punta */
   var e=pt(t1),ex=-Math.sin(t1),ey=Math.cos(t1);if(side>0)ex=-ex;s+=leaf(e[0],e[1],Math.atan2(ex,-ey)*57.3,7.5);
   return s+'</g>'}
- function art(c,uid,on,tier){var col=c.color||"#2F80ED",A=pfShade(col,-.12),AD=pfShade(col,-.45),G="url(#"+uid+"g)",lv=tier>=1&&tier<=3?tier:3,M=MET[lv],O=M.o;
-  var defs='<defs><linearGradient id="'+uid+'g" gradientUnits="userSpaceOnUse" x1="22" y1="8" x2="70" y2="92"><stop offset="0" stop-color="'+M.g[0]+'"/><stop offset=".3" stop-color="'+M.g[1]+'"/><stop offset=".7" stop-color="'+M.g[2]+'"/><stop offset="1" stop-color="'+M.g[3]+'"/></linearGradient>'+
-   '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="'+M.sh+'" stop-opacity="0"/><stop offset="1" stop-color="'+M.sh+'" stop-opacity=".34"/></linearGradient>'+
-   '<linearGradient id="'+uid+'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
-   '<linearGradient id="'+uid+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A643C"/><stop offset=".55" stop-color="#6E4224"/><stop offset="1" stop-color="#4E2D16"/></linearGradient>'+
-   '<linearGradient id="'+uid+'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+pfShade(col,-.25)+'"/><stop offset="1" stop-color="'+pfShade(col,-.55)+'"/></linearGradient>'+
-   '<radialGradient id="'+uid+'h"><stop offset="0" stop-color="#FFE48A" stop-opacity=".75"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient></defs>';
-  var src=S[c.id]||CUP,body=src.replace(/\{G\}/g,G).replace(/\{AD\}/g,AD).replace(/\{A\}/g,A).replace(/#7A4E0C/g,O);
-  var raw=src.replace(/\{G\}|\{AD\}|\{A\}/g,"#000");
-  var ST=' stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';var rim=raw.replace(/<path[^>]*fill="none"[^>]*\/>/g,'').replace(/<path(?![^>]*fill=)[^>]*\/>/g,'').replace(/ stroke-width="[^"]*"/g,'');
-  /* el objeto crece con cada nivel (se escala desde su base) y el pedestal se vuelve más grande y más rico */
-  var sc=[0,.8,.9,1][lv],tf='translate(50 88) scale('+sc+') translate(-50 -88)';
-  var stars='';for(var k=0;k<3;k++){var x=50+(k-1)*7;stars+=star(x,104.6,2.6,k<lv?M.d[1]:"rgba(0,0,0,.18)")}
-  var ped='<ellipse cx="50" cy="118.2" rx="'+[0,26,31,35][lv]+'" ry="2.2" fill="#1B1206" opacity=".22"/>';
-  if(lv===1){/* bronce: un bloque de madera sencillo con su placa */
-   ped+='<path d="M36 86.5H64L62 91H38Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.1" stroke-linejoin="round"/>'+
-    '<rect x="30" y="91" width="40" height="21" rx="1.5" fill="url(#'+uid+'w)"/><path d="M30 91.6H70" stroke="#C08A5A" stroke-width="1"/>'+
-    '<rect x="37" y="99.8" width="26" height="9" rx="1.6" fill="'+G+'" stroke="'+O+'" stroke-width=".8"/>'+stars+
-    '<path d="M26 112H74L76 118H24Z" fill="#4E2D16"/>'}
-  else{/* plata y oro: collar, tapa del color de la carrera, madera, placa y base; el oro suma molduras doradas */
-   ped+='<path d="M33 86H67L65 92H35Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 87.6H60" stroke="'+M.hi+'" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>'+
-    '<path d="M24 92H76L79 98H21Z" fill="url(#'+uid+'p)"/><path d="M25 93.2H75" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>'+
-    '<rect x="24" y="98" width="52" height="13" fill="url(#'+uid+'w)"/><path d="M24 98H76" stroke="#C08A5A" stroke-width="1"/><path d="M27 100V109M73 100V109" stroke="#3A200E" stroke-opacity=".35" stroke-width="1.2"/>'+
-    '<rect x="36" y="100" width="28" height="9.4" rx="1.6" fill="'+G+'" stroke="'+O+'" stroke-width=".8"/>'+stars+
-    '<path d="M19 111H81L83 118H17Z" fill="url(#'+uid+'p)"/><path d="M20 112.2H80" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>'+
-    (lv===3?'<rect x="21" y="96.6" width="58" height="2.4" rx="1.2" fill="'+G+'" stroke="'+O+'" stroke-width=".6"/><rect x="18" y="109.8" width="64" height="2.4" rx="1.2" fill="'+G+'" stroke="'+O+'" stroke-width=".6"/>'+
-     '<circle cx="28.5" cy="104.5" r="2.2" fill="'+A+'" stroke="'+O+'" stroke-width=".7"/><circle cx="71.5" cy="104.5" r="2.2" fill="'+A+'" stroke="'+O+'" stroke-width=".7"/>':'')}
-  /* detrás: laurel (plata y oro) y un halo que gira (oro) */
-  var back=(lv===3?'<g class="tf-halo"><circle cx="50" cy="48" r="44" fill="url(#'+uid+'h)"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){return '<path d="M50 48L'+(50+46*Math.cos(i*Math.PI/6-.09)).toFixed(1)+' '+(48+46*Math.sin(i*Math.PI/6-.09)).toFixed(1)+'L'+(50+46*Math.cos(i*Math.PI/6+.09)).toFixed(1)+' '+(48+46*Math.sin(i*Math.PI/6+.09)).toFixed(1)+'Z" fill="#FFE48A" opacity=".28"/>'}).join("")+'</g>':'')+
-   (lv>=2?laurel(-1,M.g[1],O,lv===3?7:5)+laurel(1,M.g[1],O,lv===3?7:5):'');
-  /* ===== evolución: fase 1 placa de escudo (bronce), fase 2 copa (plata), fase 3 escultura (oro) ===== */
-  var LW=' stroke-linejoin="round" stroke-linecap="round"';
-  var emb=function(cx,cy,k){var bb=src.replace(/\{G\}/g,lv===1?M.g[2]:M.g[1]).replace(/\{A\}/g,lv===1?M.g[2]:A).replace(/\{AD\}/g,lv===1?M.d[1]:AD).replace(/#7A4E0C/g,O),w=(1.25/k).toFixed(2);
-   return '<g transform="translate('+cx+' '+cy+') scale('+k+') translate(-50 -48)"><g transform="translate(2 2.6)" stroke-width="'+w+'"'+LW+'>'+solid(raw,M.d[1],M.d[1])+'</g><g stroke="'+O+'" stroke-width="'+w+'"'+LW+'>'+bb+'</g></g>'};
-  var rib=function(y){return '<path d="M15 '+(y+1)+'L23 '+(y-1)+'L22 '+(y+5)+'L26 '+(y+11)+'L14 '+(y+10)+'L17 '+(y+5)+'Z" fill="'+AD+'" stroke="'+O+'" stroke-width="1"/><path d="M85 '+(y+1)+'L77 '+(y-1)+'L78 '+(y+5)+'L74 '+(y+11)+'L86 '+(y+10)+'L83 '+(y+5)+'Z" fill="'+AD+'" stroke="'+O+'" stroke-width="1"/>'+
-   '<path d="M20 '+y+'Q50 '+(y-5)+' 80 '+y+'L80 '+(y+8)+'Q50 '+(y+3)+' 20 '+(y+8)+'Z" fill="'+A+'" stroke="'+O+'" stroke-width="1.1"/><path d="M23 '+(y+2)+'Q50 '+(y-2.6)+' 77 '+(y+2)+'" stroke="#fff" stroke-opacity=".35" stroke-width="1" fill="none"/>'};
-  if(lv===1){
-   var SHD="M21 10H79V48C79 72 66 86 50 96C34 86 21 72 21 48Z";
-   var plq='<ellipse cx="50" cy="117" rx="24" ry="2.2" fill="#1B1206" opacity=".22"/>'+
-    '<path d="M42 94L37 115H63L58 94Z" fill="#4E2D16" stroke="#2E1A0B" stroke-width="1.2" stroke-linejoin="round"/><rect x="33" y="112" width="34" height="5" rx="2" fill="#6E4224" stroke="#2E1A0B" stroke-width="1.1"/>'+
-    '<path d="'+SHD+'" transform="translate(1.6 2.4)" fill="#2E1A0B" opacity=".35"/>'+
-    '<path d="'+SHD+'" fill="url(#'+uid+'w)" stroke="#2E1A0B" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 13H76" stroke="#C08A5A" stroke-width="1.2" stroke-linecap="round"/>'+
-    '<path d="'+SHD+'" transform="translate(50 50) scale(.8) translate(-50 -50)" fill="'+G+'" stroke="'+O+'" stroke-width="1.6" stroke-linejoin="round"/>'+
-    '<path d="'+SHD+'" transform="translate(50 50) scale(.8) translate(-50 -50)" fill="url(#'+uid+'s)"/>'+
-    '<path d="M29 17V46C29 62 37 74 50 82" transform="translate(50 50) scale(.92) translate(-50 -50)" stroke="'+M.hi+'" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>'+
-    emb(50,42,.5)+
-    [[25.5,15],[74.5,15],[50,91]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.8" fill="'+M.g[1]+'" stroke="#2E1A0B" stroke-width=".8"/>'}).join("")+
-    rib(70)+star(50,73.6,3,M.g[1]);
-   return defs+plq+(on?'<g class="tf-lit"><path d="'+SHD+'" transform="translate(50 50) scale(.8) translate(-50 -50)" fill="none"/></g>':'')}
-  if(lv===2){
-   var BOWL="M23 14H77C77 45 65 60 50 62C35 60 23 45 23 14Z";
-   var cup='<ellipse cx="50" cy="118.2" rx="31" ry="2.2" fill="#1B1206" opacity=".22"/>'+laurel(-1,M.g[1],O,5)+laurel(1,M.g[1],O,5)+
-    /* asas: contorno grueso y metal encima */
-    '<path d="M25 20C9 18 9 46 33 51M75 20C91 18 91 46 67 51" stroke="'+O+'" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="M25 20C9 18 9 46 33 51M75 20C91 18 91 46 67 51" stroke="'+M.g[2]+'" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M23 21.5C13 22 13 40 28 47M77 21.5C87 22 87 40 72 47" stroke="'+M.hi+'" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/>'+
-    '<path d="'+BOWL+'" transform="translate(1.6 2.2)" fill="'+M.d[1]+'"/><path d="'+BOWL+'" fill="'+G+'" stroke="'+O+'" stroke-width="1.6" stroke-linejoin="round"/><path d="'+BOWL+'" fill="url(#'+uid+'s)"/>'+
-    '<path d="M29 18C29 38 35 50 44 56" stroke="'+M.hi+'" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>'+
-    '<ellipse cx="50" cy="14" rx="27" ry="5" fill="'+M.d[0]+'" stroke="'+O+'" stroke-width="1.5"/><ellipse cx="50" cy="13.4" rx="23" ry="3.4" fill="'+M.d[1]+'"/>'+
-    /* medallón del color de la carrera con el objeto en relieve */
-    '<circle cx="50" cy="36" r="15.5" fill="url(#'+uid+'p)" stroke="'+O+'" stroke-width="1.4"/><circle cx="50" cy="36" r="13.4" fill="none" stroke="'+M.g[1]+'" stroke-width="1.1"/>'+emb(50,36.6,.29)+
-    '<path d="M44 61H56L53.5 70H46.5Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="50" cy="71" rx="7.4" ry="2.8" fill="'+G+'" stroke="'+O+'" stroke-width="1.3"/>'+
-    '<path d="M41 74H59L64 83H36Z" fill="'+G+'" stroke="'+O+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M43 76H55" stroke="'+M.hi+'" stroke-width="1.1" stroke-linecap="round"/>'+
-    /* moño del color de la carrera atado al asa */
-    '<path d="M14 30L9 46L14 43L16 48L18 32Z" fill="'+AD+'" stroke="'+O+'" stroke-width=".9" stroke-linejoin="round"/><circle cx="15" cy="30" r="3" fill="'+A+'" stroke="'+O+'" stroke-width=".9"/>';
-   return defs+cup+ped+(on?'<g class="tf-spks">'+spark(84,10,3,.3)+spark(14,62,2.4,1.4)+'</g>':'')}
-  /* oro: la escultura completa, con roseta del color de la carrera en el pedestal */
-  ped+='<circle cx="50" cy="104.6" r="6" fill="'+A+'" stroke="'+O+'" stroke-width=".9"/><circle cx="50" cy="104.6" r="3.6" fill="'+G+'" stroke="'+O+'" stroke-width=".7"/>'+star(50,104.6,2.3,M.d[1])+
-   '<path d="M46 109L44 116L47 114.6L49 117L50 110M54 109L56 116L53 114.6L51 117L50 110" fill="'+AD+'" stroke="'+O+'" stroke-width=".7" stroke-linejoin="round"/>';
-  var mask='<mask id="'+uid+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+' transform="'+tf+'">'+solid(raw,"#fff","#fff")+'</g></mask>';
-  var depth='<g transform="'+tf+' translate(1.6 2.2)"'+ST+'>'+solid(raw,M.d[0],M.d[1])+'</g>';
-  var obj='<g class="tf-obj" stroke="'+O+'"'+ST+' transform="'+tf+'">'+body+'</g>';
-  var light='<g mask="url(#'+uid+'k)" class="tf-lit"><rect x="0" y="0" width="100" height="92" fill="url(#'+uid+'s)"/><g transform="'+tf+'"><g transform="translate(1.1 1.4)" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none",M.sh).replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".28"')+'</g><g transform="translate(-.9 -1.1)" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+solid(rim,"none",M.hi).replace(/<(path|rect|circle|ellipse)/g,'<$1 stroke-opacity=".75"')+'</g></g>'+(on?'<rect class="tf-sheen" x="-40" y="0" width="22" height="92" fill="url(#'+uid+'b)" transform="skewX(-18)"/>':'')+'</g>';
-  var sp=on&&lv>=2?'<g class="tf-spks">'+spark(16,22,4,0)+spark(86,34,3,.9)+(lv===3?spark(80,12,2.4,1.7)+spark(20,62,2.2,2.3):'')+'</g>':'';
-  return defs+back+mask+ped+depth+obj+light+sp}
+ /* v130: trofeos rehechos como UNA familia plana (el estilo de Rumbo: color liso, contorno de tinta, una luz y una sombra).
+    Antes cada nivel era un objeto distinto (escudo de bronce, copa de plata, escultura de oro) con degradados, laureles y moños:
+    se veía recargado y no parecía una colección. Ahora siempre es la escultura de la carrera sobre su pedestal del color de la
+    carrera; al subir de nivel cambia el metal, la escultura crece, el pedestal se ensancha y gana estrellas; el oro brilla. */
+ var FM={1:{b:"#DE9A62",s:"#B06A35",l:"#F8D3AE",k:"#5A2C10"},2:{b:"#D9E2EB",s:"#A3B2C3",l:"#FFFFFF",k:"#3A4656"},3:{b:"#F8CB4A",s:"#D99B1C",l:"#FFF2BC",k:"#6A3F08"}};
+ function art(c,uid,on,tier){var col=c.color||"#2F80ED",lv=tier>=1&&tier<=3?tier:3,F=FM[lv],K=F.k,A=pfShade(col,-.08),AD=pfShade(col,-.42),AL=pfShade(col,.35);
+  var src=S[c.id]||CUP,body=src.replace(/\{G\}/g,F.b).replace(/\{AD\}/g,AD).replace(/\{A\}/g,A).replace(/#7A4E0C/g,K).replace(/#FFE7A0|#FFE08A/g,F.l).replace(/#D9A23A/g,F.s);
+  var raw=src.replace(/\{G\}|\{AD\}|\{A\}/g,"#000"),ST=' stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"';
+  var sc=[0,.74,.86,1][lv],dy={computacion:14,enfermeria:18}[c.id]||0,tf='translate(50 88) scale('+sc+') translate(-50 '+(-88+dy)+')';
+  /* pedestal: cuello de metal, bloque del color de la carrera, placa con estrellas y zoclo */
+  var W=[0,34,44,54][lv],x0=50-W/2,stars="";
+  for(var k=0;k<3;k++)stars+=star(50+(k-1)*7.4,103.2,2.7,k<lv?K:"rgba(0,0,0,.16)");
+  var ped='<ellipse cx="50" cy="118.4" rx="'+(W/2+4)+'" ry="2.3" fill="#14323F" opacity=".16"/>'+
+   '<rect x="40" y="85.6" width="20" height="6" rx="1.6" fill="'+F.b+'" stroke="'+K+'" stroke-width="1.5"/><path d="M42.6 87.6H50" stroke="'+F.l+'" stroke-width="1.4" stroke-linecap="round"/>'+
+   '<rect x="'+x0+'" y="91.4" width="'+W+'" height="20" rx="3" fill="'+A+'" stroke="'+K+'" stroke-width="1.6"/>'+
+   '<path d="M'+(x0+W*.62)+' 92.2H'+(x0+W-1.4)+'V110.6H'+(x0+W*.62)+'Z" fill="'+AD+'" opacity=".35"/><path d="M'+(x0+3)+' 94.4H'+(x0+W*.4)+'" stroke="'+AL+'" stroke-width="1.6" stroke-linecap="round"/>'+
+   '<rect x="39" y="98.6" width="22" height="9.2" rx="2" fill="'+F.b+'" stroke="'+K+'" stroke-width="1.2"/>'+stars+
+   '<rect x="'+(x0-3)+'" y="111" width="'+(W+6)+'" height="6" rx="2" fill="'+AD+'" stroke="'+K+'" stroke-width="1.5"/>';
+  /* atrás: el oro lleva rayos suaves que giran */
+  var back=lv===3?'<g class="tf-halo" opacity=".55">'+[0,1,2,3,4,5,6,7].map(function(i){var a=i*Math.PI/4,d=.16;return '<path d="M50 48L'+(50+48*Math.cos(a-d)).toFixed(1)+' '+(48+48*Math.sin(a-d)).toFixed(1)+'L'+(50+48*Math.cos(a+d)).toFixed(1)+' '+(48+48*Math.sin(a+d)).toFixed(1)+'Z" fill="'+F.l+'"/>'}).join("")+'</g>':'';
+  /* la escultura: grosor (copia corrida en el tono sombra), el objeto plano con su contorno, y encima una luz en el borde
+     de arriba a la izquierda y una sombra lisa en la mitad de abajo a la derecha, recortadas a su silueta */
+  var mask='<mask id="'+uid+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+' transform="'+tf+'">'+solid(raw,"#fff","#fff")+'</g></mask>'+
+   '<mask id="'+uid+'r" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="92"><g'+ST+' transform="'+tf+'">'+solid(raw,"#fff","#fff")+'<g transform="translate(1.8 2)">'+solid(raw,"#000","#000")+'</g></g></mask>';
+  var depth='<g transform="'+tf+' translate(1.8 2.4)"'+ST+'>'+solid(raw,F.s,F.s)+'</g>';
+  var obj='<g class="tf-obj" stroke="'+K+'"'+ST+' transform="'+tf+'">'+body+'</g>';
+  var lit='<g class="tf-lit"><rect mask="url(#'+uid+'r)" x="0" y="0" width="100" height="92" fill="'+F.l+'" opacity=".9"/>'+
+   '<path mask="url(#'+uid+'k)" d="M100 22L22 100H100Z" fill="'+F.s+'" opacity=".28"/></g>';
+  var sp=on&&lv>=2?'<g class="tf-spks">'+spark(84,14,3.4,.3)+spark(15,58,2.6,1.4)+(lv===3?spark(20,16,2.4,2.1):'')+'</g>':'';
+  return back+mask+ped+depth+obj+lit+sp}
  return {art:art,MET:MET,has:function(id){return !!S[id]},ids:Object.keys(S)};
 })();
 var TFN=0;
@@ -461,7 +418,7 @@ var PF_GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 function ajHTML(){var NP=S.pick.length,nt=S.interests.length+S.custom.length,en=edoName();
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
- var go=(S.edoGo||[]).filter(edoOk).map(function(id){return id==="CMX"?"CDMX":"Morelos"}).join(" y ");
+ var go=(S.edoGo||[]).filter(function(id){return !!edoById(id)}).map(function(id){return id==="CMX"?"CDMX":edoById(id).n}).join(", ");
  return '<p class="aj-h">Tú</p>'+
   r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
   r2("edoRow","globe","Mis estados",(en?"Vives en "+esc(en):"Sin elegir")+(go?" · estudiar en "+go:""),"#2E9E62")+
