@@ -169,3 +169,13 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - LA boca (`.rk-m1`): se dibuja en cada cuadro con [ancho, comisuras, apertura, lado, ondas, lengua de fuera] (`mo` en cada gesto de `FX`). Abierta muestra dientes arriba y lengua abajo recortados a su forma; cerrada es una línea con hoyuelos si sonríe. Al hablar se abre y se cierra esta misma boca según la letra (cerrada en m/b/p, redonda en o/u, con dientes en f/v). Reemplaza a la sonrisa del dibujo, la barbilla, las bocas sueltas y la boca de hablar.
 - Razón de cada gesto espontáneo (`CZM`): burbuja de pensamiento con ícono (foco → emocionado, «ja ja» → riendo, corazón → tímido, estrella → presumido, puntos → pensativo, pastel → travieso, nota → contento) o una mariposa que Rumbo sigue con la mirada (curioso, asombrado, sorprendido); el guiño es porque te mira. La razón llega medio segundo antes que la cara. No sale en Rumbos de menos de 70 px.
 - La prueba `svg-xml.mjs` atrapó un grupo sin cerrar antes de publicar.
+
+## v120: pasaporte de verdad
+- Al CAMBIAR algo que ya tenías (pasaporte en edición) te quedas en esa hoja: Rumbo avisa «¡Listo, cambiado!» y aparece «Guardado · Ver mi pasaporte». Contestar algo nuevo sigue pasando solo a lo que falta.
+- Fuera la cuadrícula diagonal de fondo (DESIGN.md). Papel con guilloche, tinta con sombra dura en lugar de sombras difusas.
+- Fila de sellos: tira de papel; cada sello ganado es tinta (aro doble y girado); el alfiler del mapa marca la hoja en la que vas.
+- Globo de Rumbo de historieta (tinta y colita). Cada tarjeta es una hoja del pasaporte: orilla perforada, «Hoja 2 de 5 · Ubicación», campo de texto «a máquina».
+- Pasaporte abierto: campos numerados y en dos idiomas, datos en letra de máquina, roseta de guilloche tras la foto, foto fantasma (compu), banda de la línea de máquina, número de página, costura entre las hojas (vertical en compu) y «Sellos · Visas».
+- Sellador nuevo: pomo de madera torneado con veta, cuello con anillos, virola de latón con tornillos y hule entintado; al caer deja un anillo de tinta.
+- Final con todo listo: Rumbo con el pulgar arriba junto a la cara (antes las dos manos flotaban sobre la cabeza).
+- Arreglo: en el primer cuadro el tiempo podía salir negativo y la pose de contar pedía el dedo −1 (error de JS ocasional).

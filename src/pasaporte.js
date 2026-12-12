@@ -51,7 +51,7 @@ var PAS=(function(){
  var GRADES=[["sec3","3.º de secu","Secundaria"],["p1","1.º de prepa","Prepa"],["p2","2.º de prepa","Prepa"],["p3","3.º de prepa","Prepa"],["fin","Terminé la prepa","Después"],["uni","Ya en la uni","Universidad"]];
  var AGES=[12,13,14,15,16,17,18,19,20,21,22];
  var FLAG={MOR:"#2F80ED",CMX:"#2F86C6"};
- var cur=-1,ed=false,busy=false,closing=false,MP=null,wiping=false;
+ var cur=-1,ed=false,busy=false,closing=false,MP=null,wiping=false,edDone=false;
  function $p(s){return document.querySelector(s)}
  function off(){try{return localStorage.getItem("vocatlas_pas_fx")==="0"}catch(e){return false}}
  function rm(){return (typeof RM==="function"&&RM())||off()}
@@ -74,8 +74,11 @@ var PAS=(function(){
  function rbm(m,a){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof mood==="function")try{mood(rb,m,a)}catch(e){}}
 
  /* ---------- armazón: escena a pantalla completa + fila de sellos + Rumbo ---------- */
- function dock(){return SC.map(function(x,i){var d=done(i);return '<button type="button" class="pv-slot'+(d?' got':'')+(i===cur?' cur':'')+'" data-i="'+i+'" style="--c:'+x.c+'" aria-label="'+x.t+(d?', listo':x.req?', falta':', opcional')+'"'+(i===cur?' aria-current="step"':'')+'>'+ico(i)+'<span>'+x.t+'</span></button>'}).join("")+
-  '<button type="button" class="pv-slot pv-end'+(cur>=SC.length?' cur':'')+(ready()?' got':'')+'" data-i="'+SC.length+'" aria-label="Ver mi pasaporte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10.5" r="3.2"/><path d="M9 16.5h6"/></svg><span>Pasaporte</span></button>'}
+ var ROT=[-9,7,-5,10,-7,5];
+ function dock(){return SC.map(function(x,i){var d=done(i);return '<button type="button" class="pv-slot'+(d?' got':'')+(i===cur?' cur':'')+'" data-i="'+i+'" style="--c:'+x.c+';--rot:'+ROT[i]+'deg" aria-label="'+x.t+(d?', listo':x.req?', falta':', opcional')+'"'+(i===cur?' aria-current="step"':'')+'>'+(i===cur?PINC:'')+ico(i)+'<span>'+x.t+'</span></button>'}).join("")+
+  '<button type="button" class="pv-slot pv-end'+(cur>=SC.length?' cur':'')+(ready()?' got':'')+'" data-i="'+SC.length+'" aria-label="Ver mi pasaporte" style="--rot:'+ROT[5]+'deg">'+(cur>=SC.length?PINC:'')+'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10.5" r="3.2"/><path d="M9 16.5h6"/></svg><span>Pasaporte</span></button>'}
+ /* «estás aquí»: el alfiler del mapa marca la hoja en la que vas */
+ var PINC='<i class="pv-here" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M12 29C12 29 3 18.6 3 11.6A9 9 0 0 1 21 11.6C21 18.6 12 29 12 29Z" fill="#C2533A" stroke="#14323F" stroke-width="1.8"/><circle cx="12" cy="11.4" r="3.4" fill="#FFFDF7"/></svg></i>';
  function shell(edit){
   ed=!!edit;cur=-1;closing=false;
   var hi=ed?'Cambia lo que quieras. Toca un sello de arriba.':nk()?'¡Hola otra vez, '+esc(nk())+'!':'¡Hola! Soy Rumbo. Vamos a armar tu pasaporte.';
@@ -118,7 +121,7 @@ var PAS=(function(){
   v:function(t,tk){return {R:{x:83,y:15+1.5*wv(t,3.2),r:-84+6*wv(t,4.4),p:"visera"},L:GRIP,face:["amazed","curious","determined","happy"],look:null,up:1}},
   /* pasaporte: completo = festeja con las dos manos arriba; si falta algo, señala hacia abajo lo que falta, pensativo */
   fin:function(t,tk){if(!ready()){var tp=Math.max(0,wv(t,.5))*burst(t,1.4,2);return {R:{x:90,y:66+3*tp,r:160,p:"uno"},L:GRIP,face:["think","worried","curious","happy"],look:null}}
-   var sh=wv(t,.5);return {R:{x:97,y:8,r:18+14*sh,p:"celebra"},L:{x:3,y:8,r:-18-14*sh,p:"celebra"},face:["excited","laugh","proud","joy"],look:null}}};
+   var sh=Math.max(0,wv(t,.7))*burst(t,1.4,1.6);return {R:{x:92,y:40-5*sh,r:14+10*sh,p:"pulgar"},L:GRIP,face:["excited","proud","laugh","joy"],look:null}}};
  var PO={raf:0,t0:0,k:"",H:null,fi:0,fT:0,sq:0};
  function poEls(){var av=document.querySelector("#pv .pv-av");if(!av)return null;return {av:av,rb:av.querySelector(".pv-pk .rb"),R:av.querySelector(".pv-gl-pt"),L:av.querySelector(".pv-gl-grip")}}
  function poSet(el,h){var dr=Math.max(-16,Math.min(16,-(h.vx||0)*.55)),sc=1+(h.sc||0);el.style.left=h.x.toFixed(2)+"%";el.style.top=h.y.toFixed(2)+"%";
@@ -132,7 +135,7 @@ var PAS=(function(){
   if(rm()){var f2=F(0,0);["R","L"].forEach(function(s){var h=f2[s],el=E[s];if(!el)return;poSet(el,h);RUMBO.handTo(el.querySelector(".rbh"),h.p,0)});return}
   if(!PO.raf)PO.raf=requestAnimationFrame(poFrame)}
  function poFrame(now){PO.raf=0;var E=poEls();if(!E||!E.rb){PO.H=null;return}
-  var t=(now-PO.t0)/1000,F=POSE[PO.k]||POSE.n,tk=E.rb.classList.contains("talking"),tg=F(t,tk),dt=Math.min(.05,(now-(PO.last||now))/1000);PO.last=now;
+  var t=Math.max(0,(now-PO.t0)/1000),F=POSE[PO.k]||POSE.n,tk=E.rb.classList.contains("talking"),tg=F(t,tk),dt=Math.min(.05,(now-(PO.last||now))/1000);PO.last=now;
   ["R","L"].forEach(function(s){var h=PO.H[s],g=tg[s],el=E[s];if(!el)return;
    /* al hablar, la mano que gesticula marca el ritmo (sube un poco con cada frase) */
    var gy=g.y+(s==="R"&&tk&&PO.k!=="fin"?-2.4*Math.abs(wv(t,.42)):0),gr=g.r+(s==="R"&&tk?4*wv(t,.84):0);
@@ -170,13 +173,29 @@ var PAS=(function(){
 
  /* ---------- el sello vuela desde lo que elegiste hasta su lugar arriba ---------- */
  /* el sellador: mango de madera, base y el hule entintado del color del sello */
- function stamperHTML(c){return '<svg viewBox="0 0 80 100" aria-hidden="true"><g stroke="#3A2416" stroke-width="2.2" stroke-linejoin="round"><path d="M32 30h16l3 32H29Z" fill="#8F5A33"/><circle cx="40" cy="19" r="15" fill="#B47744"/><ellipse cx="34.5" cy="13.5" rx="5" ry="3.4" fill="#D9A06C" stroke="none"/>'+
-  '<rect x="17" y="59" width="46" height="9" rx="3" fill="#1C3A5E"/><rect x="9" y="66" width="62" height="18" rx="4" fill="#24507F"/><rect x="11" y="84" width="58" height="7" rx="2" fill="'+c+'"/></g><path d="M14 70h52" stroke="rgba(255,255,255,.25)" stroke-width="2.5" stroke-linecap="round"/></svg>'}
+ /* el sellador: pomo de madera torneado (con veta y brillo), cuello con anillos, virola de latón con tornillos,
+    bloque de madera oscura y el hule entintado del color del sello (con el dibujo del sello asomando) */
+ var STN=0;
+ function stamperHTML(c){var k="pvst"+(++STN);
+  return '<svg viewBox="0 0 80 112" aria-hidden="true"><defs><radialGradient id="'+k+'w" cx="38%" cy="30%" r="70%"><stop offset="0" stop-color="#E2A56B"/><stop offset=".55" stop-color="#B0703F"/><stop offset="1" stop-color="#7A4523"/></radialGradient>'+
+   '<linearGradient id="'+k+'b" x1="0" x2="1"><stop offset="0" stop-color="#B8892F"/><stop offset=".35" stop-color="#F2D48A"/><stop offset=".6" stop-color="#D9AE52"/><stop offset="1" stop-color="#9C7224"/></linearGradient>'+
+   '<linearGradient id="'+k+'n" x1="0" x2="1"><stop offset="0" stop-color="#8A532C"/><stop offset=".4" stop-color="#C78A55"/><stop offset="1" stop-color="#7A4523"/></linearGradient></defs>'+
+   '<g stroke="#3A2416" stroke-width="2" stroke-linejoin="round">'+
+   '<path d="M33 33Q31 40 35 45Q30 50 29 57H51Q50 50 45 45Q49 40 47 33Z" fill="url(#'+k+'n)"/>'+
+   '<circle cx="40" cy="19" r="16" fill="url(#'+k+'w)"/>'+
+   '<rect x="23" y="56" width="34" height="8" rx="2" fill="url(#'+k+'b)"/>'+
+   '<path d="M11 66Q11 63 14 63H66Q69 63 69 66V82H11Z" fill="#6B3D22"/>'+
+   '<rect x="9" y="82" width="62" height="7" rx="2" fill="#2E2A28"/>'+
+   '<path d="M11 89H69V93Q69 95 67 95H13Q11 95 11 93Z" fill="'+c+'"/></g>'+
+   '<path d="M28 13Q31 8 37 7" stroke="#F6D2A8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/><path d="M27 22Q33 27 44 28M30 28Q38 32 49 30" stroke="#7A4523" stroke-width="1" fill="none" opacity=".45"/>'+
+   '<path d="M33.5 40H46.5M31 50H49" stroke="#5E361C" stroke-width="1.2" opacity=".6"/><circle cx="28" cy="60" r="1.3" fill="#7A5A1C"/><circle cx="52" cy="60" r="1.3" fill="#7A5A1C"/>'+
+   '<path d="M15 66H65" stroke="#8C5634" stroke-width="2" stroke-linecap="round"/><path d="M18 73H62" stroke="#5A321B" stroke-width="1" opacity=".5"/>'+
+   '<path d="M20 91.5H34M40 91.5H60" stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-linecap="round"/><path d="M24 95V98.6M52 95V97.8" stroke="'+c+'" stroke-width="1.6" stroke-linecap="round"/></svg>'}
  /* baja sobre el lugar, presiona (ahí aparece la tinta), y se levanta */
  function press(host,el,c,w,cb){if(!el||!host)return;var hr=host.getBoundingClientRect(),r=el.getBoundingClientRect(),t=document.createElement("span");t.className="pv-stamper";t.innerHTML=stamperHTML(c);
   t.style.left=(r.left-hr.left+r.width/2)+"px";t.style.top=(r.top-hr.top+r.height/2+w*.1)+"px";t.style.width=w+"px";host.appendChild(t);
   var an=t.animate([{transform:"translate(-50%,-190%) rotate(-12deg)",opacity:0},{transform:"translate(-50%,-135%) rotate(4deg)",opacity:1,offset:.32},{transform:"translate(-50%,-100%) scale(1.04,.9)",offset:.52},{transform:"translate(-50%,-100%) scale(1.04,.9)",offset:.64},{transform:"translate(-50%,-150%) rotate(-6deg)",opacity:1,offset:.84},{transform:"translate(-40%,-200%) rotate(-14deg)",opacity:0}],{duration:820,easing:"cubic-bezier(.45,0,.35,1)"});
-  setTimeout(function(){if(el.isConnected)cb&&cb()},430);an.onfinish=function(){t.remove()};setTimeout(function(){if(t.isConnected)t.remove()},1300)}
+  setTimeout(function(){if(el.isConnected){cb&&cb();var th=document.createElement("i");th.className="pv-thump";th.style.left=(r.left-hr.left+r.width/2)+"px";th.style.top=(r.top-hr.top+r.height/2)+"px";th.style.setProperty("--c",c);host.appendChild(th);setTimeout(function(){th.remove()},600)}},430);an.onfinish=function(){t.remove()};setTimeout(function(){if(t.isConnected)t.remove()},1300)}
  function earn(i,from){
   var slot=$p('.pv-slot[data-i="'+i+'"]');dockUpd();slot=$p('.pv-slot[data-i="'+i+'"]');if(!slot)return;
   if(rm()||!from){sf("stamp");return}
@@ -204,10 +223,11 @@ var PAS=(function(){
  function go(i,quick){
   if(MP&&MP.raf)cancelAnimationFrame(MP.raf);
   var first=cur<0;
-  function draw(){cur=i;var sc=$p("#pvSc"),pv=$p("#pv");if(!sc)return;MP=null;
+  function draw(){cur=i;edDone=i<SC.length&&done(i);var sc=$p("#pvSc"),pv=$p("#pv");if(!sc)return;MP=null;
    pv.setAttribute("data-k",i<SC.length?SC[i].k:"fin");
    var av=$p(".pv-av"),arb=av&&av.querySelector(".rb");if(arb){if(i===3)arb.setAttribute("data-look",".pv-big");else arb.removeAttribute("data-look")}if(av&&!first&&!rm()){av.classList.remove("rise");void av.offsetWidth;av.classList.add("rise")}poStart();
    sc.innerHTML=scene(i);dockUpd();bind(i);
+   var cd=sc.querySelector(".pv-card:not(.pv-card-f)");if(cd&&i<SC.length)cd.setAttribute("data-hoja","Hoja "+(i+1)+" de "+SC.length+" · "+SC[i].t);
    var f=sc.querySelector(".pv-focus");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:420);
    talkFor(i,first)}
   if(first||quick)draw();else wipe(draw);
@@ -219,7 +239,15 @@ var PAS=(function(){
   if(i===3)return talk("A ver… ¿cuántos años tienes? Desliza los números.","curious","tilt");
   if(i===4)return talk("¿Dónde te ves estudiando? Planta tu bandera.","happy","look");
   return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.",ready()?"happy":"think",ready()?"jump":null)}
- function advance(from,d){var n=nextOpen(from);setTimeout(function(){if(cur===from&&!closing)go(n)},rm()?200:(d||900))}
+ /* al contestar algo nuevo pasa sola a lo que falta; al CAMBIAR algo que ya tenías se queda en su página
+    (antes te mandaba al pasaporte completo cada vez) y Rumbo avisa que quedó guardado */
+ function advance(from,d){var n=nextOpen(from);
+  if(edDone){setTimeout(function(){if(cur!==from||closing)return;savedNote(from)},rm()?150:Math.min(d||900,700));return}
+  setTimeout(function(){if(cur===from&&!closing)go(n)},rm()?200:(d||900))}
+ function savedNote(from){talk(["¡Listo, cambiado!","Quedó guardado.","¡Hecho! Ya lo cambié."][Math.floor(Math.random()*3)],"happy","nod");
+  var sc=$p("#pvSc");if(!sc||sc.querySelector(".pv-saved"))return;var b=document.createElement("div");b.className="pv-saved";b.setAttribute("role","status");
+  b.innerHTML='<span>Guardado</span><button type="button" class="pv-saved-go">Ver mi pasaporte'+ARW+'</button>';sc.appendChild(b);
+  b.querySelector("button").onclick=function(){go(SC.length)}}
 
  /* ---------- escenas ---------- */
  function scene(i){
@@ -433,15 +461,18 @@ var PAS=(function(){
   var gr=S.grado?mrzClean(gradoTxt()).replace(/</g,""):"",go=(S.edoGo||[]).join("<");
   return pad("P<VOC<"+(mrzClean(nk())||"")+"<<")+"\n"+pad((typeof S.edad==="number"?S.edad:"")+"<"+(S.edo||"")+"<"+gr+"<"+go+"<<")}
  function finale(){var r=ready(),ph=typeof skinImg==="function"?skinImg(S.skin||""):(typeof rumboEl==="function"?rumboEl("happy"):'');
-  var row=function(i,lab,val){return '<button type="button" class="pv-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"+ Agregar")+'</b></button>'};
+  /* campos como en un pasaporte: número, etiqueta en dos idiomas y el dato «a máquina»; tocarlo lleva a su hoja */
+  var EN=["Name","Residence","Grade","Age","Destination"],NUM={0:1,2:2,3:3,1:4,4:5};
+  var row=function(i,lab,val){return '<button type="button" class="pv-f" data-i="'+i+'"><span><i>'+NUM[i]+'.</i> '+lab+' <em>/ '+EN[i]+'</em></span><b'+(val?'':' class="is-empty"')+'>'+esc(val?up(val):"+ Agregar")+'</b></button>'};
   return '<section class="pv-s pv-fin-s" aria-labelledby="pvQ"><h2 class="pv-q pv-qt pv-focus" id="pvQ" tabindex="-1">'+(r?'¡Tu pasaporte!':'Te falta poquito')+'</h2>'+
    '<svg class="pv-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="pvInkF" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="3" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>'+
    '<div class="pv-open'+(r?'':' is-miss')+(rm()?'':' pv-unf')+'" id="pvOpen">'+
-    '<div class="pv-pg pv-pgl"><header class="pp-hd">'+vlogo("pp-v")+'<b>Pasaporte de explorador</b><span>Vocatlas</span></header>'+
+    '<div class="pv-pg pv-pgl"><header class="pp-hd">'+vlogo("pp-v")+'<b>Pasaporte de explorador<small>Explorer passport</small></b><span>Vocatlas</span></header>'+
      '<div class="pp-main"><span class="pv-ph">'+ph+'<i class="pp-emb" aria-hidden="true"></i></span>'+
+     '<span class="pp-ghost" aria-hidden="true">'+ph+'</span>'+
      '<div class="pv-id">'+row(0,"Nombre",nk())+row(2,"Grado",gradoTxt())+row(3,"Edad",edadTxt())+row(1,"Vive en",edoTxt())+row(4,"Quiere estudiar en",goTxt())+'</div></div>'+
-     '<pre class="pp-mrz" aria-hidden="true">'+esc(mrz())+'</pre></div>'+
-    '<div class="pv-pg pv-pgr"><div class="pv-stamps">'+SC.map(function(x,i){var q=POS[i],st='--c:'+INK[i]+';--x:'+q[0]+'%;--y:'+q[1]+'%;--w:'+q[2]+'%;--r:'+q[3]+'deg;--d:'+(i*180)+'ms';
+     '<pre class="pp-mrz" aria-hidden="true">'+esc(mrz())+'</pre><i class="pp-n" aria-hidden="true">02</i></div>'+
+    '<div class="pv-pg pv-pgr"><span class="pp-vh" aria-hidden="true">Sellos · Visas</span><i class="pp-n" aria-hidden="true">03</i><div class="pv-stamps">'+SC.map(function(x,i){var q=POS[i],st='--c:'+INK[i]+';--x:'+q[0]+'%;--y:'+q[1]+'%;--w:'+q[2]+'%;--r:'+q[3]+'deg;--d:'+(i*180)+'ms';
       return done(i)?'<span class="pv-stp pv-stp'+i+'" style="'+st+'" role="img" aria-label="Sello: '+x.t+'">'+stampSVG(i)+'</span>':'<button type="button" class="pv-stp-e pv-stp'+i+'" data-i="'+i+'" style="'+st+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x.ic+'</svg><small>'+x.t+'</small></button>'}).join("")+'</div>'+
     (r?'<span class="pv-seal" id="pvSeal" aria-hidden="true"><svg viewBox="0 0 230 84"><g filter="url(#pvInkF)" fill="none" stroke="'+SEAL+'"><rect x="4" y="4" width="222" height="76" rx="10" stroke-width="4.5"/><rect x="12" y="12" width="206" height="60" rx="5" stroke-width="1.6"/></g><g filter="url(#pvInkF)" fill="'+SEAL+'">'+tx(115,47,"LISTO PARA ZARPAR",22,188,900,' letter-spacing="1"')+tx(115,64,"✦ APROBADO ✦",9,90,900,' letter-spacing="3"')+'</g></svg></span>':'')+'</div></div>'+
    rankBox()+
