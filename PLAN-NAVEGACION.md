@@ -145,3 +145,8 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 ## v114: revisión de caras
 - En «duda» había dos pares de cejas: un estilo viejo (`.rb[data-mood=think] .rk-fthink`) mostraba sus propias cejas encima de las nuevas. Se quitaron las viejas; queda su boca torcida.
 - Hablando con cara de duda salían dos bocas (la torcida y la que habla): ahora solo la que habla.
+
+## v115: manos, boca que lee y globos que se leen
+- Manos: cada dedo y la palma llevan su propio contorno interior (más delgado que el de la silueta), con una bola en el nudillo para que la articulación no dibuje raya. Así los dedos se separan aunque se encimen o se doblen (antes se fundían en una mancha). Dedos más largos, palma más angosta y puño acampanado.
+- Boca al hablar: cuatro formas que se cruzan según la letra (`data-v` en `.rk-mouth`): D abierta (a, e, i), O redonda (o, u), M labios juntos (m, b, p, pausas y consonantes casi cerradas), F con dientes (f, v). `plan()` marca la forma de cada letra.
+- «Como si lo leyera» (`habla.js`): las palabras del globo aparecen al ritmo de la boca (span `.rd-w` por palabra, solo nodos de texto). Con RM() el globo sale entero. Se sumó `.pz-say p` a los globos vigilados.

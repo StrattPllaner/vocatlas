@@ -9121,7 +9121,12 @@ var RUMBO=(function(){
   s+='<ellipse class="rk-fO" cx="114" cy="140" rx="8" ry="10" fill="currentColor" opacity="0"/>';
   /* cejas (solo aparecen en gestos fuertes) y chapitas */
   /* boca hablando: misma tinta que la cara, abierta en D con lengua; se abre y cierra desde arriba */
-  s+='<g data-p="talk" class="rk-mouth" cx="114" cy="133"><path d="M91 133Q114 126.5 137 133Q136 158 114 159.5Q92 158 91 133Z" fill="currentColor" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><path d="M101 151Q114 142 127 151Q122 157.6 114 157.8Q106 157.6 101 151Z" fill="#E86A6A"/></g>';
+  s+='<g data-p="talk" class="rk-mouth" cx="114" cy="133">'+
+   /* formas de boca (visemas) que se cruzan al leer: D abierta (a, e, i), O redonda (o, u), M cerrada (m, b, p y pausas), F con dientes (f, v) */
+   '<g data-v="D"><path d="M91 133Q114 126.5 137 133Q136 158 114 159.5Q92 158 91 133Z" fill="currentColor" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><path d="M101 151Q114 142 127 151Q122 157.6 114 157.8Q106 157.6 101 151Z" fill="#E86A6A"/></g>'+
+   '<g data-v="O" opacity="0"><ellipse cx="114" cy="144" rx="10.5" ry="12.5" fill="currentColor" stroke="currentColor" stroke-width="4.4"/><path d="M106.4 152Q114 147 121.6 152Q118.8 156.4 114 156.5Q109.2 156.4 106.4 152Z" fill="#E86A6A"/></g>'+
+   '<g data-v="M" opacity="0"><path d="M97 138Q114 143.5 131 138" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"/></g>'+
+   '<g data-v="F" opacity="0"><path d="M95 134Q114 129 133 134Q131.4 146.5 114 147.5Q96.6 146.5 95 134Z" fill="currentColor" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><path d="M99.4 134.6Q114 131.2 128.6 134.6L127.8 139.4Q114 137 100.2 139.4Z" fill="#FFFDF8"/></g></g>';
   s+='</g>';
   s+='<g data-p="sleep"><g class="rk-zz"><text x="70" y="36" font-size="7" font-weight="900" fill="'+col+'" opacity=".55">z</text><text x="75" y="29" font-size="5" font-weight="900" fill="'+col+'" opacity=".4">z</text></g></g>';
   return s}
@@ -9131,24 +9136,28 @@ var RUMBO=(function(){
     con un filtro (dilatar el alfa), así no aparecen costuras internas al doblar los dedos.
     Coordenadas locales: muñeca en (0,0), dedos hacia arriba; el pulgar queda del lado −x. */
  var HW="#FFFDF8",HS="#D6DCE8",HSD="#BCC5D6",HST="#C2CAD8";
- var HF=[{n:"t",x:-2.7,y:-3.6,a:-62,l1:3,l2:2.2},{n:"i",x:-2,y:-6.2,a:-9,l1:4,l2:2.6},{n:"m",x:0,y:-7,a:0,l1:4.4,l2:2.8},{n:"r",x:2,y:-6.3,a:9,l1:3.8,l2:2.4}];
+ var HF=[{n:"t",x:-2.9,y:-3.2,a:-58,l1:3.4,l2:2.6},{n:"i",x:-2.15,y:-6.1,a:-11,l1:4.6,l2:3.1},{n:"m",x:0,y:-6.8,a:-1,l1:5,l2:3.3},{n:"r",x:2.15,y:-6.2,a:10,l1:4.4,l2:2.9}];
+ /* contorno interior (más delgado que el de la silueta): cada dedo lleva el suyo, así se separan aunque se encimen o se doblen */
+ var HO="#4B2A13",HOW=.62;
  /* cápsula con su extremo de abajo centrado en el pivote (0,0): el nudillo es una articulación de bola,
     la base de cada segmento coincide con el extremo redondo del anterior y nunca se abre un hueco */
- var HR=1.4;
+ var HR=1.42;
  function capsule(L){var r=HR;return 'M'+(-r)+' 0V'+(-L+r)+'A'+r+' '+r+' 0 0 1 '+r+' '+(-L+r)+'V0A'+r+' '+r+' 0 0 1 '+(-r)+' 0Z'}
- function seg(L){return '<path class="hk-seg" d="'+capsule(L)+'" fill="'+HW+'"/><path d="M.42 0V'+(-L+1.3)+'Q1.4 '+(-L+1.6)+' 1.4 '+(-L+2.2)+'V0Z" fill="'+HS+'" opacity=".9"/>'}
+ function seg(L){return '<path class="hk-seg" d="'+capsule(L)+'" fill="'+HW+'" stroke="'+HO+'" stroke-width="'+HOW+'" paint-order="stroke"/><path d="M.5 0V'+(-L+1.4)+'Q1.5 '+(-L+1.7)+' 1.5 '+(-L+2.3)+'V0Z" fill="'+HS+'" opacity=".85"/>'}
+ /* bola del nudillo: tapa la orilla de abajo del segmento de la punta para que la articulación no dibuje una raya */
+ function knuckle(y){return '<circle cx="0" cy="'+y+'" r="'+(HR-.05)+'" fill="'+HW+'"/><path d="M.5 '+y+'A'+(HR-.05)+' '+(HR-.05)+' 0 0 1 '+(HR-.05)+' '+y+'Z" fill="'+HS+'" opacity=".85"/>'}
  function dbg(x,y){return '<circle class="hk-dbg" cx="'+x+'" cy="'+y+'" r=".45" fill="#E2434B"/>'}
- function handRig(id,side){var s='<filter id="'+id+'" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius=".72" result="d"/><feFlood flood-color="#4B2A13"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+ function handRig(id,side){var s='<filter id="'+id+'" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius=".42" result="d"/><feFlood flood-color="#4B2A13"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
   var f='';
   HF.forEach(function(q){f+='<g class="hk-'+q.n+'1 hk-p" data-px="'+q.x+'" data-py="'+q.y+'" data-a="'+q.a+'" data-l="'+q.l1+'" transform="rotate('+q.a+' '+q.x+' '+q.y+')"><g transform="translate('+q.x+' '+q.y+')">'+seg(q.l1)+
-   '<g class="hk-'+q.n+'2 hk-d" data-px="0" data-py="'+(-q.l1+HR)+'"><g transform="translate(0 '+(-q.l1+HR)+')">'+seg(q.l2+HR)+dbg(0,0)+'</g></g>'+dbg(0,0)+'</g></g>'});
-  var palm='<path class="hk-palm" d="M-4.3 -2.8C-4.7 -6.6 -2.7 -8.4 0 -8.4C2.7 -8.4 4.7 -6.6 4.3 -2.8C4 -.5 2.3 .7 0 .7C-2.3 .7 -4 -.5 -4.3 -2.8Z" fill="'+HW+'"/>'+
-   '<path d="M3.5 -6.2C4.5 -4.2 4.3 -1.2 2 .2C3.3 -1.6 3.7 -3.9 3.5 -6.2Z" fill="'+HS+'"/>'+
+   '<g class="hk-'+q.n+'2 hk-d" data-px="0" data-py="'+(-q.l1+HR)+'"><g transform="translate(0 '+(-q.l1+HR)+')">'+seg(q.l2+HR)+dbg(0,0)+'</g></g>'+knuckle(-q.l1+HR)+dbg(0,0)+'</g></g>'});
+  var palm='<path class="hk-palm" d="M-4.1 -3C-4.4 -6.5 -2.6 -7.9 0 -7.9C2.6 -7.9 4.4 -6.5 4.1 -3C3.8 -.8 2.3 .4 0 .4C-2.3 .4 -3.8 -.8 -4.1 -3Z" fill="'+HW+'" stroke="'+HO+'" stroke-width="'+HOW+'" paint-order="stroke"/>'+
+   '<path d="M3.3 -6C4.2 -4.1 4 -1.3 1.9 -.1C3.1 -1.8 3.5 -3.9 3.3 -6Z" fill="'+HS+'"/>'+
    '<g class="hk-stitch" opacity="0"><path d="M-1.7 -5.8V-3.6M0 -6V-3.8M1.7 -5.8V-3.6" stroke="'+HST+'" stroke-width=".55" stroke-linecap="round"/></g>'+
    '<path class="hk-crease" d="M-1.6 -1.6Q0 -1 1.6 -1.6" stroke="'+HS+'" stroke-width=".5" fill="none" stroke-linecap="round" opacity=".7"/>';
   /* el pulgar va detrás de la palma, los dedos encima */
   var thumb=f.slice(0,f.indexOf('<g class="hk-i1'));var rest=f.slice(f.indexOf('<g class="hk-i1'));
-  var cuff='<rect x="-4" y="-.4" width="8" height="2.8" rx="1.4" fill="'+HW+'"/><rect x="-4" y="1" width="8" height="1.4" rx=".7" fill="'+HS+'"/><path d="M-3.2 .5H3.2" stroke="'+HSD+'" stroke-width=".4" stroke-linecap="round" opacity=".7"/>';
+  var cuff='<path d="M-3.2 -.6H3.2L4.3 2.3Q4.4 3.1 3.6 3.1H-3.6Q-4.4 3.1 -4.3 2.3Z" fill="'+HW+'" stroke="'+HO+'" stroke-width="'+HOW+'" paint-order="stroke" stroke-linejoin="round"/><path d="M-4.1 1.8H4.1L4.3 2.3Q4.4 3.1 3.6 3.1H-3.6Q-4.4 3.1 -4.3 2.3Z" fill="'+HS+'"/><path d="M-3.1 .8H3.1" stroke="'+HSD+'" stroke-width=".42" stroke-linecap="round" opacity=".8"/>';
   s+='<g class="hk-flip" filter="url(#'+id+')">'+thumb+palm+rest+cuff+'</g>'+dbg(0,0);
   return s}
  function handAt(id,x,y,side){return '<g transform="translate('+x+' '+y+') scale('+(side<0?-.86:.86)+' .86)">'+handRig(id,side)+'</g>'}
@@ -9781,7 +9790,16 @@ var RUMBO=(function(){
    /* boca hablando: forma de VOZ (wr.__vis = [ancho, alto]) si la hay; si no, el horario del texto (RUMBO.talk);
       y si solo hay ánimo «talk» sin texto, sílabas al azar con ritmo variable (nunca un metrónomo) */
    if(g.mouth&&((talking&&!rm)||grin)){var V=wr.__vis,mx=+(g.mouth.getAttribute("cx")||50),my=+g.mouth.getAttribute("cy");st.mv=st.mv||[1,.3];var tg2;
-    if(grin&&mood==="joy")tg2=rm?[1.15,.95]:[1.16+.04*Math.sin(t*9),.9+.1*Math.sin(t*9)];else if(grin)tg2=rm?[1,.5]:[1.02+.05*Math.sin(t*1.3),.46+.07*Math.sin(t*2*Math.PI/3.4)+(mood==="wow"?.3:0)];else if(V)tg2=V;else if(TK)tg2=[tkw,.14+.86*tko*tk];else{st.syT=(st.syT||0)-dt;if(st.syT<=0){var cz=Math.random()<.22;st.sy=[.82+Math.random()*.36,cz?.14:.3+Math.random()*.7];st.syT=cz?rnd(.05,.09):rnd(.08,.17)}tg2=st.sy}
+    if(grin&&mood==="joy")tg2=rm?[1.15,.95]:[1.16+.04*Math.sin(t*9),.9+.1*Math.sin(t*9)];else if(grin)tg2=rm?[1,.5]:[1.02+.05*Math.sin(t*1.3),.46+.07*Math.sin(t*2*Math.PI/3.4)+(mood==="wow"?.3:0)];else if(V)tg2=V;else if(TK){var sgv=TK.s[TK.i],vt0=tk<.25||!sgv?"M":sgv.v||"D";
+     /* consonantes sueltas con la boca casi cerrada se ven mejor como labios juntos que como una rendija */
+     if(vt0==="D"&&tko<.2&&tk>=.25)vt0="M";st.vt=vt0;
+     var VT={D:[tkw,.18+.82*tko*tk],O:[tkw,.42+.58*tko*tk],M:[tkw*.94,1],F:[1,1]},vz=st.vz||{D:1,O:0,M:0,F:0};tg2=[0,0];
+     for(var vk in VT){tg2[0]+=VT[vk][0]*vz[vk];tg2[1]+=VT[vk][1]*vz[vk]}}else{st.syT=(st.syT||0)-dt;if(st.syT<=0){var cz=Math.random()<.22;st.sy=[.82+Math.random()*.36,cz?.14:.3+Math.random()*.7];st.syT=cz?rnd(.05,.09):rnd(.08,.17)}tg2=st.sy}
+    if(!TK)st.vt="D";
+    /* fundido entre visemas (rápido: ~40 ms) */
+    if(!st.vzE)st.vzE=Array.prototype.slice.call(g.mouth.querySelectorAll("[data-v]"));
+    if(st.vzE.length){st.vz=st.vz||{D:1,O:0,M:0,F:0};var vf=Math.min(1,dt*26);for(var vk2 in st.vz)st.vz[vk2]+=((vk2===st.vt?1:0)-st.vz[vk2])*vf;
+     st.vzE.forEach(function(e){var o=Math.round(st.vz[e.getAttribute("data-v")]*100)/100;if(e.__o!==o){e.__o=o;e.setAttribute("opacity",o)}})}
     var mk2=rm?1:Math.min(1,dt*30);st.mv[0]+=(tg2[0]-st.mv[0])*mk2;st.mv[1]+=(tg2[1]-st.mv[1])*mk2;
     if(TK&&TK.i!==st.mvI){st.mvI=TK.i;st.mxT=tko>.3?rnd(-2.2,2.2):(st.mxT||0)*.4}if(!TK)st.mxT=0;st.mx=(st.mx||0)+((st.mxT||0)-(st.mx||0))*Math.min(1,dt*14);
     var mrt=TK?(st.mx*.9):0;
@@ -9798,13 +9816,13 @@ var RUMBO=(function(){
   function seed(){r=(r*9301+49297)%233280;return r/233280}
   r=src.length*7;
   for(var i=0;i<src.length;i++){var c=src[i],o=.25,w=1,d=per;
-   if(c===" "||c==="\n"){o=.16;d=per*.55}else if(/[,;:]/.test(c)){o=0;d=.2}else if(/[.!?…]/.test(c)){o=0;d=.36}
-   else if(c==="a"){o=.95;w=1.06}else if(c==="e"){o=.7;w=1.14}else if(c==="i"||c==="y"&&!/[aeiou]/.test(src[i+1]||"")){o=.48;w=1.2}else if(c==="o"){o=.84;w=.78}else if(c==="u"){o=.52;w=.68}
-   else if(/[mbp]/.test(c)){o=0;w=.96}else if(/[fv]/.test(c)){o=.14;w=1.06}else if(/[a-zñ0-9]/.test(c)){o=.24+.12*seed()}else{o=.1;d=per*.4}
+   var v="D";if(c===" "||c==="\n"){o=.16;d=per*.55}else if(/[,;:]/.test(c)){o=0;d=.2;v="M"}else if(/[.!?…]/.test(c)){o=0;d=.36;v="M"}
+   else if(c==="a"){o=.95;w=1.06}else if(c==="e"){o=.7;w=1.14}else if(c==="i"||c==="y"&&!/[aeiou]/.test(src[i+1]||"")){o=.48;w=1.2}else if(c==="o"){o=.84;w=.9;v="O"}else if(c==="u"){o=.52;w=.74;v="O"}
+   else if(/[mbp]/.test(c)){o=0;w=.96;v="M"}else if(/[fv]/.test(c)){o=.14;w=1.06;v="F"}else if(/[a-zñ0-9]/.test(c)){o=.24+.12*seed()}else{o=.1;d=per*.4}
    if(o>.3)o*=.86+.28*seed();
-   s.push({t:t,o:o,w:w});t+=d}
+   s.push({t:t,o:o,w:w,v:v});t+=d}
   var D=t;if(D>7){var k=7/D;s.forEach(function(x){x.t*=k});D=7}if(D<.9){D=.9}
-  s.push({t:D,o:0,w:1});return {s:s,d:D,i:0}}
+  s.push({t:D,o:0,w:1,v:"M"});return {s:s,d:D,i:0}}
  function rbOf(el){if(!el)return null;if(el.classList&&el.classList.contains("rb"))return el;return el.querySelector?el.querySelector(".rb"):null}
  function talk(el,text,o){var rb=rbOf(el);if(!rb)return 0;o=o||{};var P=plan(text,o.cps);if(o.d)(function(){var k=o.d/P.d;P.s.forEach(function(x){x.t*=k});P.d=o.d})();
   P.t0=performance.now()+(o.delay||0);P.n=String(text||"").length;rb.__talk=P;rb.classList.add("talking");if(MOT)MOT.go();return P.d}
@@ -16085,12 +16103,27 @@ var VOZ=(function(){
    VOZ llama a RUMBO.talk por su cuenta (con sus formas de boca), por eso su globo no se vigila aquí. */
 (function(){
  if(typeof MutationObserver==="undefined"||typeof RUMBO==="undefined")return;
- var BUB=".sc-say,.ch-say,.hb-say,.pt-say,.ex-say:not(:empty),#btSay,#mkSay,.lc-msg.is-rb:not(.lc-typ),.ui-toast,.sb-say,.ps-say";
+ var BUB=".pz-say p,.sc-say,.ch-say,.hb-say,.pt-say,.ex-say:not(:empty),#btSay,#mkSay,.lc-msg.is-rb:not(.lc-typ),.ui-toast,.sb-say,.ps-say";
  /* el Rumbo de cada globo: el que esté en el contenedor más cercano que tenga uno */
  function rbFor(b){if(b.__rb&&b.__rb.isConnected)return b.__rb;var p=b,k=0;while(p&&p!==document.body&&k<7){var r=p.querySelector&&p.querySelector(".rb");if(r)return r;p=p.parentElement;k++}return null}
  function shown(e){return !!(e.offsetWidth||e.offsetHeight)&&!e.hidden}
  function speak(b){var t=(b.textContent||"").replace(/\s+/g," ").trim();if(!t||b.__said===t)return;b.__said=t;
-  setTimeout(function(){if(!b.isConnected||!shown(b))return;var rb=rbFor(b);if(rb&&!rb.__vis)RUMBO.talk(rb,t)},30)}
+  setTimeout(function(){if(!b.isConnected||!shown(b))return;var rb=rbFor(b);if(rb&&!rb.__vis){RUMBO.talk(rb,t);read(b,rb)}},30)}
+ /* «como si lo leyera»: las palabras del globo aparecen al ritmo de la boca (el horario sale de RUMBO.talk).
+    Solo se envuelven los nodos de texto (la negrita y los enlaces se quedan); el texto completo sigue en el DOM para lectores
+    de pantalla, solo cambia la opacidad. Con movimiento reducido el globo sale entero. */
+ var RMq=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):null;
+ if(!document.getElementById("rdCss")){var cs=document.createElement("style");cs.id="rdCss";cs.textContent=".rd-w{opacity:.08;transition:opacity .14s ease-out}.rd-w.on{opacity:1}";document.head.appendChild(cs)}
+ function read(b,rb){var P=rb.__talk;if(!P||!P.s||(typeof RM==="function"?RM():RMq&&RMq.matches))return;
+  if(b.__rdT)clearTimeout(b.__rdT);var ws=[],k=0,tw=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null),tn=[],n;while((n=tw.nextNode()))tn.push(n);
+  tn.forEach(function(t){var parts=t.nodeValue.split(/(\s+)/),fr=document.createDocumentFragment();
+   parts.forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){fr.appendChild(document.createTextNode(x));k+=1;return}
+    var sp=document.createElement("span");sp.className="rd-w";sp.textContent=x;ws.push({e:sp,k:k});k+=x.length;fr.appendChild(sp)});
+   t.parentNode.replaceChild(fr,t)});
+  b.__said=(b.textContent||"").replace(/\s+/g," ").trim();
+  var t0=P.t0;(function tick(){if(!b.isConnected||rb.__talk!==P){ws.forEach(function(w){w.e.classList.add("on")});return}
+   var el=(performance.now()-t0)/1000,all=true;ws.forEach(function(w){var s2=P.s[Math.min(w.k,P.s.length-1)];if(s2&&el>=s2.t-.04)w.e.classList.add("on");else all=false});
+   if(!all)b.__rdT=setTimeout(tick,40)})()}
  function scan(n){if(!n||n.nodeType!==1)return;if(n.matches&&n.matches(BUB))speak(n);else if(n.querySelectorAll){var l=n.querySelectorAll(BUB);for(var i=0;i<l.length;i++)speak(l[i])}}
  new MutationObserver(function(ms){var seen=[];
   for(var i=0;i<ms.length;i++){var m=ms[i],el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el)continue;
