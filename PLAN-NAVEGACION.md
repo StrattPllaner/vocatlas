@@ -164,3 +164,8 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 ## v118: armario roto en Safari (arreglado)
 - En v117 el vapor de enojo llevaba `fill` dos veces. El HTML lo tolera, pero el armario y la colección cargan cada Rumbo como imagen SVG (XML estricto) y salían rotas («?» azul en Safari).
 - Nueva prueba `qa/mapa-personal/svg-xml.mjs` (WebKit): valida como XML el Rumbo base y los 20 trajes. Correrla en cada versión que toque rumbo.js.
+
+## v119: una sola boca que se abre y se cierra, y una razón para cada cara
+- LA boca (`.rk-m1`): se dibuja en cada cuadro con [ancho, comisuras, apertura, lado, ondas, lengua de fuera] (`mo` en cada gesto de `FX`). Abierta muestra dientes arriba y lengua abajo recortados a su forma; cerrada es una línea con hoyuelos si sonríe. Al hablar se abre y se cierra esta misma boca según la letra (cerrada en m/b/p, redonda en o/u, con dientes en f/v). Reemplaza a la sonrisa del dibujo, la barbilla, las bocas sueltas y la boca de hablar.
+- Razón de cada gesto espontáneo (`CZM`): burbuja de pensamiento con ícono (foco → emocionado, «ja ja» → riendo, corazón → tímido, estrella → presumido, puntos → pensativo, pastel → travieso, nota → contento) o una mariposa que Rumbo sigue con la mirada (curioso, asombrado, sorprendido); el guiño es porque te mira. La razón llega medio segundo antes que la cara. No sale en Rumbos de menos de 70 px.
+- La prueba `svg-xml.mjs` atrapó un grupo sin cerrar antes de publicar.
