@@ -160,3 +160,7 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Cejas finas, siempre visibles y justo sobre los ojos; los ojos bajan y se achican un poco (×0.86) para dejarles espacio.
 - Gestos nuevos: excited, laugh, amazed, confused, worried, scared (manos a los cachetes), angry, disgust, determined, shy, proud, sly, tired, bored. Los modelos viejos (sin `FX`) los cambian por su gesto base.
 - Uso: acierto = joy → excited → laugh según la racha; fallo = worried; pasaporte con más gestos por apartado; galería de Rumbo con los nuevos.
+
+## v118: armario roto en Safari (arreglado)
+- En v117 el vapor de enojo llevaba `fill` dos veces. El HTML lo tolera, pero el armario y la colección cargan cada Rumbo como imagen SVG (XML estricto) y salían rotas («?» azul en Safari).
+- Nueva prueba `qa/mapa-personal/svg-xml.mjs` (WebKit): valida como XML el Rumbo base y los 20 trajes. Correrla en cada versión que toque rumbo.js.
