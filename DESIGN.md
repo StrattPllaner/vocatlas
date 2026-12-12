@@ -584,3 +584,9 @@ Arriba siempre: VS y marcador. Debajo, pestañas en píldora pegajosa (`.cx2-tab
 
 ## Expresiones de Rumbo (v117)
 Siguen las hojas de referencia: cejas finas siempre visibles sobre los ojos; el enojo y la tristeza se hacen con párpados que cortan el ojo en diagonal, no deformando el ojo; bocas con dientes y lengua; detalles en café oscuro (#4A2814), nunca en el gris del contorno. Para un gesto nuevo, agrega una entrada en `FX` (rumbo.js) en vez de dibujar otra cara.
+
+### Yo: bitácora (v121)
+Debajo de rango y números va «Tu bitácora»: semana (círculos unidos por un hilo punteado como la ruta del mapa, fueguito = día con lección, hoy con anillo de tinta) y «Sigue donde te quedaste» (filas separadas por línea punteada, símbolo de la carrera, barra de su color). Sin tarjetas ni cajas.
+
+### Manos de Rumbo (v121)
+La palma es una articulación más: gira desde la muñeca y se ahueca o se estira (cup). Toda pose nueva puede declarar w (doblez) y cup; si no, cup sale de qué tan doblados están los dedos.
