@@ -4670,6 +4670,98 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 :root[data-theme=dark] .ob-ctyt{fill:#62757E}:root[data-theme=dark] .ob-sea-t{fill:#6F9BB8}
 :root[data-theme=dark] .ob-st{fill:#E8E1CF;stroke:#5B6B66}
 :root[data-theme=dark] .ob-zoom{background:rgba(14,30,40,.85)}
+
+/* ===== v131: «Tus lugares» — México sobre un globo ===== */
+.lw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.lw-tab{display:flex;align-items:center;gap:9px;min-height:62px;padding:8px 10px;border:2px solid transparent;border-radius:16px;background:var(--surface,#FFFBF2);color:var(--ink);text-align:left;cursor:pointer;
+ box-shadow:0 2px 0 rgba(20,50,63,.12);transition:border-color .2s,background .2s,transform .15s}
+.lw-tab:active{transform:translateY(1px)}
+.lw-tab i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);transition:background .2s}
+.lw-tab i svg{width:19px;height:19px;fill:none;stroke:var(--ink-2);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.lw-tab span{display:grid;gap:2px;min-width:0}
+.lw-tab b{font:800 14px/1.12 var(--ff)}
+.lw-tab small{font:600 12.5px/1.2 var(--ff);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lw-tab.is-live[aria-selected="true"]{border-color:#D9473A;background:#FFF1EE}
+.lw-tab.is-live[aria-selected="true"] i{background:#E04B3A}
+.lw-tab.is-go[aria-selected="true"]{border-color:#6E55D6;background:#F3F0FF}
+.lw-tab.is-go[aria-selected="true"] i{background:#7B5CE0}
+.lw-tab[aria-selected="true"] i svg{stroke:#fff}
+.lw-tab[aria-selected="true"] small{color:var(--ink-2)}
+
+.lw{position:relative;height:clamp(260px,46vh,340px);margin:0 0 8px;border-radius:22px;overflow:hidden;isolation:isolate;
+ background:linear-gradient(#8CC8EC 0%,#BFE2F5 38%,#E9F6FB 52%);perspective:620px;perspective-origin:50% 0%;box-shadow:inset 0 0 0 1.5px rgba(20,50,63,.1)}
+.lw-sky{position:absolute;inset:0;pointer-events:none}
+.lw-sun{position:absolute;right:10%;top:7%;width:44px;height:44px;border-radius:50%;background:#FFEFA8;box-shadow:0 0 0 10px rgba(255,239,168,.38),0 0 0 22px rgba(255,239,168,.18)}
+.lw-cl{position:absolute;height:18px;border-radius:12px;background:#fff;opacity:.95;animation:lwCl 38s linear infinite}
+.lw-cl::before,.lw-cl::after{content:"";position:absolute;bottom:6px;border-radius:50%;background:#fff}
+.lw-cl::before{left:18%;width:26px;height:26px}.lw-cl::after{left:48%;width:34px;height:34px}
+.lw-cl.c1{left:20%;top:12%;width:76px}.lw-cl.c2{left:62%;top:22%;width:58px;opacity:.8;animation-duration:52s;animation-delay:-20s}.lw-cl.c3{left:-6%;top:26%;width:50px;opacity:.7;animation-duration:44s;animation-delay:-8s}
+@keyframes lwCl{from{translate:-40px 0}to{translate:40px 0}}
+.lw-plane{position:absolute;left:-9%;right:-9%;top:27%;aspect-ratio:1120/860;transform-origin:50% 0;transform:rotateX(38deg);
+ border-radius:50% 50% 0 0/16% 16% 0 0;overflow:hidden;background:radial-gradient(120% 60% at 50% 0,#A9D9F0 0,#6FB3DF 45%,#4E98CF 100%)}
+.lw-plane::after{content:"";position:absolute;inset:0 0 auto;height:9%;background:linear-gradient(rgba(240,250,255,.85),rgba(240,250,255,0));pointer-events:none}
+.lw-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.lw-halo{fill:#CFEAF5;stroke:#CFEAF5;stroke-width:30;stroke-linejoin:round;opacity:.9}
+.lw-cliff{fill:#A9835A;stroke:#A9835A;stroke-width:8;stroke-linejoin:round}
+.lw-sand{fill:#E5D1A3;stroke:#E5D1A3;stroke-width:8;stroke-linejoin:round}
+.lw-beach{fill:#ECDDB4;stroke:#ECDDB4;stroke-width:9;stroke-linejoin:round}
+.lw-cty path{fill:#D3E2C2;stroke:#B5CBA0;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lw .ob-st{fill:#A2CE84;stroke:#82B565;stroke-opacity:1;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .25s}
+@media (hover:hover){.lw .ob-st:hover{fill:#B7DC9C}}
+.lw .ob-st.go,.lw .ob-st.go:hover{fill:#C8BEF7;stroke:#6E55D6}
+.lw .ob-st.on,.lw .ob-st.on:hover{fill:#F6C2B6;stroke:#D9473A}
+.lw-sea{font:italic 700 30px/1 var(--ff);fill:#2F6E9B;opacity:.55;text-anchor:middle;pointer-events:none}
+.lw-us{font:800 34px/1 var(--ff);letter-spacing:.2em;fill:#8EA67C;opacity:.6;text-anchor:middle;pointer-events:none}
+.lw-deco{pointer-events:none}
+.lw-tr ellipse{fill:#5E8F49;opacity:.35}.lw-tr rect{fill:#8A6038}.lw-tr circle{fill:#4E9A52}.lw-tr circle.hl{fill:#7CC173}
+.lw-mt path{fill:#C9B48A}.lw-mt path.hl{fill:#F4EBD7}
+.lw-pin{pointer-events:none}
+.lw-glow{fill:url(#lwGl)}
+.lw-psh{fill:#14323F;opacity:.28}
+.lw-pd{stroke-width:2.4;stroke-linejoin:round}
+.lw-pin.is-live .lw-pd{fill:#E04B3A;stroke:#8E2219}
+.lw-pin.is-go .lw-pd{fill:#7B5CE0;stroke:#43309A}
+.lw-pin.is-go .lw-glow{opacity:.6}
+.lw-pi{fill:#fff}
+.lw-pic path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lw-pin.is-live .lw-pic path{stroke:#C23A2A}.lw-pin.is-go .lw-pic path{stroke:#5E43C4}
+.lw-ps{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.55}
+.lw-pin.drop .lw-pb{transform-box:fill-box;transform-origin:50% 100%;animation:lwDrop .55s cubic-bezier(.3,1.5,.5,1) both}
+.lw-pin.drop .lw-psh{transform-box:fill-box;transform-origin:center;animation:lwSh .55s ease-out both}
+@keyframes lwDrop{0%{translate:0 -70px;scale:.9 1.1;opacity:0}55%{translate:0 0;scale:1.12 .86;opacity:1}75%{scale:.95 1.06}100%{translate:0 0;scale:1 1}}
+@keyframes lwSh{0%{scale:.2;opacity:0}100%{scale:1;opacity:.28}}
+.lw-tip{position:absolute;z-index:3;translate:-50% -100%;display:grid;justify-items:center;gap:1px;padding:7px 14px 8px;border-radius:14px;background:#fff;color:#14323F;
+ box-shadow:0 4px 12px rgba(20,50,63,.2);white-space:nowrap;pointer-events:none}
+.lw-tip::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0;border-radius:0 0 3px 0}
+.lw-tip b{font:800 17px/1.1 var(--ff)}
+.lw-tip small{font:700 12.5px/1.1 var(--ff);color:#5B6B70}
+.lw-tip.is-live small{color:#C23A2A}.lw-tip.is-go small{color:#5E43C4}
+.lw-tip.in{animation:lwTip .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lwTip{from{opacity:0;scale:.7;transform-origin:50% 100%}}
+.lw .ob-zoom{position:absolute;left:8px;top:8px;bottom:auto;width:27%;z-index:2;padding:4px;border-radius:14px;background:rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(20,50,63,.2);display:grid;gap:2px}
+.lw .ob-zin{background:#9FD0EC;border:0;border-radius:10px}
+.lw .ob-zoom small{font:700 11px/1 var(--ff);color:#3A5560;padding:1px 0 1px 4px}
+@media (prefers-reduced-motion:reduce){.lw-cl,.lw-pin .lw-pb,.lw-pin .lw-psh,.lw-tip.in{animation:none!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lw{background:linear-gradient(#173A5A 0%,#2A5677 40%,#3F6E8C 52%)}
+ :root:not([data-theme=light]) .lw-sun{background:#F4F0D8;box-shadow:0 0 0 10px rgba(244,240,216,.14),0 0 0 22px rgba(244,240,216,.07);width:34px;height:34px}
+ :root:not([data-theme=light]) .lw-cl{opacity:.25}
+ :root:not([data-theme=light]) .lw-plane{background:radial-gradient(120% 60% at 50% 0,#3E7DA6 0,#245E89 45%,#17476C 100%)}
+ :root:not([data-theme=light]) .lw-plane::after{background:linear-gradient(rgba(70,110,140,.7),rgba(70,110,140,0))}
+ :root:not([data-theme=light]) .lw-tab.is-live[aria-selected="true"]{background:#3A2422}
+ :root:not([data-theme=light]) .lw-tab.is-go[aria-selected="true"]{background:#2A2546}
+ :root:not([data-theme=light]) .lw .ob-zoom{background:rgba(20,40,54,.9)}
+ :root:not([data-theme=light]) .lw .ob-zoom small{color:#C9D6DC}}
+:root[data-theme=dark] .lw{background:linear-gradient(#173A5A 0%,#2A5677 40%,#3F6E8C 52%)}
+:root[data-theme=dark] .lw-sun{background:#F4F0D8;box-shadow:0 0 0 10px rgba(244,240,216,.14),0 0 0 22px rgba(244,240,216,.07);width:34px;height:34px}
+:root[data-theme=dark] .lw-cl{opacity:.25}
+:root[data-theme=dark] .lw-plane{background:radial-gradient(120% 60% at 50% 0,#3E7DA6 0,#245E89 45%,#17476C 100%)}
+:root[data-theme=dark] .lw-plane::after{background:linear-gradient(rgba(70,110,140,.7),rgba(70,110,140,0))}
+:root[data-theme=dark] .lw-tab.is-live[aria-selected="true"]{background:#3A2422}
+:root[data-theme=dark] .lw-tab.is-go[aria-selected="true"]{background:#2A2546}
+:root[data-theme=dark] .lw .ob-zoom{background:rgba(20,40,54,.9)}
+:root[data-theme=dark] .lw .ob-zoom small{color:#C9D6DC}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lw .ob-st:not(.on):not(.go){fill:#86B36C;stroke:#5F8E4A}:root:not([data-theme=light]) .lw-cty path{fill:#A9BE97;stroke:#8DA27B}}
+:root[data-theme=dark] .lw .ob-st:not(.on):not(.go){fill:#86B36C;stroke:#5F8E4A}:root[data-theme=dark] .lw-cty path{fill:#A9BE97;stroke:#8DA27B}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -9466,8 +9558,13 @@ var RUMBO=(function(){
    '<g class="hk-'+q.n+'2 hk-d" data-px="0" data-py="'+(-q.l1+HR)+'"><g transform="translate(0 '+(-q.l1+HR)+')">'+seg(q.l2+HR)+dbg(0,0)+'</g></g>'+knuckle(-q.l1+HR)+dbg(0,0)+'</g></g>'});
   var palm='<path class="hk-palm" d="M-4.1 -3C-4.4 -6.5 -2.6 -7.9 0 -7.9C2.6 -7.9 4.4 -6.5 4.1 -3C3.8 -.8 2.3 .4 0 .4C-2.3 .4 -3.8 -.8 -4.1 -3Z" fill="'+HW+'" stroke="'+HO+'" stroke-width="'+HOW+'" paint-order="stroke"/>'+
    '<path d="M3.3 -6C4.2 -4.1 4 -1.3 1.9 -.1C3.1 -1.8 3.5 -3.9 3.3 -6Z" fill="'+HS+'"/>'+
-   '<g class="hk-stitch" opacity="0"><path d="M-1.7 -5.8V-3.6M0 -6V-3.8M1.7 -5.8V-3.6" stroke="'+HST+'" stroke-width=".55" stroke-linecap="round"/></g>'+
-   '<path class="hk-crease" d="M-1.6 -1.6Q0 -1 1.6 -1.6" stroke="'+HS+'" stroke-width=".5" fill="none" stroke-linecap="round" opacity=".7"/>';
+   /* v131: el dorso y la palma ya se distinguen de verdad. Dorso: las tres costuras clásicas del guante bien marcadas, la línea
+      de los nudillos y un poco de sombra abajo. Palma: un cojín sombreado al centro y el pliegue. Antes las costuras eran casi
+      del color del guante y la mano parecía siempre vista de frente. */
+   '<g class="hk-stitch" opacity="0"><path d="M-3.3 -6.5Q0 -7.6 3.3 -6.5" stroke="'+HSD+'" stroke-width=".55" fill="none" stroke-linecap="round"/>'+
+    '<path d="M-1.8 -5.7V-2.9M0 -5.95V-3.1M1.8 -5.7V-2.9" stroke="#8C96AA" stroke-width=".62" stroke-linecap="round"/>'+
+    '<path d="M-3.9 -2.2Q0 .9 3.9 -2.2Q2.6 .3 0 .3Q-2.6 .3 -3.9 -2.2Z" fill="'+HS+'" opacity=".75"/></g>'+
+   '<g class="hk-crease" opacity=".7"><ellipse cx=".2" cy="-3.7" rx="2.5" ry="2.1" fill="'+HS+'" opacity=".55"/><path d="M-1.6 -1.6Q0 -1 1.6 -1.6" stroke="'+HSD+'" stroke-width=".5" fill="none" stroke-linecap="round"/></g>';
   /* el pulgar va detrás de la palma, los dedos encima */
   var thumb=f.slice(0,f.indexOf('<g class="hk-i1'));var rest=f.slice(f.indexOf('<g class="hk-i1'));
   var cuff='<path d="M-3.2 -.6H3.2L4.3 2.3Q4.4 3.1 3.6 3.1H-3.6Q-4.4 3.1 -4.3 2.3Z" fill="'+HW+'" stroke="'+HO+'" stroke-width="'+HOW+'" paint-order="stroke" stroke-linejoin="round"/><path d="M-4.1 1.8H4.1L4.3 2.3Q4.4 3.1 3.6 3.1H-3.6Q-4.4 3.1 -4.3 2.3Z" fill="'+HS+'"/><path d="M-3.1 .8H3.1" stroke="'+HSD+'" stroke-width=".42" stroke-linecap="round" opacity=".8"/>';
@@ -10243,7 +10340,8 @@ var RUMBO=(function(){
  /* ---------- hablar: horario de boca a partir del texto ----------
     Vocales abren distinto (a > o > e > i > u; la o y la u más angostas), las consonantes casi cierran, m, b y p cierran,
     y comas y puntos son pausas con la boca cerrada. Duración ≈ tiempo de lectura (entre 0.9 y 7 s). */
- function plan(text,cps){var per=1/(cps||15),s=[],t=0,src=String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),r=0;
+ /* v131: lee más despacio (10 letras por segundo en vez de 15) para que se alcance a seguir */
+ function plan(text,cps){var per=1/(cps||10),s=[],t=0,src=String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),r=0;
   function seed(){r=(r*9301+49297)%233280;return r/233280}
   r=src.length*7;
   for(var i=0;i<src.length;i++){var c=src[i],o=.25,w=1,d=per;
@@ -10252,7 +10350,7 @@ var RUMBO=(function(){
    else if(/[mbp]/.test(c)){o=0;w=.96;v="M"}else if(/[fv]/.test(c)){o=.14;w=1.06;v="F"}else if(/[a-zñ0-9]/.test(c)){o=.34+.16*seed()}else{o=.1;d=per*.4}
    if(o>.3)o*=.86+.28*seed();
    s.push({t:t,o:o,w:w,v:v});t+=d}
-  var D=t;if(D>7){var k=7/D;s.forEach(function(x){x.t*=k});D=7}if(D<.9){D=.9}
+  var D=t;if(D>10){var k=10/D;s.forEach(function(x){x.t*=k});D=10}if(D<.9){D=.9}
   s.push({t:D,o:0,w:1,v:"M"});return {s:s,d:D,i:0}}
  function rbOf(el){if(!el)return null;if(el.classList&&el.classList.contains("rb"))return el;return el.querySelector?el.querySelector(".rb"):null}
  function talk(el,text,o){var rb=rbOf(el);if(!rb)return 0;o=o||{};var P=plan(text,o.cps);if(o.d)(function(){var k=o.d/P.d;P.s.forEach(function(x){x.t*=k});P.d=o.d})();
@@ -10263,7 +10361,9 @@ var RUMBO=(function(){
     con un resorte (cada dedo a su ritmo, el pulgar primero), igual que en el personaje. ---------- */
  var HPS={relajada:{c:[.14,.22,.3,.4],s:.98,t:-62,v:-1},saludo:{c:[0,0,0,0],s:1.25,t:-74,v:1,w:-6},"señalar":{c:[.7,0,1,1],s:.9,t:-20,v:-1},pulgar:{c:[0,1,1,1],s:.8,t:-92,v:1},
   "puño":{c:[.6,1,1,1],s:.8,t:-24,v:-1},uno:{c:[.7,0,1,1],s:.9,t:-20,v:1},abierta:{c:[.05,.04,.06,.1],s:1.45,t:-80,v:1},
-  agarre:{c:[.3,.38,.44,.5],s:.92,t:-40,v:-1},apretar:{c:[.45,.55,.6,.66],s:.88,t:-34,v:-1},
+  agarre:{c:[.3,.38,.44,.5],s:.92,t:-40,v:-1},apoyada:{c:[.18,.5,.58,.66],s:.96,t:-48,v:-1},colgada:{c:[.1,.3,.36,.42],s:1.02,t:-56,v:-1,w:-10},
+  /* tamborileo: los dedos se levantan poquito y nunca el de en medio solo */
+  tambor0:{c:[.3,.3,.58,.64],s:.94,t:-44,v:-1},tambor1:{c:[.3,.5,.4,.4],s:.94,t:-44,v:-1},tambor2:{c:[.3,.55,.6,.3],s:.94,t:-44,v:-1},tambor3:{c:[.3,.55,.6,.66],s:.94,t:-44,v:-1},apretar:{c:[.45,.55,.6,.66],s:.88,t:-34,v:-1},
   dos:{c:[.7,0,0,1],s:1.1,t:-20,v:1},tres:{c:[.7,0,0,0],s:1.1,t:-20,v:1},cuatro:{c:[1,0,0,0],s:1.15,t:-10,v:1},
   pensar:{c:[.35,.12,.55,.7],s:.9,t:-44,v:-1,w:10},pensar2:{c:[.35,.42,.55,.7],s:.9,t:-44,v:-1},visera:{c:[.12,0,0,.02],s:.62,t:-24,v:-1,w:8,cup:.25},
   celebra:{c:[0,0,0,0],s:1.5,t:-86,v:1}};
@@ -17410,13 +17510,16 @@ var PAS=(function(){
   var t=Math.max(0,(now-PO.t0)/1000),F=POSE[PO.k]||POSE.n,tk=E.rb.classList.contains("talking"),tg=F(t,tk),dt=Math.min(.05,(now-(PO.last||now))/1000);PO.last=now;
   ["R","L"].forEach(function(s){var h=PO.H[s],g=tg[s],el=E[s];if(!el)return;
    var gy=g.y+(s==="R"&&tk&&PO.k!=="fin"?-2.4*Math.abs(wv(t,.42)):0),gr=g.r+(s==="R"&&tk?4*wv(t,.84):0);
-   var gp=g.p;if(s==="L"&&g.p==="agarre"&&(t%5.2)>4.6)gp="apretar";
+   var gp=g.p;
+   /* v131: la mano que no está haciendo nada no se queda igual: cambia entre varias poses de reposo (agarrada de la orilla,
+      apoyada, colgando, tamborileando los dedos, un apretón), cada mano a su ritmo para que no se muevan igual */
+   if(g.p==="agarre"){var cy=(t+(s==="L"?0:6.3))%15;gp=cy<3.6?"agarre":cy<5.2?"tambor"+(Math.floor(t*7)%4):cy<8.6?"apoyada":cy<9.1?"apretar":cy<12?"agarre":"colgada"}
    var K=s==="R"?130:120,C=s==="R"?20:19;
    h.vx+=(-K*(h.x-g.x)-C*h.vx)*dt;h.x+=h.vx*dt;h.vy+=(-K*(h.y-gy)-C*h.vy)*dt;h.y+=h.vy*dt;h.vr+=(-K*(h.r-gr)-C*h.vr)*dt;h.r+=h.vr*dt;
    h.sv=(h.sv||0)+(-300*(h.sc||0)-14*(h.sv||0))*dt;h.sc=(h.sc||0)+h.sv*dt;
    poSet(el,h);
    var hv=el.querySelector(".rbh");if(hv&&RUMBO.palmTf){var lg=Math.max(-22,Math.min(22,-h.vr*.06))*(s==="R"?1:-1);hv.__lag=lg;if(!hv.__raf&&hv.__h){var pgx=hv.querySelector(".hk-pg");if(pgx)pgx.setAttribute("transform",RUMBO.palmTf((hv.__h.w||0)+lg+1.5*Math.sin(t*1.7+(s==="R"?0:2)),hv.__h.cu||0))}}
-   if(h.p!==gp){if(h.p&&gp!=="apretar"&&h.p!=="apretar"&&gp.indexOf("pensar")<0)h.sv+=2.2;h.p=gp;h.jt=t+1.5;RUMBO.handTo(el.querySelector(".rbh"),gp,gp==="apretar"||gp.indexOf("pensar")===0?160:300)}
+   var calm=/^(apretar|apoyada|colgada|agarre|tambor)/;if(h.p!==gp){if(h.p&&!(calm.test(gp)&&calm.test(h.p))&&gp.indexOf("pensar")<0)h.sv+=2.2;var tb=gp.indexOf("tambor")===0;h.p=gp;h.jt=t+(tb?9:1.5);RUMBO.handTo(el.querySelector(".rbh"),gp,tb?110:gp==="apretar"||gp.indexOf("pensar")===0?160:340)}
    else if(t>(h.jt||0)&&RUMBO.HPS&&RUMBO.HPS[gp]){h.jt=t+1.8+Math.random()*2.2;var Q=RUMBO.HPS[gp],c=Q.c.slice(),k2=Math.floor(Math.random()*4);c[k2]=Math.min(1,c[k2]+.22);var sv2=el.querySelector(".rbh");
     RUMBO.handTo(sv2,{c:c,s:Q.s*(1+(Math.random()-.5)*.08),t:Q.t+(Math.random()-.5)*10,v:Q.v},260);setTimeout(function(){if(h.p===gp)RUMBO.handTo(sv2,gp,320)},300)}});
   if(!tk&&t-PO.fT>3.4){PO.fT=t;var L=tg.face,m=L[PO.fi++%L.length];if(typeof mood==="function")try{mood(E.rb,m,PO.fi%2?"nod":null)}catch(e){}}
@@ -17454,62 +17557,82 @@ var PAS=(function(){
  /* una respuesta: renglón grande con su texto, una línea chiquita y la marca a la derecha */
  function opt(cls,attrs,on,label,sub,multi){return '<button type="button" class="ob-o '+cls+'" '+attrs+' role="'+(multi?'checkbox':'radio')+'" aria-checked="'+on+'"><span class="ob-o-t"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><i class="ob-mk'+(multi?' sq':'')+'" aria-hidden="true">'+CHK+'</i></button>'}
 
- /* ---------- v130: lugares — un solo mapa para dónde vives y dónde quieres estudiar ----------
-    Se ve México con lo que lo rodea (mar, Estados Unidos, Centroamérica y el Caribe: datos/geo/vecinos.json, misma proyección),
-    no un México flotando. Arriba eliges qué marcas: «Vivo aquí» (uno) o «Quiero estudiar aquí» (los que quieras, cualquier estado).
-    El recuadro del centro agranda CDMX, Edomex, Morelos y Tlaxcala. Escuelas por ahora: CDMX y Morelos (Rumbo lo dice). */
+ /* ---------- v131: lugares — México visto como sobre un globo (como la referencia del usuario) ----------
+    Cielo con sol y nubes; el mapa va en un plano inclinado con el horizonte curvo; la tierra es verde con orilla de arena y
+    un borde de tierra abajo (copias corridas del mismo dibujo), agua clara junto a la costa, arbolitos y pines que caen con
+    su globito. Arriba dos pestañas: «Donde vivo» (uno) y «Donde quiero estudiar o trabajar» (los que quieras). Los estados
+    chiquitos del centro se tocan en el recuadro «Centro» (plano, sin inclinar). Datos: mexico-estados.json + vecinos.json. */
  function geo(){return typeof CAT!=="undefined"&&CAT.mx?CAT.mx:null}
  function vec(){return typeof CAT!=="undefined"&&CAT.mxv&&CAT.mxv.p?CAT.mxv.p:null}
- var ZOOM=["CMX","MOR","MEX","TLA"],MM="live";
+ var ZOOM=["CMX","MOR","MEX","TLA"],MM="live",TIP=null;
  var HOME='<path d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',CAP='<path d="M2 9.5L12 5l10 4.5L12 14Z"/><path d="M6 11.6v4.4c2 2 10 2 12 0v-4.4M21 10v5"/>';
  function bbox(ids){var G=geo(),b=[1e9,1e9,-1e9,-1e9];ids.forEach(function(id){var q=G.e[id].b;b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])]});return b}
  function zbox(){var Z=bbox(ZOOM),zc=[(Z[0]+Z[2])/2,(Z[1]+Z[3])/2],zw=(Z[2]-Z[0])*1.22,zh=(Z[3]-Z[1])*1.22;return [zc[0]-zw/2,zc[1]-zh/2,zw,zh]}
  function stCls(id){var go=(S.edoGo||[]).indexOf(id)>-1;return 'ob-st'+(S.edo===id?' on':'')+(go?' go':'')}
  function stP(ids){var G=geo();return ids.map(function(id){return '<path class="'+stCls(id)+'" data-id="'+id+'" d="'+G.e[id].d+'"><title>'+esc(goName(id))+'</title></path>'}).join("")}
- function pins(){var G=geo(),h="";if(!G)return h;
-  (S.edoGo||[]).forEach(function(id){var e=G.e[id];if(!e||id===S.edo)return;h+='<g class="ob-pin is-go" transform="translate('+e.c[0]+' '+e.c[1]+')"><circle r="21"/><svg x="-13" y="-13" width="26" height="26" viewBox="0 0 24 24">'+CAP+'</svg></g>'});
-  var L=G.e[S.edo];if(L)h+='<g class="ob-pin is-live" transform="translate('+L.c[0]+' '+L.c[1]+')"><circle r="23"/><svg x="-14" y="-15" width="28" height="28" viewBox="0 0 24 24">'+HOME+'</svg></g>';return h}
- var WIN=[-40,-70,1100,800];
- function mapSVG(){var G=geo();if(!G)return '';var V=vec(),R=zbox(),all=Object.keys(G.e),land="";
-  if(V)Object.keys(V).forEach(function(k){land+='<path class="ob-cty" d="'+V[k].d+'"/>'});
-  var lab='<text class="ob-ctyt" x="560" y="-20">ESTADOS UNIDOS</text><text class="ob-sea-t" x="250" y="640">Océano Pacífico</text><text class="ob-sea-t" x="830" y="300">Golfo de México</text>'+
-   '<text class="ob-ctyt is-s" x="990" y="715">GUATEMALA</text>';
-  return '<svg class="ob-map-s" id="pvSvg" viewBox="'+WIN.join(" ")+'" role="group" aria-label="Mapa de México y lo que lo rodea: toca un estado">'+
-   '<rect class="ob-sea" x="'+WIN[0]+'" y="'+WIN[1]+'" width="'+WIN[2]+'" height="'+WIN[3]+'"/>'+land+lab+'<g id="obSts">'+stP(all)+'</g>'+
-   '<rect class="ob-zr" x="'+R[0]+'" y="'+R[1]+'" width="'+R[2]+'" height="'+R[3]+'" rx="4" aria-hidden="true"/><g id="obPins">'+pins()+'</g></svg>'}
+ var BB=1.38;/* lo que va parado (pines, árboles) se estira para que el plano inclinado no lo aplaste */
+ function pinG(id,kind,drop){var e=geo().e[id];if(!e)return '';var live=kind==="live";
+  return '<g class="lw-pin is-'+kind+(drop&&!rm()?' drop':'')+'" data-pin="'+id+'" transform="translate('+e.c[0]+' '+e.c[1]+') scale(1 '+BB+')">'+
+   '<ellipse class="lw-glow" rx="34" ry="14"/><ellipse class="lw-psh" rx="9" ry="3.4"/>'+
+   '<g class="lw-pb"><path class="lw-pd" d="M0 0C-4 -9 -17 -21 -17 -33A17 17 0 1 1 17 -33C17 -21 4 -9 0 0Z"/><circle class="lw-pi" cy="-33" r="11"/>'+
+   '<svg x="-8.5" y="-41.5" width="17" height="17" viewBox="0 0 24 24" class="lw-pic">'+(live?HOME:CAP)+'</svg><path class="lw-ps" d="M-9 -40A11 11 0 0 1 -2 -46" /></g></g>'}
+ function pins(drop){var h="";(S.edoGo||[]).forEach(function(id){if(id!==S.edo)h+=pinG(id,"go",drop===id)});if(geo().e[S.edo])h+=pinG(S.edo,"live",drop===S.edo);return h}
+ /* arbolitos y montañitas fijos en estados grandes (no estorban a los pines porque van corridos del centro) */
+ var DECO=[["t",250,170],["t",330,250],["m",420,300],["t",520,350],["t",610,250],["m",300,120],["t",860,520],["t",930,470],["t",700,560],["t",180,90],["m",560,420]];
+ function deco(){return DECO.map(function(d){var t='translate('+d[1]+' '+d[2]+') scale(1 '+BB+')';
+  return d[0]==="t"?'<g class="lw-tr" transform="'+t+'"><ellipse cy="1" rx="8" ry="3"/><rect x="-1.6" y="-10" width="3.2" height="10" rx="1"/><circle cy="-16" r="8.5"/><circle cx="-3" cy="-19" r="3" class="hl"/></g>':
+   '<g class="lw-mt" transform="'+t+'"><path d="M-16 0L-3 -20L4 -11L8 -15L18 0Z"/><path class="hl" d="M-3 -20L-7 -13L-3 -14L0 -11L2 -14Z"/></g>'}).join("")}
+ var WIN=[-60,-150,1120,860];
+ function mapSVG(){var G=geo();if(!G)return '';var V=vec(),all=Object.keys(G.e),land="",lines="";
+  if(V)Object.keys(V).forEach(function(k){land+='<path d="'+V[k].d+'"/>'});all.forEach(function(id){land+='<path d="'+G.e[id].d+'"/>'});
+  if(V)Object.keys(V).forEach(function(k){lines+='<path d="'+V[k].d+'"/>'});
+  return '<svg class="lw-svg" id="pvSvg" viewBox="'+WIN.join(" ")+'" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mapa de México: toca un estado">'+
+   '<defs><g id="lwL">'+land+'</g><radialGradient id="lwGl"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".85"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient></defs>'+
+   '<use href="#lwL" class="lw-halo"/><use href="#lwL" class="lw-cliff" transform="translate(0 18)"/><use href="#lwL" class="lw-sand" transform="translate(0 9)"/><use href="#lwL" class="lw-beach"/>'+
+   '<g class="lw-cty">'+lines+'</g><g id="obSts">'+stP(all)+'</g>'+
+   '<text class="lw-sea" x="200" y="640">Océano Pacífico</text><text class="lw-sea" x="840" y="290">Golfo de México</text><text class="lw-us" x="560" y="-50">ESTADOS UNIDOS</text>'+
+   '<g class="lw-deco">'+deco()+'</g><g id="obPins">'+pins()+'</g></svg>'}
  function zoomSVG(){var G=geo();if(!G)return '';var R=zbox(),all=Object.keys(G.e),inZ=all.filter(function(id){var q=G.e[id].b;return q[2]>R[0]&&q[0]<R[0]+R[2]&&q[3]>R[1]&&q[1]<R[1]+R[3]});
   return '<svg class="ob-zin" id="pvZm" viewBox="'+R.map(function(x){return x.toFixed(1)}).join(" ")+'" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Centro del país, en grande">'+stP(inZ)+
    ZOOM.map(function(id){var c=G.e[id].c,n=id==="CMX"?"CDMX":id==="MEX"?"Edomex":(edoById(id)||{}).n||id;return '<text class="ob-zt" x="'+c[0]+'" y="'+(c[1]+(id==="MEX"?-11:id==="CMX"?1.5:2))+'">'+esc(n)+'</text>'}).join("")+'</svg>'}
- function sumHTML(){var l=edoTxt(),g=goTxt();
-  return '<button type="button" class="ob-sum'+(MM==="live"?' is-on':'')+'" data-m="live"><i class="is-live"><svg viewBox="0 0 24 24">'+HOME+'</svg></i><span>'+(l?'Vives en <b>'+esc(l)+'</b>':'¿Dónde vives?')+'</span></button>'+
-   '<button type="button" class="ob-sum'+(MM==="go"?' is-on':'')+'" data-m="go"><i class="is-go"><svg viewBox="0 0 24 24">'+CAP+'</svg></i><span>'+(g?'Quieres estudiar en <b>'+esc(g)+'</b>':'¿Dónde te gustaría estudiar?')+'</span></button>'}
- function pageE(){MM=S.edo?"go":"live";
-  return head("¿Dónde vives y dónde quieres estudiar?","Elige arriba qué marcas y toca el estado en el mapa.")+
-   '<div class="ob-mode" role="radiogroup" aria-label="Qué marcas en el mapa"><button type="button" role="radio" data-m="live" aria-checked="'+(MM==="live")+'"><svg viewBox="0 0 24 24">'+HOME+'</svg>Vivo aquí</button><button type="button" role="radio" data-m="go" aria-checked="'+(MM==="go")+'"><svg viewBox="0 0 24 24">'+CAP+'</svg>Quiero estudiar</button></div>'+
-   '<div class="ob-mapw"><div class="ob-map" id="pvMap">'+mapSVG()+'</div><div class="ob-zoom">'+zoomSVG()+'<small>Centro</small></div></div>'+
-   '<div class="ob-sums" id="obSums">'+sumHTML()+'</div>'+
-   '<div class="ob-find"><label class="sr" for="mxQ">Busca un estado</label><input id="mxQ" class="ob-field" type="search" placeholder="Escribe un estado" autocomplete="off" aria-controls="mxL"><div class="ob-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
+ function tabHTML(){var l=edoTxt(),g=goTxt();
+  return '<button type="button" role="tab" class="lw-tab is-live" data-m="live" aria-selected="'+(MM==="live")+'"><i><svg viewBox="0 0 24 24">'+HOME+'</svg></i><span><b>Donde vivo</b><small>'+(l?esc(l):'Toca tu estado')+'</small></span></button>'+
+   '<button type="button" role="tab" class="lw-tab is-go" data-m="go" aria-selected="'+(MM==="go")+'"><i><svg viewBox="0 0 24 24">'+CAP+'</svg></i><span><b>Donde quiero estudiar o trabajar</b><small>'+(g?esc(g):'Los que quieras')+'</small></span></button>'}
+ function pageE(){MM=S.edo?"go":"live";TIP=S.edo&&geo()&&geo().e[S.edo]?S.edo:null;
+  return head("Tus lugares","")+
+   '<div class="lw-tabs" id="obSums" role="tablist" aria-label="Qué marcas en el mapa">'+tabHTML()+'</div>'+
+   '<div class="lw" id="pvMap" data-m="'+MM+'"><div class="lw-sky" aria-hidden="true"><i class="lw-sun"></i><i class="lw-cl c1"></i><i class="lw-cl c2"></i><i class="lw-cl c3"></i></div>'+
+   '<div class="lw-plane">'+mapSVG()+'</div><div class="lw-tip" id="lwTip" hidden><b></b><small></small></div>'+
+   '<div class="ob-zoom">'+zoomSVG()+'<small>Centro</small></div></div>'+
+   '<div class="ob-find"><label class="sr" for="mxQ">Busca un estado</label><input id="mxQ" class="ob-field" type="search" placeholder="'+(MM==="live"?'Escribe dónde vives':'Escribe un estado')+'" autocomplete="off" aria-controls="mxL"><div class="ob-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
    '<button type="button" class="ob-link" id="pgAbroad" aria-pressed="'+(S.edo===EDO_NONE)+'">Vivo fuera de México</button>'+
    act('',goBtn(done(1)?'Continuar':'Saltar'))}
- function setMode(m,say2){MM=m;each(document.querySelectorAll(".ob-mode [data-m]"),function(b){b.setAttribute("aria-checked",String(b.getAttribute("data-m")===m))});refresh();
-  if(say2)talk(m==="live"?"¿En qué estado vives?":"¿Dónde te gustaría estudiar? Elige los que quieras.","happy","look");var q=$p("#mxQ");if(q)q.placeholder=m==="live"?"Escribe dónde vives":"Escribe dónde quieres estudiar"}
- function refresh(){each(document.querySelectorAll(".ob-st"),function(p){p.setAttribute("class",stCls(p.getAttribute("data-id")))});var P=$p("#obPins");if(P)P.innerHTML=pins();
-  var sm=$p("#obSums");if(sm){sm.innerHTML=sumHTML();each(sm.querySelectorAll("[data-m]"),function(b){b.onclick=function(){setMode(b.getAttribute("data-m"),true)}})}
-  var g=$p("#pvGo");if(g)g.firstChild.nodeValue=done(1)?"Continuar":"Saltar";prog()}
+ function setMode(m,say2){MM=m;var w=$p("#pvMap");if(w)w.setAttribute("data-m",m);refresh();
+  if(say2)talk(m==="live"?"¿En qué estado vives?":"¿Dónde te gustaría estudiar o trabajar? Toca todos los que quieras.","happy","look");var q=$p("#mxQ");if(q)q.placeholder=m==="live"?"Escribe dónde vives":"Escribe un estado"}
+ function tip(){var t=$p("#lwTip"),w=$p("#pvMap");if(!t||!w)return;var pg=TIP&&w.querySelector('[data-pin="'+TIP+'"] .lw-pb');if(!pg){t.hidden=true;return}
+  var r=pg.getBoundingClientRect(),R=w.getBoundingClientRect(),live=TIP===S.edo;
+  t.querySelector("b").textContent=goName(TIP);t.querySelector("small").textContent=live?"Vives aquí":"Quieres estudiar o trabajar aquí";
+  t.className="lw-tip is-"+(live?"live":"go");t.hidden=false;t.style.left=(r.left+r.width/2-R.left)+"px";t.style.top=(r.top-R.top-6)+"px";
+  if(!rm()){t.classList.remove("in");void t.offsetWidth;t.classList.add("in")}}
+ function refresh(drop){each(document.querySelectorAll(".ob-st"),function(p){p.setAttribute("class",stCls(p.getAttribute("data-id")))});var P=$p("#obPins");if(P)P.innerHTML=pins(drop);
+  var sm=$p("#obSums");if(sm){sm.innerHTML=tabHTML();each(sm.querySelectorAll("[data-m]"),function(b){b.onclick=function(){sf("toggle");setMode(b.getAttribute("data-m"),true)}})}
+  var g=$p("#pvGo");if(g)g.firstChild.nodeValue=done(1)?"Continuar":"Saltar";prog();
+  if(drop&&!rm())setTimeout(tip,420);else requestAnimationFrame(tip)}
  function showEdo(){refresh()}
- function pickEdo(id){if(busy)return;var G=geo(),e=edoById(id);if(!e||!G.e[id])return;if(MM==="go"){toggleStudy(id);return}var first=!S.edo;S.edo=id;save();
-  var ab=$p("#pgAbroad");if(ab)ab.setAttribute("aria-pressed","false");
-  sf("pop");FX.buzz(8);refresh();
-  talk("¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahora dime: ¿dónde te gustaría estudiar?","happy","jump");
-  setTimeout(function(){if(cur===1)setMode("go",false)},rm()?0:900)}
- function toggleStudy(id){var e=edoById(id),g=(S.edoGo||[]).slice(),k=g.indexOf(id);if(k>-1)g.splice(k,1);else g.push(id);S.edoGo=g;save();refresh();
-  if(k>-1){sf("pop");talk("Quitado.","happy");return}
-  sf("note");FX.buzz(8);talk(edoOk(id)?"¡"+goName(id)+"! Ahí ya tengo escuelas para ti.":"¡"+goName(id)+"! Anotado. Todavía no tengo escuelas ahí, pero ya vienen.","happy","jump")}
+ function pickEdo(id){if(busy)return;var G=geo(),e=edoById(id);if(!e||!G.e[id])return;if(MM==="go"){toggleStudy(id);return}S.edo=id;save();
+  var ab=$p("#pgAbroad");if(ab)ab.setAttribute("aria-pressed","false");TIP=id;
+  sf("pop");FX.buzz(8);refresh(id);
+  talk("¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahora dime: ¿dónde te gustaría estudiar o trabajar?","happy","jump");
+  setTimeout(function(){if(cur===1)setMode("go",false)},rm()?0:1100)}
+ function toggleStudy(id){var g=(S.edoGo||[]).slice(),k=g.indexOf(id);if(k>-1)g.splice(k,1);else g.push(id);S.edoGo=g;save();
+  if(k>-1){TIP=S.edo&&geo().e[S.edo]?S.edo:null;refresh();sf("pop");talk("Quitado.","happy");return}
+  TIP=id;refresh(id);sf("note");FX.buzz(8);talk(edoOk(id)?"¡"+goName(id)+"! Ahí ya tengo escuelas para ti.":"¡"+goName(id)+"! Anotado. Todavía no tengo escuelas ahí, pero ya vienen.","happy","jump")}
  function listFill(q){var L=$p("#mxL");if(!L)return;if(!q){L.innerHTML="";return}var r=edoSearch(q).slice(0,5);
   L.innerHTML=r.map(function(e){return '<button type="button" class="ob-rs" data-id="'+e.id+'">'+esc(e.n)+(edoOk(e.id)?'<small>con escuelas</small>':'')+'</button>'}).join("")||'<p class="ob-none">No encontré ese estado.</p>';
   each(L.querySelectorAll("[data-id]"),function(b){b.onclick=function(){var q2=$p("#mxQ");if(q2){q2.value="";q2.blur()}L.innerHTML="";pickEdo(b.getAttribute("data-id"))}})}
+ /* en el plano inclinado se toca el estado mismo; en el recuadro plano también vale tocar cerca */
  function mapTap(e){var t=e.target,id=t&&t.getAttribute&&t.getAttribute("data-id");if(id){pickEdo(id);return}
-  var svg=e.currentTarget,G=geo();if(!svg||!svg.getScreenCTM)return;var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svg.getScreenCTM().inverse()),best=null,bd=svg.id==="pvZm"?14:22;
+  var svg=e.currentTarget,G=geo();if(!svg||svg.id!=="pvZm"||!svg.getScreenCTM)return;var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svg.getScreenCTM().inverse()),best=null,bd=14;
   Object.keys(G.e).forEach(function(k){var c=G.e[k].c,d=Math.hypot(q.x-c[0],q.y-c[1]);if(d<bd){bd=d;best=k}});if(best)pickEdo(best)}
 
  /* ---------- estudios: seis respuestas grandes ---------- */
@@ -17552,7 +17675,7 @@ var PAS=(function(){
    '<div class="ob-pass" id="pvData"><div class="ob-pass-h">'+vlogo("ob-pv",1)+'<b>Pasaporte de explorador</b>'+(passNo()?'<span title="Tu número de alumno">Alumno No. '+passNo()+'</span>':'<span class="ob-nonum">Sin número de alumno</span>')+'</div>'+
    '<div class="ob-pass-b"><button type="button" class="ob-ph" data-i="0" aria-label="Cambiar tu nombre">'+ph+'</button>'+
    '<div class="ob-pass-n">'+field(0,"Nombre",nk())+'</div></div>'+
-   '<div class="ob-fs">'+field(2,"Grado",gradoTxt())+field(3,"Edad",edadTxt())+field(1,"Vive en",edoTxt())+field(1,"Quiere estudiar en",goTxt())+'</div>'+
+   '<div class="ob-fs">'+field(2,"Grado",gradoTxt())+field(3,"Edad",edadTxt())+field(1,"Vive en",edoTxt())+field(1,"Estudiar o trabajar en",goTxt())+'</div>'+
    '<pre class="ob-mrz" aria-hidden="true">'+esc(mrz())+'</pre>'+(r?'<i class="ob-zarpar" id="pvSeal">'+zarparSeal()+'</i>':'')+'</div>'+
    rankLine()+act('',goBtn(r?(ed?'Guardar y seguir':'¡Zarpar!'):(!done(0)?'Poner mi nombre':'Elegir mi grado')))}
 
@@ -17589,7 +17712,7 @@ var PAS=(function(){
  function focusQ(first){var f=$p("#pvSc .ob-s:last-child .pv-focus")||$p("#pvSc .pv-focus");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:400)}
  function talkFor(i,first){var n=nk();
   if(i===0)return first?null:talk(n?"¿Cambiamos tu nombre?":"¿Cómo te llamo?","joy","look");
-  if(i===1)return talk(S.edo?"¿Dónde te gustaría estudiar? Toca los estados que quieras.":n?"¡Mucho gusto, "+n+"! ¿Dónde vives?":"¿Dónde vives?","happy","look");
+  if(i===1)return talk(S.edo?"¿Dónde te gustaría estudiar o trabajar? Toca los estados que quieras.":n?"¡Mucho gusto, "+n+"! ¿Dónde vives?":"¿Dónde vives?","happy","look");
   if(i===2)return talk("¿En qué grado vas?","happy","look");
   if(i===3)return talk("¿Y cuántos años tienes?","happy","tilt");
   return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.","happy",ready()?"jump":null)}
@@ -17608,7 +17731,7 @@ var PAS=(function(){
   if(!nk())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},rm()?0:500)}
  function bindScene(i){busy=false;var k=i<SC.length?SC[i].k:"fin",g=$p("#pvGo");
   if(k==="e"){each(document.querySelectorAll("#pvSvg,#pvZm"),function(m){m.addEventListener("click",mapTap)});
-   each(document.querySelectorAll(".ob-mode [data-m]"),function(b){b.onclick=function(){sf("toggle");setMode(b.getAttribute("data-m"),true)}});refresh();
+   refresh();
    var q=$p("#mxQ");q.addEventListener("input",function(){listFill(q.value)});q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$p("#mxL [data-id]");if(b)b.click()}});
    $p("#pgAbroad").onclick=function(){var first=S.edo!==EDO_NONE;S.edo=EDO_NONE;save();this.setAttribute("aria-pressed","true");each(document.querySelectorAll(".ob-st.on"),function(p){p.classList.remove("on")});
     showEdo("Fuera de México");prog();sf("pop");talk("¡Bienvenido desde lejos! Igual te acompaño.","happy","tilt");if(first&&edDone)savedMaybe(1)};

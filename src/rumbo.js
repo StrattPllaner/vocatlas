@@ -610,8 +610,13 @@ var RUMBO=(function(){
    '<g class="hk-'+q.n+'2 hk-d" data-px="0" data-py="'+(-q.l1+HR)+'"><g transform="translate(0 '+(-q.l1+HR)+')">'+seg(q.l2+HR)+dbg(0,0)+'</g></g>'+knuckle(-q.l1+HR)+dbg(0,0)+'</g></g>'});
   var palm='<path class="hk-palm" d="M-4.1 -3C-4.4 -6.5 -2.6 -7.9 0 -7.9C2.6 -7.9 4.4 -6.5 4.1 -3C3.8 -.8 2.3 .4 0 .4C-2.3 .4 -3.8 -.8 -4.1 -3Z" fill="'+HW+'" stroke="'+HO+'" stroke-width="'+HOW+'" paint-order="stroke"/>'+
    '<path d="M3.3 -6C4.2 -4.1 4 -1.3 1.9 -.1C3.1 -1.8 3.5 -3.9 3.3 -6Z" fill="'+HS+'"/>'+
-   '<g class="hk-stitch" opacity="0"><path d="M-1.7 -5.8V-3.6M0 -6V-3.8M1.7 -5.8V-3.6" stroke="'+HST+'" stroke-width=".55" stroke-linecap="round"/></g>'+
-   '<path class="hk-crease" d="M-1.6 -1.6Q0 -1 1.6 -1.6" stroke="'+HS+'" stroke-width=".5" fill="none" stroke-linecap="round" opacity=".7"/>';
+   /* v131: el dorso y la palma ya se distinguen de verdad. Dorso: las tres costuras clásicas del guante bien marcadas, la línea
+      de los nudillos y un poco de sombra abajo. Palma: un cojín sombreado al centro y el pliegue. Antes las costuras eran casi
+      del color del guante y la mano parecía siempre vista de frente. */
+   '<g class="hk-stitch" opacity="0"><path d="M-3.3 -6.5Q0 -7.6 3.3 -6.5" stroke="'+HSD+'" stroke-width=".55" fill="none" stroke-linecap="round"/>'+
+    '<path d="M-1.8 -5.7V-2.9M0 -5.95V-3.1M1.8 -5.7V-2.9" stroke="#8C96AA" stroke-width=".62" stroke-linecap="round"/>'+
+    '<path d="M-3.9 -2.2Q0 .9 3.9 -2.2Q2.6 .3 0 .3Q-2.6 .3 -3.9 -2.2Z" fill="'+HS+'" opacity=".75"/></g>'+
+   '<g class="hk-crease" opacity=".7"><ellipse cx=".2" cy="-3.7" rx="2.5" ry="2.1" fill="'+HS+'" opacity=".55"/><path d="M-1.6 -1.6Q0 -1 1.6 -1.6" stroke="'+HSD+'" stroke-width=".5" fill="none" stroke-linecap="round"/></g>';
   /* el pulgar va detrás de la palma, los dedos encima */
   var thumb=f.slice(0,f.indexOf('<g class="hk-i1'));var rest=f.slice(f.indexOf('<g class="hk-i1'));
   var cuff='<path d="M-3.2 -.6H3.2L4.3 2.3Q4.4 3.1 3.6 3.1H-3.6Q-4.4 3.1 -4.3 2.3Z" fill="'+HW+'" stroke="'+HO+'" stroke-width="'+HOW+'" paint-order="stroke" stroke-linejoin="round"/><path d="M-4.1 1.8H4.1L4.3 2.3Q4.4 3.1 3.6 3.1H-3.6Q-4.4 3.1 -4.3 2.3Z" fill="'+HS+'"/><path d="M-3.1 .8H3.1" stroke="'+HSD+'" stroke-width=".42" stroke-linecap="round" opacity=".8"/>';
@@ -1198,7 +1203,8 @@ var RUMBO=(function(){
  /* ---------- hablar: horario de boca a partir del texto ----------
     Vocales abren distinto (a > o > e > i > u; la o y la u más angostas), las consonantes casi cierran, m, b y p cierran,
     y comas y puntos son pausas con la boca cerrada. Duración ≈ tiempo de lectura (entre 0.9 y 7 s). */
- function plan(text,cps){var per=1/(cps||15),s=[],t=0,src=String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),r=0;
+ /* v131: lee más despacio (10 letras por segundo en vez de 15) para que se alcance a seguir */
+ function plan(text,cps){var per=1/(cps||10),s=[],t=0,src=String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),r=0;
   function seed(){r=(r*9301+49297)%233280;return r/233280}
   r=src.length*7;
   for(var i=0;i<src.length;i++){var c=src[i],o=.25,w=1,d=per;
@@ -1207,7 +1213,7 @@ var RUMBO=(function(){
    else if(/[mbp]/.test(c)){o=0;w=.96;v="M"}else if(/[fv]/.test(c)){o=.14;w=1.06;v="F"}else if(/[a-zñ0-9]/.test(c)){o=.34+.16*seed()}else{o=.1;d=per*.4}
    if(o>.3)o*=.86+.28*seed();
    s.push({t:t,o:o,w:w,v:v});t+=d}
-  var D=t;if(D>7){var k=7/D;s.forEach(function(x){x.t*=k});D=7}if(D<.9){D=.9}
+  var D=t;if(D>10){var k=10/D;s.forEach(function(x){x.t*=k});D=10}if(D<.9){D=.9}
   s.push({t:D,o:0,w:1,v:"M"});return {s:s,d:D,i:0}}
  function rbOf(el){if(!el)return null;if(el.classList&&el.classList.contains("rb"))return el;return el.querySelector?el.querySelector(".rb"):null}
  function talk(el,text,o){var rb=rbOf(el);if(!rb)return 0;o=o||{};var P=plan(text,o.cps);if(o.d)(function(){var k=o.d/P.d;P.s.forEach(function(x){x.t*=k});P.d=o.d})();
@@ -1218,7 +1224,9 @@ var RUMBO=(function(){
     con un resorte (cada dedo a su ritmo, el pulgar primero), igual que en el personaje. ---------- */
  var HPS={relajada:{c:[.14,.22,.3,.4],s:.98,t:-62,v:-1},saludo:{c:[0,0,0,0],s:1.25,t:-74,v:1,w:-6},"señalar":{c:[.7,0,1,1],s:.9,t:-20,v:-1},pulgar:{c:[0,1,1,1],s:.8,t:-92,v:1},
   "puño":{c:[.6,1,1,1],s:.8,t:-24,v:-1},uno:{c:[.7,0,1,1],s:.9,t:-20,v:1},abierta:{c:[.05,.04,.06,.1],s:1.45,t:-80,v:1},
-  agarre:{c:[.3,.38,.44,.5],s:.92,t:-40,v:-1},apretar:{c:[.45,.55,.6,.66],s:.88,t:-34,v:-1},
+  agarre:{c:[.3,.38,.44,.5],s:.92,t:-40,v:-1},apoyada:{c:[.18,.5,.58,.66],s:.96,t:-48,v:-1},colgada:{c:[.1,.3,.36,.42],s:1.02,t:-56,v:-1,w:-10},
+  /* tamborileo: los dedos se levantan poquito y nunca el de en medio solo */
+  tambor0:{c:[.3,.3,.58,.64],s:.94,t:-44,v:-1},tambor1:{c:[.3,.5,.4,.4],s:.94,t:-44,v:-1},tambor2:{c:[.3,.55,.6,.3],s:.94,t:-44,v:-1},tambor3:{c:[.3,.55,.6,.66],s:.94,t:-44,v:-1},apretar:{c:[.45,.55,.6,.66],s:.88,t:-34,v:-1},
   dos:{c:[.7,0,0,1],s:1.1,t:-20,v:1},tres:{c:[.7,0,0,0],s:1.1,t:-20,v:1},cuatro:{c:[1,0,0,0],s:1.15,t:-10,v:1},
   pensar:{c:[.35,.12,.55,.7],s:.9,t:-44,v:-1,w:10},pensar2:{c:[.35,.42,.55,.7],s:.9,t:-44,v:-1},visera:{c:[.12,0,0,.02],s:.62,t:-24,v:-1,w:8,cup:.25},
   celebra:{c:[0,0,0,0],s:1.5,t:-86,v:1}};
