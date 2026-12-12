@@ -599,3 +599,6 @@ Después de la portada del nombre, el pasaporte es una carta de navegación: rut
 
 ### Pasaporte de verdad (v125, reemplaza a la travesía de v124)
 Vuelve el pasaporte como objeto, ahora con el lenguaje de uno real: páginas de papel teñido con trama de seguridad (roseta y ondas) en la tinta de cada página, microtexto, número perforado en el canto, esquinas redondeadas y cosido. Se navega con los números de página del encabezado (nada de pestañas de colores). Cada respuesta queda como en un pasaporte: escrita a máquina, sellada, perforada con láser o pegada como visa. Botones de un solo color (azul de la app); el color lo ponen las tintas de los sellos. Prefijo pp-; el contenedor es .pp-bk porque .pp, .pp-h, .pp-hd, .pp-st y .pp-v ya existen en la app.
+
+### Pasaporte tranquilo (v126, reemplaza a v125)
+Pedir datos al inicio como las mejores apps: una pregunta por pantalla, respuestas grandes, barra de avance, un solo acento azul y mucho aire. Nada de tramas, sellos o texturas en cada pantalla; el pasaporte (una hoja limpia con el sello) aparece solo al final como premio. Lección: el tema decorativo no debe cargar cada pantalla de captura. Prefijo ob-.

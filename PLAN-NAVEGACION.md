@@ -223,3 +223,11 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Datos: página de datos con foto y holograma, número de pasaporte, imagen fantasma, firma, línea de máquina. En el cel «Listo para zarpar» cae encima de la hoja; en compu va en la página derecha con los sellos juntados.
 - Un solo color de botón (azul de la app). Botón principal fijo abajo de la hoja.
 - Prefijo pp- (el contenedor es .pp-bk: .pp, .pp-h, .pp-hd, .pp-st y .pp-v ya existían en la app).
+
+## v126: el pasaporte, versión tranquila
+- v125 se veía saturado (trama, sellos, perforaciones y tintas en cada página). Se buscaron referencias de cómo piden datos al inicio otras apps: Duolingo y Headspace (una pregunta por pantalla, mascota con globo, respuestas grandes) y guías de Appcues, UXCam y Formsort (un foco por pantalla, barra de avance, botón siempre a la mano).
+- Se queda la portada del nombre. Después: barra de avance delgada arriba con flecha para volver, Rumbo en su ojo de buey con su globo, la pregunta grande y respuestas en renglones grandes; botón ancho fijo abajo (gris hasta que contestas).
+- Residencia: mapa liso (tu estado en azul) con el centro en grande, buscador y «Vivo fuera de México». Grado: siete renglones. Edad: fichas 12–22+ y «Prefiero no decirlo». Visas: Morelos y CDMX con casilla.
+- Al contestar pasa sola a la siguiente (al editar se queda y avisa «Guardado»).
+- El pasaporte es el premio del final: una sola hoja limpia con foto, datos tocables, línea de máquina y el sello «Listo para zarpar».
+- Usa los colores de la app: el modo oscuro sale solo. Prefijo ob-.
