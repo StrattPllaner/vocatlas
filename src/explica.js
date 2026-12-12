@@ -67,7 +67,7 @@ var EXPL=(function(){
   function ask(){var q=g.pregunta,qb=box.querySelector(".ex-q");if(!q)return;qb.hidden=false;
    qb.innerHTML='<p class="ex-qt">'+esc(q.texto)+'</p>'+q.opciones.map(function(o,k){return '<button type="button" class="ex-op" data-k="'+k+'">'+esc(o)+'</button>'}).join("");
    qb.querySelectorAll(".ex-op").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-k"),ok=k===q.correcta;qb.querySelectorAll(".ex-op").forEach(function(x){x.disabled=true;var kk=+x.getAttribute("data-k");x.classList.toggle("is-ok",kk===q.correcta);x.classList.toggle("is-no",kk===k&&!ok)});
-    var L=ok?q.bien:q.mal;mood(rb,ok?"joy":"sadhope",ok?"jump":"tilt");VOZ.say(L,rb,stage)}})}
+    var L=ok?q.bien:q.mal;mood(rb,ok?"excited":"worried",ok?"jump":"tilt");VOZ.say(L,rb,stage)}})}
   show(0);
   box.addEventListener("click",function(ev){var b=ev.target.closest("[data-a]");if(!b)return;var a=b.getAttribute("data-a");box.querySelector('[data-a="next"]').classList.remove("pulse");
    if(a==="play"){if(playing){setPlay(false);gen++;VOZ.stop();track("animada","pausa")}else{setPlay(true);track("animada","abierta");run(i)}}

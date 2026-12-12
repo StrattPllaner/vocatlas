@@ -153,3 +153,10 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 
 ## v116: Comparar por secciones
 - Antes medía unas 3½ pantallas de alto en el celular; ahora el VS y el marcador quedan arriba y abajo hay cuatro pestañas (Dinero, Tú, Estudiarla, Elegir). La más larga mide la mitad que antes.
+
+## v117: expresiones como en las hojas de referencia
+- Tabla `FX` en rumbo.js (modelo U): por gesto, ojos, párpados [cuánto bajan, giro, arruga de cansancio], cejas [altura, giro, curva], boca (sonrisa del dibujo o una de las nuevas) y detalles.
+- Piezas nuevas: párpado del color de la carátula que corta el ojo en diagonal (`.rk-lid`), ojos apretados >< (`.rk-fsq`), 9 bocas (`.rk-mg`: risa con dientes y lengua, oh, temblorosa, dientes apretados, de lado, lengua de fuera, ondulada, recta, cansada), lágrima y sudor, y alrededor de la cabeza vapor, rayitas, chispas, carcajada y «?» (`.rk-x`).
+- Cejas finas, siempre visibles y justo sobre los ojos; los ojos bajan y se achican un poco (×0.86) para dejarles espacio.
+- Gestos nuevos: excited, laugh, amazed, confused, worried, scared (manos a los cachetes), angry, disgust, determined, shy, proud, sly, tired, bored. Los modelos viejos (sin `FX`) los cambian por su gesto base.
+- Uso: acierto = joy → excited → laugh según la racha; fallo = worried; pasaporte con más gestos por apartado; galería de Rumbo con los nuevos.

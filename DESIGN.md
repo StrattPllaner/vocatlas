@@ -581,3 +581,6 @@ La fase 1 anterior (catálogo en `#kit`, ya en línea) se rehace con este docume
 
 ## Comparar por secciones (v116)
 Arriba siempre: VS y marcador. Debajo, pestañas en píldora pegajosa (`.cx2-tabs`, role=tablist, flechas/Inicio/Fin, deslizar a los lados) con una sola sección a la vez: Dinero (sueldo + empleo), Tú (lo que sentiste + intereses), Estudiarla, Elegir. Cada sección termina con «Sigue: …». La pestaña elegida se recuerda en `CMP.tab` mientras dure la sesión. En compu, cada sección pone sus dos tarjetas lado a lado.
+
+## Expresiones de Rumbo (v117)
+Siguen las hojas de referencia: cejas finas siempre visibles sobre los ojos; el enojo y la tristeza se hacen con párpados que cortan el ojo en diagonal, no deformando el ojo; bocas con dientes y lengua; detalles en café oscuro (#4A2814), nunca en el gris del contorno. Para un gesto nuevo, agrega una entrada en `FX` (rumbo.js) en vez de dibujar otra cara.
