@@ -37,6 +37,7 @@ var FX=(function(){
    limpia que se llena con lo que contestaste, con el sello «Listo para zarpar».
    Guarda en los mismos campos de siempre: S.nick, S.grado, S.edad, S.edo y S.edoGo (solo MOR y CMX). */
 var PAS=(function(){
+ var STEPS=["Nombre","Vives","Grado","Edad","Visas","Pasaporte"];
  var SC=[{k:"n",t:"Nombre",req:1},{k:"e",t:"Residencia"},{k:"g",t:"Estudios",req:1},{k:"a",t:"Edad"},{k:"v",t:"Visas"}];
  var NP=SC.length+1;
  var GRADES=[["sec3","3.º de secu","Secundaria"],["p1","1.º de prepa","Prepa"],["p2","2.º de prepa","Prepa"],["p3","3.º de prepa","Prepa"],["fin","Terminé la prepa","Ya salí"],["uni","Ya en la uni","Universidad"]];
@@ -66,11 +67,11 @@ var PAS=(function(){
  var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
  /* franja de cielo con Rumbo platicando: la sigue usando la meta */
- function hero(t){var r=typeof rumboEl==="function"?rumboEl("idle left").replace('data-mood="idle"','data-mood="idle" data-side=".45"'):'';
-  return '<div class="hb hb2" aria-live="polite"><span class="hb-rb hb2-av">'+ringSVG(0)+'<span class="pv-pk">'+r+'</span>'+ringSVG(1)+handBox("pv-gl-grip hb2-gl","agarre",1)+handBox("pv-gl-pt hb2-gr","agarre",0)+'</span><p class="hb-say">'+t+'</p></div>'}
+ function hero(t){var r=typeof rumboEl==="function"?rumboEl("idle left").replace('data-mood="idle"','data-grin="1" data-mood="idle" data-side=".45"'):'';
+  return '<div class="hb hb2" aria-live="polite"><span class="hb-rb hb2-av">'+ringSVG(0)+'<span class="pv-pk">'+r+'</span>'+ringSVG(1)+'</span><p class="hb-say">'+t+'</p></div>'}
  /* en la meta las manos se quedan agarradas del aro, una de cada lado */
  function wire(){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}
-  if(typeof RUMBO!=="undefined"&&RUMBO.handTo)each(document.querySelectorAll("#flBody .hb2 .pv-gl"),function(g){var L=g.classList.contains("hb2-gl"),h={x:L?23:77,y:73,r:L?-136:136};poSet(g,h);RUMBO.handTo(g.querySelector(".rbh"),"agarre",0)})}
+}
  function rbm(m,a){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof mood==="function")try{mood(rb,m,a)}catch(e){}}
  /* tinta gastada para el sello final */
  var DEFS='<svg class="ob-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="pvInkF" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="3" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.4" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>';
@@ -81,7 +82,7 @@ var PAS=(function(){
   var hi=ed?'Este es tu pasaporte. Toca lo que quieras cambiar.':nk()?'¡Hola otra vez, '+esc(nk())+'!':'¡Hola! Soy Rumbo. Vamos a armar tu pasaporte.';
   return '<div class="pv" id="pv" data-k="n" data-mode="cover"'+(ed?' data-ed="1"':'')+'>'+DEFS+(ed&&!rm()?introHTML():'')+
    '<div class="ob-top" id="obTop"><button type="button" class="ob-back" id="obBack" aria-label="Pregunta anterior">'+BACK+'</button>'+
-   '<div class="ob-bar" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="'+(NP-1)+'" aria-valuenow="0"><i id="obFill"></i></div></div>'+
+   '<div class="ob-steps" id="obSteps" role="group" aria-label="Partes del pasaporte">'+STEPS.map(function(l,i){return '<button type="button" class="ob-sg" data-i="'+i+'"><i></i><span>'+l+'</span></button>'}).join("")+'</div></div>'+
    '<div class="pv-sc" id="pvSc"></div>'+
    '<div class="pv-rumbo">'+portHTML()+'<p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
   '</div>';
@@ -92,19 +93,19 @@ var PAS=(function(){
   return s+'</svg>'}
  function handBox(cls,pose,mirror){var h=typeof RUMBO!=="undefined"&&RUMBO.hand?RUMBO.hand(pose,mirror):'';return '<i class="pv-gl '+cls+'">'+h+'</i>'}
  function portHTML(){var r=typeof rumboEl==="function"?rumboEl("idle left").replace('data-mood="idle"','data-mood="idle" data-side=".45"'):'';
-  return '<span class="hb-rb pv-av rise">'+ringSVG(0)+'<span class="pv-pk">'+r+'</span>'+ringSVG(1)+handBox("pv-gl-grip","agarre",1)+handBox("pv-gl-pt","señalar",0)+'</span>'}
+  return '<span class="hb-rb pv-av rise">'+ringSVG(0)+'<span class="pv-pk">'+r.replace('data-mood=','data-grin="1" data-mood=')+'</span>'+ringSVG(1)+'</span>'}
  /* Rumbo en su ojo de buey: una mano se agarra del aro y la otra hace lo de cada pregunta.
     Coordenadas en % de la caja de Rumbo; x,y = muñeca; r = giro (0 dedos arriba, 180 abajo). */
  var GRIP={x:23,y:73,r:-136,p:"agarre"};
  function wv(t,per){return Math.sin(t*2*Math.PI/per)}
  function burst(t,on,off){var c=t%(on+off);return c<on?Math.sin(Math.PI*c/on):0}
  var POSE={
-  n:function(t,tk){var w=burst(t,2.2,2.6);return {R:{x:93,y:34-3*w,r:12+20*w*wv(t,.62),p:"saludo"},L:GRIP,face:["happy","wink","excited","joy"],look:null}},
-  e:function(t,tk){var tp=Math.max(0,wv(t,.5))*burst(t,1.6,1.8);return {R:{x:88,y:60+4*tp,r:148-6*tp,p:"uno"},L:{x:21,y:72,r:-140,p:"agarre"},face:["curious","amazed","happy","wow"],look:"#pvMap"}},
-  g:function(t,tk){var tap=Math.floor(t/.34)%2&&burst(t,2,1.6)>0;return {R:{x:72,y:84,r:-38+3*wv(t,3),p:tap?"pensar2":"pensar"},L:GRIP,face:["think","confused","curious","think"],look:null}},
-  a:function(t,tk){var Q=["uno","dos","tres","cuatro","abierta"],i=Math.floor(t/1.1)%6,b=Math.max(0,1-(t%1.1)/.25);return {R:{x:95,y:36-3*b,r:8+6*b,p:i<5?Q[i]:"relajada"},L:GRIP,face:["curious","wow","happy"],look:".ob-ages"}},
-  v:function(t,tk){return {R:{x:83,y:15+1.5*wv(t,3.2),r:-84+6*wv(t,4.4),p:"visera"},L:GRIP,face:["amazed","curious","determined","happy"],look:null,up:1}},
-  fin:function(t,tk){if(!ready()){var tp=Math.max(0,wv(t,.5))*burst(t,1.4,2);return {R:{x:90,y:66+3*tp,r:160,p:"uno"},L:GRIP,face:["think","worried","curious","happy"],look:null}}
+  n:function(t,tk){var w=burst(t,2.2,2.6);return {R:{x:93,y:34-3*w,r:12+20*w*wv(t,.62),p:"saludo"},L:GRIP,face:["happy","wink","joy","happy"],look:null}},
+  e:function(t,tk){var tp=Math.max(0,wv(t,.5))*burst(t,1.6,1.8);return {R:{x:88,y:60+4*tp,r:148-6*tp,p:"uno"},L:{x:21,y:72,r:-140,p:"agarre"},face:["happy","curious","wow","happy"],look:"#pvMap"}},
+  g:function(t,tk){var tap=Math.floor(t/.34)%2&&burst(t,2,1.6)>0;return {R:{x:72,y:84,r:-38+3*wv(t,3),p:tap?"pensar2":"pensar"},L:GRIP,face:["curious","happy","wink","happy"],look:null}},
+  a:function(t,tk){var Q=["uno","dos","tres","cuatro","abierta"],i=Math.floor(t/1.1)%6,b=Math.max(0,1-(t%1.1)/.25);return {R:{x:95,y:36-3*b,r:8+6*b,p:i<5?Q[i]:"relajada"},L:GRIP,face:["happy","wow","curious"],look:".ob-ages"}},
+  v:function(t,tk){return {R:{x:83,y:15+1.5*wv(t,3.2),r:-84+6*wv(t,4.4),p:"visera"},L:GRIP,face:["happy","amazed","excited","happy"],look:null,up:1}},
+  fin:function(t,tk){if(!ready()){var tp=Math.max(0,wv(t,.5))*burst(t,1.4,2);return {R:{x:90,y:66+3*tp,r:160,p:"uno"},L:GRIP,face:["happy","curious","wink","happy"],look:null}}
    var sh=Math.max(0,wv(t,.7))*burst(t,1.4,1.6);return {R:{x:92,y:40-5*sh,r:14+10*sh,p:"pulgar"},L:GRIP,face:["excited","proud","laugh","joy"],look:null}}};
  var PO={raf:0,t0:0,k:"",H:null,fi:0,fT:0};
  function poEls(){var av=document.querySelector("#pv .pv-av");if(!av)return null;return {av:av,rb:av.querySelector(".pv-pk .rb"),R:av.querySelector(".pv-gl-pt"),L:av.querySelector(".pv-gl-grip")}}
@@ -235,7 +236,7 @@ var PAS=(function(){
  function rankLine(){if(typeof PF_RANKS==="undefined"||typeof pfLessons!=="function")return "";var n=pfLessons(),r=pfRank(n);
   return '<div class="ob-rank"><b>Rango: '+r.n+'</b><small>'+(r.next?'Sube con cada lección. Te '+(r.left===1?'falta 1':'faltan '+r.left)+' para '+r.next+'.':'Llegaste al rango más alto.')+'</small><i class="ob-rk-bar" role="progressbar" aria-label="Avance a '+(r.next||r.n)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(r.p*100)+'"><i style="width:'+Math.round(r.p*100)+'%"></i></i></div>'}
  function field(i,lab,val){return '<button type="button" class="ob-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"Agregar")+'</b></button>'}
- function pageF(){var r=ready(),ph=typeof skinImg==="function"?skinImg(S.skin||""):(typeof rumboEl==="function"?rumboEl("happy"):'');
+ function pageF(){var r=ready(),ph=typeof RUMBO!=="undefined"&&RUMBO.svg?'<span class="rb ob-phrb" data-mood="happy">'+RUMBO.svg("U",null,null,S.skin||null)+'</span>':'';
   return head(r?"Tu pasaporte está listo":"Te falta poquito",r?"Toca cualquier dato para cambiarlo.":"Falta "+(!done(0)?"tu nombre":"tu grado")+".")+
    '<div class="ob-pass" id="pvData"><div class="ob-pass-h">'+vlogo("ob-pv",1)+'<b>Pasaporte de explorador</b><span>No. '+passNo()+'</span></div>'+
    '<div class="ob-pass-b"><button type="button" class="ob-ph" data-i="0" aria-label="Cambiar tu nombre">'+ph+'</button>'+
@@ -257,7 +258,8 @@ var PAS=(function(){
  function sceneHTML(i){var k=i<SC.length?SC[i].k:"fin";return '<section class="ob-s" data-k="'+k+'" aria-labelledby="pvQ"><div class="ob-in">'+(k==="e"?pageE():k==="g"?pageG():k==="a"?pageA():k==="v"?pageV():pageF())+'</div></section>'}
  function setK(i){var pv=$p("#pv");if(pv){pv.setAttribute("data-k",i<SC.length?SC[i].k:"fin");pv.setAttribute("data-mode",i===0?"cover":"q")}}
  /* la barra: cuánto llevas (las preguntas contestadas) */
- function prog(){var n=0;for(var i=0;i<SC.length;i++)if(done(i))n++;var f=$p("#obFill"),b=$p(".ob-bar");if(f)f.style.width=(cur>=SC.length?100:Math.round(100*n/SC.length))+"%";if(b)b.setAttribute("aria-valuenow",n)}
+ function prog(){each(document.querySelectorAll("#obSteps .ob-sg"),function(b){var i=+b.getAttribute("data-i");b.classList.toggle("ok",i<SC.length?!!done(i):ready());
+  if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})}
  function rumboUp(first){var av=$p(".pv-av");if(av&&!first&&!rm()){av.classList.remove("rise");void av.offsetWidth;av.classList.add("rise")}poStart()}
  function go(i){var from=cur,first=from<0,sc=$p("#pvSc");if(!sc)return;var sv=$p(".pv-saved");if(sv)sv.remove();
   if(i===0){var old=$p("#pvSc .ob-s");function d0(){cur=0;edDone=done(0);setK(0);sc.innerHTML=coverScene();bindCover();rumboUp(first);talkFor(0,first);prog()}
@@ -277,10 +279,10 @@ var PAS=(function(){
  function talkFor(i,first){var n=nk();
   if(i===0)return first?null:talk(n?"¿Cambiamos tu nombre?":"¿Cómo te llamo?","idle","look");
   if(i===1)return talk(n?"¡Mucho gusto, "+n+"! ¿Dónde vives?":"¿Dónde vives?","happy","look");
-  if(i===2)return talk("¿En qué grado vas?","think","look");
+  if(i===2)return talk("¿En qué grado vas?","happy","look");
   if(i===3)return talk("¿Y cuántos años tienes?","curious","tilt");
   if(i===4)return talk("¿Dónde te ves estudiando?","happy","look");
-  return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.",ready()?"happy":"think",ready()?"jump":null)}
+  return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.","happy",ready()?"jump":null)}
  /* al contestar algo nuevo pasa sola a la siguiente; al CAMBIAR algo que ya tenías se queda y avisa «guardado» */
  function advance(from,d){var n=edDone?from+1:nextOpen(from);if(edDone)talk(["¡Listo, cambiado!","Quedó guardado.","¡Hecho! Ya lo cambié."][Math.floor(Math.random()*3)],"happy","nod");setTimeout(function(){if(cur===from&&!closing&&!moving)go(n)},rm()?200:(d||800))}
  function savedMaybe(from){setTimeout(function(){if(cur!==from||closing)return;talk(["¡Listo, cambiado!","Quedó guardado.","¡Hecho! Ya lo cambié."][Math.floor(Math.random()*3)],"happy","nod");
@@ -322,6 +324,9 @@ var PAS=(function(){
  function start(){
   wire();busy=false;
   var bk=$p("#obBack");if(bk)bk.onclick=function(){if(moving||closing||cur<=0)return;go(cur-1)};
+  /* la barra de arriba son las partes del pasaporte: tocar una lleva ahí (el pasaporte final pide nombre y grado) */
+  each(document.querySelectorAll("#obSteps .ob-sg"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(moving||closing||i===cur)return;
+   if(i>0&&!done(0)){talk("Primero dime cómo te llamo.","happy","tilt");return}go(i)}});
   var first=ready()?SC.length:nextOpen(-1);
   intro(function(){go(first)})}
  function drop(){poStop();closing=false;busy=false;moving=false}

@@ -238,3 +238,10 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Rumbo más grande en las preguntas (84 px) para que se note que habla; globo separado de su aro.
 - La franja de la meta ya no es cielo, mar e isla: Rumbo en su ojo de buey agarrado del aro con su globo de historieta, fondo liso.
 - habla.js: si un globo aparece mientras la pantalla todavía entra (aún no se ve), se reintenta en vez de darlo por leído. Así todo globo hace hablar a Rumbo y sus palabras aparecen al ritmo de la boca.
+
+## v128: la barra de arriba lleva a cada parte; Rumbo sin manos y contento
+- La barra de avance ahora son seis tramos tocables con nombre (Nombre, Vives, Grado, Edad, Visas, Pasaporte). Tocar uno lleva a esa parte; así se llega a todo también al editar desde Yo (antes solo se veía la hoja final). Es un `div role=group` y no `nav`, porque `nav` ya tiene estilo global (la barra de la app).
+- Cada dato de la hoja final lleva un lapicito para que se note que se puede cambiar.
+- Ojo de buey sin manos (se veían mal), la cara más cerca, y solo caras alegres (nada de think/worried/confused). Callado sonríe (data-grin).
+- La foto del pasaporte es Rumbo de busto (sin manos sueltas ni pies), con la piel elegida.
+- rumbo.js: la boca habla también con movimiento reducido (mover los labios no es movimiento grande; lo demás sigue quieto) y abre un poco más al hablar.

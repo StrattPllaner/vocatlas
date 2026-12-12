@@ -1049,7 +1049,7 @@ var RUMBO=(function(){
      setA(E2.up,"opacity",f(c.up),E2.last,"u");setA(E2.dn,"opacity",f(c.dn),E2.last,"d");setA(E2.ln,"opacity",f(c.op*(shut>.5?(shut-.5)*2:0)),E2.last,"l")});
     /* ===== LA boca =====
        [w medio ancho, c comisuras (+ sonrisa, − enojo), o apertura 0–1, sk de lado (+ sube la derecha), wv ondas, tg lengua de fuera] */
-    if(FP.M1){var MB=X.mo||FX.idle.mo,Mt={w:MB[0]*1.42,c:MB[1],o:MB[2]||0,sk:MB[3]||0,wv:MB[4]||0,tg:MB[5]||0,th:0},speak=(talking&&!rm)||grin;
+    if(FP.M1){var MB=X.mo||FX.idle.mo,Mt={w:MB[0]*1.42,c:MB[1],o:MB[2]||0,sk:MB[3]||0,wv:MB[4]||0,tg:MB[5]||0,th:0},speak=talking||grin;
      if(speak){var to=0,tw=1,vk="D";
       if(wr.__vis){tw=wr.__vis[0];to=wr.__vis[1]}
       else if(TK){var sg3=TK.s[TK.i];vk=tk<.25||!sg3?"M":sg3.v||"D";to=tko*tk;tw=tkw;if(vk==="D"&&to<.2)vk="M"}
@@ -1123,12 +1123,12 @@ var RUMBO=(function(){
     bw2.e.setAttribute("transform","translate("+f(e2.cx+st.gz[0]*.15)+" "+f(e2.cy-e2.ry-3.4*st.bk+bw2.dy*st.bk+lift2)+") rotate("+f(bw2.a*(st.bk>1?1.3:1))+") scale("+st.bk+")")});
    /* bocas con fundido corto */
    var fa=rm?1:1-Math.exp(-dt/.05);
-   var mk=(talking&&!rm)||grin?"talk":mood;
+   var mk=talking||grin?"talk":mood;
    st.dp.forEach(function(d){var tgt=d.w.indexOf(mk)>-1?1:0;if(d.o<0)d.o=tgt;else d.o+=(tgt-d.o)*fa;var v=Math.round(d.o*100)/100;if(v!==d.last){d.e.style.opacity=v;d.last=v}});
    /* al hablar: si VOZ manda forma de boca (wr.__vis = [ancho, alto]) se usa; si no, abre y cierra con un ritmo */
    /* boca hablando: forma de VOZ (wr.__vis = [ancho, alto]) si la hay; si no, el horario del texto (RUMBO.talk);
       y si solo hay ánimo «talk» sin texto, sílabas al azar con ritmo variable (nunca un metrónomo) */
-   if(g.mouth&&((talking&&!rm)||grin)){var V=wr.__vis,mx=+(g.mouth.getAttribute("cx")||50),my=+g.mouth.getAttribute("cy");st.mv=st.mv||[1,.3];var tg2;
+   if(g.mouth&&(talking||grin)){var V=wr.__vis,mx=+(g.mouth.getAttribute("cx")||50),my=+g.mouth.getAttribute("cy");st.mv=st.mv||[1,.3];var tg2;
     if(grin&&mood==="joy")tg2=rm?[1.15,.95]:[1.16+.04*Math.sin(t*9),.9+.1*Math.sin(t*9)];else if(grin)tg2=rm?[1,.5]:[1.02+.05*Math.sin(t*1.3),.46+.07*Math.sin(t*2*Math.PI/3.4)+(mood==="wow"?.3:0)];else if(V)tg2=V;else if(TK){var sgv=TK.s[TK.i],vt0=tk<.25||!sgv?"M":sgv.v||"D";
      /* consonantes sueltas con la boca casi cerrada se ven mejor como labios juntos que como una rendija */
      if(vt0==="D"&&tko<.2&&tk>=.25)vt0="M";st.vt=vt0;
@@ -1142,8 +1142,9 @@ var RUMBO=(function(){
     var mk2=rm?1:Math.min(1,dt*30);st.mv[0]+=(tg2[0]-st.mv[0])*mk2;st.mv[1]+=(tg2[1]-st.mv[1])*mk2;
     if(TK&&TK.i!==st.mvI){st.mvI=TK.i;st.mxT=tko>.3?rnd(-2.2,2.2):(st.mxT||0)*.4}if(!TK)st.mxT=0;st.mx=(st.mx||0)+((st.mxT||0)-(st.mx||0))*Math.min(1,dt*14);
     var mrt=TK?(st.mx*.9):0;
-    setA(g.mouth,"transform","translate("+f(mx+st.mx)+" "+my+") rotate("+f(mrt)+") scale("+f(st.mv[0])+" "+f(st.mv[1])+") translate("+(-mx)+" "+(-my)+")",st,"__mt")}
-   if(!st.fp||!st.fp.M1)st.mo=(talking&&!rm)||grin?(st.mv?st.mv[1]:0):0;
+    /* hablando, la boca abre más grande para que se note que lee el globo */
+    var mb=TK&&!grin?1.18:1;setA(g.mouth,"transform","translate("+f(mx+st.mx)+" "+my+") rotate("+f(mrt)+") scale("+f(st.mv[0]*mb)+" "+f(st.mv[1]*mb)+") translate("+(-mx)+" "+(-my)+")",st,"__mt")}
+   if(!st.fp||!st.fp.M1)st.mo=talking||grin?(st.mv?st.mv[1]:0):0;
    if(g.zz){var z=(t%2.4)/2.4;g.zz.setAttribute("transform","translate("+f(z*2)+" "+f(2-z*6)+")");g.zz.style.opacity=mood==="sleep"||mood==="tired"?f(Math.sin(Math.PI*z)):0}
   }
   return {go:go};

@@ -603,3 +603,4 @@ Vuelve el pasaporte como objeto, ahora con el lenguaje de uno real: páginas de 
 ### Pasaporte tranquilo (v126, reemplaza a v125)
 Pedir datos al inicio como las mejores apps: una pregunta por pantalla, respuestas grandes, barra de avance, un solo acento azul y mucho aire. Nada de tramas, sellos o texturas en cada pantalla; el pasaporte (una hoja limpia con el sello) aparece solo al final como premio. Lección: el tema decorativo no debe cargar cada pantalla de captura. Prefijo ob-.
 - (v127) La franja de la meta usa el mismo Rumbo en ojo de buey con globo de historieta; nada de mar ni isla. Todo globo de texto hace hablar a Rumbo (habla.js), también los que aparecen durante una transición.
+- (v128) Arriba del pasaporte, la barra de avance son las partes tocables. Rumbo en el ojo de buey va sin manos y siempre alegre. La boca lee los globos incluso con movimiento reducido: solo se mueven los labios, nada más se anima.
