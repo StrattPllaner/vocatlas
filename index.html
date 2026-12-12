@@ -4303,7 +4303,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .ob-defs{position:absolute;width:0;height:0}
 
 /* --- arriba: volver y la barra de avance --- */
-.ob-top{position:absolute;z-index:7;left:calc(8px + var(--sal));right:calc(128px + var(--sar));top:calc(var(--pv-top) + 2px);display:flex;align-items:center;gap:6px;height:44px}
+.ob-top{position:absolute;z-index:7;left:calc(8px + var(--sal));right:calc(20px + var(--sar));top:calc(var(--pv-top) + 2px);display:flex;align-items:center;gap:6px;height:44px}
 .pv[data-mode=cover] .ob-top{display:none}
 #flow:has(#flBack:not([hidden])) .ob-top{left:calc(60px + var(--sal))}
 #flow:has(#flBack:not([hidden])) .ob-back{display:none}
@@ -4312,16 +4312,15 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .pv[data-k=e] .ob-back{visibility:hidden}
 .ob-bar{flex:1;height:10px;border-radius:99px;background:var(--line-2,rgba(20,50,63,.15));overflow:hidden}
 .ob-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#2F80ED;transition:width .5s cubic-bezier(.3,1.2,.5,1)}
-.pv[data-mode=q] .pv-fx{top:calc(var(--pv-top) + 6px);bottom:auto}
 
 /* --- Rumbo en su ojo de buey, del mismo tamaño en todas las preguntas --- */
-.pv[data-mode=q] .pv-rumbo{top:calc(var(--pv-top) + 54px);left:calc(18px + var(--sal))}
-.pv[data-mode=q] .hb-rb.pv-av{--d:62px}
+.pv[data-mode=q] .pv-rumbo,.pv[data-mode=q] .hb-rb.pv-av{--d:84px}
+.pv[data-mode=q] .pv-rumbo{top:calc(var(--pv-top) + 74px);left:calc(18px + var(--sal));gap:calc(var(--d)*.6)}
 .pv[data-mode=q] .pv-pk .rb{left:7%;width:86%;top:21%}
 .pv[data-mode=q] .pv-say{font-size:14.5px;padding:8px 13px 9px}
 
 /* --- cada pregunta --- */
-.ob-s{position:absolute;left:0;right:0;top:calc(var(--pv-top) + 150px);bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:0 calc(20px + var(--sar)) 0 calc(20px + var(--sal))}
+.ob-s{position:absolute;left:0;right:0;top:calc(var(--pv-top) + 190px);bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:0 calc(20px + var(--sar)) 0 calc(20px + var(--sal))}
 .ob-in{display:flex;flex-direction:column;min-height:100%;max-width:520px;margin:0 auto}
 .ob-q{margin:0 0 6px;font:800 clamp(24px,6.6vw,30px)/1.12 var(--ff);letter-spacing:-.02em;color:var(--ink);outline:none}
 .ob-hint{margin:0 0 16px;font:500 15px/1.4 var(--ff);color:var(--ink-2)}
@@ -4427,11 +4426,24 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 @media (min-width:900px){
  .ob-top{left:50%;right:auto;width:min(560px,calc(100% - 300px));translate:-50% 0}
  .pv[data-mode=q] .pv-rumbo{left:calc(50% - 260px)}
- .ob-s{top:calc(var(--pv-top) + 160px)}
+ .ob-s{top:calc(var(--pv-top) + 196px)}
  .ob-map-s{max-height:46vh}
 }
-@media (max-height:700px){.ob-s{top:calc(var(--pv-top) + 136px)}.ob-o{min-height:54px}.ob-age{height:50px}}
+@media (max-height:700px){.pv[data-mode=q] .pv-rumbo,.pv[data-mode=q] .hb-rb.pv-av{--d:68px}.pv[data-mode=q] .pv-rumbo{top:calc(var(--pv-top) + 64px)}.ob-s{top:calc(var(--pv-top) + 160px)}.ob-o{min-height:54px}.ob-age{height:50px}}
 @media (prefers-reduced-motion:reduce){.ob-s,.ob-o,.ob-age,.ob-pick,.ob-zarpar.in,.ob-bar i{animation:none!important;transition:none!important}}
+
+/* ================= v127: la meta sin mar ni isla =================
+   Rumbo en su ojo de buey (como en el pasaporte), agarrado del aro con las dos manos, y su globo de historieta al lado.
+   Fondo liso: nada de cielo, nubes, mar ni isla. */
+.hb.hb2{display:flex;align-items:center;gap:22px;height:auto;min-height:0;margin:6px 0 20px;padding:14px 0 0;border-radius:0;overflow:visible;background:none;box-shadow:none;isolation:auto}
+.hb2 .hb-rb.hb2-av{--d:88px;position:relative;left:auto;bottom:auto;flex:none;width:var(--d);height:var(--d);aspect-ratio:auto}
+.hb2 .pv-pk .rb{position:absolute;left:7%;right:auto;top:21%;bottom:auto;width:86%;height:auto;aspect-ratio:1;animation:pkLean 5.2s ease-in-out infinite;transform-origin:50% 92%;transform:perspective(260px) rotateY(14deg)}
+.hb2 .hb-say{position:relative;left:auto;right:auto;top:auto;translate:none;flex:0 1 auto;width:auto;max-width:440px;margin:0;padding:10px 16px 11px;border:2px solid #14323F;border-radius:18px;background:#FFFDF7;color:#14323F;font:700 16px/1.32 var(--ff);box-shadow:3px 3px 0 rgba(20,50,63,.18)}
+.hb2 .hb-say::before,.hb2 .hb-say::after{content:"";position:absolute;left:-12px;top:50%;bottom:auto;width:0;height:0;border-style:solid;translate:0 -50%;rotate:none;border-radius:0;background:none}
+.hb2 .hb-say::before{border-width:8px 13px 8px 0;border-color:transparent #14323F transparent transparent}
+.hb2 .hb-say::after{left:-8px;border-width:6px 10px 6px 0;border-color:transparent #FFFDF7 transparent transparent}
+@media (min-width:700px){.hb2 .hb-rb.hb2-av{--d:104px}.hb2 .hb-say{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.hb2 .pv-pk .rb{animation:none}}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -16302,8 +16314,10 @@ var VOZ=(function(){
  /* el Rumbo de cada globo: el que esté en el contenedor más cercano que tenga uno */
  function rbFor(b){if(b.__rb&&b.__rb.isConnected)return b.__rb;var p=b,k=0;while(p&&p!==document.body&&k<7){var r=p.querySelector&&p.querySelector(".rb");if(r)return r;p=p.parentElement;k++}return null}
  function shown(e){return !!(e.offsetWidth||e.offsetHeight)&&!e.hidden}
- function speak(b){var t=(b.textContent||"").replace(/\s+/g," ").trim();if(!t||b.__said===t)return;b.__said=t;
-  setTimeout(function(){if(!b.isConnected||!shown(b))return;var rb=rbFor(b);if(rb&&!rb.__vis){RUMBO.talk(rb,t);read(b,rb)}},30)}
+ /* si el globo todavía no se ve (la pantalla va entrando), se reintenta un rato: ningún globo se queda sin leer */
+ function speak(b,n){var t=(b.textContent||"").replace(/\s+/g," ").trim();if(!t||b.__said===t)return;
+  setTimeout(function(){if(!b.isConnected||b.__said===t)return;if(!shown(b)){if((n||0)<25)speak(b,(n||0)+1);return}var rb=rbFor(b);if(!rb){if((n||0)<25)speak(b,(n||0)+1);return}
+   b.__said=t;if(!rb.__vis){RUMBO.talk(rb,t);read(b,rb)}},n?120:30)}
  /* «como si lo leyera»: las palabras del globo aparecen al ritmo de la boca (el horario sale de RUMBO.talk).
     Solo se envuelven los nodos de texto (la negrita y los enlaces se quedan); el texto completo sigue en el DOM para lectores
     de pantalla, solo cambia la opacidad. Con movimiento reducido el globo sale entero. */
@@ -17063,7 +17077,7 @@ var PAS=(function(){
  var SEAL="#C2334D";
  var cur=-1,ed=false,busy=false,closing=false,edDone=false,moving=false;
  function $p(s){return document.querySelector(s)}
- function off(){try{return localStorage.getItem("vocatlas_pas_fx")==="0"}catch(e){return false}}
+ function off(){return false}
  function rm(){return (typeof RM==="function"&&RM())||off()}
  function sf(k){if(typeof sfx==="function")try{sfx(k)}catch(e){}}
  function talk(t,m,a){if(typeof say==="function")try{say(t,m||"happy",a)}catch(e){}}
@@ -17085,9 +17099,11 @@ var PAS=(function(){
  var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
  /* franja de cielo con Rumbo platicando: la sigue usando la meta */
- function hero(t){return '<div class="hb" aria-live="polite"><i class="hb-cl hb-c1"></i><i class="hb-cl hb-c2"></i><i class="hb-cl hb-c3"></i><i class="hb-sea"></i>'+
-  '<span class="hb-rb"><i class="hb-isle"></i>'+(typeof rumboEl==="function"?rumboEl("idle"):'')+'</span><p class="hb-say">'+t+'</p></div>'}
- function wire(){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}}
+ function hero(t){var r=typeof rumboEl==="function"?rumboEl("idle left").replace('data-mood="idle"','data-mood="idle" data-side=".45"'):'';
+  return '<div class="hb hb2" aria-live="polite"><span class="hb-rb hb2-av">'+ringSVG(0)+'<span class="pv-pk">'+r+'</span>'+ringSVG(1)+handBox("pv-gl-grip hb2-gl","agarre",1)+handBox("pv-gl-pt hb2-gr","agarre",0)+'</span><p class="hb-say">'+t+'</p></div>'}
+ /* en la meta las manos se quedan agarradas del aro, una de cada lado */
+ function wire(){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof wireRumbo==="function")try{wireRumbo(rb)}catch(e){}
+  if(typeof RUMBO!=="undefined"&&RUMBO.handTo)each(document.querySelectorAll("#flBody .hb2 .pv-gl"),function(g){var L=g.classList.contains("hb2-gl"),h={x:L?23:77,y:73,r:L?-136:136};poSet(g,h);RUMBO.handTo(g.querySelector(".rbh"),"agarre",0)})}
  function rbm(m,a){var rb=document.querySelector("#flBody .hb-rb .rb");if(rb&&typeof mood==="function")try{mood(rb,m,a)}catch(e){}}
  /* tinta gastada para el sello final */
  var DEFS='<svg class="ob-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="pvInkF" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="3" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.4" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>';
@@ -17101,7 +17117,6 @@ var PAS=(function(){
    '<div class="ob-bar" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="'+(NP-1)+'" aria-valuenow="0"><i id="obFill"></i></div></div>'+
    '<div class="pv-sc" id="pvSc"></div>'+
    '<div class="pv-rumbo">'+portHTML()+'<p class="hb-say pv-say" aria-live="polite">'+hi+'</p></div>'+
-   '<button type="button" class="pv-fx" id="pgFx" aria-pressed="'+off()+'">Sin animaciones</button>'+
   '</div>';
  }
  function ringSVG(front){var s='<svg class="'+(front?'pv-po-fr':'pv-po-bk')+'" viewBox="0 0 100 100" aria-hidden="true">';
@@ -17300,7 +17315,7 @@ var PAS=(function(){
   if(i===4)return talk("¿Dónde te ves estudiando?","happy","look");
   return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.",ready()?"happy":"think",ready()?"jump":null)}
  /* al contestar algo nuevo pasa sola a la siguiente; al CAMBIAR algo que ya tenías se queda y avisa «guardado» */
- function advance(from,d){if(edDone){savedMaybe(from);return}var n=nextOpen(from);setTimeout(function(){if(cur===from&&!closing&&!moving)go(n)},rm()?200:(d||800))}
+ function advance(from,d){var n=edDone?from+1:nextOpen(from);if(edDone)talk(["¡Listo, cambiado!","Quedó guardado.","¡Hecho! Ya lo cambié."][Math.floor(Math.random()*3)],"happy","nod");setTimeout(function(){if(cur===from&&!closing&&!moving)go(n)},rm()?200:(d||800))}
  function savedMaybe(from){setTimeout(function(){if(cur!==from||closing)return;talk(["¡Listo, cambiado!","Quedó guardado.","¡Hecho! Ya lo cambié."][Math.floor(Math.random()*3)],"happy","nod");
   var R=$p("#pvSc");if(!R||$p(".pv-saved"))return;var b=document.createElement("div");b.className="pv-saved";b.setAttribute("role","status");
   b.innerHTML='<span>Guardado</span><button type="button" class="pv-saved-go">Ver mi pasaporte'+ARW+'</button>';R.appendChild(b);
@@ -17317,11 +17332,11 @@ var PAS=(function(){
    var q=$p("#mxQ");q.addEventListener("input",function(){listFill(q.value)});q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$p("#mxL [data-id]");if(b)b.click()}});
    $p("#pgAbroad").onclick=function(){var first=S.edo!==EDO_NONE;S.edo=EDO_NONE;save();this.setAttribute("aria-pressed","true");each(document.querySelectorAll(".ob-st.on"),function(p){p.classList.remove("on")});
     showEdo("Fuera de México");prog();sf("pop");talk("¡Bienvenido desde lejos! Igual te acompaño.","happy","tilt");if(first&&edDone)savedMaybe(1)};
-   g.onclick=function(){go(nextOpen(1))}}
-  if(k==="g"){each(document.querySelectorAll(".ob-g"),function(b){b.onclick=function(){pickGrado(b)}});g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu grado primero.","think","tilt");return}go(nextOpen(2))}}
+   g.onclick=function(){go(ed||edDone?2:nextOpen(1))}}
+  if(k==="g"){each(document.querySelectorAll(".ob-g"),function(b){b.onclick=function(){pickGrado(b)}});g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu grado primero.","think","tilt");return}go(ed||edDone?3:nextOpen(2))}}
   if(k==="a"){each(document.querySelectorAll(".ob-age"),function(b){b.onclick=function(){ageSet(+b.getAttribute("data-a"),b)}});var nb=$p("#pgNoAge");nb.onclick=function(){ageSet("no",nb)};
-   g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu edad o «Prefiero no decirlo».","think","tilt");return}go(nextOpen(3))}}
-  if(k==="v"){each(document.querySelectorAll(".ob-v"),function(b){b.onclick=function(){toggleGo(b)}});g.onclick=function(){go(nextOpen(4))}}
+   g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu edad o «Prefiero no decirlo».","think","tilt");return}go(ed||edDone?4:nextOpen(3))}}
+  if(k==="v"){each(document.querySelectorAll(".ob-v"),function(b){b.onclick=function(){toggleGo(b)}});g.onclick=function(){go(SC.length)}}
   if(k==="fin"){each(document.querySelectorAll(".ob-f,.ob-ph"),function(b){b.onclick=function(){var j=+b.getAttribute("data-i");if(j!==cur)go(j)}});
    g.onclick=function(){if(!ready()){go(done(0)?2:0);return}finish()};
    var seal=$p("#pvSeal");if(seal){if(rm())seal.classList.add("in");else setTimeout(function(){if(!seal.isConnected)return;seal.classList.add("in");sf("stamp");FX.buzz([20,30,20]);setTimeout(function(){sf("win");FX.burst(seal,["#2F80ED","#C2334D","#FFFFFF","#2E9E62"],20,1)},220)},650)}}}
@@ -17331,7 +17346,7 @@ var PAS=(function(){
   if(!rm()){gold.classList.remove("shine");void gold.offsetWidth;gold.classList.add("shine");book.classList.remove("thud");void book.offsetWidth;book.classList.add("thud")}
   sf("ok");talk("¡Mucho gusto, "+nk()+"!","happy","jump");prog();
   setTimeout(function(){FX.burst(gold,["#E9C46A","#FFF3C4","#F6B53D"],18,.9);sf("stamp");busy=false;
-   if(edDone){savedMaybe(0);return}setTimeout(function(){if(cur===0&&!closing)go(nextOpen(0))},rm()?150:1000)},rm()?0:380)}
+   var nx=edDone?1:nextOpen(0);setTimeout(function(){if(cur===0&&!closing)go(nx)},rm()?150:1000)},rm()?0:380)}
  function finish(){if(closing)return;closing=true;var n=nk();
   function next(){if(typeof goStep==="function")goStep("metas",1)}
   talk("¡A zarpar, "+n+"!","happy","dance");rbm("happy","dance");sf("win");
@@ -17339,7 +17354,6 @@ var PAS=(function(){
   FX.rain(FX.PARTY,50);var s=$p("#pvSc .ob-s");if(s)s.classList.add("out-l");setTimeout(next,800)}
  function start(){
   wire();busy=false;
-  var fx=$p("#pgFx");if(fx)fx.onclick=function(){var v=!off();try{localStorage.setItem("vocatlas_pas_fx",v?"0":"1")}catch(e){}fx.setAttribute("aria-pressed",String(v))};
   var bk=$p("#obBack");if(bk)bk.onclick=function(){if(moving||closing||cur<=0)return;go(cur-1)};
   var first=ready()?SC.length:nextOpen(-1);
   intro(function(){go(first)})}

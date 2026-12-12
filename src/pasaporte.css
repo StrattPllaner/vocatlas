@@ -381,7 +381,7 @@
 .ob-defs{position:absolute;width:0;height:0}
 
 /* --- arriba: volver y la barra de avance --- */
-.ob-top{position:absolute;z-index:7;left:calc(8px + var(--sal));right:calc(128px + var(--sar));top:calc(var(--pv-top) + 2px);display:flex;align-items:center;gap:6px;height:44px}
+.ob-top{position:absolute;z-index:7;left:calc(8px + var(--sal));right:calc(20px + var(--sar));top:calc(var(--pv-top) + 2px);display:flex;align-items:center;gap:6px;height:44px}
 .pv[data-mode=cover] .ob-top{display:none}
 #flow:has(#flBack:not([hidden])) .ob-top{left:calc(60px + var(--sal))}
 #flow:has(#flBack:not([hidden])) .ob-back{display:none}
@@ -390,16 +390,15 @@
 .pv[data-k=e] .ob-back{visibility:hidden}
 .ob-bar{flex:1;height:10px;border-radius:99px;background:var(--line-2,rgba(20,50,63,.15));overflow:hidden}
 .ob-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#2F80ED;transition:width .5s cubic-bezier(.3,1.2,.5,1)}
-.pv[data-mode=q] .pv-fx{top:calc(var(--pv-top) + 6px);bottom:auto}
 
 /* --- Rumbo en su ojo de buey, del mismo tamaño en todas las preguntas --- */
-.pv[data-mode=q] .pv-rumbo{top:calc(var(--pv-top) + 54px);left:calc(18px + var(--sal))}
-.pv[data-mode=q] .hb-rb.pv-av{--d:62px}
+.pv[data-mode=q] .pv-rumbo,.pv[data-mode=q] .hb-rb.pv-av{--d:84px}
+.pv[data-mode=q] .pv-rumbo{top:calc(var(--pv-top) + 74px);left:calc(18px + var(--sal));gap:calc(var(--d)*.6)}
 .pv[data-mode=q] .pv-pk .rb{left:7%;width:86%;top:21%}
 .pv[data-mode=q] .pv-say{font-size:14.5px;padding:8px 13px 9px}
 
 /* --- cada pregunta --- */
-.ob-s{position:absolute;left:0;right:0;top:calc(var(--pv-top) + 150px);bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:0 calc(20px + var(--sar)) 0 calc(20px + var(--sal))}
+.ob-s{position:absolute;left:0;right:0;top:calc(var(--pv-top) + 190px);bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:0 calc(20px + var(--sar)) 0 calc(20px + var(--sal))}
 .ob-in{display:flex;flex-direction:column;min-height:100%;max-width:520px;margin:0 auto}
 .ob-q{margin:0 0 6px;font:800 clamp(24px,6.6vw,30px)/1.12 var(--ff);letter-spacing:-.02em;color:var(--ink);outline:none}
 .ob-hint{margin:0 0 16px;font:500 15px/1.4 var(--ff);color:var(--ink-2)}
@@ -505,8 +504,21 @@
 @media (min-width:900px){
  .ob-top{left:50%;right:auto;width:min(560px,calc(100% - 300px));translate:-50% 0}
  .pv[data-mode=q] .pv-rumbo{left:calc(50% - 260px)}
- .ob-s{top:calc(var(--pv-top) + 160px)}
+ .ob-s{top:calc(var(--pv-top) + 196px)}
  .ob-map-s{max-height:46vh}
 }
-@media (max-height:700px){.ob-s{top:calc(var(--pv-top) + 136px)}.ob-o{min-height:54px}.ob-age{height:50px}}
+@media (max-height:700px){.pv[data-mode=q] .pv-rumbo,.pv[data-mode=q] .hb-rb.pv-av{--d:68px}.pv[data-mode=q] .pv-rumbo{top:calc(var(--pv-top) + 64px)}.ob-s{top:calc(var(--pv-top) + 160px)}.ob-o{min-height:54px}.ob-age{height:50px}}
 @media (prefers-reduced-motion:reduce){.ob-s,.ob-o,.ob-age,.ob-pick,.ob-zarpar.in,.ob-bar i{animation:none!important;transition:none!important}}
+
+/* ================= v127: la meta sin mar ni isla =================
+   Rumbo en su ojo de buey (como en el pasaporte), agarrado del aro con las dos manos, y su globo de historieta al lado.
+   Fondo liso: nada de cielo, nubes, mar ni isla. */
+.hb.hb2{display:flex;align-items:center;gap:22px;height:auto;min-height:0;margin:6px 0 20px;padding:14px 0 0;border-radius:0;overflow:visible;background:none;box-shadow:none;isolation:auto}
+.hb2 .hb-rb.hb2-av{--d:88px;position:relative;left:auto;bottom:auto;flex:none;width:var(--d);height:var(--d);aspect-ratio:auto}
+.hb2 .pv-pk .rb{position:absolute;left:7%;right:auto;top:21%;bottom:auto;width:86%;height:auto;aspect-ratio:1;animation:pkLean 5.2s ease-in-out infinite;transform-origin:50% 92%;transform:perspective(260px) rotateY(14deg)}
+.hb2 .hb-say{position:relative;left:auto;right:auto;top:auto;translate:none;flex:0 1 auto;width:auto;max-width:440px;margin:0;padding:10px 16px 11px;border:2px solid #14323F;border-radius:18px;background:#FFFDF7;color:#14323F;font:700 16px/1.32 var(--ff);box-shadow:3px 3px 0 rgba(20,50,63,.18)}
+.hb2 .hb-say::before,.hb2 .hb-say::after{content:"";position:absolute;left:-12px;top:50%;bottom:auto;width:0;height:0;border-style:solid;translate:0 -50%;rotate:none;border-radius:0;background:none}
+.hb2 .hb-say::before{border-width:8px 13px 8px 0;border-color:transparent #14323F transparent transparent}
+.hb2 .hb-say::after{left:-8px;border-width:6px 10px 6px 0;border-color:transparent #FFFDF7 transparent transparent}
+@media (min-width:700px){.hb2 .hb-rb.hb2-av{--d:104px}.hb2 .hb-say{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.hb2 .pv-pk .rb{animation:none}}

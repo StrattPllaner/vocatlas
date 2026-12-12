@@ -231,3 +231,10 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Al contestar pasa sola a la siguiente (al editar se queda y avisa «Guardado»).
 - El pasaporte es el premio del final: una sola hoja limpia con foto, datos tocables, línea de máquina y el sello «Listo para zarpar».
 - Usa los colores de la app: el modo oscuro sale solo. Prefijo ob-.
+
+## v127: pasaporte que avanza en orden, sin «Sin animaciones», meta sin mar
+- Al editar (desde Yo o tocando un dato de la hoja final) ya no salta al final: «Continuar» y cada respuesta llevan al siguiente apartado (Residencia → Grado → Edad → Visas → Pasaporte).
+- Se quitó el enlace «Sin animaciones» (el movimiento reducido sigue saliendo del sistema con RM()).
+- Rumbo más grande en las preguntas (84 px) para que se note que habla; globo separado de su aro.
+- La franja de la meta ya no es cielo, mar e isla: Rumbo en su ojo de buey agarrado del aro con su globo de historieta, fondo liso.
+- habla.js: si un globo aparece mientras la pantalla todavía entra (aún no se ve), se reintenta en vez de darlo por leído. Así todo globo hace hablar a Rumbo y sus palabras aparecen al ritmo de la boca.

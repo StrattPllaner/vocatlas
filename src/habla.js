@@ -8,8 +8,10 @@
  /* el Rumbo de cada globo: el que esté en el contenedor más cercano que tenga uno */
  function rbFor(b){if(b.__rb&&b.__rb.isConnected)return b.__rb;var p=b,k=0;while(p&&p!==document.body&&k<7){var r=p.querySelector&&p.querySelector(".rb");if(r)return r;p=p.parentElement;k++}return null}
  function shown(e){return !!(e.offsetWidth||e.offsetHeight)&&!e.hidden}
- function speak(b){var t=(b.textContent||"").replace(/\s+/g," ").trim();if(!t||b.__said===t)return;b.__said=t;
-  setTimeout(function(){if(!b.isConnected||!shown(b))return;var rb=rbFor(b);if(rb&&!rb.__vis){RUMBO.talk(rb,t);read(b,rb)}},30)}
+ /* si el globo todavía no se ve (la pantalla va entrando), se reintenta un rato: ningún globo se queda sin leer */
+ function speak(b,n){var t=(b.textContent||"").replace(/\s+/g," ").trim();if(!t||b.__said===t)return;
+  setTimeout(function(){if(!b.isConnected||b.__said===t)return;if(!shown(b)){if((n||0)<25)speak(b,(n||0)+1);return}var rb=rbFor(b);if(!rb){if((n||0)<25)speak(b,(n||0)+1);return}
+   b.__said=t;if(!rb.__vis){RUMBO.talk(rb,t);read(b,rb)}},n?120:30)}
  /* «como si lo leyera»: las palabras del globo aparecen al ritmo de la boca (el horario sale de RUMBO.talk).
     Solo se envuelven los nodos de texto (la negrita y los enlaces se quedan); el texto completo sigue en el DOM para lectores
     de pantalla, solo cambia la opacidad. Con movimiento reducido el globo sale entero. */
