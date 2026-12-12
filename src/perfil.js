@@ -98,6 +98,26 @@ function pfTopo(){if(PF_TOPO)return PF_TOPO;var r=(function(q){return function()
   
   '<g class="pf-tp-cr" transform="translate(548 200)"><circle r="20"/><path d="M0 -28L4 -4L0 0L-4 -4ZM0 28L-4 4L0 0L4 4ZM-28 0L-4 4L0 0L-4 -4ZM28 0L4 -4L0 0L4 4Z"/></g></svg>'}
 var PF_RANKS=[[0,"Grumete"],[3,"Marinero"],[10,"Navegante"],[25,"Capitán"],[50,"Almirante"]];
+/* ---------- bitácora (v121): lo de abajo de Yo ----------
+   Tu semana (qué días hiciste al menos una lección, de lunes a domingo) y las carreras de tu mapa con su avance
+   y la siguiente lección: tocarla te lleva a su plaza. Nada de cajas: filas sobre el fondo, como en Atlas. */
+function pfLog(days){
+ var D=S.days||[],d0=new Date(),wd=(d0.getDay()+6)%7,mon=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-wd),L="LMMJVSD",n=0,cells="";
+ var ymd=function(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)};
+ for(var i=0;i<7;i++){var d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),on=D.indexOf(ymd(d))>-1,fut=i>wd;if(on)n++;
+  cells+='<li class="lg-d'+(on?' is-on':'')+(i===wd?' is-hoy':'')+(fut?' is-fut':'')+'"><i aria-hidden="true">'+(on?'<svg viewBox="0 0 24 24"><path d="M12 3c1.2 3.6 5.8 5.5 5.8 10.7A5.8 5.8 0 0 1 12 19.6a5.8 5.8 0 0 1-5.8-6c0-2.4 1.1-4 2.3-5.1.3 2 1.2 3.1 2.5 3.3C10.6 9.2 10.7 5.8 12 3Z" fill="#FF6B5A"/><path d="M12 12c.7 1.7 2.6 2.4 2.6 4.6a2.6 2.6 0 0 1-5.2.2c0-1.5 1.1-2.1 2.6-4.8Z" fill="#FFC447"/></svg>':'')+'</i><span>'+L[i]+'</span></li>'}
+ var hoy=D.indexOf(ymd(d0))>-1;
+ var msg=hoy?(days>1?'Llevas '+days+' días seguidos. Mañana sigue la racha.':'Hoy ya cuenta. Vuelve mañana y empiezas racha.'):(days?'Haz una lección hoy y no pierdes tus '+days+' '+(days===1?'día':'días')+'.':'Una lección hoy enciende tu primer día.');
+ var h='<section class="lg at-in" style="--i:2" aria-labelledby="lgT"><h3 id="lgT" class="lg-h">Tu bitácora</h3>'+
+  '<div class="lg-wk"><div class="lg-wk-t"><b>Esta semana</b><small>'+n+' de 7</small></div><ol class="lg-days" aria-label="Días con lección esta semana: '+n+' de 7">'+cells+'</ol><p class="lg-msg">'+msg+'</p></div>';
+ var M=MC().map(function(c){return {c:c,p:progOf(c.id),nx:nextLesson(c.id)}}).sort(function(a,b){var fa=a.p.done>=a.p.total,fb=b.p.done>=b.p.total;if(fa!==fb)return fa?1:-1;return b.p.p-a.p.p}).slice(0,3);
+ h+='<div class="lg-cs"><div class="lg-wk-t"><b>Sigue donde te quedaste</b>'+(MC().length>3?'<small>'+MC().length+' en tu mapa</small>':'')+'</div>';
+ if(!M.length)h+='<p class="lg-msg">Todavía no tienes carreras en tu mapa.</p><button type="button" class="lg-pick" id="lgPick">Elegir carreras'+ico("next","")+'</button>';
+ else h+='<ul class="lg-list">'+M.map(function(m){var c=m.c,fin=m.p.done>=m.p.total,sy=typeof SIMB!=="undefined"&&SIMB.has(c.id)?SIMB.icon(c.id,"a",40):'<span class="lg-ini">'+esc(c.name.charAt(0))+'</span>';
+  return '<li><button type="button" class="lg-car" data-id="'+c.id+'" style="--c:'+c.color+'" aria-label="'+esc(shortName(c))+': '+m.p.done+' de '+m.p.total+' lecciones'+(fin?'. Terminada':m.nx?'. Siguiente: '+esc(m.nx):'')+'">'+
+   '<span class="lg-sy">'+sy+'</span><span class="lg-tx"><b>'+esc(shortName(c))+'</b><span class="lg-bar"><i style="width:'+Math.round(m.p.p*100)+'%"></i></span><small>'+(fin?'¡Terminada! Repasa cuando quieras':m.nx?'Sigue: '+esc(m.nx):'')+'</small></span>'+
+   '<span class="lg-n">'+m.p.done+'<em>/'+m.p.total+'</em></span>'+ico("next","lg-go")+'</button></li>'}).join("")+'</ul>';
+ return h+'</div></section>'}
 function pfLessons(){var n=0;MC().forEach(function(c){n+=progOf(c.id).done});return n}
 function pfRank(n){var r=0;for(var i=0;i<PF_RANKS.length;i++)if(n>=PF_RANKS[i][0])r=i;var nx=PF_RANKS[r+1];return {i:r,n:PF_RANKS[r][1],next:nx?nx[1]:"",left:nx?nx[0]-n:0,p:nx?(n-PF_RANKS[r][0])/(nx[0]-PF_RANKS[r][0]):1}}
 /* los números del perfil cuentan hacia arriba al abrir la pestaña */
@@ -394,6 +414,7 @@ function renderYo(keep){
   '<div class="cb-3"><div class="cb-n cb-n-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 4.1 6.6 6.2 6.6 12.2A6.6 6.6 0 0 1 12 21a6.6 6.6 0 0 1-6.6-6.8c0-2.8 1.3-4.6 2.6-5.8.3 2.3 1.4 3.5 2.8 3.8C10.3 9.4 10.4 5.6 12 2Z" fill="#FF6B5A"/><path d="M12 12.5c.8 1.9 3 2.7 3 5.2A3 3 0 0 1 12 21a3 3 0 0 1-3-3.3c0-1.7 1.3-2.4 3-5.2Z" fill="#FFC447"/></svg><b class="num" data-to="'+DAYS+'">'+DAYS+'</b><small>'+(DAYS===1?'día':'días')+'</small></div>'+
   '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2F80ED"/><path d="m7.6 12.4 3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="num" data-to="'+LN+'">'+LN+'</b><small>lecci'+(LN===1?'ón':'ones')+'</small></div>'+
   '<div class="cb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2E9E62"/><path d="M12 5.5 14 12l-2 6.5L10 12Z" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#2E9E62"/></svg><b class="num"><span data-to="'+cl+'">'+cl+'</span>%</b><small>claridad</small></div></div></div>';
+  h+=pfLog(DAYS);
   h+='</div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
  wireRumbo(v.querySelector(".pf-stage .rb"));
@@ -404,6 +425,8 @@ function renderYo(keep){
  tapObj($("#pfAll"),"whoosh",openSkins);tapObj($("#pfMeds"),"shine",openMedals);
  tapObj($("#edPerf"),"book",function(){showFlow("perfil",1,"edit")});
  $("#pfRk").onclick=openRanks;
+ v.querySelectorAll(".lg-car").forEach(function(b){b.onclick=function(){if(typeof sfx==="function")sfx("tap");openCareer(b.getAttribute("data-id"))}});
+ var lp=$("#lgPick");if(lp)lp.onclick=function(){showView("probar")};
  /* el engrane gira y abre los ajustes en su propia pantalla */
  $("#pfGear").onclick=function(){var g=this;if(typeof sfx==="function")sfx("tap");g.classList.remove("is-spin");void g.offsetWidth;g.classList.add("is-spin");setTimeout(openAjustes,RM()?0:220)};
 }
