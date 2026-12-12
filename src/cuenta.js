@@ -46,7 +46,7 @@ var CUENTA=(function(){
   return token(true).then(function(){return auth("lookup",{idToken:A.tok})}).then(function(j){var u=j.users&&j.users[0];A.verif=!!(u&&u.emailVerified);keep();
    if(!A.verif){A.prem=null;keep();return}
    return fs("GET","premium/"+encodeURIComponent(A.email.toLowerCase())).then(function(d){
-    A.prem=d?{hasta:d.fields&&d.fields.hasta?val(d.fields.hasta):null}:null;keep()},function(e){if(e&&e.status===403){A.prem=null;keep()}})})
+    A.prem=d?{hasta:d.fields&&d.fields.hasta?val(d.fields.hasta):null,num:d.fields&&d.fields.num?val(d.fields.num):null}:null;keep()},function(e){if(e&&e.status===403){A.prem=null;keep()}})})
    .then(function(){fire()},function(){})}
  var subs=[];function fire(){subs.forEach(function(f){try{f()}catch(e){}})}
  function verificar(){return token().then(function(t){return auth("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:t})})}
@@ -177,7 +177,7 @@ var CUENTA=(function(){
   if(logged()){then();if(navigator.onLine!==false)setTimeout(function(){cargaPremium();pull()},1500);return}
   screen(then)}
  return {on:on,logged:logged,gate:gate,token:token,uid:function(){return A.uid},email:function(){return A.email||""},verif:function(){return !!A.verif},
-  premium:premium,paywall:paywall,onChange:function(f){subs.push(f)},LIBRES:LIBRES,fs:fs,val:val,touched:touched,logout:logout,confirmOut:confirmOut}})();
+  premium:premium,num:function(){return on()&&premium()&&A.prem&&A.prem.num?A.prem.num:null},paywall:paywall,onChange:function(f){subs.push(f)},LIBRES:LIBRES,fs:fs,val:val,touched:touched,logout:logout,confirmOut:confirmOut}})();
 /* cada guardado respalda el avance; y la app no abre sin cuenta */
 (function(){var s0=save;save=function(){s0.apply(this,arguments);try{CUENTA.touched()}catch(e){}}})();
 CUENTA.onChange(function(){if(curView==="yo")renderYo(true)});

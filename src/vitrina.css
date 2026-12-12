@@ -1050,3 +1050,11 @@ img.sy-sp.sy-off{animation-play-state:paused}
 }
 @media (prefers-reduced-motion:reduce){.lg-d.is-on svg{animation:none}}
 @media (prefers-color-scheme:dark){.lg-d.is-on i{background:rgba(255,143,107,.16)}}
+/* v129: Rumbo sentado en el tapete: baja el cuerpo y las botas quedan por delante, un poco abiertas */
+.cb-rb.pf-stage{will-change:translate}
+.cb-rb .rb svg{transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
+.cb-rb .rb.sit svg{translate:0 9%}
+.cb-rb .rb .rk-legL,.cb-rb .rb .rk-legR{transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
+.cb-rb .rb.sit .rk-legL{translate:-4px -6px}
+.cb-rb .rb.sit .rk-legR{translate:4px -6px}
+@media (prefers-reduced-motion:reduce){.cb-rb .rb.sit svg{translate:none}}

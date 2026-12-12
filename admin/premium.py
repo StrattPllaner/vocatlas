@@ -6,6 +6,10 @@ Uso:
   python3 admin/premium.py alta correo@ejemplo.com 2027-07-31 # Premium hasta esa fecha
   python3 admin/premium.py baja correo@ejemplo.com
   python3 admin/premium.py lista
+  python3 admin/premium.py numerar                         # da número de alumno a quien no lo tenga (por fecha de alta)
+
+Cada alta recibe un número de alumno consecutivo (campo «num»): el 1 es quien compró primero.
+La app lo muestra como el número del pasaporte. Si el correo ya tenía número, se conserva.
 
 Usa la sesión de Firebase CLI de la cuenta dueña del proyecto (sttratup). Solo funciona desde una
 computadora con esa sesión: la app no puede escribir en premium/ (lo impiden las reglas).
@@ -46,8 +50,18 @@ def pedir(metodo, url, datos=None):
         sys.exit(f"Error {e.code}: {e.read().decode()[:400]}")
 
 
+def todos():
+    out, tok = [], ""
+    while True:
+        d = pedir("GET", BASE + "?pageSize=300" + ("&pageToken=" + tok if tok else "")) or {}
+        out += d.get("documents", [])
+        tok = d.get("nextPageToken")
+        if not tok:
+            return out
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("alta", "baja", "lista"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("alta", "baja", "lista", "numerar"):
         sys.exit(__doc__)
     op = sys.argv[1]
     if op == "lista":
@@ -56,8 +70,19 @@ def main():
         for x in docs:
             f = x.get("fields", {})
             h = f.get("hasta", {}).get("timestampValue", "sin vencimiento")[:10]
-            print(f'{x["name"].split("/")[-1]:40} {h}')
+            n = f.get("num", {}).get("integerValue", "-")
+            print(f'{n:>5}  {x["name"].split("/")[-1]:40} {h}')
         print(f"{len(docs)} correo(s) con Premium")
+        return
+    if op == "numerar":
+        docs = todos()
+        top = max([int(x.get("fields", {}).get("num", {}).get("integerValue", 0)) for x in docs] + [0])
+        sin = sorted([x for x in docs if "num" not in x.get("fields", {})], key=lambda x: x.get("fields", {}).get("alta", {}).get("timestampValue", x.get("createTime", "")))
+        for x in sin:
+            top += 1
+            pedir("PATCH", "https://firestore.googleapis.com/v1/" + x["name"] + "?updateMask.fieldPaths=num", {"fields": {"num": {"integerValue": str(top)}}})
+            print(f'{top:>5}  {x["name"].split("/")[-1]}')
+        print(f"{len(sin)} número(s) nuevo(s)")
         return
     if len(sys.argv) < 3 or "@" not in sys.argv[2]:
         sys.exit("Falta el correo.")
@@ -67,12 +92,18 @@ def main():
         pedir("DELETE", url)
         print(f"Premium quitado a {correo}")
         return
-    campos = {"alta": {"timestampValue": datetime.datetime.now(datetime.timezone.utc).isoformat()}}
+    ya = pedir("GET", url)
+    if ya and "num" in ya.get("fields", {}):
+        campos = dict(ya["fields"])
+    else:
+        top = max([int(x.get("fields", {}).get("num", {}).get("integerValue", 0)) for x in todos()] + [0])
+        campos = {"num": {"integerValue": str(top + 1)}}
+    campos.setdefault("alta", {"timestampValue": datetime.datetime.now(datetime.timezone.utc).isoformat()})
     if len(sys.argv) > 3:
         h = datetime.datetime.strptime(sys.argv[3], "%Y-%m-%d").replace(hour=23, minute=59, tzinfo=datetime.timezone(datetime.timedelta(hours=-6)))
         campos["hasta"] = {"timestampValue": h.astimezone(datetime.timezone.utc).isoformat()}
     pedir("PATCH", url, {"fields": campos})
-    print(f"Premium activo para {correo}" + (f" hasta {sys.argv[3]}" if len(sys.argv) > 3 else " (sin vencimiento)"))
+    print(f"Premium activo para {correo} · alumno No. {campos['num']['integerValue']}" + (f" hasta {sys.argv[3]}" if len(sys.argv) > 3 else " (sin vencimiento)"))
 
 
 if __name__ == "__main__":

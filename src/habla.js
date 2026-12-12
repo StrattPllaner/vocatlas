@@ -4,7 +4,7 @@
    VOZ llama a RUMBO.talk por su cuenta (con sus formas de boca), por eso su globo no se vigila aquí. */
 (function(){
  if(typeof MutationObserver==="undefined"||typeof RUMBO==="undefined")return;
- var BUB=".pz-say p,.sc-say,.ch-say,.hb-say,.pt-say,.ex-say:not(:empty),#btSay,#mkSay,.lc-msg.is-rb:not(.lc-typ),.ui-toast,.sb-say,.ps-say";
+ var BUB=".pz-say p,.sc-say,.ch-say,.hb-say,.pt-say,.ex-say:not(:empty),#btSay,#mkSay,.lc-msg.is-rb:not(.lc-typ),.ui-toast,.sb-say,.ps-say,.q2-say,.pv-say,.hb-say";
  /* el Rumbo de cada globo: el que esté en el contenedor más cercano que tenga uno */
  function rbFor(b){if(b.__rb&&b.__rb.isConnected)return b.__rb;var p=b,k=0;while(p&&p!==document.body&&k<7){var r=p.querySelector&&p.querySelector(".rb");if(r)return r;p=p.parentElement;k++}return null}
  function shown(e){return !!(e.offsetWidth||e.offsetHeight)&&!e.hidden}

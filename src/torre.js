@@ -78,6 +78,11 @@ var TORRE=(function(I){
  function has(id){return !!byId[id]&&typeof ISO!=="undefined"}
  /* la cima: medalla de oro con rosa de los vientos (el rumbo), corona de laurel y listón del color de la carrera.
     Bloqueada se ve en piedra clara; al dominar la carrera se vuelve de oro y brilla */
+ /* v129: la cima lleva el trofeo de la carrera (el mismo de Yo y la vitrina): bronce, plata u oro según tus lecciones.
+    Si todavía no lo ganas se ve en gris. Sin TROF (no debería pasar) queda la medalla de antes. */
+ function topPrize(id,mastered){var c=byId[id];if(typeof TROF==="undefined"||!c)return star(mastered,(c||{}).color);
+  var t=typeof pfTier==="function"?pfTier(id):0,on=t>=1||mastered;
+  return '<g class="tw-star tw-trof'+(on?' is-on':'')+'" transform="translate(-40 -50) scale(.8)"'+(on?'':' style="filter:grayscale(1)" opacity=".6"')+'>'+TROF.art(c,"twt"+id,on,Math.max(1,t))+'</g>'}
  function star(on0,col){return '<g class="tw-star tw-medal'+(on0?" is-on":"")+'"><g class="m0">'+medal(false,col)+'</g><g class="m1">'+medal(true,col)+'</g></g>'}
  function medal(on,col){col=col||"#3F7DA6";var u="twm"+(on?1:0),G=on?["#FFF1B8","#F6C64E","#C98A1E"]:["#F6F1E6","#E3DACA","#B9AE97"],lf=on?["#7CC35A","#4E9A3A"]:["#D8D2C4","#BDB5A4"],rb=on?col:"#CFC6B4",rb2=on?I.shade(col,.25):"#B5AB97";
   var o='<defs><radialGradient id="'+u+'g" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="'+G[0]+'"/><stop offset=".55" stop-color="'+G[1]+'"/><stop offset="1" stop-color="'+G[2]+'"/></radialGradient></defs>';
@@ -235,7 +240,7 @@ var TORRE=(function(I){
   /* arriba de la medalla: el nivel 2, medio tapado de nubes; se despeja al terminar el nivel 1 */
   var n2=toPx(P(0,0,zAt(a1)+175)),on2=!!o.mastered;
   h+='<div class="tw-lv2'+(on2?' is-open':'')+'" style="left:'+f1(n2.x)+'px;top:'+f1(n2.y)+'px" aria-label="Nivel 2, '+(on2?'próximamente':'se abre al terminar el nivel 1')+'"><span class="tw-lv2-l">'+(on2?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')+'Nivel 2<small>'+(on2?'Próximamente':'Al terminar el nivel 1')+'</small></span><span class="tw-lv2-fog"></span></div>';
-  h+='<div class="tw-sym tw-starw" style="left:'+f1(stc.x-55*k)+'px;top:'+f1(stc.y-55*k)+'px;width:'+f1(110*k)+'px;height:'+f1(110*k)+'px"><svg viewBox="-50 -50 100 100" aria-hidden="true">'+star(o.mastered,(byId[id]||{}).color)+'</svg></div>';
+  h+='<div class="tw-sym tw-starw" style="left:'+f1(stc.x-55*k)+'px;top:'+f1(stc.y-55*k)+'px;width:'+f1(110*k)+'px;height:'+f1(110*k)+'px"><svg viewBox="-50 -50 100 100" aria-hidden="true">'+topPrize(id,o.mastered)+'</svg></div>';
   h+='<canvas class="tw-cv tw-cf" aria-hidden="true"></canvas><svg class="tw-l tw-pf" viewBox="'+(-xs)+' '+ytop+' '+Wd+' '+Hd+'" aria-hidden="true">'+RIBS+'</svg>';
   A.forEach(function(it){h+='<button type="button" class="rt3-n tw-n s-'+it.state+(it.chest!=null?" is-chest":"")+'" data-i="'+it.k2+'" aria-label="'+(it.lid?it.lid+" ":"")+esc(it.n)+(it.state==="done"?", hecha":it.state==="lock"?", todavía no":it.state==="soon"?", llega pronto":"")+'">'+o.nodeHTML(it)+'</button>'});
   h+='<div class="tw-globe" id="twGlobe" hidden></div><div class="tw-rb" id="lpRb"><div class="tw-ship">'+PLANE+

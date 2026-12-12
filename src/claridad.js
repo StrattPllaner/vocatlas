@@ -105,7 +105,7 @@ var CLAR=(function(){
    S.dia=S.dia||{};S.dia[k]=S.dia[k]||{};S.dia[k][id]=n;save();SKIP=SKIP.filter(function(x){return x!==id});
    b.setAttribute("aria-checked","true");b.classList.add("on");
    if(typeof FX!=="undefined"){FX.burst(b,[COL[n],c?c.color:"#F6B53D","#FFFFFF"],6+n*3,.6+n*.08);FX.buzz(6+n*2)}
-   if(typeof sfx==="function"){sfx("coin",{p:.75+n*.12});setTimeout(function(){sfx("swipe")},90)}
+   if(typeof sfx==="function"){/* cada carita su nota (sube como escala): de «Nada» grave a «¡Me encanta!» aguda, y la mejor lleva un tintineo extra */sfx("note",{p:[1,.75,.84,1,1.12,1.33][n]||1});if(n===5)setTimeout(function(){sfx("coin",{p:1.2})},110);setTimeout(function(){sfx("swipe")},160)}
    chip(card.parentNode,pv?(pv.v===n?'Guardado · igual que '+hace(pv.d):'Guardado · '+(n>pv.v?'subió':'bajó')+' desde '+hace(pv.d)):'Guardado en tu bitácora',pv?(n>pv.v?1:n<pv.v?-1:0):0);
    advance(v,card,n>=3?1:-1)}});
   if(sk)sk.onclick=function(){if(card.classList.contains("is-out"))return;SKIP=SKIP.filter(function(x){return x!==id}).concat([id]);if(typeof sfx==="function")sfx("swipe");advance(v,card,0)}}

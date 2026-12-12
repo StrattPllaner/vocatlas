@@ -398,7 +398,7 @@
 .pv[data-mode=q] .pv-say{font-size:14.5px;padding:8px 13px 9px}
 
 /* --- cada pregunta --- */
-.ob-s{position:absolute;left:0;right:0;top:calc(var(--pv-top) + 190px);bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:0 calc(20px + var(--sar)) 0 calc(20px + var(--sal))}
+.ob-s{position:absolute;left:0;right:0;top:calc(var(--pv-top) + 204px);bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:0 calc(20px + var(--sar)) 0 calc(20px + var(--sal))}
 .ob-in{display:flex;flex-direction:column;min-height:100%;max-width:520px;margin:0 auto}
 .ob-q{margin:0 0 6px;font:800 clamp(24px,6.6vw,30px)/1.12 var(--ff);letter-spacing:-.02em;color:var(--ink);outline:none}
 .ob-hint{margin:0 0 16px;font:500 15px/1.4 var(--ff);color:var(--ink-2)}
@@ -549,3 +549,106 @@
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat}
 .ob-f b.is-empty::after{display:none}
+
+/* ================= v129: Rumbo asomado por su círculo =================
+   Como las ilustraciones de referencia: círculo de color liso con contorno de tinta, la cabeza sale por arriba,
+   el cuerpo se queda dentro y las dos manos se agarran de la orilla de abajo. Rumbo más chico que el círculo
+   para que nada atraviese el contorno por los lados. Siempre contento (cara joy + sonrisa abierta).
+   El globo tiene una colita de esquina girada: sin triángulos encimados que dejaban una rayita. */
+.pv-disc{fill:#BFE3F5;stroke:#14323F;stroke-width:2.6}
+.pv-po-bk{filter:none}
+.pv-peek .pv-po-bk circle{stroke:#14323F}
+.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek,.pv[data-k=a] .hb-rb.pv-av.pv-peek{--d:96px}
+.pv[data-mode=q] .pv-rumbo{--d:96px;top:calc(var(--pv-top) + 74px);gap:18px}
+.pv-peek .pv-pk{-webkit-mask-image:radial-gradient(circle closest-side at 50% 75%,#000 96%,transparent 97%),linear-gradient(#000 75%,transparent 75.5%);
+ mask-image:radial-gradient(circle closest-side at 50% 75%,#000 96%,transparent 97%),linear-gradient(#000 75%,transparent 75.5%)}
+.pv .pv-peek .pv-pk .rb,.pv[data-mode=q] .pv-peek .pv-pk .rb,.pv[data-k=a] .pv-peek .pv-pk .rb,.hb2 .pv-peek .pv-pk .rb{left:15%;width:70%;top:27%;transform:none;transition:none}
+.pv-peek .pv-gl{width:34%}
+.hb2 .hb-rb.pv-peek{--d:96px;position:relative;flex:none;width:var(--d);height:var(--d);margin-top:22px}
+.pv .pv-say::after{display:none}
+.pv .pv-say::before,.hb2 .hb-say::before{content:"";display:block;position:absolute;left:-9px;top:50%;width:14px;height:14px;box-sizing:border-box;translate:0 -50%;rotate:45deg;
+ background:#FFFDF7;border:2px solid #14323F;border-top-color:transparent;border-right-color:transparent;border-radius:0 0 0 3px;clip-path:polygon(0 0,0 100%,100% 100%)}
+.hb2 .hb-say::after{display:none}
+@media (max-height:700px){.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek{--d:80px}}
+@media (prefers-color-scheme:dark){.pv-disc{fill:#2F5F86;stroke:#0B1A21}}
+/* la foto del pasaporte: sonríe y parpadea, pero no se mueve de su lugar */
+.ob-phrb{transform:none!important}
+
+/* ================= v129: la apertura del pasaporte, rehecha =================
+   Fondo tranquilo (el de la app), el pasaporte sube y se asienta, la mano articulada de Rumbo llega abierta, cierra los dedos
+   sobre la orilla de la tapa y la abre. Adentro: tu hoja de verdad (no rayas grises). Cae el sello y la cámara entra a la hoja. */
+.pv-intro{display:none}
+.pj{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;cursor:pointer;perspective:1500px;
+ background:radial-gradient(70% 55% at 50% 45%,color-mix(in srgb,var(--surface,#FFFBF2) 90%,#fff),var(--bg,#F5EFE3) 70%);transition:opacity .6s ease}
+.pj-book{--bw:min(46vw,36vh,260px);position:relative;width:var(--bw);height:calc(var(--bw)*1.42);transform-style:preserve-3d;
+ animation:pjUp .6s cubic-bezier(.2,1.2,.4,1) both,pjSlide .8s cubic-bezier(.45,0,.3,1) .9s both}
+@keyframes pjUp{from{transform:translateY(40vh) rotate(-8deg) scale(.86);opacity:0}60%{opacity:1}}
+@keyframes pjSlide{to{transform:translateX(calc(var(--bw)*.5))}}
+/* la hoja de adentro */
+.pj-pg{position:absolute;inset:0;border-radius:4px 12px 12px 4px;overflow:hidden;background:#FBF7EC;color:#14323F;
+ box-shadow:0 1px 0 rgba(20,50,63,.08),0 24px 40px -20px rgba(20,50,63,.55),inset 8px 0 12px -10px rgba(20,50,63,.35);display:flex;flex-direction:column}
+.pj-hd{display:flex;align-items:center;gap:6%;padding:7% 8%;background:#173F70;color:#E9C46A}
+.pj-hd b{font:900 calc(var(--bw)*.05)/1.1 var(--ff);letter-spacing:.12em;text-transform:uppercase}
+.pj-v{width:calc(var(--bw)*.08);height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:3}
+.pj-bd{display:flex;gap:7%;padding:9% 8% 0}
+.pj-ph{position:relative;flex:none;width:36%;aspect-ratio:.82;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#E4F0F7,#CFE3EF);box-shadow:0 0 0 1.5px rgba(20,50,63,.12)}
+.pj-fs{flex:1;min-width:0;display:flex;flex-direction:column;gap:9%}
+.pj-f{display:grid;gap:2px;min-width:0}
+.pj-f small{font:800 calc(var(--bw)*.034)/1 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#5E7480}
+.pj-f b{font:850 calc(var(--bw)*.058)/1.1 var(--ff);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-f:first-child b{font-size:calc(var(--bw)*.08)}
+.pj-mrz{margin:auto 0 0;padding:6% 8%;border-top:1px solid rgba(20,50,63,.1);font:600 calc(var(--bw)*.034)/1.5 ui-monospace,Menlo,monospace;color:#3C5361;white-space:pre;overflow:hidden}
+.pj-seal{position:absolute;right:5%;top:52%;width:50%;rotate:-12deg;opacity:0;scale:1.8;animation:pjSeal .35s cubic-bezier(.2,1.6,.4,1) 1.75s forwards}
+.pj-seal svg{display:block;width:100%;height:auto}
+@keyframes pjSeal{to{opacity:.92;scale:1}}
+/* la tapa: gira sobre su lomo */
+.pj-cv{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;animation:pjOpen .85s cubic-bezier(.55,0,.35,1) .9s both}
+@keyframes pjOpen{0%{transform:rotateY(0)}18%{transform:rotateY(-12deg)}100%{transform:rotateY(-176deg)}}
+.pj-fr,.pj-in{position:absolute;inset:0;border-radius:4px 12px 12px 4px}
+.pj-fr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;color:#E9C46A;
+ background:radial-gradient(90% 60% at 70% 18%,rgba(255,255,255,.12),transparent 70%),linear-gradient(90deg,#0F2E57 0 6%,#173F70 6%);
+ box-shadow:0 24px 40px -20px rgba(20,50,63,.6),inset -3px 0 0 rgba(0,0,0,.14);animation:pjOff 0s linear 1.32s forwards}
+.pj-emb{width:34%;height:auto;fill:none;stroke:currentColor;stroke-width:2.6;filter:drop-shadow(0 1.5px 0 rgba(4,20,44,.6))}
+.pj-fr b{margin-top:3%;font:900 calc(var(--bw)*.09)/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1.5px 0 rgba(4,20,44,.6)}
+.pj-fr small{font:800 calc(var(--bw)*.045)/1 var(--ff);letter-spacing:.08em;opacity:.8}
+.pj-fr em{position:absolute;left:8%;right:8%;bottom:8%;text-align:center;font:900 calc(var(--bw)*.12)/1.05 var(--ff);font-style:normal;overflow-wrap:anywhere;
+ background:linear-gradient(180deg,#FFF1BE,#E9C46A 45%,#B98A2C);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(4,20,44,.7))}
+/* el revés de la tapa: papel con la V de agua (se ve cuando ya pasó la mitad del giro) */
+.pj-in{transform:rotateY(180deg);display:grid;place-items:center;visibility:hidden;border-radius:12px 4px 4px 12px;background:#F3ECDC;box-shadow:inset -10px 0 16px -10px rgba(20,50,63,.3);animation:pjOn 0s linear 1.32s forwards}
+.pj-wm{width:40%;height:auto;fill:none;stroke:#173F70;stroke-width:2.4;opacity:.12}
+@keyframes pjOff{to{visibility:hidden}}
+@keyframes pjOn{to{visibility:visible}}
+/* la mano de Rumbo: llega abierta, cierra los dedos en la orilla (lo hace el script) y se va con la tapa */
+.pj-hand{position:absolute;right:-17%;top:40%;width:42%;pointer-events:none;transform-origin:30% 60%;animation:pjHand 1.5s cubic-bezier(.3,.7,.3,1) .3s both;filter:drop-shadow(0 6px 6px rgba(20,40,60,.25))}
+.pj-hand .rbh{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-90deg)}
+@keyframes pjHand{0%{opacity:0;transform:translate(150%,40%) rotate(20deg)}15%{opacity:1}36%{transform:translate(0,0) rotate(0)}
+ 42%{transform:translate(-4%,1%) scale(.95)}46%,78%{opacity:1;transform:translate(0,0) scale(.97)}100%{opacity:0;transform:translate(10%,-30%) scale(.92) rotate(-12deg)}}
+/* entrar: la cámara se mete a la hoja */
+.pj.out{opacity:0;pointer-events:none}
+.pj.out .pj-book{animation:none;transform:translateX(calc(var(--bw)*.5)) scale(2.6)}
+.pj.out .pj-cv{animation:none;transform:rotateY(-176deg)}
+.pj.out .pj-fr{visibility:hidden}.pj.out .pj-in{visibility:visible}.pj.out .pj-hand{opacity:0;animation:none}.pj.out .pj-seal{animation:none;opacity:.92;scale:1}
+@media (prefers-color-scheme:dark){.pj-pg{background:#F3EEE2}}
+@media (prefers-reduced-motion:reduce){.pj{display:none}}
+
+/* ================= v129: la barra de partes como recorrido =================
+   Una línea continua con un punto por parte. La línea se llena hasta donde vas; los puntos de lo que ya contestaste
+   van azules con palomita y el de la parte actual crece con un anillo. Se tocan igual que antes. */
+.ob-steps{position:relative;gap:0;height:46px;align-items:flex-start;padding-top:4px}
+.ob-steps::before,.ob-steps::after{content:"";position:absolute;top:13px;left:calc(100%/12);height:4px;border-radius:99px;pointer-events:none}
+.ob-steps::before{right:calc(100%/12);background:var(--line-2,rgba(20,50,63,.15))}
+.ob-steps::after{width:calc((100% - 100%/6)*var(--p,0));background:#2F80ED;transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+.ob-sg{position:relative;z-index:1;height:44px;grid-template-rows:22px 14px;gap:4px;justify-items:center;align-content:start}
+.ob-sg i{display:grid;place-items:center;width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--bg,#F5EFE3);box-shadow:inset 0 0 0 2.5px var(--line-2,rgba(20,50,63,.22));transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s,box-shadow .25s}
+.ob-sg i svg{width:10px;height:10px;opacity:0;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.ob-sg.ok i{background:#2F80ED;box-shadow:none}
+.ob-sg.ok i svg{opacity:1}
+.ob-sg[aria-current] i{width:22px;height:22px;margin-top:0;background:#2F80ED;box-shadow:0 0 0 4px color-mix(in srgb,#2F80ED 24%,transparent)}
+.ob-sg[aria-current] i svg{opacity:0}
+.ob-sg[aria-current] i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.ob-sg[aria-current]{transform:none}
+.ob-sg span{font:750 10.5px/14px var(--ff);color:var(--ink-3,#7A8A91)}
+.ob-sg.ok span{color:var(--ink-2)}
+.ob-sg[aria-current] span{color:#2F80ED;font-weight:900}
+.ob-sg:hover i{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.ob-steps::after,.ob-sg i{transition:none}}

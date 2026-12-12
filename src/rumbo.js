@@ -516,7 +516,8 @@ var RUMBO=(function(){
    '<path d="M'+Q(4.2)+' 89.6C'+Q(5.4)+' 92.2 '+Q(5.4)+' 94.8 '+Q(3.8)+' 95.6C'+Q(4.6)+' 93.6 '+Q(4.2)+' 91.4 '+Q(3)+' 89.8Z" fill="'+SBOOTS+'"/>'+
    '<ellipse cx="'+Q(-5.6)+'" cy="92.4" rx="2.9" ry="1.5" transform="rotate('+(side<0?-14:14)+' '+Q(-5.6)+' 92.4)" fill="#fff" opacity=".26"/>'+
    '<path d="M'+Q(-2.1)+' 87.2L'+Q(1.5)+' 89.4M'+Q(1.5)+' 87.2L'+Q(-2.1)+' 89.4M'+Q(-2.4)+' 89.6L'+Q(1.2)+' 91.6M'+Q(1.2)+' 89.6L'+Q(-2.4)+' 91.6" stroke="'+FUR_INK+'" stroke-width=".9" stroke-linecap="round"/>';
-  return grp(cls,hx,74.8,thigh+grp("rk-knee"+L,hx,81,shin+grp("rk-ft"+L,hx,88.4,foot)))}
+  /* v129: sin piernas ni borde de algodón: solo la bota, un poco más arriba, metida bajo el cuerpo (como las manos sueltas) */
+  return grp(cls,hx,74.8,grp("rk-knee"+L,hx,81,grp("rk-ft"+L,hx,88.4,'<g transform="translate(0 -3.4)">'+foot+'</g>')))}
  /* cara de Rumbo (modelo T): la referencia cara-rumbo.svg usada tal cual (CARA, la inyecta build.py).
     Sus subtrazos se reparten en piezas sin cambiar su forma: el ojo izquierdo y la sonrisa vienen unidos en el dibujo,
     así que se separan con dos recortes complementarios. Cada pieza tiene su pivote en su centro (coordenadas de la referencia). */
@@ -796,18 +797,20 @@ var RUMBO=(function(){
    /* gestos espontáneos: en reposo (o contento) y callado, cada 3 a 6 s pone otra cara un momento
       (sonrisa, risa, curiosidad, guiño, sorpresa, duda) y a veces la acompaña con un movimiento; nunca repite la anterior */
    if((dm==="idle"||dm==="happy")&&!wr.__talk&&!wr.hasAttribute("data-noexpr")&&!(st.ov&&t<st.ov.until)){st.exIn=(st.exIn==null?rnd(2,4):st.exIn)-dt;
-    if(st.exIn<=0){var XO=dm==="happy"?["joy","wink","wow","curious","excited","laugh","amazed","proud","happy"]:["happy","joy","curious","wink","wow","think","excited","laugh","amazed","proud","sly","shy","happy","joy"],xm;do{xm=XO[Math.floor(Math.random()*XO.length)]}while(xm===st.exLast&&XO.length>1);
+    if(st.exIn<=0){var XO=["joy","wink","wow","excited","laugh","amazed","proud","happy","joy","excited"],xm;do{xm=XO[Math.floor(Math.random()*XO.length)]}while(xm===st.exLast&&XO.length>1);
      st.exLast=xm;var czd=rnd(1.6,3);st.ov={m:xm,until:t+czd};st.exIn=rnd(3,6);
      /* la razón: llega primero (burbuja o mariposa) y la cara cambia medio segundo después */
-     if(st.fp&&st.fp.cz){var cm=CZM[xm];if(cm&&rm&&cm[0]==="bug")cm=["b",xm==="curious"?"dots":"star"];if(cm){st.cz={k:cm[0],i:cm[1],t0:t,end:t+.5+czd+(cm[0]==="bug"?.6:0)};st.ov={m:xm,from:t+.5,until:t+.5+czd}}}
-     if(!A&&!rm&&Math.random()<.4){var XA={joy:"bounce",wow:"jump",curious:"tilt",think:"look",wink:"nod",happy:"nod",excited:"bounce",laugh:"bounce",amazed:"jump",proud:"nod",sly:"tilt",shy:"tilt"}[xm];if(XA&&DUR[XA]&&loop==="idle")act(st,XA)}}}
+     /* la nubecita de pensamiento sale poco (se veía repetida): casi siempre la cara cambia sola */
+     if(st.fp&&st.fp.cz&&Math.random()<.1){var cm=CZM[xm];if(cm&&rm&&cm[0]==="bug")cm=["b",xm==="curious"?"dots":"star"];if(cm){st.cz={k:cm[0],i:cm[1],t0:t,end:t+.5+czd+(cm[0]==="bug"?.6:0)};st.ov={m:xm,from:t+.5,until:t+.5+czd}}}
+     if(!A&&!rm&&Math.random()<.65){var XA={joy:"bounce",wow:"jump",curious:"tilt",think:"look",wink:"nod",happy:"nod",excited:"bounce",laugh:"bounce",amazed:"jump",proud:"nod",sly:"tilt",shy:"tilt"}[xm];if(XA&&DUR[XA]&&loop==="idle")act(st,XA)}}}
    var mood=st.ov&&t<st.ov.until&&t>=(st.ov.from||0)?st.ov.m:dm;if(!EP[mood]&&!(st.fp&&FX[mood]))mood=EP[dm]||(st.fp&&FX[dm])?dm:"idle";
    /* hablando: va encima del ánimo. La boca sigue el horario del texto (o la forma que mande VOZ) y ojos y cejas siguen el ánimo */
    var TK=wr.__talk,tk=0,tko=0,tkw=1;if(TK){var tel=(now-TK.t0)/1000;if(tel<0){TK=null}else if(tel>=TK.d+.12){wr.__talk=null;TK=null;cls.remove("talking")}
     else{tk=Math.min(1,tel/.12,(TK.d+.12-tel)/.16);while(TK.i<TK.s.length-1&&TK.s[TK.i+1].t<=tel)TK.i++;var sg=TK.s[TK.i];if(sg&&tel>=sg.t){tko=sg.o;tkw=sg.w}if(tel>TK.d)tko=0}}
    var talking=!!TK||mood==="talk"||!!wr.__vis;
    /* data-grin: callado sonríe con la boca abierta (la misma D con lengua, a media altura), como en el ojo de buey */
-   var grin=!talking&&((wr.hasAttribute("data-grin")&&/^(idle|happy|joy|curious|wow)$/.test(mood))||(mood==="joy"&&!!st.fp));
+   /* v129: Rumbo siempre emocionado: callado sonríe con la boca abierta salvo que se pida lo contrario (data-nogrin) */
+   var grin=!talking&&((!wr.hasAttribute("data-nogrin")&&/^(idle|happy|joy|curious|wow|excited|proud|amazed)$/.test(mood))||(mood==="joy"&&!!st.fp));
    if(st.mood!==mood){if(st.mood!==null&&mood!=="sleep"&&mood!=="joy")blink(st);if(st.mood!==null&&!rm)st.popV=(st.popV||0)+(/^(wow|joy)$/.test(mood)?3.6:/^(sad|no)$/.test(mood)?-2.4:2);st.mood=mood}
    /* «toma»: la cara se estira o se aplasta un instante con cada gesto nuevo y regresa con rebote */
    st.pop=st.pop||0;st.popV=st.popV||0;if(!rm){st.popV+=(-260*st.pop-15*st.popV)*dt;st.pop+=st.popV*dt;st.pop=cl(st.pop,-.16,.16)}else st.pop=0;
@@ -1052,14 +1055,14 @@ var RUMBO=(function(){
     if(FP.M1){var MB=X.mo||FX.idle.mo,Mt={w:MB[0]*1.42,c:MB[1],o:MB[2]||0,sk:MB[3]||0,wv:MB[4]||0,tg:MB[5]||0,th:0},speak=talking||grin;
      if(speak){var to=0,tw=1,vk="D";
       if(wr.__vis){tw=wr.__vis[0];to=wr.__vis[1]}
-      else if(TK){var sg3=TK.s[TK.i];vk=tk<.25||!sg3?"M":sg3.v||"D";to=tko*tk;tw=tkw;if(vk==="D"&&to<.2)vk="M"}
+      else if(TK){var sg3=TK.s[TK.i];vk=tk<.25||!sg3?"M":sg3.v||"D";to=tko*tk;tw=tkw;if(vk==="D"&&to<.1)vk="M"}
       else if(grin){to=mood==="joy"?.62+.06*Math.sin(t*9):.42+.05*Math.sin(t*2.1);tw=1.04}
       else{st.syT=(st.syT||0)-dt;if(st.syT<=0){var cz=Math.random()<.22;st.sy=[.82+Math.random()*.36,cz?0:.25+Math.random()*.7];st.syT=cz?rnd(.05,.09):rnd(.08,.17)}tw=st.sy[0];to=st.sy[1]}
       var cB=Mt.c;Mt.wv=0;Mt.tg=0;Mt.sk*=.4;
       if(vk==="M"){Mt.o=0;Mt.w=Math.min(Mt.w,27)*.95;Mt.c=cB*.7}
       else if(vk==="O"){Mt.w=Math.max(12,Math.min(Mt.w,28)*.55*tw);Mt.o=.32+.6*to;Mt.c=-.55}
       else if(vk==="F"){Mt.o=.24;Mt.w=Math.min(Mt.w,28)*.95;Mt.c=cB*.5;Mt.th=1}
-      else{Mt.w=Math.max(19,Math.min(Mt.w,33))*(.9+.18*tw);Mt.o=Math.max(Mt.o*.5,.12+.8*to);Mt.c=cB*.6}}
+      else{Mt.w=Math.max(19,Math.min(Mt.w,33))*(.9+.18*tw);Mt.o=Math.max(Mt.o*.5,.2+.9*to);Mt.c=cB*.6}}
      var mp=FP.M1.p||(FP.M1.p={w:Mt.w,c:Mt.c,o:Mt.o,sk:Mt.sk,wv:Mt.wv,tg:Mt.tg,th:0}),mq=rm?1:Math.min(1,dt*(speak?30:9));
      for(var mk3 in Mt)mp[mk3]+=(Mt[mk3]-mp[mk3])*mq;
      st.mo=speak?mp.o:0;
@@ -1199,9 +1202,9 @@ var RUMBO=(function(){
   function seed(){r=(r*9301+49297)%233280;return r/233280}
   r=src.length*7;
   for(var i=0;i<src.length;i++){var c=src[i],o=.25,w=1,d=per;
-   var v="D";if(c===" "||c==="\n"){o=.16;d=per*.55}else if(/[,;:]/.test(c)){o=0;d=.2;v="M"}else if(/[.!?…]/.test(c)){o=0;d=.36;v="M"}
+   var v="D";if(c===" "||c==="\n"){o=.22;d=per*.55}else if(/[,;:]/.test(c)){o=0;d=.2;v="M"}else if(/[.!?…]/.test(c)){o=0;d=.36;v="M"}
    else if(c==="a"){o=.95;w=1.06}else if(c==="e"){o=.7;w=1.14}else if(c==="i"||c==="y"&&!/[aeiou]/.test(src[i+1]||"")){o=.48;w=1.2}else if(c==="o"){o=.84;w=.9;v="O"}else if(c==="u"){o=.52;w=.74;v="O"}
-   else if(/[mbp]/.test(c)){o=0;w=.96;v="M"}else if(/[fv]/.test(c)){o=.14;w=1.06;v="F"}else if(/[a-zñ0-9]/.test(c)){o=.24+.12*seed()}else{o=.1;d=per*.4}
+   else if(/[mbp]/.test(c)){o=0;w=.96;v="M"}else if(/[fv]/.test(c)){o=.14;w=1.06;v="F"}else if(/[a-zñ0-9]/.test(c)){o=.34+.16*seed()}else{o=.1;d=per*.4}
    if(o>.3)o*=.86+.28*seed();
    s.push({t:t,o:o,w:w,v:v});t+=d}
   var D=t;if(D>7){var k=7/D;s.forEach(function(x){x.t*=k});D=7}if(D<.9){D=.9}

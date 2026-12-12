@@ -417,7 +417,7 @@ function renderYo(keep){
   h+=pfLog(DAYS);
   h+='</div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
- wireRumbo(v.querySelector(".pf-stage .rb"));
+ wireRumbo(v.querySelector(".pf-stage .rb"));roomLife(v);
  if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".cb-st .py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
  /* cada objeto del camarote se mueve al tocarlo y luego abre lo suyo */
@@ -430,6 +430,30 @@ function renderYo(keep){
  /* el engrane gira y abre los ajustes en su propia pantalla */
  $("#pfGear").onclick=function(){var g=this;if(typeof sfx==="function")sfx("tap");g.classList.remove("is-spin");void g.offsetWidth;g.classList.add("is-spin");setTimeout(openAjustes,RM()?0:220)};
 }
+
+/* ---------- v129: Rumbo vive en su camarote ----------
+   En vez de pensar en algo una y otra vez, hace cosas: camina a otro lado del cuarto, se voltea a ver el armario o la mesa,
+   te saluda, se sienta un rato en el tapete o da un brinquito. Nunca repite lo mismo dos veces seguidas.
+   Con movimiento reducido se queda en su lugar. */
+function roomLife(v){var stg=v.querySelector(".cb-rb"),rb=stg&&stg.querySelector(".rb");clearTimeout(roomLife.T);if(!stg||!rb||RM())return;
+ var x=0,last="";
+ function alive(){return rb.isConnected&&curView==="yo"}
+ function face(d){rb.classList.toggle("left",d<0)}
+ var DO={
+  walk:function(){var nx;do{nx=Math.round(Math.random()*110-55)}while(Math.abs(nx-x)<25);var ms=Math.round(Math.abs(nx-x)*30);
+   face(nx<x?-1:1);rb.classList.add("walk");stg.style.transition="translate "+ms+"ms linear";stg.style.translate=nx+"% 0";x=nx;
+   setTimeout(function(){rb.classList.remove("walk");setTimeout(function(){face(1);if(Math.random()<.5)rb.classList.add("a-wave")},500)},ms);return ms+1800},
+  look:function(){var d=x>0?-1:1;face(d);rb.classList.add("a-look");setTimeout(function(){rb.classList.add("a-tilt")},900);setTimeout(function(){face(1)},2300);return 3200},
+  wave:function(){face(1);rb.classList.add("a-wave");return 2400},
+  sit:function(){face(1);rb.classList.add("sit");var d=3800+Math.random()*2600;setTimeout(function(){rb.classList.remove("sit");rb.classList.add("a-jump")},d);return d+1400},
+  hop:function(){rb.classList.add(Math.random()<.5?"a-bounce":"a-jump");return 1800},
+  turn:function(){rb.classList.add("a-turn");return 1800}};
+ var W=[["walk",4],["look",2],["wave",2],["sit",2],["hop",1],["turn",1]];
+ function next(){if(!alive())return;var tot=0,pick;W.forEach(function(w){if(w[0]!==last)tot+=w[1]});var r=Math.random()*tot;
+  for(var i=0;i<W.length;i++){if(W[i][0]===last)continue;r-=W[i][1];if(r<=0){pick=W[i][0];break}}pick=pick||"walk";last=pick;
+  var d=DO[pick]();roomLife.T=setTimeout(next,d+1200+Math.random()*2200)}
+ /* lo primero al entrar: te saluda */
+ roomLife.T=setTimeout(function(){if(!alive())return;last="wave";roomLife.T=setTimeout(next,DO.wave()+600)},900)}
 
 /* ---------- ajustes (v105): una pantalla aparte a la que lleva el engrane ----------
    Lo que no es «tu perfil» (sonidos, día o noche, tus estados, tu cuenta) ya no vive en Yo. */

@@ -245,3 +245,18 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Ojo de buey sin manos (se veían mal), la cara más cerca, y solo caras alegres (nada de think/worried/confused). Callado sonríe (data-grin).
 - La foto del pasaporte es Rumbo de busto (sin manos sueltas ni pies), con la piel elegida.
 - rumbo.js: la boca habla también con movimiento reducido (mover los labios no es movimiento grande; lo demás sigue quieto) y abre un poco más al hablar.
+
+## v129: Rumbo siempre emocionado y vivo, pasaporte rehecho, temas, sonidos ligeros, zoom más fluido
+- **Rumbo (todo el app):** botas sin piernas ni borde de algodón (pegadas al cuerpo, como sus manos sueltas). Callado sonríe con la boca abierta por defecto (`data-nogrin` lo apaga). La nubecita de pensamiento sale poco (10 %) y las caras de reposo son solo alegres; más gestos de cuerpo. Al hablar abre más la boca (consonantes y espacios más abiertos) para que se note que lee.
+- **Camarote de Yo:** `roomLife()` hace que Rumbo camine por el cuarto, voltee a ver cosas, salude, se siente en el tapete o brinque; al entrar te saluda. Con movimiento reducido se queda quieto.
+- **Pasaporte:** Rumbo asomado por un círculo de color liso con contorno (como ilustraciones de «personaje en ventana redonda»): la cabeza sale por arriba, lo de abajo se queda adentro (máscara), las manos se agarran de la orilla, y es más chico que el círculo para que nada atraviese el contorno. Lo mismo en la meta. Globo con colita de esquina (sin rayita).
+- Barra de partes como recorrido: línea continua con un punto por parte (palomita si ya está, anillo en la actual).
+- Tocar varias partes muy rápido ya no encima preguntas (`swap` quita lo que iba saliendo).
+- Foto del pasaporte: Rumbo de busto que sonríe y parpadea.
+- **Número del pasaporte = número de alumno** (orden de compra): campo `num` en `premium/{correo}`; `admin/premium.py alta` lo asigna consecutivo y `admin/premium.py numerar` da número a los que ya tenían Premium. Sin compra dice «Sin número de alumno».
+- **Apertura del pasaporte rehecha** (`.pj`): fondo tranquilo, el pasaporte sube, la mano articulada de Rumbo llega abierta, cierra los dedos en la tapa y la abre; adentro tu hoja real (foto, nombre, grado, dónde vives, línea de máquina) y cae el sello.
+- **¿Qué te apasiona?:** Rumbo junto al título con globo que comenta cada tema (y habla), tarjetas grandes con relieve que se llenan de color, ícono que brinca, chispas, nota que sube con cada tema y festejo al llegar a 3. El test es una tarjeta clara.
+- **Lecciones:** la cima de la ruta lleva el trofeo de la carrera (TROF), no la medalla vieja.
+- **Torre:** riel de la barra de desplazamiento transparente (ya no se ve una franja de otro color).
+- **Sonidos:** nuevos y ligeros (Kenney Interface Sounds, CC0, `tools/sonidos-ligeros.py`), salvo book (abrir pasaporte), whoosh (armario) y shine (trofeos). Caritas de calificación: cada una su nota (escala). Barras de rango: muesca `drag` cuyo tono sube con el valor.
+- **Mapa:** los letreros ya no se miden en pleno gesto (anchos guardados por tamaño de letra; se mide al soltar). En Safari eso quitaba un tirón de ~115 ms al cruzar un nivel de acercamiento.
