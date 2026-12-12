@@ -150,3 +150,6 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Manos: cada dedo y la palma llevan su propio contorno interior (más delgado que el de la silueta), con una bola en el nudillo para que la articulación no dibuje raya. Así los dedos se separan aunque se encimen o se doblen (antes se fundían en una mancha). Dedos más largos, palma más angosta y puño acampanado.
 - Boca al hablar: cuatro formas que se cruzan según la letra (`data-v` en `.rk-mouth`): D abierta (a, e, i), O redonda (o, u), M labios juntos (m, b, p, pausas y consonantes casi cerradas), F con dientes (f, v). `plan()` marca la forma de cada letra.
 - «Como si lo leyera» (`habla.js`): las palabras del globo aparecen al ritmo de la boca (span `.rd-w` por palabra, solo nodos de texto). Con RM() el globo sale entero. Se sumó `.pz-say p` a los globos vigilados.
+
+## v116: Comparar por secciones
+- Antes medía unas 3½ pantallas de alto en el celular; ahora el VS y el marcador quedan arriba y abajo hay cuatro pestañas (Dinero, Tú, Estudiarla, Elegir). La más larga mide la mitad que antes.

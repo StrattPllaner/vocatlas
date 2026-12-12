@@ -74,8 +74,16 @@ function renderComparar(){
   '<button type="button" class="cx-link" data-p="empate" aria-pressed="'+(pick==="empate")+'">Todavía no sé</button></section>';
  v.innerHTML='<div class="vwrap cx2" style="--ka:'+ka+';--kb:'+kb+'"><h2 class="cx2-t">Comparar</h2>'+
   '<div class="cx2-hero">'+side(A,"a")+'<button type="button" class="cx2-vs" id="cxSwap" aria-label="Intercambiar lados"><span>VS</span></button>'+side(B,"b")+'</div>'+score+
-  '<section class="cx2-card cx2-money"><h3>Sueldo</h3>'+money+'</section><section class="cx2-card cx2-job"><h3>Empleo</h3>'+job+'</section>'+feel+hex+study+fin+
+  /* por secciones: el VS y el marcador quedan arriba y abajo se ve una sola sección a la vez (antes eran más de tres pantallas
+     de alto en el celular). Pestañas con flechas del teclado, deslizar a los lados y un «Sigue» al final de cada una. */
+  (function(){var T=CX_TABS,cur=CMP.tab&&T.some(function(x){return x[0]===CMP.tab})?CMP.tab:T[0][0];
+   var body={dinero:'<section class="cx2-card cx2-money"><h3>Sueldo</h3>'+money+'</section><section class="cx2-card cx2-job"><h3>Empleo</h3>'+job+'</section>',
+    tu:feel+hex,estudiar:study,elegir:fin};
+   return '<div class="cx2-tabs" role="tablist" aria-label="Secciones de la comparación">'+T.map(function(x){return '<button type="button" role="tab" id="cxt-'+x[0]+'" data-t="'+x[0]+'" aria-controls="cxp-'+x[0]+'" aria-selected="'+(x[0]===cur)+'" tabindex="'+(x[0]===cur?0:-1)+'"><i aria-hidden="true">'+x[2]+'</i><span>'+x[1]+'</span></button>'}).join('')+'</div>'+
+    '<div class="cx2-panes">'+T.map(function(x,i){var nx=T[i+1];return '<div class="cx2-pane cx2-p-'+x[0]+'" role="tabpanel" id="cxp-'+x[0]+'" aria-labelledby="cxt-'+x[0]+'"'+(x[0]===cur?'':' hidden')+'>'+body[x[0]]+
+     (nx?'<button type="button" class="cx2-next" data-t="'+nx[0]+'">Sigue: '+nx[1]+' <span aria-hidden="true">→</span></button>':'')+'</div>'}).join('')+'</div>'})()+
   '<p class="cxk-src cx2-src">Sueldo y empleo: IMCO, Compara Carreras 2026 (ENOE, INEGI), promedios de todo México. Escuelas: sitios oficiales de cada universidad'+(a.corte||b.corte?', corte '+esc(a.corte||b.corte):'')+'. Cambian según la universidad y el año.</p></div>';
+ cxTabs(v);
  each(v.querySelectorAll(".cx2-side"),function(b2){b2.onclick=function(){cmpChoose(b2.getAttribute("data-s"))}});
  v.querySelector("#cxSwap").onclick=function(){var t=CMP.a;CMP.a=CMP.b;CMP.b=t;renderComparar()};
  var ip=v.querySelector("#cxIP");if(ip)ip.onclick=openIP;
@@ -90,6 +98,25 @@ function renderComparar(){
  if(!RM())each(v.querySelectorAll(".cx2-sc>b"),function(b3){var to=+b3.textContent;if(!(to>0))return;b3.textContent="0";var t0=performance.now()+350;
   (function f(now){var t=Math.max(0,Math.min(1,(now-t0)/700));b3.textContent=Math.round(to*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(f);else if(typeof FX!=="undefined")FX.bump(b3)})(performance.now())});
 }
+var CX_TABS=[["dinero","Dinero","$"],["tu","Tú","♥"],["estudiar","Estudiarla","✎"],["elegir","Elegir","★"]];
+function cxTabs(v){var tl=v.querySelector(".cx2-tabs");if(!tl)return;var bs=[].slice.call(tl.querySelectorAll("[role=tab]"));
+ function go(id,focus,dir){var on=v.querySelector("#cxp-"+id);if(!on)return;CMP.tab=id;
+  bs.forEach(function(b){var y=b.getAttribute("data-t")===id;b.setAttribute("aria-selected",y);b.tabIndex=y?0:-1;if(y&&focus)b.focus()});
+  each(v.querySelectorAll(".cx2-pane"),function(p){p.hidden=p!==on});
+  if(!RM()){on.classList.remove("cx2-in","cx2-inL");void on.offsetWidth;on.classList.add(dir<0?"cx2-inL":"cx2-in")}
+  if(typeof sfx==="function")sfx("tap");
+  /* si la pestaña quedó fuera de vista (al usar «Sigue»), sube hasta ella */
+  var r=tl.getBoundingClientRect();if(r.top<0)tl.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"})}
+ function idx(){return bs.findIndex(function(b){return b.getAttribute("aria-selected")==="true"})}
+ function step(d,focus){var i=idx(),n=Math.max(0,Math.min(bs.length-1,i+d));if(n!==i)go(bs[n].getAttribute("data-t"),focus,d)}
+ bs.forEach(function(b,i){b.onclick=function(){go(b.getAttribute("data-t"),false,i-idx())};
+  b.onkeydown=function(e){if(e.key==="ArrowRight"){e.preventDefault();step(1,true)}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1,true)}
+   else if(e.key==="Home"){e.preventDefault();go(bs[0].getAttribute("data-t"),true,-1)}else if(e.key==="End"){e.preventDefault();go(bs[bs.length-1].getAttribute("data-t"),true,1)}}});
+ each(v.querySelectorAll(".cx2-next"),function(b){b.onclick=function(){step(1,false)}});
+ /* deslizar a los lados cambia de sección (sin estorbar al desplazar hacia abajo) */
+ var ps=v.querySelector(".cx2-panes"),x0=null,y0=0;
+ ps.addEventListener("touchstart",function(e){if(e.touches.length!==1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ ps.addEventListener("touchend",function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.6)step(dx<0?1:-1,false)},{passive:true})}
 /* elegir qué carrera va en cada lado */
 function cmpChoose(side){
  var cur=side==="a"?CMP.a:CMP.b,other=side==="a"?CMP.b:CMP.a;
