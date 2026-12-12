@@ -210,3 +210,16 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - Bitácora: tripulante (foto y nombre), entradas del diario de a bordo que llevan a cada escala, sello «Listo para zarpar» junto al nombre y rango. Al zarpar, el barquito sale de la carta.
 - El botón principal va fijo abajo; «Sin animaciones» sube a la esquina en la travesía. Prefijo de clases nuevo: tv-.
 - Pies de Rumbo: botas redondas con puntera abombada hacia afuera, borde de borrego como el gorro, agujetas cruzadas y suela clara con tacón.
+
+## v125: el pasaporte de verdad (reemplaza la travesía de v124)
+- La travesía (carta náutica, barquito, timón) no gustó: no parecía pasaporte. El librito de v122 sí, pero se podía mejorar. Se rehízo completo sobre la idea del librito, con el lenguaje de un pasaporte real.
+- Se queda la portada del nombre (tapa azul, nombre en dorado) y su animación. Rumbo se asoma por la orilla de arriba con sus poses de manos.
+- Cada página: papel teñido propio, trama de seguridad (roseta y bandas de ondas pintadas con la tinta de la página por máscara), microtexto, número del pasaporte perforado en el canto, esquinas redondeadas, cosido del lomo y canto de hojas.
+- Navegación: los números de página 1–6 del encabezado (lista = aro azul, actual = relleno). Se quitaron las pestañas de colores de v122.
+- Residencia: mapa grabado + recuadro ampliado del centro (doble filete, sin rojo), renglón a máquina y sello redondo de residencia con el sellador de Rumbo.
+- Estudios: seis sellos en relieve seco; el elegido se entinta (cada uno con su tinta de sello real).
+- Edad: perforación láser con letra de puntos 5×7 (− / +, deslizar o flechas); «Prefiero no decirlo» deja «RESERVADA».
+- Visas: impresas como MUESTRA; al tocar se pegan a color y les cae el sello de entrada; se despegan al tocar otra vez.
+- Datos: página de datos con foto y holograma, número de pasaporte, imagen fantasma, firma, línea de máquina. En el cel «Listo para zarpar» cae encima de la hoja; en compu va en la página derecha con los sellos juntados.
+- Un solo color de botón (azul de la app). Botón principal fijo abajo de la hoja.
+- Prefijo pp- (el contenedor es .pp-bk: .pp, .pp-h, .pp-hd, .pp-st y .pp-v ya existían en la app).

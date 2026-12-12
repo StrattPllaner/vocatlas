@@ -596,3 +596,6 @@ El pasaporte es un objeto: libro con tapa azul, hojas de papel crema con guilloc
 
 ### Pasaporte como travesía (v124, reemplaza al librito de v122)
 Después de la portada del nombre, el pasaporte es una carta de navegación: ruta de seis escalas arriba (islas con bandera al contestar, barquito que navega), y cada pregunta directo sobre el papel, sin tarjetas. Controles como objetos de barco: mapa con lupa de atlas, banderas de señales, timón, islas. Botón principal fijo abajo. Prefijo de clases: tv-. Evitar nombres que ya existen en la app: pb- (Probar), .stick (plaza), <nav> (estilos globales), .in suelto.
+
+### Pasaporte de verdad (v125, reemplaza a la travesía de v124)
+Vuelve el pasaporte como objeto, ahora con el lenguaje de uno real: páginas de papel teñido con trama de seguridad (roseta y ondas) en la tinta de cada página, microtexto, número perforado en el canto, esquinas redondeadas y cosido. Se navega con los números de página del encabezado (nada de pestañas de colores). Cada respuesta queda como en un pasaporte: escrita a máquina, sellada, perforada con láser o pegada como visa. Botones de un solo color (azul de la app); el color lo ponen las tintas de los sellos. Prefijo pp-; el contenedor es .pp-bk porque .pp, .pp-h, .pp-hd, .pp-st y .pp-v ya existen en la app.

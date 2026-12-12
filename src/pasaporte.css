@@ -368,207 +368,266 @@
 @keyframes cvSwing{to{transform:rotateY(-165deg) translateZ(0);opacity:0}}
 @keyframes pbShut{to{opacity:0;transform:scale(.95) translateY(12px)}}
 
-/* ================= v124: el pasaporte como travesía =================
-   Se queda la portada del nombre. Después, una carta de navegación: arriba la ruta con seis escalas (islas) y un barquito;
-   abajo, cada pregunta directamente sobre la carta, sin tarjetas. Rumbo sigue en su ojo de buey. Prefijo de clases: tv-. */
-.pv{--tv-ink:#14323F;--tv-ink2:#3B5560;--tv-ink3:#6B7F88;--tv-line:rgba(20,50,63,.2);--tv-sea:#D3EAF1;--tv-land:#F3E7C9;--tv-coast:#5F8F8A;--tv-paper:#F7F0DF}
-@media (prefers-color-scheme:dark){.pv{--tv-ink:#F3EBDD;--tv-ink2:#C6D3D8;--tv-ink3:#93A7AF;--tv-line:rgba(243,235,221,.2);--tv-sea:#1A4352;--tv-land:#2C4A54;--tv-coast:#86B3B5;--tv-paper:#0F2A33}}
+/* ================= v125: el pasaporte de verdad =================
+   Se queda la portada del nombre. Lo demás pasa DENTRO de un pasaporte impreso como los reales: hoja de papel teñido
+   (cada página su tono), trama de seguridad (roseta y bandas de ondas, pintadas con la tinta de la página), microtexto,
+   número perforado en el canto, esquinas redondeadas y el cosido del lomo. Los números de página de arriba llevan a cualquiera.
+   Lo que contestas queda escrito a máquina, sellado en tinta, perforado o pegado. El papel es papel también de noche.
+   Un solo color de botón (el azul de la app); las tintas de los sellos sí cambian, como en un pasaporte de verdad. Prefijo: pp-. */
+.pv{--bk-top:calc(var(--pv-top) + 150px);overflow:clip}
 .pv[data-mode] .pv-rumbo{top:calc(var(--pv-top) + 40px)}
 .pv[data-mode=cover] .pv-s{padding-top:calc(var(--pv-top) + 128px)}
 .pv-back{justify-self:center}
-.pv[data-mode=sea] .hb-rb.pv-av{--d:70px}
-.pv[data-mode=sea] .pv-pk .rb{left:7%;width:86%;top:21%}
-.tv-defs{position:absolute;width:0;height:0}
 
-/* la carta: papel con curvas de nivel del fondo marino y una rosa de los vientos de marca de agua */
-.pv[data-mode=sea]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='300'%3E%3Cg fill='none' stroke='%2317807A' stroke-opacity='.08' stroke-width='1.3'%3E%3Cpath d='M-10 40C80 20 160 62 250 42S410 28 490 40'/%3E%3Cpath d='M-10 112C90 92 170 130 260 108S420 98 490 112'/%3E%3Cpath d='M-10 184C70 164 180 204 270 180S400 170 490 184'/%3E%3Cpath d='M-10 256C100 236 170 272 250 250S420 244 490 256'/%3E%3C/g%3E%3C/svg%3E") 0 0/480px 300px,var(--tv-paper)}
-.pv[data-mode=sea]::after{content:"";position:absolute;z-index:0;right:-70px;bottom:-60px;width:320px;height:320px;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cg fill='none' stroke='%2314323F' stroke-width='1.6'%3E%3Ccircle r='92'/%3E%3Ccircle r='84'/%3E%3Ccircle r='30'/%3E%3C/g%3E%3Cpath d='M0-96L9-9L96 0L9 9L0 96L-9 9L-96 0L-9-9Z' fill='%2314323F'/%3E%3Cpath d='M0-60L5-5L60 0L5 5L0 60L-5 5L-60 0L-5-5Z' fill='%2314323F' transform='rotate(45)'/%3E%3C/svg%3E") center/contain no-repeat}
-@media (prefers-color-scheme:dark){.pv[data-mode=sea]::after{filter:invert(1)}}
-.pv[data-mode=sea] .pv-sc{z-index:1}
+/* --- el pasaporte abierto --- */
+.pp-bk{position:absolute;left:calc(16px + var(--sal));right:calc(20px + var(--sar));top:var(--bk-top);bottom:calc(16px + var(--sab));perspective:1700px}
+.pp-defs{position:absolute;width:0;height:0}
+/* la tapa por detrás: azul marino, un poco más grande que las hojas */
+.pp-cv{position:absolute;z-index:0;inset:-7px -8px -8px -9px;border-radius:10px 18px 18px 10px;background:radial-gradient(130% 70% at 20% 0%,rgba(255,255,255,.09),transparent 55%),#173F70;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07),0 3px 0 #0B2340,6px 10px 0 rgba(20,50,63,.14)}
+/* la hoja: esquinas de afuera redondeadas, sombra del doblez en el lomo y el canto de las demás hojas */
+.pp-pg{position:absolute;z-index:2;inset:0;border-radius:3px 14px 14px 3px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform-origin:left center;scrollbar-width:thin;
+ background:linear-gradient(90deg,rgba(80,60,30,.2),rgba(80,60,30,.05) 12px,transparent 28px),#FBF5E6;
+ box-shadow:1.5px 1.5px 0 #EFE6CF,3px 3px 0 #E5D9BE,4.5px 4.5px 0 #DACCAD,6px 6px 0 #CFC09F}
+.pp-ghost{z-index:3;pointer-events:none;overflow:hidden}
+.pp-ghost.back{z-index:1}
+/* el hilo del cosido, sobre el doblez */
+.pp-thread{position:absolute;z-index:4;left:5px;top:16px;bottom:16px;width:2px;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(23,63,112,.55) 0 9px,transparent 9px 15px)}
+.pp-bk.open{animation:pbOpen .6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pbOpen{from{opacity:0;transform:scale(.94) translateY(18px)}}
+.pp-bk.shut{animation:pbShut .42s ease-in forwards}
+.pp-bk.away{animation:pbAway .8s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes pbAway{to{opacity:0;transform:translateY(-60vh) rotate(-8deg) scale(.4)}}
 
-/* --- la ruta de arriba --- */
-.tv-strip{position:absolute;z-index:4;left:calc(8px + var(--sal));right:calc(8px + var(--sar));top:calc(var(--pv-top) + 140px);height:70px;max-width:820px;margin:0 auto;display:none}
-.pv[data-mode=sea] .tv-strip{display:block}
-.tv-strip.in{animation:tvIn .5s cubic-bezier(.2,.9,.3,1) both}
-@keyframes tvIn{from{opacity:0;transform:translateY(-10px)}}
-.tv-sea{position:absolute;left:0;top:0;overflow:visible}
-.tv-wv{fill:none;stroke:var(--tv-coast);stroke-width:1.2;stroke-linecap:round;opacity:.4}
-.tv-rt{fill:none;stroke:var(--tv-ink3);stroke-width:1.8;stroke-dasharray:.5 5.5;stroke-linecap:round}
-.tv-rt-on{fill:none;stroke:var(--tv-ink);stroke-width:2;stroke-dasharray:6 4;stroke-linecap:round;opacity:.8}
-.tv-shoal{fill:var(--tv-sea)}
-.tv-sand{fill:#EBD29E;stroke:#4B2A13;stroke-width:1.2}
-.tv-grass{fill:#8FC27A;stroke:#4B2A13;stroke-width:1.1}
-.tv-dock{fill:none;stroke:#8A5A2E;stroke-width:1.8;stroke-linecap:round}
-.tv-pole{stroke:#4B2A13;stroke-width:1.4;stroke-linecap:round}
-.tv-is:not(.got) .tv-pole{stroke-dasharray:2 2.6;opacity:.5}
-.tv-cloth{stroke:#4B2A13;stroke-width:1.1;stroke-linejoin:round;transform-box:fill-box;transform-origin:0 50%;animation:tvWave 2.6s ease-in-out infinite}
-@keyframes tvWave{50%{transform:skewY(-7deg) scaleX(.88)}}
-.tv-is.pop .tv-cloth{animation:tvHoist .6s cubic-bezier(.3,1.5,.5,1),tvWave 2.6s ease-in-out .6s infinite}
-@keyframes tvHoist{from{transform:translateY(12px) scaleX(.1)}}
-.tv-tower{fill:#FFFDF7;stroke:#4B2A13;stroke-width:1.3;stroke-linejoin:round}
-.tv-lamp{fill:#C9D3D6;stroke:#4B2A13;stroke-width:1.2}
-.tv-beam{fill:#F6D36B;opacity:0}
-.tv-is.got .tv-lamp{fill:#F6D36B}
-.tv-is.got .tv-beam{opacity:.6;animation:tvBeam 2.6s ease-in-out infinite}
-@keyframes tvBeam{50%{opacity:.18}}
-.tv-is.here .tv-shoal{fill:var(--tv-sea);stroke:var(--tv-ink);stroke-width:1.4;stroke-dasharray:3 3}
-.tv-lab{font:800 10px/1 var(--ff);fill:var(--tv-ink);text-anchor:middle;letter-spacing:.08em;text-transform:uppercase;paint-order:stroke;stroke:var(--tv-paper);stroke-width:3px}
-.tv-port{position:absolute;z-index:3;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tv-port:focus-visible{outline:2px solid #2F86C6;outline-offset:-3px}
-.tv-boat{position:absolute;z-index:2;left:0;top:0;width:30px;height:27px;pointer-events:none;will-change:transform}
-.tv-boat i{display:block;width:100%;height:100%;animation:tvBob 2.4s ease-in-out infinite}
-.tv-boat svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 0 rgba(20,50,63,.18))}
-.tv-boat.rev svg{transform:scaleX(-1)}
-.tv-boat.go i{animation-duration:.6s}
-@keyframes tvBob{50%{translate:0 -2px;rotate:-5deg}}
+/* --- Rumbo dentro del pasaporte: se asoma por la orilla de arriba (la orilla le corta el cuerpo) --- */
+.pv[data-mode=book] .pv-rumbo,.pv[data-mode=book] .hb-rb.pv-av{--d:84px}
+.pv[data-mode=book] .pv-rumbo{align-items:flex-end;top:calc(var(--bk-top) - 8px - var(--d));left:calc(22px + var(--sal));margin:0;gap:calc(var(--d)*.5);max-width:calc(100% - 40px)}
+#flow:has(#flBack:not([hidden])) .pv[data-mode=book] .pv-rumbo{left:calc(62px + var(--sal))}
+.pv[data-mode=book] .pv-po-bk,.pv[data-mode=book] .pv-po-fr{display:none}
+.pv[data-mode=book] .pv-pk{-webkit-mask-image:none;mask-image:none;clip-path:inset(-80% -80% 0 -80%)}
+.pv[data-mode=book] .pv-pk .rb{left:7%;width:86%;top:24%}
+.pv[data-mode=book] .pv-say{font-size:14px;padding:8px 12px 9px}
+@media (max-width:899px){.pv[data-mode=book] .pv-fx{top:calc(var(--pv-top) - 4px);bottom:auto}}
 
-/* --- cada escala, directo sobre la carta --- */
-.tv-s{position:absolute;left:0;right:0;bottom:0;top:calc(var(--pv-top) + 214px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:2px calc(18px + var(--sar)) 0 calc(18px + var(--sal));color:var(--tv-ink);scrollbar-width:thin}
-.tv-in{max-width:640px;min-height:100%;margin:0 auto;display:flex;flex-direction:column}
-.tv-eb{margin:0 0 4px;font:800 11.5px/1.2 var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
-@media (prefers-color-scheme:dark){.tv-eb{color:color-mix(in srgb,var(--c) 50%,#fff)}}
-.tv-q{margin:0;font:800 clamp(26px,7vw,34px)/1.08 var(--ff);letter-spacing:-.02em;outline:none}
-.tv-hint{margin:6px 0 0;font:500 15px/1.35 var(--ff);color:var(--tv-ink2)}
-.tv-act{position:sticky;z-index:2;bottom:0;margin:auto -18px 0;padding:22px 18px calc(16px + var(--sab));background:linear-gradient(rgba(247,240,223,0),var(--tv-paper) 34%);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.tv-s .pv-link{color:var(--tv-ink2);text-decoration-color:var(--tv-line)}
-.tv-s .pv-link[aria-pressed=true]{color:var(--tv-ink);text-decoration-color:#2F80ED}
-.tv-go{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px 0 22px;border:0;border-radius:14px;background:#2F80ED;color:#fff;font:800 17px/1 var(--ff);box-shadow:0 4px 0 #1B57A8;cursor:pointer;white-space:nowrap}
-.tv-go:active{transform:translateY(3px);box-shadow:0 1px 0 #1B57A8}
-.tv-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.tv-go:focus-visible{outline:3px solid #2F86C6;outline-offset:3px}
-.tv-s.out-l,.tv-s.out-r,.tv-s.out-d{pointer-events:none}
-.tv-s.out-l{animation:tvOutL .4s ease-in forwards}@keyframes tvOutL{to{opacity:0;transform:translateX(-48px)}}
-.tv-s.out-r{animation:tvOutR .4s ease-in forwards}@keyframes tvOutR{to{opacity:0;transform:translateX(48px)}}
-.tv-s.out-d{animation:tvOutD .32s ease-in forwards}@keyframes tvOutD{to{opacity:0;transform:translateY(18px)}}
-.tv-s.in-r{animation:tvInR .5s cubic-bezier(.2,.9,.3,1) .08s both}@keyframes tvInR{from{opacity:0;transform:translateX(56px)}}
-.tv-s.in-l{animation:tvInL .5s cubic-bezier(.2,.9,.3,1) .08s both}@keyframes tvInL{from{opacity:0;transform:translateX(-56px)}}
-.tv-s.in-u{animation:tvInU .55s cubic-bezier(.2,.9,.3,1) .1s both}@keyframes tvInU{from{opacity:0;transform:translateY(22px)}}
+/* --- la hoja impresa --- */
+.pp-sheet{--pc:#2A4F86;--pp-paper:#F7F2E6;position:relative;isolation:isolate;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:12px 22px 0 26px;color:#14323F;
+ background:linear-gradient(90deg,rgba(80,60,30,.2),rgba(80,60,30,.05) 12px,transparent 28px),var(--pp-g) 0 0/240px auto,var(--pp-paper)}
+/* la trama: bandas arriba y abajo, roseta al centro; la tinta de la página pasa por la máscara */
+.pp-sheet::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--pc);opacity:.15;
+ -webkit-mask:var(--pp-band) 0 2px/100% 56px no-repeat,var(--pp-rose) 50% 46%/min(300px,88%) auto no-repeat,var(--pp-band) 0 calc(100% - 2px)/100% 56px no-repeat;
+ mask:var(--pp-band) 0 2px/100% 56px no-repeat,var(--pp-rose) 50% 46%/min(300px,88%) auto no-repeat,var(--pp-band) 0 calc(100% - 2px)/100% 56px no-repeat}
+/* el número del pasaporte, perforado en el canto de todas las hojas */
+.pp-pno{position:absolute;right:5px;top:50%;width:7px;height:auto;translate:0 -50%;fill:rgba(60,45,25,.42);pointer-events:none}
+/* encabezado: número de página con su nombre, y los números de página (llevan a cualquiera) */
+.pp-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid color-mix(in srgb,var(--pc) 45%,transparent);box-shadow:0 2.5px 0 -1px color-mix(in srgb,var(--pc) 22%,transparent)}
+.pp-pn{font:800 18px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--pc);letter-spacing:.02em}
+.pp-eb{margin:0 0 4px;font:700 10.5px/1.2 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pc)}
+.pp-eb em{font-style:normal;opacity:.6}
+.pp-ix{display:flex;gap:3px;margin-right:-6px}
+.pp-ix-b{position:relative;display:grid;place-items:center;width:30px;height:34px;padding:0;border:0;background:none;color:#4E6470;font:800 12.5px/1 ui-monospace,"SF Mono",Menlo,monospace;cursor:pointer}
+.pp-ix-b::before{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;translate:-50% -50%;border-radius:50%;border:1.5px dashed rgba(20,50,63,.3)}
+.pp-ix-b.got{color:#173F70}
+.pp-ix-b.got::before{border:1.5px solid #173F70;box-shadow:inset 0 0 0 2px var(--pp-paper),inset 0 0 0 3px rgba(23,63,112,.4)}
+.pp-ix-b.cur{color:#fff}
+.pp-ix-b.cur::before{border:0;background:#173F70;box-shadow:0 2px 0 #0B2340}
+.pp-ix-b>*{position:relative}
+.pp-ix-b{isolation:isolate}
+.pp-ix-b::before{z-index:-1}
+.pp-ix-b:focus-visible{outline:2px solid #2F86C6;outline-offset:1px;border-radius:8px}
+.pp-ix-b.pop::before{animation:ixPop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes ixPop{40%{scale:1.35;rotate:-20deg}}
+.pp-q{position:relative;margin:0 0 4px;font:800 clamp(23px,6.4vw,29px)/1.08 var(--ff);letter-spacing:-.015em;color:#14323F;outline:none}
+.pp-hint{margin:0 0 12px;font:600 14px/1.38 var(--ff);color:#4E6470}
+/* abajo, siempre a la mano: el botón principal (pegado a la orilla de abajo de la hoja) */
+.pp-act{position:sticky;z-index:5;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:auto -22px 0 -26px;padding:16px 22px calc(14px) 26px;
+ background:linear-gradient(color-mix(in srgb,var(--pp-paper) 0%,transparent),color-mix(in srgb,var(--pp-paper) 88%,transparent) 22px)}
+.pp-go{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 16px 0 20px;border:0;border-radius:12px;background:#2F80ED;color:#fff;font:800 16px/1 var(--ff);cursor:pointer;box-shadow:0 4px 0 #1B57A8;transition:transform .1s,box-shadow .1s;white-space:nowrap}
+.pp-go:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
+.pp-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pp-link{min-height:44px;padding:0 2px;border:0;background:none;color:#3B5560;font:700 14px/1.15 var(--ff);text-align:left;text-decoration:underline;text-decoration-color:rgba(20,50,63,.35);text-underline-offset:4px;cursor:pointer}
+.pp-link[aria-pressed=true]{color:var(--pc);text-decoration-color:var(--pc)}
+.pp-go:focus-visible,.pp-link:focus-visible,.pp-gs:focus-visible,.pp-visa:focus-visible,.pp-f:focus-visible,.pp-ab:focus-visible,.pp-perf:focus-visible{outline:2px solid #2F86C6;outline-offset:3px}
+/* renglón «a máquina» donde queda escrito o sellado lo que contestas */
+.pp-line{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1.5px dashed rgba(20,50,63,.3)}
+.pp-line>span{flex:none;font:700 9.5px/1.2 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#5E7480}
+.pp-typed{font:700 19px/1.1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.05em;color:#10263A;min-width:0;overflow-wrap:anywhere}
+.pp-seal{display:block;flex:none;width:70px;height:70px;margin:-6px 0 -6px auto;rotate:-11deg}
+.pp-seal svg,.pp-zarpar svg,.pp-mk svg,.pp-vz-st svg{display:block;width:100%;height:auto;overflow:visible}
+.pp-bk .in{animation:inkIn .32s cubic-bezier(.3,1.5,.5,1)}
+@keyframes inkIn{from{opacity:0;transform:scale(1.18)}}
 
-/* --- residencia: mapa de carta, lupa de atlas y tu bandera --- */
-.tv-map{margin:8px -4px 0}
-.tv-map-s{display:block;width:100%;height:auto;max-height:50vh;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tv-nb path{fill:none;stroke:var(--tv-coast);stroke-width:1.5;stroke-dasharray:3 5;opacity:.55}
-.tv-cn{font:700 16px/1 var(--ff);letter-spacing:.32em;fill:var(--tv-ink3);opacity:.75}
-.tv-sea-t{font:italic 600 19px/1 Georgia,"Times New Roman",serif;fill:var(--tv-coast);text-anchor:middle}
-.tv-st{fill:var(--tv-land);stroke:var(--tv-coast);stroke-width:1.4;stroke-linejoin:round;transition:fill .2s}
-.tv-st.ok{fill:color-mix(in srgb,var(--tv-land) 62%,#8FC27A)}
-@media (hover:hover){.tv-st:hover{fill:color-mix(in srgb,var(--tv-land) 55%,#17807A)}}
-.tv-st.on,.tv-st.on:hover{fill:#17807A;stroke:#0E534E}
-#pvZm .tv-st{stroke-width:.7}
-.tv-zr,.tv-lead{fill:none;stroke:var(--tv-ink);stroke-width:2.2;stroke-dasharray:7 5;opacity:.75}
-.tv-lens-bg{fill:var(--tv-sea)}
-.tv-lens-ring{fill:none;stroke:#C68E2E;stroke-width:9;filter:drop-shadow(0 0 0 #4B2A13) drop-shadow(0 4px 6px rgba(20,50,63,.25))}
-.tv-lens-t{font:800 16px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;fill:var(--tv-ink2);text-anchor:middle}
-.tv-zt{font:800 9.5px/1 var(--ff);fill:#14323F;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#FFFDF7;stroke-width:2.6px;stroke-linejoin:round}
-.tv-pin{pointer-events:none}
-.tv-pin-sh{fill:rgba(20,50,63,.28)}
-.tv-pin-pole{stroke:#4B2A13;stroke-width:4.5;stroke-linecap:round}
-.tv-pin-cl{stroke:#4B2A13;stroke-width:3;stroke-linejoin:round}
-.tv-pin-t{font:900 15px/1 var(--ff);fill:#fff;letter-spacing:.04em}
-.tv-pin.drop .tv-pin-i{animation:tvDrop .6s cubic-bezier(.3,1.4,.5,1)}
-@keyframes tvDrop{0%{transform:translateY(-130px);opacity:0}60%{transform:translateY(5px);opacity:1}100%{transform:none}}
-.tv-here{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;padding-bottom:7px;border-bottom:1.5px dashed var(--tv-line)}
-.tv-here span{font:700 11px/1 var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--tv-ink3)}
-.tv-here b{min-height:1.1em;font:800 20px/1.1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em}
-.tv-find{margin-top:6px}
-.tv-field{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:0 2px;border:0;border-bottom:2px solid var(--tv-line);border-radius:0;background:none;color:var(--tv-ink);font:600 16px/1 var(--ff);outline:none;-webkit-appearance:none;appearance:none}
-.tv-field::placeholder{color:var(--tv-ink3)}
-.tv-field:focus{border-bottom-color:#2F80ED}
-.tv-res{display:flex;flex-direction:column}
-.tv-rs{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:0 4px;border:0;border-bottom:1px solid var(--tv-line);background:none;color:var(--tv-ink);font:700 16px/1.2 var(--ff);text-align:left;cursor:pointer}
-.tv-rs small{font:700 12px/1 var(--ff);color:#17807A}
-.tv-none{margin:10px 2px 0;color:var(--tv-ink3);font:500 14px/1.3 var(--ff)}
+/* --- residencia: mapa grabado en tinta --- */
+.pp-map{position:relative;margin:0 -4px 2px}
+.pp-map-s{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.pp-edo{fill:#FFFDF7;fill-opacity:.55;stroke:#25756B;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .2s}
+.pp-edo.ok{fill:#25756B;fill-opacity:.12}
+@media (hover:hover){.pp-edo:hover{fill:#25756B;fill-opacity:.24}}
+.pp-edo.on,.pp-edo.on:hover{fill:url(#pvHatch);fill-opacity:1;stroke-width:2.2}
+.pp-nb path{fill:none;stroke:#25756B;stroke-opacity:.4;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.pp-cn{font:700 30px/1 ui-monospace,Menlo,monospace;letter-spacing:10px;fill:#25756B;opacity:.4;text-anchor:middle;pointer-events:none}
+.pp-sea{font:italic 600 30px/1 var(--ff);fill:#25756B;opacity:.55;text-anchor:middle;pointer-events:none}
+.pp-zr{fill:none;stroke:#14323F;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.pp-row{display:grid;grid-template-columns:54% 1fr;gap:14px;align-items:stretch;margin-top:6px}
+.pp-zoom{position:relative;display:grid;gap:5px}
+/* el recuadro: doble filete fino, como en los atlas */
+.pp-zin{display:block;width:100%;aspect-ratio:1.45;background:#FFFDF7;border:1px solid #14323F;outline:1px solid #14323F;outline-offset:2px;touch-action:manipulation;box-sizing:border-box}
+.pp-zoom small{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#4E6470;margin-top:2px}
+.pp-zt{font:800 7px/1 var(--ff);fill:#14323F;text-anchor:middle;paint-order:stroke;stroke:#FFFDF7;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
+.pp-row .pp-line-e{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:0;padding-bottom:8px}
+.pp-row .pp-seal{margin:2px 0 0;align-self:center}
+.pp-find{position:relative;margin-top:8px}
+.pp-field{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:0 2px;border:0;border-bottom:1.5px solid rgba(20,50,63,.3);background:transparent;color:#14323F;font:600 16px/1 var(--ff);outline:none;border-radius:0}
+.pp-field::placeholder{color:#7A8A90}
+.pp-field:focus{border-bottom-color:#2F80ED}
+.pp-res{display:grid}
+.pp-rs{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 2px;border:0;border-bottom:1px dashed rgba(20,50,63,.18);background:none;color:#14323F;font:700 15px/1 var(--ff);text-align:left;cursor:pointer}
+.pp-rs small{font:600 12px/1 var(--ff);color:#25756B}
+.pp-none{margin:8px 0 0;font:600 14px/1.3 var(--ff);color:#5E7480}
 
-/* --- estudios: banderas de señales colgadas de un cabo --- */
-.tv-flags{display:flex;flex-direction:column;gap:26px;margin:30px 0 0}
-.tv-rope{position:relative;display:flex;justify-content:space-around;align-items:flex-start}
-.tv-rope::before{content:"";position:absolute;left:-4px;right:-4px;top:-16px;height:30px;border-bottom:2.6px solid #8A6A4A;border-radius:0 0 50% 50%/0 0 100% 100%;pointer-events:none}
-.tv-fl{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:31%;max-width:150px;padding:0 0 4px;border:0;background:none;color:var(--tv-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tv-fl:nth-child(2){margin-top:8px}
-.tv-fl svg{display:block;width:min(86px,100%);height:auto;overflow:visible;transform-origin:50% 0;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s}
-.tv-fl .tv-cl{transform-box:fill-box;transform-origin:50% 0}
-.tv-fl span{font:700 14.5px/1.2 var(--ff);text-align:center}
-.tv-fl[aria-checked=true] svg{transform:translateY(-6px) scale(1.1)}
-.tv-fl[aria-checked=true] .tv-cl{animation:tvFlap 1.8s ease-in-out infinite}
-@keyframes tvFlap{50%{transform:skewX(-6deg) scaleY(.94)}}
-.tv-fl[aria-checked=true] span{font-weight:900}
-.tv-fl[aria-checked=true] span::before{content:"✓ ";color:#2E9E62}
-.tv-flags:has([aria-checked=true]) .tv-fl[aria-checked=false] svg{opacity:.5}
-.tv-fl.hoist svg{animation:tvHoistF .55s cubic-bezier(.3,1.5,.5,1)}
-@keyframes tvHoistF{0%{transform:translateY(18px) scale(.9)}}
-.tv-fl:focus-visible{outline:2px solid #2F86C6;outline-offset:4px;border-radius:8px}
+/* --- estudios: sellos en relieve seco; el tuyo lleva tinta --- */
+.pp-grades{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:auto 0;padding:6px 0 10px}
+.pp-gs{padding:2px;border:0;background:none;cursor:pointer;color:var(--ink);transform:rotate(var(--r));transition:transform .2s}
+.pp-gs svg{display:block;width:100%;height:auto;overflow:visible}
+/* relieve: el papel se hunde (sombra abajo a la derecha) y brilla arriba a la izquierda; sin tinta */
+.pp-gs[aria-checked=false] .pp-ink{color:color-mix(in srgb,var(--pp-paper) 58%,#5A4A30);filter:drop-shadow(-.8px -.8px 0 rgba(255,255,255,.95)) drop-shadow(.9px .9px .3px rgba(60,40,20,.38))}
+.pp-gs[aria-checked=true] .pp-ink{filter:url(#pvInkF)}
+.pp-gs[aria-checked=true]{transform:rotate(calc(var(--r) * 1.6)) scale(1.04)}
+@media (hover:hover){.pp-gs[aria-checked=false]:hover .pp-ink{color:color-mix(in srgb,var(--pp-paper) 40%,#5A4A30)}}
+.pp-gs.in svg{animation:inkIn .32s cubic-bezier(.3,1.5,.5,1)}
 
-/* --- edad: el timón --- */
-.tv-helm{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0}
-.tv-wheel{width:min(250px,60vw);aspect-ratio:260/270;touch-action:none;cursor:grab;outline:none;border-radius:50%}
-.tv-wheel.drag{cursor:grabbing}
-.tv-wheel:focus-visible{box-shadow:0 0 0 3px #2F86C6}
-.tv-wheel svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(20,50,63,.22))}
-.tv-wn{font:900 14px/1 var(--ff);fill:#FBEAD0;text-anchor:middle;dominant-baseline:central}
-.tv-wn.on{fill:#FFE08A;font-size:17px}
-.tv-wb{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--tv-line);background:none;color:var(--tv-ink);font:700 26px/1 var(--ff);cursor:pointer}
-.tv-wb:active{transform:scale(.92)}
-.tv-age{display:flex;flex-direction:column;align-items:center;gap:5px;margin:6px 0 0}
-.tv-age b{font:900 34px/1 var(--ff);letter-spacing:-.01em}
-.tv-age small{font:600 14px/1.2 var(--ff);color:var(--tv-ink2)}
-.tv-helm.set .tv-wheel{animation:tvSet .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes tvSet{30%{transform:scale(.93)}}
+/* --- edad: perforación láser --- */
+.pp-age{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;margin:auto 0 4px;padding-top:10px}
+.pp-ab{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(20,50,63,.3);background:#FFFDF7;color:#14323F;font:700 24px/1 var(--ff);cursor:pointer;box-shadow:0 3px 0 rgba(20,50,63,.15)}
+.pp-ab:active{transform:translateY(2px);box-shadow:none}
+.pp-perf{position:relative;display:grid;place-items:center;min-height:128px;outline:none;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.pp-perf svg{display:block;width:calc(var(--w) * 15px);max-width:100%;height:auto;overflow:visible}
+/* cada agujero: antes, solo la marca de dónde va; perforado, se ve el hueco con su orilla quemadita */
+.pp-hole-g{fill:none;stroke:var(--pc);stroke-width:.9;stroke-opacity:.38}
+.pp-hole-o{fill:#2B241D;opacity:0;transform:scale(.2);transition:opacity .12s,transform .18s cubic-bezier(.3,1.6,.5,1)}
+.pp-hole-l{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;opacity:0}
+.pp-hole.on .pp-hole-g{stroke:#8A6A44;stroke-opacity:.6;stroke-width:1.4}
+.pp-hole.on .pp-hole-o{opacity:.86;transform:none}
+.pp-hole.on .pp-hole-l{opacity:.75}
+.pp-laser{fill:#FF3B3B;opacity:0;filter:drop-shadow(0 0 4px #FF6B6B) drop-shadow(0 0 9px rgba(255,80,80,.8));transition:cx .05s linear}
+.pp-perf.burn .pp-laser{opacity:.9}
+.pp-resv{display:inline-block;padding:8px 14px;border:3px double #3A5A97;border-radius:6px;font:900 22px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;color:#3A5A97;rotate:-4deg;filter:url(#pvInkF)}
+.pp-cap{display:flex;flex-direction:column;align-items:center;gap:3px;margin:2px 0 0;text-align:center}
+.pp-cap b{font:800 20px/1.1 var(--ff);color:#14323F}
+.pp-cap small{font:700 13.5px/1.2 var(--ff);color:var(--pc)}
+.pp-micro{margin:10px 0 auto;padding-bottom:8px;text-align:center;font:700 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:color-mix(in srgb,var(--pc) 70%,transparent)}
 
-/* --- visas: dos islas --- */
-.tv-isles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0}
-.tv-isle{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 4px;border:0;background:none;color:var(--tv-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tv-isle svg{display:block;width:100%;max-width:230px;height:auto;overflow:visible;transition:transform .2s}
-.tv-isle:active svg{transform:translateY(2px)}
-.tv-iw{fill:var(--tv-sea)}
-.tv-isle b{font:800 19px/1.1 var(--ff)}
-.tv-isle small{font:600 13px/1.25 var(--ff);color:var(--tv-ink2);text-align:center}
-.tv-isle[aria-pressed=true] small{color:#2F80ED;font-weight:800}
-@media (prefers-color-scheme:dark){.tv-isle[aria-pressed=true] small{color:#8DBBFF}}
-.tv-myfl{transform-box:fill-box;transform-origin:0 100%;transform:scaleY(0);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .15s}
-.tv-isle[aria-pressed=true] .tv-myfl{transform:none;opacity:1}
-.tv-myfl-t{font:900 10px/1 var(--ff);fill:#fff;text-anchor:middle}
-.tv-isle:focus-visible{outline:2px solid #2F86C6;outline-offset:4px;border-radius:12px}
+/* --- visas: impresas como muestra; al tocarlas se pegan a color y les cae el sello de entrada --- */
+.pp-visas{display:grid;gap:22px;margin:6px 0 6px}
+.pp-visa{position:relative;display:block;width:100%;padding:0 0 24px;border:0;background:none;cursor:pointer;text-align:left;font-family:var(--ff)}
+.pp-vz{position:relative;display:grid;grid-template-columns:28px 1fr 66px;min-height:118px;border-radius:7px;overflow:hidden;
+ background:radial-gradient(60% 90% at 70% 50%,color-mix(in srgb,var(--fc) 10%,transparent),transparent 70%),var(--pp-g) 0 0/200px auto,#F4F8FA;
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--fc) 40%,transparent);transition:filter .3s,opacity .3s,box-shadow .3s;rotate:-1.2deg}
+.pp-visa[data-go=CMX] .pp-vz{rotate:1deg;background:radial-gradient(60% 90% at 70% 50%,color-mix(in srgb,var(--fc) 10%,transparent),transparent 70%),var(--pp-g) 0 0/200px auto,#FBF2EE}
+.pp-visa[aria-pressed=false] .pp-vz>:not(.pp-vz-spec){filter:grayscale(.85);opacity:.42}
+.pp-visa[aria-pressed=false] .pp-vz{box-shadow:0 0 0 1px rgba(20,50,63,.22)}
+.pp-visa[aria-pressed=true] .pp-vz{box-shadow:0 0 0 1px color-mix(in srgb,var(--fc) 50%,transparent),2px 4px 0 rgba(20,50,63,.16)}
+.pp-vz-b{display:grid;place-items:center;background:var(--fc);color:#fff;font:900 11px/1 ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.35em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.pp-vz-t{display:flex;flex-direction:column;gap:1px;min-width:0;padding:8px 6px 6px 10px}
+.pp-vz-t small{font:800 8.5px/1.2 var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--fc)}
+.pp-vz-t em{display:block;font:600 8px/1.2 var(--ff);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#5E7480;margin-top:3px}
+.pp-vz-t>b{font:800 21px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;color:#10263A}
+.pp-vz-r{display:flex;gap:14px;font:700 11px/1.1 ui-monospace,Menlo,monospace;color:#10263A;min-width:0}
+.pp-vz-r>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-vz-t code{margin-top:auto;padding-top:4px;font:600 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#3B5560;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.pp-vz-ph{align-self:center;padding:6px 8px 6px 0}
+.pp-vz-ph img,.pp-ph img,.pp-ghost img{display:block;width:100%;height:auto}
+/* «MUESTRA» cruzado, como los ejemplos impresos */
+.pp-vz-spec{position:absolute;right:14px;top:50%;translate:0 -50%;rotate:-12deg;padding:4px 8px 4px 10px;border:2px solid #B0303F;border-radius:4px;background:rgba(255,255,255,.5);color:#B0303F;font:900 14px/1 ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.24em}
+.pp-visa[aria-pressed=true] .pp-vz-spec{display:none}
+.pp-vz-st{position:absolute;right:58px;bottom:16px;width:68px;height:68px;rotate:14deg;pointer-events:none;mix-blend-mode:multiply}
+.pp-vz-cap{position:absolute;left:30px;bottom:0;font:700 13px/1 var(--ff);color:#3B5560}
+.pp-visa[aria-pressed=false] .pp-vz-cap{color:#14323F;text-decoration:underline;text-decoration-color:rgba(20,50,63,.35);text-underline-offset:3px}
+.pp-visa.pp-on .pp-vz{animation:vzStick .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes vzStick{from{transform:translateY(-14px) scale(1.08) rotate(4deg);box-shadow:0 18px 26px -10px rgba(20,50,63,.4)}}
+.pp-visa.pp-off .pp-vz{animation:vzPeel .4s ease-in}
+@keyframes vzPeel{40%{transform:translate(8px,-12px) rotate(6deg)}}
 
-/* --- la bitácora --- */
-.tv-log{position:relative;display:flex;flex-direction:column;margin:16px 0 0}
-.tv-crew{display:flex;align-items:center;gap:16px;padding:4px 0 14px;border:0;border-bottom:1.5px solid var(--tv-line);background:none;color:var(--tv-ink);text-align:left;cursor:pointer}
-.tv-ph{flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#CFEAF7,#A9D6EE);box-shadow:0 0 0 4px #C68E2E,0 0 0 6px #4B2A13}
-.tv-ph img,.tv-ph .rb{display:block;width:92%;margin:12% auto 0}
-.tv-crew-t{display:flex;flex-direction:column;gap:6px;min-width:0}
-.tv-crew-t small,.tv-le span{font:700 11px/1 var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--tv-ink3)}
-.tv-crew-t b{font:900 26px/1.05 var(--ff);letter-spacing:.02em;overflow-wrap:anywhere}
-.tv-le{display:grid;grid-template-columns:18px 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:12px 0;border:0;border-bottom:1.5px dashed var(--tv-line);background:none;color:var(--tv-ink);text-align:left;cursor:pointer}
-.tv-le i{grid-row:1/3;position:relative;width:16px;height:24px}
-.tv-le i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.4px;border-radius:2px;background:var(--tv-ink)}
-.tv-le i::after{content:"";position:absolute;left:2.4px;top:1px;width:14px;height:11px;background:var(--c);clip-path:polygon(0 0,100% 50%,0 100%)}
-.tv-le b{font:800 17px/1.15 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em;text-transform:uppercase}
-.tv-le b.is-empty,.tv-crew-t b.is-empty{color:#2F80ED;text-transform:none;font-family:var(--ff);letter-spacing:0}
-@media (prefers-color-scheme:dark){.tv-le b.is-empty,.tv-crew-t b.is-empty{color:#8DBBFF}}
-@media (hover:hover){.tv-le:hover b,.tv-crew:hover b{text-decoration:underline;text-decoration-color:var(--tv-line);text-underline-offset:4px}}
-.tv-le:focus-visible,.tv-crew:focus-visible{outline:2px solid #2F86C6;outline-offset:2px;border-radius:6px}
-.tv-zarpar{position:absolute;z-index:1;right:-4px;top:-6px;display:block;width:min(150px,38%);rotate:-9deg;opacity:0;pointer-events:none}
-.tv-log:has(.tv-zarpar) .tv-crew{padding-right:min(150px,38%)}
-.tv-zarpar svg{display:block;width:100%;height:auto}
-.tv-zarpar.in{opacity:1;animation:tvStamp .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes tvStamp{0%{opacity:0;scale:2.2}55%{opacity:1;scale:.9}100%{scale:1}}
-@media (prefers-color-scheme:dark){.tv-zarpar svg{filter:brightness(1.35) saturate(1.1)}}
-.tv-rank{display:flex;flex-direction:column;gap:5px;margin-top:18px}
-.tv-rank b{font:800 15px/1.2 var(--ff)}
-.tv-rank small{font:500 13.5px/1.3 var(--ff);color:var(--tv-ink2)}
-.tv-rk-bar{display:block;height:8px;border-radius:99px;background:var(--tv-line);overflow:hidden}
-.tv-rk-bar i{display:block;height:100%;border-radius:inherit;background:#E9B94A}
+/* --- página de datos --- */
+.pp-data{position:relative;margin:2px 0 4px;padding:12px;border-radius:8px;
+ background:radial-gradient(70% 60% at 80% 30%,rgba(30,95,128,.08),transparent 70%),var(--pp-g) 0 0/220px auto,#F7FAFA;box-shadow:0 0 0 1px rgba(30,95,128,.3),inset 0 0 0 4px #F7FAFA,inset 0 0 0 5px rgba(30,95,128,.18);overflow:hidden}
+.pp-dh{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#173F70}
+.pp-dh>span+span{margin-left:4px}
+.pp-dv{width:26px;height:26px;flex:none}
+.pp-dh b{display:flex;flex-direction:column;gap:2px;margin-right:auto;font:800 15px/1 var(--ff);letter-spacing:.08em;text-transform:uppercase}
+.pp-dh b small{font:600 9px/1 var(--ff);letter-spacing:.14em;opacity:.65}
+.pp-dh>span{display:flex;flex-direction:column;gap:3px;align-items:flex-start;font:800 13px/1 ui-monospace,Menlo,monospace;color:#10263A}
+.pp-dh>span em,.pp-no em,.pp-sig em{font:700 7.5px/1 var(--ff);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#5E7480}
+.pp-dm{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.pp-phw{display:grid;gap:6px}
+.pp-ph{position:relative;display:block;border-radius:4px;overflow:hidden;background:#D8E9F2;box-shadow:0 0 0 1.5px rgba(20,50,63,.22)}
+.pp-holo{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 44%,rgba(140,210,255,.3) 50%,rgba(255,200,240,.25) 55%,transparent 66%) 120% 0/260% 100% no-repeat;animation:holo 5s ease-in-out infinite}
+@keyframes holo{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.pp-no{display:grid;gap:3px;font:800 11.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#B0303F}
+.pp-fs{display:grid;gap:7px;min-width:0}
+.pp-f{display:grid;gap:2px;min-width:0;min-height:36px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--ff)}
+.pp-f span{font:700 8.5px/1.2 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#5E7480}
+.pp-f span em{font-style:normal;font-weight:600;opacity:.75}
+.pp-f b{font:700 15px/1.15 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;color:#10263A;overflow-wrap:anywhere}
+.pp-f:first-child b{font-size:21px}
+.pp-f b.is-empty{font:700 13.5px/1.2 var(--ff);letter-spacing:.01em;color:#1C6BD6;text-decoration:underline;text-underline-offset:3px}
+/* la firma y la imagen fantasma (la misma foto, chiquita y clarita) */
+.pp-sig{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px}
+.pp-sig>span:first-child{display:grid;gap:2px;flex:1;min-width:0;border-bottom:1px solid rgba(20,50,63,.3);padding-bottom:2px}
+.pp-sig b{font:italic 500 22px/1.1 "Snell Roundhand","Segoe Script","Brush Script MT","Apple Chancery",cursive;color:#1E3A8A;min-height:24px;overflow-wrap:anywhere}
+.pp-ghost{display:block;width:42px;flex:none;opacity:.32;filter:grayscale(1) sepia(.4) hue-rotate(160deg);mix-blend-mode:multiply}
+.pp-mrz{margin:10px -12px -12px;padding:8px 12px;background:rgba(255,255,255,.7);border-top:1px solid rgba(20,50,63,.12);font:600 9.8px/1.45 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;color:#2B4450;white-space:pre;overflow:hidden}
+.pp-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 48%,transparent 58%) 160% 0/260% 100% no-repeat;animation:sheen 1.5s .4s ease-out both}
+@keyframes sheen{to{background-position:-80% 0}}
+.pp-zs{display:grid;justify-items:center;margin:10px 0 2px}
+.pp-zs:empty{display:none}
+/* en el cel el sello cae sobre la hoja de datos, como un sello de salida */
+.pp-dwrap{position:relative}
+.pp-dwrap .pp-zarpar{position:absolute;z-index:2;right:-8px;bottom:58px;width:min(190px,62%);rotate:-9deg;mix-blend-mode:multiply;pointer-events:none}
+.pp-zarpar{display:block;width:min(230px,72%);rotate:-6deg;opacity:0}
+.pp-zarpar.in{opacity:1}
+.pp-rank{display:grid;gap:4px;margin-top:8px}
+.pp-rank b{font:800 15px/1.2 var(--ff);color:#14323F}
+.pp-rank small{font:600 13px/1.35 var(--ff);color:#4E6470}
+.pp-rk-bar{display:block;height:7px;border-radius:9px;background:rgba(20,50,63,.1);overflow:hidden}
+.pp-rk-bar i{display:block;height:100%;min-width:7px;border-radius:9px;background:#E9B94A}
+.pp-mks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:6px 0}
+.pp-mk{display:block;width:84px;rotate:var(--r)}
+.pp-mk-w{width:132px}
 
-/* --- compu: más aire --- */
+/* --- el sellador en el guante de Rumbo --- */
+.pp-stp{position:absolute;z-index:9;pointer-events:none;filter:drop-shadow(0 12px 8px rgba(20,30,50,.22))}
+.pp-stp-s{display:block;width:100%;height:auto}
+.pp-stp-h{position:absolute;left:8%;top:14%;width:84%}
+.pp-stp-h .rbh{display:block;width:100%;height:auto;overflow:visible}
+.pp-thump{position:absolute;z-index:8;width:84px;height:30px;margin:-15px 0 0 -42px;border-radius:50%;border:3px solid var(--c);opacity:.5;pointer-events:none;animation:pvThump .55s ease-out forwards}
+.pp-bk .pv-saved{bottom:84px}
+
+/* --- compu: el pasaporte abierto a dos páginas (datos a la izquierda, la pregunta a la derecha) --- */
 @media (min-width:900px){
- .tv-s{top:calc(var(--pv-top) + 218px)}
- .tv-in{max-width:720px}
- .tv-map-s{max-height:54vh}
- .tv-flags{flex-direction:row;gap:30px;margin-top:34px}
- .tv-rope{flex:1}
- .tv-isles{gap:32px}
+ .pp-bk{left:50%;right:auto;width:min(1060px,calc(100% - 120px));translate:-50% 0;bottom:auto;height:min(700px,calc(100% - var(--bk-top) - 30px - var(--sab)))}
+ .pp-cv{inset:-10px;border-radius:16px}
+ .pp-l{inset:0 50% 0 0;border-radius:14px 3px 3px 14px;transform-origin:right center;box-shadow:-1.5px 1.5px 0 #EFE6CF,-3px 3px 0 #E5D9BE,-4.5px 4.5px 0 #DACCAD,-6px 6px 0 #CFC09F}
+ .pp-r{inset:0 0 0 50%}
+ .pp-l .pp-sheet{padding:16px 32px 24px 24px;background:linear-gradient(270deg,rgba(80,60,30,.2),rgba(80,60,30,.05) 12px,transparent 28px),var(--pp-g) 0 0/240px auto,var(--pp-paper)}
+ .pp-l .pp-pno{right:auto;left:5px}
+ .pp-r .pp-sheet{padding:16px 24px 0 32px}
+ .pp-r .pp-act{margin:auto -24px 0 -32px;padding:16px 24px 18px 32px}
+ .pp-thread{left:50%;margin-left:-1px}
+ .pv[data-mode=book] .pv-rumbo,.pv[data-mode=book] .hb-rb.pv-av{--d:96px}
+ .pv[data-mode=book] .pv-rumbo{left:calc(50% - min(530px,50% - 60px) + 40px)}
+ .pp-l .pp-data{margin-top:6px;padding:18px}
+ .pp-l .pp-dm{grid-template-columns:150px 1fr;gap:18px}
+ .pp-l .pp-f b{font-size:18px}
+ .pp-l .pp-f:first-child b{font-size:30px}
+ .pp-l .pp-fs{gap:12px}
+ .pp-l .pp-ghost{width:60px}
+ .pp-l .pp-sig b{font-size:30px}
+ .pp-l .pp-mrz{margin:16px -18px -18px;padding:10px 18px;font-size:13px}
+ .pp-grades{gap:16px 24px}
+ .pp-r .pp-map{max-width:400px;margin:0 auto 2px}
+ .pp-r .pp-row{grid-template-columns:42% 1fr}
+ .pp-r .pp-grades{max-width:440px}
+ .pp-r .pp-visas{max-width:430px}
+ .pp-r .pp-perf svg{width:calc(var(--w) * 19px)}
 }
-@media (max-height:760px){.tv-map-s{max-height:40vh}.tv-flags{margin-top:22px;gap:20px}.tv-wheel{width:min(210px,54vw)}}
-@media (prefers-reduced-motion:reduce){.tv-cloth,.tv-boat i,.tv-fl .tv-cl,.tv-beam,.tv-s,.tv-strip,.tv-pin-i,.tv-zarpar.in,.tv-helm.set .tv-wheel{animation:none!important}.tv-myfl,.tv-fl svg{transition:none}}
-.pv{overflow:clip}
-.pv[data-mode=sea] .pv-fx{top:calc(var(--pv-top) + 2px);bottom:auto}
-@media (prefers-color-scheme:dark){.tv-act{background:linear-gradient(rgba(15,42,51,0),var(--tv-paper) 34%)}}
+@media (max-height:720px) and (max-width:899px){.pv{--bk-top:calc(var(--pv-top) + 112px)}.pp-perf{min-height:104px}.pp-perf svg{width:calc(var(--w) * 12.5px)}.pp-grades{gap:6px 12px}}
+@media (prefers-reduced-motion:reduce){.pp-bk.open,.pp-bk.shut,.pp-bk.away,.pp-bk .in,.pp-ix-b.pop::before,.pp-gs,.pp-visa .pp-vz,.pp-holo,.pp-sheen,.pp-hole-o,.pv-book.swing .pv-cover{animation:none!important;transition:none!important}.pp-sheen{display:none}}
