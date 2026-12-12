@@ -590,3 +590,6 @@ Debajo de rango y números va «Tu bitácora»: semana (círculos unidos por un 
 
 ### Manos de Rumbo (v121)
 La palma es una articulación más: gira desde la muñeca y se ahueca o se estira (cup). Toda pose nueva puede declarar w (doblez) y cup; si no, cup sale de qué tan doblados están los dedos.
+
+### Pasaporte como librito (v122)
+El pasaporte es un objeto: libro con tapa azul, hojas de papel crema con guilloche y tinta. Una pregunta = una página; avanzar = pasar la hoja; pestañas de índice en la orilla. Lo que contestas queda escrito a máquina o sellado en tinta (filtro de tinta gastada). Nada de tarjetas blancas con sombra difusa. Prefijo de clases: lb-. No usar <nav> dentro (hay estilos globales de nav) ni nombres sueltos como .stick o .in.

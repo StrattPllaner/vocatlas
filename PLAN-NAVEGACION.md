@@ -183,3 +183,15 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 ## v121: manos con palma articulada y bitácora en Yo
 - Manos: la palma (con los dedos) gira y se ahueca desde la muñeca (grupo .hk-pg, palmTf/cupOf en rumbo.js). La muñeca se queda atrás cuando el brazo cambia de dirección y luego alcanza; respira un poco. Al cerrar la mano la palma se angosta, al abrirla se estira. Los dedos se quedan atrás en abanico (cada uno distinto), al doblarse las puntas se juntan al centro y nunca están del todo quietos. Poses con muñeca propia: saludo, visera, pensar, mejillas y aplaudiendo. Lo mismo en las manos del ojo de buey del pasaporte.
 - Yo: debajo de los números, «Tu bitácora»: la semana de lunes a domingo (fueguito los días con lección, hoy marcado, mensaje de racha) y «Sigue donde te quedaste» (hasta 3 carreras de tu mapa con barra, x/9 y la siguiente lección; tocar = ir a su plaza). Sin carreras: botón «Elegir carreras». Filas, sin cajas. En compu, dos columnas.
+
+## v122: el pasaporte como librito (rediseño casi completo)
+- Se queda igual el inicio: la tapa azul donde escribes tu nombre, el dorado que brilla y el golpe. Al confirmar, la tapa se abre (gira sobre el lomo) y entras al pasaporte.
+- Adentro cada pregunta es una página: papel con guilloche, encabezado a máquina («Pág. 02 · Residencia / Residence»), marca de agua de la V y número. Para avanzar se pasa la hoja (gira sobre el lomo; hacia atrás regresa). Pestañas de índice de colores en la orilla derecha (con palomita al terminar) llevan a cualquier página; reemplazan la fila de sellos.
+- Rumbo se asoma por arriba del libro: la orilla le corta el cuerpo y sus manos se agarran de ella; con la otra señala el mapa, piensa, cuenta, hace visera o pulgar arriba.
+- Residencia: mapa grabado en tinta (estados con línea fina, vecinos punteados, mares en cursiva) + recuadro ampliado del centro junto al renglón «Vive en». Tu estado queda rayado en tinta, se escribe a máquina y Rumbo pone el sello redondo de residencia.
+- Estudios: seis sellos fantasma; tocas el tuyo y el guante de Rumbo con el sellador lo sella.
+- Edad: un fechador con rueda de hule; giras y «Sellar» deja «15 AÑOS» en el renglón.
+- Visas: Morelos y CDMX como calcomanías que se pegan y se despegan.
+- Datos: hoja de datos con foto (brillo holográfico), campos numerados bilingües, línea de máquina y «Listo para zarpar». En compu el libro va abierto a dos páginas: datos (en vivo) a la izquierda y la pregunta a la derecha.
+- Al cambiar algo que ya tenías te quedas en la página con «Guardado · Ver mis datos».
+- Clases nuevas con prefijo lb- (pb- ya lo usa Probar; .stick es el joystick de la plaza; nav tiene estilos globales).
