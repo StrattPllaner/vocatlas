@@ -593,3 +593,6 @@ La palma es una articulación más: gira desde la muñeca y se ahueca o se estir
 
 ### Pasaporte como librito (v122)
 El pasaporte es un objeto: libro con tapa azul, hojas de papel crema con guilloche y tinta. Una pregunta = una página; avanzar = pasar la hoja; pestañas de índice en la orilla. Lo que contestas queda escrito a máquina o sellado en tinta (filtro de tinta gastada). Nada de tarjetas blancas con sombra difusa. Prefijo de clases: lb-. No usar <nav> dentro (hay estilos globales de nav) ni nombres sueltos como .stick o .in.
+
+### Pasaporte como travesía (v124, reemplaza al librito de v122)
+Después de la portada del nombre, el pasaporte es una carta de navegación: ruta de seis escalas arriba (islas con bandera al contestar, barquito que navega), y cada pregunta directo sobre el papel, sin tarjetas. Controles como objetos de barco: mapa con lupa de atlas, banderas de señales, timón, islas. Botón principal fijo abajo. Prefijo de clases: tv-. Evitar nombres que ya existen en la app: pb- (Probar), .stick (plaza), <nav> (estilos globales), .in suelto.

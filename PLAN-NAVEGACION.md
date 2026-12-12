@@ -198,3 +198,15 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 
 ## v123: boca de Rumbo otra vez alargada
 - La boca paramétrica (v119) había quedado angosta y alta al hablar. Vuelve a ser ancha y bajita como la de antes: más ancho base, más ancho al hablar (D, M, F, O) y menos profunda al abrirse.
+
+## v124: pasaporte como travesía (otro rediseño completo) y pies de Rumbo
+- Se queda igual el inicio (tapa azul, nombre en dorado, golpe). Lo demás es una travesía sobre una carta de navegación (papel con curvas de nivel y rosa de los vientos de marca de agua).
+- Arriba, la ruta: seis escalas (tu puerto con muelle, residencia, estudios, edad, visas y el faro de la bitácora) unidas por una ruta punteada; un barquito navega de una a otra (de regreso voltea la proa). Al contestar se iza la bandera de esa isla. Tocar una isla lleva a esa pregunta (reemplaza las pestañas).
+- Rumbo se queda en su ojo de buey en toda la travesía, con sus poses de manos por escala.
+- Residencia: mapa de carta con una lupa de atlas sobre el Pacífico (CDMX, Morelos, Tlaxcala, Edomex); tu bandera se clava en tu estado. Búsqueda y «Vivo fuera de México» siguen.
+- Estudios: seis banderas de señales colgadas de dos cabos; izas la tuya.
+- Edad: un timón que se gira con el dedo (o con − y +, o flechas del teclado) y «Fijar rumbo».
+- Visas: Morelos y la CDMX como dos islas dibujadas; clavas tu bandera en una o en las dos.
+- Bitácora: tripulante (foto y nombre), entradas del diario de a bordo que llevan a cada escala, sello «Listo para zarpar» junto al nombre y rango. Al zarpar, el barquito sale de la carta.
+- El botón principal va fijo abajo; «Sin animaciones» sube a la esquina en la travesía. Prefijo de clases nuevo: tv-.
+- Pies de Rumbo: botas redondas con puntera abombada hacia afuera, borde de borrego como el gorro, agujetas cruzadas y suela clara con tacón.

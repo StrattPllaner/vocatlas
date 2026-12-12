@@ -502,14 +502,20 @@ var RUMBO=(function(){
     articulación, así al doblar nunca se abre un hueco. Los pivotes van en el centro de los extremos redondos. */
  function legS(side,cls){var X=function(x){return (side<0?x:100-x).toFixed(2)},L=side<0?"L":"R",hx=+X(41.5),s="";
   var thigh='<rect x="'+(hx-4.4).toFixed(2)+'" y="70.4" width="8.8" height="14.6" rx="4.4" fill="'+SBOOTS+'"'+sl()+'/>';
-  var shin='<rect x="'+(hx-5.4).toFixed(2)+'" y="76.6" width="10.8" height="13.4" rx="5.2" fill="'+SBOOT+'"'+sl()+'/>'+
-   '<path d="M'+X(44.6)+' 79.4L'+X(45.6)+' 80.6L'+X(45.6)+' 88L'+X(44.6)+' 89Z" fill="'+SBOOTS+'"/>'+
-   '<circle cx="'+X(44.2)+'" cy="83.4" r="1.2" fill="'+SGOLD+'"'+sl(.9)+'/>';
-  /* bota vista de frente (la punta hacia quien mira, como el resto de Rumbo): caña, puntera redonda más ancha y suela */
-  var c=hx,F=function(v){return (c+v).toFixed(2)};
-  var foot='<path d="M'+F(-5.2)+' 86.2L'+F(5.2)+' 86.2L'+F(6.3)+' 89.4C'+F(7.9)+' 91.6 '+F(7.9)+' 95.6 '+F(4.6)+' 95.6L'+F(-4.6)+' 95.6C'+F(-7.9)+' 95.6 '+F(-7.9)+' 91.6 '+F(-6.3)+' 89.4Z" fill="'+SBOOT+'"'+sl()+'/>'+
-   '<ellipse cx="'+F(-.6)+'" cy="91.6" rx="3.4" ry="1.5" fill="#fff" opacity=".22"/>'+
-   '<path d="M'+F(-7.3)+' 93.8C'+F(-7.1)+' 95.5 '+F(-6.1)+' 95.9 '+F(-4.6)+' 95.9L'+F(4.6)+' 95.9C'+F(6.1)+' 95.9 '+F(7.1)+' 95.5 '+F(7.3)+' 93.8L'+F(7.4)+' 95.2C'+F(7.3)+' 96.9 '+F(6.2)+' 97.5 '+F(4.6)+' 97.5L'+F(-4.6)+' 97.5C'+F(-6.2)+' 97.5 '+F(-7.3)+' 96.9 '+F(-7.4)+' 95.2Z" fill="'+SSOLE+'"'+sl(1.2)+'/>';
+  /* caña: un poco más angosta en el tobillo, con borde de borrego arriba (como el forro del gorro) */
+  var c=hx,F=function(v){return (c+v).toFixed(2)},Q=function(v){return (c+(side<0?v:-v)).toFixed(2)};
+  var shin='<path d="M'+F(-5.4)+' 81.8C'+F(-5.4)+' 78.4 '+F(-3.4)+' 76.6 '+F(0)+' 76.6C'+F(3.4)+' 76.6 '+F(5.4)+' 78.4 '+F(5.4)+' 81.8L'+F(4.8)+' 89.4L'+F(-4.8)+' 89.4Z" fill="'+SBOOT+'"'+sl()+'/>'+
+   '<path d="M'+Q(3.2)+' 80.6L'+Q(4.6)+' 81.4L'+Q(4.1)+' 88.6L'+Q(2.9)+' 89Z" fill="'+SBOOTS+'"/>'+
+   '<path d="M'+F(-6.1)+' 83.3C'+F(-6.6)+' 81.6 '+F(-5.4)+' 80.4 '+F(-4.1)+' 80.9C'+F(-3.4)+' 79.6 '+F(-1.2)+' 79.4 '+F(0)+' 80.4C'+F(1.2)+' 79.4 '+F(3.4)+' 79.6 '+F(4.1)+' 80.9C'+F(5.4)+' 80.4 '+F(6.6)+' 81.6 '+F(6.1)+' 83.3C'+F(5.8)+' 84.7 '+F(4.2)+' 84.8 '+F(3.4)+' 84.2C'+F(2.2)+' 85.2 '+F(.9)+' 85.0 '+F(0)+' 84.4C'+F(-.9)+' 85.0 '+F(-2.2)+' 85.2 '+F(-3.4)+' 84.2C'+F(-4.2)+' 84.8 '+F(-5.8)+' 84.7 '+F(-6.1)+' 83.3Z" fill="'+FUR_INK+'"'+sl(1.1)+'/>'+
+   '<path d="M'+F(-4.4)+' 83.6Q'+F(-3.4)+' 82.8 '+F(-2.4)+' 83.5M'+F(.9)+' 83.7Q'+F(2)+' 82.9 '+F(3)+' 83.5" stroke="#DCC49C" stroke-width=".8" fill="none" stroke-linecap="round"/>';
+  /* bota vista de frente: puntera redonda y abombada que se abre un poco hacia afuera (caricatura), agujetas cruzadas,
+     brillo en la puntera y suela clara con tacón. Q(v): v negativo es hacia afuera de cada pie */
+  var foot='<path d="M'+Q(-9.6)+' 94.2C'+Q(-10.4)+' 96.4 '+Q(-9.2)+' 97.9 '+Q(-6.6)+' 98.5L'+Q(4)+' 98.5C'+Q(5.9)+' 98.5 '+Q(6.7)+' 97.6 '+Q(6.6)+' 95.4L'+Q(6.4)+' 94.2Z" fill="'+SSOLE+'"'+sl(1.2)+'/>'+
+   '<path d="M'+Q(-2.6)+' 98.4V97.2M'+Q(1.4)+' 98.4V97.2" stroke="'+rbShade(SSOLE,.3)+'" stroke-width=".7" stroke-linecap="round"/>'+
+   '<path d="M'+Q(4.7)+' 86.2L'+Q(5.6)+' 90.4C'+Q(6.2)+' 92.6 '+Q(6.4)+' 94.4 '+Q(5.6)+' 95.6C'+Q(5)+' 96.4 '+Q(4.2)+' 96.5 '+Q(3.4)+' 96.5L'+Q(-6.4)+' 96.5C'+Q(-10.2)+' 96.5 '+Q(-11.2)+' 92.8 '+Q(-8.6)+' 90.6C'+Q(-7.2)+' 89.4 '+Q(-5.6)+' 88.8 '+Q(-4.9)+' 86.2Z" fill="'+SBOOT+'"'+sl()+'/>'+
+   '<path d="M'+Q(4.2)+' 89.6C'+Q(5.4)+' 92.2 '+Q(5.4)+' 94.8 '+Q(3.8)+' 95.6C'+Q(4.6)+' 93.6 '+Q(4.2)+' 91.4 '+Q(3)+' 89.8Z" fill="'+SBOOTS+'"/>'+
+   '<ellipse cx="'+Q(-5.6)+'" cy="92.4" rx="2.9" ry="1.5" transform="rotate('+(side<0?-14:14)+' '+Q(-5.6)+' 92.4)" fill="#fff" opacity=".26"/>'+
+   '<path d="M'+Q(-2.1)+' 87.2L'+Q(1.5)+' 89.4M'+Q(1.5)+' 87.2L'+Q(-2.1)+' 89.4M'+Q(-2.4)+' 89.6L'+Q(1.2)+' 91.6M'+Q(1.2)+' 89.6L'+Q(-2.4)+' 91.6" stroke="'+FUR_INK+'" stroke-width=".9" stroke-linecap="round"/>';
   return grp(cls,hx,74.8,thigh+grp("rk-knee"+L,hx,81,shin+grp("rk-ft"+L,hx,88.4,foot)))}
  /* cara de Rumbo (modelo T): la referencia cara-rumbo.svg usada tal cual (CARA, la inyecta build.py).
     Sus subtrazos se reparten en piezas sin cambiar su forma: el ojo izquierdo y la sonrisa vienen unidos en el dibujo,
