@@ -166,9 +166,9 @@ export function has(k) { return !!MODELS[k] }
 export function ok() { return setup() }
 
 /* foto fija de un símbolo (la usa tools/hornear-simbolos.html para media/sym/*.webp) */
-export function still(k, size) {
+export function still(k, size, yaw) {
   if (!setup() || !MODELS[k]) return null;
-  const m = model(k); scene.add(m.pivot); m.pivot.rotation.set(0.2, -0.48, 0);
+  const m = model(k); scene.add(m.pivot); m.pivot.rotation.set(0.2, yaw == null ? -0.48 : yaw, 0);
   const dist = m.r / Math.tan(THREE.MathUtils.degToRad(13));
   cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0); cam.near = dist / 10; cam.far = dist * 4; cam.updateProjectionMatrix();
   R.render(scene, cam); scene.remove(m.pivot);

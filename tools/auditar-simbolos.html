@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Auditar símbolos 3D</title>
+<!-- Herramienta de desarrollo: busca piezas despegadas en los modelos de vendor/3d/models.js.
+     Reparte puntos sobre la superficie de cada pieza y une las piezas que se tocan (a menos de TOL unidades).
+     Si un modelo queda en más de un grupo, los grupos chicos están flotando. Resultado en window.AUDIT
+     (y en pantalla). ?k=a,b para revisar solo esos; ?tol=1.2 para cambiar la tolerancia. -->
+<pre id="o" style="font:12px/1.4 monospace;white-space:pre-wrap;margin:10px"></pre>
+<script type="module">
+import * as THREE from '../vendor/3d/three.module.min.js';
+import {MODELS,kit} from '../vendor/3d/models.js';
+const Q=new URLSearchParams(location.search),only=Q.get('k'),TOL=+(Q.get('tol')||1.2);
+const keys=Object.keys(MODELS).filter(k=>!/^(rumbo|avioneta)/.test(k)&&(!only||only.split(',').includes(k)));
+const mat=c=>{const m=new THREE.MeshBasicMaterial();m.userData.col='#'+new THREE.Color(c).getHexString();return m};
+function pointsOf(mesh,dens){
+  const g=mesh.geometry,pos=g.attributes.position,idx=g.index,M=mesh.matrixWorld,out=[];
+  const A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),P=new THREE.Vector3();
+  const n=idx?idx.count:pos.count;
+  for(let i=0;i<n;i+=3){
+    const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2;
+    A.fromBufferAttribute(pos,a).applyMatrix4(M);B.fromBufferAttribute(pos,b).applyMatrix4(M);C.fromBufferAttribute(pos,c).applyMatrix4(M);
+    const area=new THREE.Vector3().subVectors(B,A).cross(new THREE.Vector3().subVectors(C,A)).length()/2;
+    let k=area*dens;let cnt=Math.floor(k)+(Math.random()<k-Math.floor(k)?1:0);
+    out.push(A.x,A.y,A.z);
+    for(let j=0;j<cnt;j++){let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}
+      P.copy(A).addScaledVector(new THREE.Vector3().subVectors(B,A),u).addScaledVector(new THREE.Vector3().subVectors(C,A),v);out.push(P.x,P.y,P.z)}
+  }
+  return out;
+}
+function audit(k){
+  const g=new THREE.Group();MODELS[k](kit(mat,g));g.updateMatrixWorld(true);
+  const meshes=[];g.traverse(o=>{if(o.isMesh)meshes.push(o)});
+  const box=new THREE.Box3().setFromObject(g),size=box.getSize(new THREE.Vector3()).length();
+  const par=meshes.map((_,i)=>i),find=i=>par[i]===i?i:(par[i]=find(par[i])),uni=(a,b)=>{a=find(a);b=find(b);if(a!==b)par[a]=b};
+  const grid=new Map(),cs=TOL,key=(x,y,z)=>Math.floor(x/cs)+','+Math.floor(y/cs)+','+Math.floor(z/cs);
+  const pts=meshes.map(m=>{let p=pointsOf(m,2.2);if(p.length>3*60000){const q=[];for(let i=0;i<p.length;i+=3)if(Math.random()<60000*3/p.length)q.push(p[i],p[i+1],p[i+2]);p=q}return p});
+  pts.forEach((p,mi)=>{for(let i=0;i<p.length;i+=3){const kk=key(p[i],p[i+1],p[i+2]);let c=grid.get(kk);if(!c)grid.set(kk,c=[]);c.push(mi,p[i],p[i+1],p[i+2])}});
+  const t2=TOL*TOL;
+  pts.forEach((p,mi)=>{for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],z=p[i+2],gx=Math.floor(x/cs),gy=Math.floor(y/cs),gz=Math.floor(z/cs);
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++){const c=grid.get((gx+dx)+','+(gy+dy)+','+(gz+dz));if(!c)continue;
+      for(let j=0;j<c.length;j+=4){const o=c[j];if(o===mi||find(o)===find(mi))continue;const ex=c[j+1]-x,ey=c[j+2]-y,ez=c[j+3]-z;if(ex*ex+ey*ey+ez*ez<t2)uni(o,mi)}}}});
+  const comp={};meshes.forEach((m,i)=>{const r=find(i);(comp[r]=comp[r]||[]).push(i)});
+  const groups=Object.values(comp).map(ix=>{const b=new THREE.Box3();ix.forEach(i=>b.expandByObject(meshes[i]));const s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
+    return {n:ix.length,size:+s.length().toFixed(1),at:[c.x,c.y,c.z].map(v=>Math.round(v)),cols:[...new Set(ix.map(i=>meshes[i].material.userData.col))].slice(0,4)}}).sort((a,b)=>b.size-a.size);
+  return {k,meshes:meshes.length,size:+size.toFixed(0),groups};
+}
+const out=[];const O=document.getElementById('o');
+for(const k of keys){const r=audit(k);out.push(r);if(r.groups.length>1)O.textContent+=k+'  ('+r.meshes+' piezas) flotan: '+r.groups.slice(1).map(g=>g.n+'p '+g.size+' en '+g.at.join(',')+' '+g.cols.join('/')).join(' | ')+'\n'}
+O.textContent+='\n'+out.filter(r=>r.groups.length>1).length+' de '+out.length+' con piezas despegadas (tolerancia '+TOL+')';
+window.AUDIT=out;window.READY=true;
+</script>
