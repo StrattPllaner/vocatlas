@@ -123,6 +123,11 @@ export function mount(host) {
    Las tiras se guardan por símbolo y se hornean de a pocas para no trabar la página. */
 const SPR = {}, NF = 60, NC = 10, Q = [];
 let busy = false;
+/* v133: hornear compite con lo que el usuario está haciendo (en el iPhone cada cuadro leído de WebGL detiene la página).
+   Se espera mientras hay dedo encima, la cámara del mapa se mueve (también cuando sigue a Rumbo) o las nubes están tapando/abriendo */
+let lastIn = 0;
+if (typeof addEventListener === 'function') ['pointerdown', 'pointerup', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, () => { lastIn = performance.now() }, {capture: true, passive: true}));
+function quiet() { return !(window.__mapMv || window.__cgTapa || performance.now() - lastIn < 650) }
 /* 60 ángulos en una rejilla de 10 × 6 (una tira de 60 sería demasiado ancha para el celular) */
 function bake(k, P, cb) {
   const m = model(k); if (!m) { cb(null); return }
@@ -130,7 +135,7 @@ function bake(k, P, cb) {
   const sc = sp.getContext('2d'); let i = 0;
   (function step() {
     const t = performance.now();
-    while (i < NF && performance.now() - t < 7) {
+    while (i < NF && performance.now() - t < 7 && (i === 0 || quiet())) {
       const yaw = -0.48 + i / NF * Math.PI * 2;
       scene.add(m.pivot); m.pivot.rotation.set(0.2, yaw, 0);
       const dist = m.r / Math.tan(THREE.MathUtils.degToRad(13));
@@ -138,12 +143,14 @@ function bake(k, P, cb) {
       R.render(scene, cam); scene.remove(m.pivot);
       sc.drawImage(R.domElement, (i % NC) * P, Math.floor(i / NC) * P, P, P); i++;
     }
-    if (i < NF) { setTimeout(step, 16); return }
+    if (i < NF) { setTimeout(step, quiet() ? 16 : 220); return }
     sp.toBlob(b => cb(b ? URL.createObjectURL(b) : null), 'image/webp', 0.88);
   })();
 }
 function pump() {
-  if (busy || !Q.length) return; busy = true;
+  if (busy || !Q.length) return;
+  if (!quiet()) { busy = true; setTimeout(() => { busy = false; pump() }, 250); return }
+  busy = true;
   const id = Q.shift(), e = SPR[id];
   bake(e.k, e.P, url => { e.url = url; e.wait.forEach(f => f(url)); e.wait = []; busy = false; setTimeout(pump, 30) });
 }

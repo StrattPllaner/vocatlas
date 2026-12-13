@@ -278,3 +278,10 @@ La página final del pasaporte se veía como una tarjeta oscura genérica: etiqu
 - **Luz nueva** (`vendor/3d/sym3d.js`): cuatro tonos de sombra en vez de tres, luz de cielo y de suelo (sombras tantito cálidas/azules en vez de grises) y un filo de luz en escalón en la orilla. Vale para las fotos fijas y para el giro.
 - **Rehechos** (`vendor/3d/models.js`): matraz de Ing. Química (corcho y engrane como collar del cuello; antes el engrane iba al lado y al girar se veía como un bloque gris), gorro de chef, ticket de contaduría, plato de mascota, gradilla con tres tubos (Química), corbata y la campana de probabilidad en un pizarrón (Actuaría).
 - **Horneado:** `tools/hornear-simbolos.html` (hoja con todos; `?big=1&k=a,b` para revisar de cerca) y `tools/hornear-simbolos.mjs` (reescribe media/sym/*.webp con el mismo dibujo de la app). Galería: artifact «Símbolos de Vocatlas».
+
+## v133: tocar el mapa ya no traba el celular
+Medido con WebKit y con Chrome con el procesador frenado 6×, tocando carreras seguido:
+- **La cámara ya no cambia de acercamiento al seguir a Rumbo** si ya está cerca del ideal (menos de 12 %): solo se desliza. Antes cada caminata cambiaba la escala a cada cuadro (Safari repinta el mapa entero cada vez) y al terminar el mapa se volvía a dibujar completo (`commit`). Si el acercamiento estaba muy lejos, sí se ajusta como antes.
+- **El vigilante de pantallas tapadas (`src/pausa.js`)** buscaba con `querySelectorAll` en todo el documento cada vez que algo cambiaba, y Rumbo pone y quita huellitas sin parar al caminar: era lo que más JavaScript gastaba. Ahora usa listas vivas por clase y no cuenta los cambios dentro de un SVG. Misma regla de cuál pantalla queda arriba (probado: `.lc`, `.lp-lesson.on`, quitar).
+- **Los giros de los símbolos 3D (`vendor/3d/sym3d.js`) se hornean solo con el mapa quieto:** se pausan con el dedo encima, la cámara en movimiento o las nubes tapando. Mientras, se ven las fotos fijas.
+- Pendiente medido: el primer toque de la sesión tiene un tirón de ~60 ms (sale igual sin las funciones del toque) y abrir una carrera arma la isla tapada por las nubes.

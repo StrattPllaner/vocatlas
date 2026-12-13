@@ -7588,6 +7588,9 @@ function goTo(id){
  if(!RB.plan.length){RB.plan=null;arrive(id);return}
  RB.vmax=Math.min(640,Math.max(260,remaining()/2.6));
  RB.fs=Math.min(1.15,Math.max(.72,view.s));
+ /* v133: si el acercamiento ya está cerca del ideal, la cámara solo se desliza (no cambia de escala): en Safari cada cambio de
+    escala vuelve a pintar el mapa entero y tocar varias veces seguidas trababa el teléfono */
+ if(Math.abs(RB.fs-view.s)/view.s<.12)RB.fs=view.s;
  stopAnim();
  mood(RB.rb,"idle");RB.rb.classList.add("walk");
  var last=performance.now(),px=RB.x;
@@ -7612,8 +7615,8 @@ function goTo(id){
   RB.acc+=Math.hypot(RB.x-ox,RB.y-oy);
   if(RB.acc>24){RB.acc=0;dropStep(RB.x,RB.y,Math.atan2(RB.y-oy,RB.x-ox))}
   if(RB.follow){
-   var vw=box.clientWidth,vh=box.clientHeight,k1=1-Math.pow(.93,dt*60),k2=1-Math.pow(.87,dt*60);
-   view.s+=(RB.fs-view.s)*k1;
+   bsz();var vw=BW||box.clientWidth,vh=BH||box.clientHeight,k1=1-Math.pow(.93,dt*60),k2=1-Math.pow(.87,dt*60);
+   var dS=RB.fs-view.s;if(dS){view.s=Math.abs(dS)<.004?RB.fs:view.s+dS*k1}/* llega exacto y deja de cambiar */
    view.tx+=(vw/2-RB.x*view.s-view.tx)*k2;view.ty+=(vh*.5-(RB.y-28)*view.s-view.ty)*k2;
    apply();
   }else placeRumbo();
@@ -10405,7 +10408,7 @@ if(typeof window!=="undefined")window.__RUMBO=RUMBO;
    cada cuadro) y al caminar volteaba de lado. Para volver a prenderlo basta con R3D_ON=true. */
 var R3D_ON=false;
 (function(){if(!R3D_ON||typeof window==="undefined"||!window.WebGLRenderingContext)return;
- function go(){import("./vendor/3d/rumbo3d.js?v=3bbad88e43").then(function(m){m.auto()}).catch(function(){})}
+ function go(){import("./vendor/3d/rumbo3d.js?v=69343b83d6").then(function(m){m.auto()}).catch(function(){})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
 
 /* ================= navegación: un solo botón de regresar y un historial propio =================
@@ -10559,8 +10562,16 @@ var NUBES=(function(){
    Rumbo 3D, los símbolos 3D y el Rumbo plano solo se dibujan si están dentro de esa pantalla. Se revisa con un observador
    (no en cada cuadro). window.__top es la capa de arriba o null. */
 (function(){if(typeof document==="undefined")return;var SEL=".lc,.pt-room,.ap,.ipsf,.cer,.lp-lesson.on";window.__top=null;var t=0;
- function upd(){t=0;var L=document.querySelectorAll(SEL);window.__top=L.length?L[L.length-1]:null}
- new MutationObserver(function(){if(!t)t=setTimeout(upd,60)}).observe(document.documentElement,{childList:true,subtree:true});
+ /* v133: antes se buscaba con querySelectorAll en TODO el documento cada vez que algo cambiaba; mientras Rumbo camina el mapa
+    pone y quita huellitas sin parar y cada búsqueda recorría los miles de nodos del mapa (lo que más trababa al tocar en el
+    teléfono). Ahora: listas vivas por clase (casi gratis) y los cambios dentro de un dibujo SVG no cuentan, porque ninguna
+    de estas pantallas vive dentro de un SVG */
+ var LIVE=["lc","pt-room","ap","ipsf","cer","lp-lesson"].map(function(k){return [k,document.getElementsByClassName(k)]});
+ function upd(){t=0;var top=null;
+  for(var i=0;i<LIVE.length;i++){var L=LIVE[i][1],on=LIVE[i][0]==="lp-lesson";
+   for(var j=L.length-1;j>=0;j--){var e=L[j];if(on&&!e.classList.contains("on"))continue;if(!top||top.compareDocumentPosition(e)&4)top=e;break}}
+  window.__top=top}
+ new MutationObserver(function(ms){if(t)return;for(var i=0;i<ms.length;i++){var g=ms[i].target;if(!(g.ownerSVGElement||g.tagName==="svg")){t=setTimeout(upd,60);return}}}).observe(document.documentElement,{childList:true,subtree:true});
  /* v130: lo que está en una pantalla completa encendida que no es la app (pasaporte, meta, temas) también se anima:
     el Rumbo del pasaporte abierto desde Yo quedaba congelado (sin boca ni sonrisa) porque no estaba dentro de la vista de Yo */
  window.__shown=function(el){if(!window.__top&&el&&el.closest){var sc=el.closest(".screen");if(sc&&sc.id!=="app"&&sc.classList.contains("on"))return true}var T=window.__top||(document.body.classList.contains("lp-open")?document.getElementById("plaza"):null)||window.__view;return !T||T.contains(el)}})();
@@ -13919,7 +13930,7 @@ var SIMB=(function(){
    Con «reducir movimiento» se quedan quietos. Tocar un símbolo le da una vuelta rápida. */
 var SPIN=(function(){
  var mod=null,T=0,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches,BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
- function load(){return mod||(mod=import("./vendor/3d/sym3d.js?v=3bbad88e43").catch(function(){mod=null;return null}))}
+ function load(){return mod||(mod=import("./vendor/3d/sym3d.js?v=69343b83d6").catch(function(){mod=null;return null}))}
  var NOGL=false;
  /* fuera de la pantalla no giran (no gastan) */
  var IO="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("sy-off",!e.isIntersecting)})}):null;
@@ -14594,7 +14605,7 @@ var TORRE=(function(I){
  /* los seis símbolos 3D de la carrera (media/sym), uno por unidad */
  function symKey(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return q.id+"."+q.v}return ""}
  /* símbolos 3D vivos: el motor se carga solo al abrir una espiral */
- var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){/* en teléfono y tableta quedan las imágenes fijas: el WebGL en vivo trababa la ruta */if(COARSE||!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("./vendor/3d/sym3d.js?v=3bbad88e43"))).then(function(m){m.mount(host)}).catch(function(){})}
+ var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){/* en teléfono y tableta quedan las imágenes fijas: el WebGL en vivo trababa la ruta */if(COARSE||!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("./vendor/3d/sym3d.js?v=69343b83d6"))).then(function(m){m.mount(host)}).catch(function(){})}
  function symImg(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return "media/sym/"+q.id+"."+q.v+".webp"}return ""}
  function has(id){return !!byId[id]&&typeof ISO!=="undefined"}
  /* la cima: medalla de oro con rosa de los vientos (el rumbo), corona de laurel y listón del color de la carrera.
@@ -14731,7 +14742,7 @@ var TORRE=(function(I){
   '<path d="M41 77H59M50 77V86" stroke="#5B4A3A" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="77" r="2.6" fill="#E3A845" stroke="#3A3026" stroke-width="1"/></g>';
  /* Rumbo en 3D en la cabina (se ve bien desde cualquier ángulo); si no hay WebGL, queda el dibujo plano de frente */
  var RB3D=null;function drive3d(host){var pl=host.querySelector(".tw-pilot");if(typeof R3D_ON==="undefined"||!R3D_ON||!pl||!window.WebGLRenderingContext||pl.__r3)return;pl.__r3=1;
-  (RB3D||(RB3D=import("./vendor/3d/rumbo3d.js?v=3bbad88e43"))).then(function(m){var r=m.mount(pl,{px:150});if(r)pl.classList.add("is-3d")}).catch(function(){})}
+  (RB3D||(RB3D=import("./vendor/3d/rumbo3d.js?v=69343b83d6"))).then(function(m){var r=m.mount(pl,{px:150});if(r)pl.classList.add("is-3d")}).catch(function(){})}
  function drive(host){setTimeout(function(){drive3d(host)},120);var rb=host.querySelector(".tw-pilot .rb");if(!rb)return;rb.classList.add("drive");rb.classList.remove("float");rb.setAttribute("data-pose-l","puño");rb.setAttribute("data-pose-r","puño");
   var root=rb.querySelector(".rk-root"),hd=rb.querySelector(".rk-handL");if(root&&hd&&!root.querySelector(".rk-wheel")){var t=document.createElementNS("http://www.w3.org/2000/svg","g");t.innerHTML=WHEEL;root.insertBefore(t.firstChild,hd)}}
  /* ---------- arma la escena ---------- */
