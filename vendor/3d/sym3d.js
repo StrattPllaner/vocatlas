@@ -8,7 +8,8 @@ import {MODELS,kit} from './models.js';
 
 const PX = 300;
 let R = null, scene, cam;
-const grad = new THREE.DataTexture(new Uint8Array([115,115,115,255, 185,185,185,255, 255,255,255,255]), 3, 1, THREE.RGBAFormat);
+/* v131: cuatro tonos en vez de tres (la sombra ya no se ve tan dura) */
+const grad = new THREE.DataTexture(new Uint8Array([105,105,105,255, 160,160,160,255, 212,212,212,255, 255,255,255,255]), 4, 1, THREE.RGBAFormat);
 grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
 
 let NOGL = false;
@@ -24,7 +25,9 @@ function setup() {
   R.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
   const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-60, 90, 120); scene.add(key);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  /* v131: luz de cielo y de suelo: las sombras salen tantito cálidas/azules en vez de grises */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+  scene.add(new THREE.HemisphereLight(0xEAF4FF, 0xF2D9B8, 0.5));
   cam = new THREE.PerspectiveCamera(26, 1, 1, 2000);
   return true;
 }
@@ -36,6 +39,9 @@ function material(col, m) {
   if (m === 'glass') Object.assign(o, {transparent: true, opacity: 0.5, depthWrite: false});
   if (m === 'membrane') Object.assign(o, {transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide});
   const mt = new THREE.MeshToonMaterial(o);
+  /* v131: un filo de luz en la orilla (en escalón, como el resto del sombreado) para que el volumen se lea mejor */
+  if (m !== 'glass' && m !== 'membrane') mt.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>',
+    'float rimK = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);\n gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), step(0.78, rimK) * 0.16);\n#include <dithering_fragment>') };
   mt.userData.ink = c.clone().multiplyScalar(0.38); mt.userData.glass = m === 'glass' || m === 'membrane';
   return mt;
 }
@@ -151,3 +157,14 @@ export function sprite(k, P, cb) {
 }
 export function has(k) { return !!MODELS[k] }
 export function ok() { return setup() }
+
+/* foto fija de un símbolo (la usa tools/hornear-simbolos.html para media/sym/*.webp) */
+export function still(k, size) {
+  if (!setup() || !MODELS[k]) return null;
+  const m = model(k); scene.add(m.pivot); m.pivot.rotation.set(0.2, -0.48, 0);
+  const dist = m.r / Math.tan(THREE.MathUtils.degToRad(13));
+  cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0); cam.near = dist / 10; cam.far = dist * 4; cam.updateProjectionMatrix();
+  R.render(scene, cam); scene.remove(m.pivot);
+  const o = document.createElement('canvas'); o.width = o.height = size || 192;
+  const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(R.domElement, 0, 0, o.width, o.height); return o;
+}

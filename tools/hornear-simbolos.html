@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Hornear símbolos 3D</title>
+<!-- Herramienta de desarrollo: dibuja cada modelo de vendor/3d/models.js con el mismo estilo que la app
+     y deja cada foto fija lista para guardarse en media/sym/<clave>.webp (la usa tools/hornear-simbolos.mjs).
+     Abrirla a mano (con un servidor local en la raíz) muestra la hoja con todos los símbolos para revisarlos. -->
+<style>body{margin:0;background:#F3EFE7;font:11px sans-serif}#g{display:grid;grid-template-columns:repeat(auto-fill,120px);gap:4px;padding:6px}
+figure{margin:0;background:#FFFDF8;border-radius:8px;text-align:center;padding:2px}canvas{width:110px;height:110px;display:block;margin:auto}
+.big #g{grid-template-columns:repeat(auto-fill,240px)}.big canvas{width:220px;height:220px}</style>
+<div id="g"></div>
+<script type="module">
+/* usa exactamente el mismo dibujo que la app (vendor/3d/sym3d.js) */
+import {MODELS} from '../vendor/3d/models.js';
+import {still} from '../vendor/3d/sym3d.js';
+const only=new URLSearchParams(location.search).get('k');
+const keys=Object.keys(MODELS).filter(k=>!/^(rumbo|avioneta)/.test(k)&&(!only||only.split(',').includes(k)));
+window.KEYS=keys;
+window.webp=(k,size)=>{const c=still(k,size||192);return c?c.toDataURL('image/webp',.9):null};
+const G=document.getElementById('g');keys.forEach(k=>{const fg=document.createElement('figure');fg.appendChild(still(k,220));fg.append(k);G.appendChild(fg)});
+if(new URLSearchParams(location.search).get('big'))document.body.classList.add('big');
+window.READY=true;
+</script>
