@@ -934,3 +934,24 @@
 :root[data-theme=dark] .lw2 .lw-halo{fill:#2D6489;stroke:#2D6489}:root[data-theme=dark] .lw2 .lw-beach{fill:#BFB08A;stroke:#BFB08A}:root[data-theme=dark] .lw2 .lw-cliff{fill:#7E6A4C;stroke:#7E6A4C}
 :root[data-theme=dark] .lw-zb{background:rgba(20,34,44,.94);color:#E6EEF2}:root[data-theme=dark] .lw2 .lw-lbs text{fill:#1E3324}
 .lw2 .lw-cty path.lw-north{stroke:none;pointer-events:none}
+
+/* ================= v138: el mapa en <canvas>, sin orillas =================
+   El mar es el fondo de #pvMap; la tierra, los nombres, los pines, la ruta y las nubes los pinta pasaporte.js en .lw-cv.
+   Los colores del mapa salen de estas variables (el JS las lee), así el modo oscuro solo cambia CSS. */
+.ob-s[data-k=e] .lw3{--sea:#A8D8F0;--m-shallow:#C6E8F7;--m-cliff:#B99A6E;--m-beach:#EFE2BC;--m-cty:#DCE6C8;--m-cty-l:#B3C49B;--m-st:#A6D189;--m-st-l:#7FAF63;--m-hov:#C9EAAE;
+ --m-go:#C8BEF7;--m-go-l:#6E55D6;--m-job:#F6C2B6;--m-job-l:#D9473A;--m-other:#CFDCB9;--m-txt:#2E4A33;--m-halo:rgba(255,255,255,.85);--m-cty-t:#7D9070;--m-sea-t:#2F6E9B;--m-cloud:#FFFFFF;
+ background:radial-gradient(140% 90% at 50% 40%,#B4DEF3 0,var(--sea) 55%,#98CDE9 100%);cursor:grab}
+.ob-s[data-k=e] .lw3::before{display:none}
+.lw-cv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+/* arriba, solo una bruma suave detrás de la barra de avance (el mapa sigue debajo de Rumbo y las pestañas) */
+.ob-s[data-k=e] .lw3::after{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:calc(var(--pv-top,0px) + 74px);pointer-events:none;
+ background:linear-gradient(color-mix(in srgb,var(--bg,#F5EFE3) 92%,transparent),color-mix(in srgb,var(--bg,#F5EFE3) 0%,transparent))}
+.lw-hov{position:absolute;z-index:4;translate:-50% -100%;padding:5px 10px;border-radius:10px;background:rgba(20,50,63,.86);color:#fff;font:800 13px/1 var(--ff);white-space:nowrap;pointer-events:none}
+.ob-s[data-k=e] .lw3 .lw-tip{transition:none}
+.ob-s[data-k=e] .lw3 ~ .lw-dock{background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 60px,var(--bg) 92%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ob-s[data-k=e] .lw3{--sea:#1E4B6E;--m-shallow:#2A5F86;--m-cliff:#5E4E38;--m-beach:#A89A78;--m-cty:#6F8466;--m-cty-l:#56694F;--m-st:#7FA368;--m-st-l:#5D7F4A;--m-hov:#97BC7F;
+ --m-go:#9C8FE0;--m-go-l:#B7A8FF;--m-job:#D98E80;--m-job-l:#FF8B7A;--m-other:#7F9470;--m-txt:#F2F6EE;--m-halo:rgba(10,25,20,.75);--m-cty-t:#C8D6C0;--m-sea-t:#9CC6E4;--m-cloud:#D9E4EC;
+ background:radial-gradient(140% 90% at 50% 40%,#265A80 0,var(--sea) 55%,#163B58 100%)}}
+:root[data-theme=dark] .ob-s[data-k=e] .lw3{--sea:#1E4B6E;--m-shallow:#2A5F86;--m-cliff:#5E4E38;--m-beach:#A89A78;--m-cty:#6F8466;--m-cty-l:#56694F;--m-st:#7FA368;--m-st-l:#5D7F4A;--m-hov:#97BC7F;
+ --m-go:#9C8FE0;--m-go-l:#B7A8FF;--m-job:#D98E80;--m-job-l:#FF8B7A;--m-other:#7F9470;--m-txt:#F2F6EE;--m-halo:rgba(10,25,20,.75);--m-cty-t:#C8D6C0;--m-sea-t:#9CC6E4;--m-cloud:#D9E4EC;
+ background:radial-gradient(140% 90% at 50% 40%,#265A80 0,var(--sea) 55%,#163B58 100%)}

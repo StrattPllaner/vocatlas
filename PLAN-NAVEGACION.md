@@ -346,3 +346,18 @@ Medido con WebKit y con Chrome con el procesador frenado 6×, tocando carreras s
   - El estirón ahora son puños arriba de la cabeza, no «manos arriba».
   - El brinco ya no levanta las manos.
   - Los gestos espontáneos son menos frecuentes y corresponden al gesto de la cara.
+
+## v138
+- **Mapa de «Tus lugares» en `<canvas>`, sin orillas y sin trabarse.** El de v137 era un svg enorme: al alejarte o acercarte, el navegador lo volvía a dibujar entero (tirones) y el dibujo se acababa en un rectángulo (orillas). Ahora:
+  - **Fluido:** se pinta en un canvas a la resolución de la pantalla en cada cuadro. Medido: 60 cuadros por segundo al arrastrar y al pellizcar. Con la cámara quieta se guarda una foto del suelo y solo se repinta lo que se mueve (nubes, ruta, pines), a 30 cuadros por segundo. El ciclo se apaga al salir de la pantalla o con la app oculta.
+  - **Todo el continente, sin orillas:** `datos/geo/vecinos.json` cubre ahora toda América, más la orilla de Europa y de África (Natural Earth 1:50m, 92 países, 90 KB). Usa la misma proyección que los estados. La cámara nunca sale de la parte dibujada, así que no se ve dónde se acaba. Desde el celular se puede alejar hasta ver del Ártico a la Patagonia.
+  - **Más para tocar:** cualquier país se puede marcar (menos la Antártida). Al buscarlo, la cámara vuela hasta allá, acercándose y moviéndose a la vez. En la computadora, al pasar el mouse el lugar se ilumina y dice su nombre.
+  - **Más vivo:**
+    - nubes altas con su sombra, que se mueven un poco más rápido que el suelo (da profundidad) y se apartan al acercarte;
+    - una ruta punteada que avanza y une tus lugares en el orden en que los marcaste;
+    - el estado «brinca» al marcarlo, el pin cae con rebote y aparece una onda donde tocaste;
+    - la nube con el nombre sigue al pin mientras mueves el mapa;
+    - al entrar, la cámara baja desde el continente hasta México.
+  - **Nombres sin encimarse:** países, estados y mares, del más grande al más chico.
+  - **Pantalla completa:** el mapa ocupa toda la pantalla, solo con una bruma suave detrás de la barra de avance. Los colores del mapa salen de variables CSS (`--m-*`), así el modo oscuro solo cambia CSS. Con movimiento reducido no hay animaciones.
+- Se conservan las pestañas, el buscador, `S.edoGo`/`S.edoJob`, la entrada desde Mis lugares (`FL.pasAt`) y `lugarN` (ahora conoce todos los países).
