@@ -809,7 +809,7 @@
 .ob-s[data-k=e] .lw-sun{right:9%;top:auto;bottom:34px;width:40px;height:40px}
 .ob-s[data-k=e] .lw-cl.c1{top:auto;bottom:22px;left:14%}.ob-s[data-k=e] .lw-cl.c2{top:auto;bottom:58px;left:58%}.ob-s[data-k=e] .lw-cl.c3{top:auto;bottom:10px;left:70%}
 .ob-s[data-k=e] .lw-plane{left:50%;right:auto;top:var(--hz);width:116%;height:150%;aspect-ratio:auto;transform:translateX(-50%) rotateX(32deg);transform-origin:50% 0;border-radius:50% 50% 0 0/90px 90px 0 0}
-.ob-s[data-k=e] .lw-svg{right:auto;bottom:auto;transform:translate(var(--px,0),var(--py,0));will-change:transform;touch-action:none}
+.ob-s[data-k=e] .lw-svg{right:auto;bottom:auto;transform:translate(var(--px,0),var(--py,0)) scale(var(--pz,1));transform-origin:0 0;will-change:transform;touch-action:none}
 .ob-s[data-k=e] .lw-svg.glide{transition:transform .45s cubic-bezier(.25,.8,.3,1)}
 /* pestañas: flotan sobre el cielo, debajo de Rumbo */
 .ob-s[data-k=e] .lw-tabs{position:absolute;z-index:5;left:calc(14px + var(--sal));right:calc(14px + var(--sar));top:calc(var(--pv-top) + 204px);max-width:540px;margin:0 auto}
@@ -874,12 +874,14 @@
 /* v135: el guante que abre el pasaporte sigue la orilla de la tapa (mismas marcas de tiempo que el giro) */
 .pj-cv{animation:pjOpen2 .95s linear .9s both}
 @keyframes pjOpen2{0%{transform:rotateY(0)}14%{transform:rotateY(-10deg)}21.2%{transform:rotateY(-12.8deg)}28.3%{transform:rotateY(-21.1deg)}35.5%{transform:rotateY(-34.3deg)}42.7%{transform:rotateY(-51.5deg)}49.8%{transform:rotateY(-71.5deg)}57.0%{transform:rotateY(-93.0deg)}64.2%{transform:rotateY(-114.5deg)}71.3%{transform:rotateY(-134.5deg)}78.5%{transform:rotateY(-151.7deg)}85.7%{transform:rotateY(-164.9deg)}92.8%{transform:rotateY(-173.2deg)}100.0%{transform:rotateY(-176.0deg)}}
-.pj-hand{right:auto;left:calc(100% - var(--bw)*.26);top:41%;width:calc(var(--bw)*.52);transform-origin:20% 50%;z-index:3;animation:pjHandIn .55s cubic-bezier(.25,.9,.35,1) .25s both,pjHandF .95s linear .9s both,pjHandOut .4s ease-in 1.85s forwards;filter:drop-shadow(0 5px 5px rgba(20,40,60,.22))}
+.pj-hand{right:auto;left:calc(100% - var(--bw)*.26);top:41%;width:calc(var(--bw)*.52);transform-origin:20% 50%;z-index:3;animation:pjHandIn .55s cubic-bezier(.25,.9,.35,1) .25s both,pjHandF .95s linear .9s both,pjHandOut .42s cubic-bezier(.3,0,.5,1) 1.3s forwards;filter:drop-shadow(0 5px 5px rgba(20,40,60,.22))}
 .pj-hand .pjg{display:block;width:100%;height:auto;overflow:visible}
 .pj-hand .pjg-c{display:none}.pj-hand.grip .pjg-c{display:inline}.pj-hand.grip .pjg-o{display:none}
 @keyframes pjHandIn{from{transform:translate(120%,30%) rotate(14deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
-@keyframes pjHandF{0%{translate:0 0;scale:1}14%{translate:calc(var(--bw)*-.02) -3px;scale:1}21.2%{translate:calc(var(--bw)*-0.025) -5.2px;scale:1.040}28.3%{translate:calc(var(--bw)*-0.067) -6.6px;scale:1.065}35.5%{translate:calc(var(--bw)*-0.174) -8.6px;scale:1.101}42.7%{translate:calc(var(--bw)*-0.377) -10.8px;scale:1.141}49.8%{translate:calc(var(--bw)*-0.683) -12.5px;scale:1.171}57.0%{translate:calc(var(--bw)*-1.052) -13.0px;scale:1.180}64.2%{translate:calc(var(--bw)*-1.414) -12.1px;scale:1.164}71.3%{translate:calc(var(--bw)*-1.701) -10.1px;scale:1.128}78.5%{translate:calc(var(--bw)*-1.880) -7.7px;scale:1.085}85.7%{translate:calc(var(--bw)*-1.965) -5.6px;scale:1.047}92.8%{translate:calc(var(--bw)*-1.993) -4.2px;scale:1.021}100.0%{translate:calc(var(--bw)*-1.998) -3.7px;scale:1.013}}
-@keyframes pjHandOut{to{opacity:0;transform:translate(-20%,-60%) rotate(-10deg)}}
+/* v136: la mano jala la orilla hasta levantar la tapa (≈ 50°) y la SUELTA: abre los dedos y se retira hacia arriba a la derecha;
+   la tapa termina de caer sola. Antes seguía la orilla hasta el otro lado y pasaba por encima de la hoja (atravesaba el pasaporte). */
+@keyframes pjHandF{0%{translate:0 0;scale:1}14%{translate:calc(var(--bw)*-.02) -3px;scale:1}21.2%{translate:calc(var(--bw)*-0.025) -5.2px;scale:1.040}28.3%{translate:calc(var(--bw)*-0.067) -6.6px;scale:1.065}35.5%{translate:calc(var(--bw)*-0.174) -8.6px;scale:1.101}42.7%,100%{translate:calc(var(--bw)*-0.377) -10.8px;scale:1.141}}
+@keyframes pjHandOut{0%{transform:none;opacity:1}55%{opacity:1}100%{opacity:0;transform:translate(240%,-80%) rotate(14deg) scale(1.06)}}
 .pj-fr{animation:pjOff 0s linear 1.43s forwards}.pj-in{animation:pjOn 0s linear 1.43s forwards}
 .pj.out .pj-fr{animation:none}
 

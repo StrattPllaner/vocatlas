@@ -546,17 +546,16 @@ export const MODELS={
     K.box(10,6,1,RE,{p:[-18,-4,11.3],rad:1});K.box(24,8,16,BK,{p:[-6,-30,0],rad:2});
   },
 
-  // Pata de perro desde abajo: cojinetes de los dedos, cojinete grande y uñas
+  // Huella de pata: cojinete grande de tres lóbulos y cuatro dedos en arco
   'veterinaria.a'(K){
-    // pata de perro vista desde abajo: pie con pelo, cuatro cojinetes de los dedos en arco, el cojinete grande de tres lóbulos
-    // y las uñas asomando
-    const FUR='#C99A66',PAD='#4A3B3A',NL='#D8D2C8';
-    K.sph(26,FUR,{p:[0,0,-4],s:[1,1.08,0.5]});
-    [[-17,8,-18],[-6.5,17,-6],[6.5,17,6],[17,8,18]].forEach(([x,y,r])=>{K.sph(9.5,FUR,{p:[x*1.05,y*1.05,-3],s:[0.9,1,0.55]});
-      K.sph(6.4,PAD,{p:[x,y,5.4],s:[0.86,1.06,0.42],r:[0,0,r]});
-      K.cone(1.9,6,NL,{p:[x*1.24,y*1.24+3,1],r:[-25,0,-r]})});
-    [[-7,-9],[7,-9],[0,-13.5]].forEach(([x,y])=>K.sph(8,PAD,{p:[x,y,6],s:[1,0.9,0.36]}));
-    K.sph(10,PAD,{p:[0,-7,6.4],s:[1.2,0.75,0.34]});
+    // huella de pata (el símbolo de veterinaria): cojinete grande de tres lóbulos y cuatro cojinetes de los dedos en arco,
+    // con volumen suave y brillo, sin pelo ni fondo (antes parecía una galleta)
+    const PAD='#6B4632',HL='#8A5E45';
+    [[-7.5,-10,0],[7.5,-10,0],[0,-14,0]].forEach(([x,y])=>K.sph(10,PAD,{p:[x,y,0],s:[1,0.86,0.42]}));
+    K.sph(12.5,PAD,{p:[0,-5,0.4],s:[1.32,0.84,0.44]});
+    K.sph(5.2,HL,{p:[-5,-1.6,4.6],s:[1.2,0.5,0.2]});
+    [[-21,9,-26],[-8,19,-8],[8,19,8],[21,9,26]].forEach(([x,y,r])=>{K.sph(7,PAD,{p:[x,y,0],s:[0.82,1.08,0.42],r:[0,0,r]});
+      K.sph(2.6,HL,{p:[x-1.2,y+2,2.6],s:[0.9,0.6,0.2],r:[0,0,r]})});
   },
   // Cabeza de perro tipo beagle: hocico, nariz con fosas, ojos bajo la ceja y orejas caídas
   'o_perro.a'(K){
@@ -885,24 +884,32 @@ export const MODELS={
     K.cyl(7,4,5,'#3A4048',{p:[0,-23,0]});
   },
 
-  // Cofia de enfermera con cruz roja al frente
+  // Cofia de enfermera: banda alta doblada, alas a los lados, copa atrás, franja negra y cruz roja
   'enfermeria.a'(K){
-    K.lathe([[0.01,0],[31,0],[30,4],[24,16],[14,24],[0.01,26]],WH,{s:[1,1,0.8]});
-    K.box(66,6,30,WH,{p:[0,0,2],rad:3});
-    [1,-1].forEach(sd=>{const c=K.group({p:[0,10,sd*22.4],r:[sd*-22,sd<0?180:0,0]});K.box(12,3.6,1.2,RE,{rad:0.6,parent:c});K.box(3.6,12,1.2,RE,{rad:0.6,parent:c})});
+    // cofia de enfermera vista de frente: banda delantera alta y doblada hacia atrás arriba, alas que se doblan a los lados,
+    // copa redonda detrás, franja negra de graduada y la cruz roja al centro
+    const W2='#FBFAF6',SH='#E3E1DA';
+    K.box(50,26,30,W2,{p:[0,10,-8],rad:10});
+    K.ext('M-34 0 L34 0 L29 -27 Q0 -31 -29 -27 Z',3,W2,{bevel:0.9,p:[0,0,9],r:[-10,0,0]});
+    K.ext('M-29 0 L29 0 L27 -6 Q0 -9 -27 -6 Z',2.4,SH,{bevel:0.7,p:[0,27.2,5.4],r:[-62,0,0]});
+    [-1,1].forEach(sd=>K.ext('M0 0 L9 -3 L8 -24 L0 -27 Z',2.4,SH,{bevel:0.7,p:[sd*33.4,0,6],r:[-10,sd*-58,0],s:[sd,1,1]}));
+    K.box(64,2.4,1.2,'#2B2B30',{p:[0,22.6,13.6],r:[-10,0,0],rad:0.5});
+    const c=K.group({p:[0,10.5,12.4],r:[-10,0,0]});K.box(12,3.6,1.4,RE,{rad:0.6,parent:c});K.box(3.6,12,1.4,RE,{rad:0.6,parent:c});
   },
-  // Bolsa de suero: bolsa transparente con líquido, etiqueta, escala, ojal, puertos, goteo y manguera
+  // Bolsa de suero transparente con líquido, etiqueta, escala, pestaña con ojal, cámara de goteo y manguera
   'o_suero.a'(K){
-    // bolsa de suero como las de hospital: bolsa transparente con el líquido adentro, etiqueta, escala,
-    // ojal para colgarla arriba y abajo los puertos, la cámara de goteo y la manguera
-    K.box(40,56,9,'#EAF5FA',{m:'glass',p:[0,8,0],rad:4.5});
-    K.box(36,40,6,'#F6DE86',{p:[0,0.5,0],rad:3});
-    K.box(24,14,0.8,WH,{p:[0,15,4.9],rad:1});K.box(16,1.4,1,'#7FA8D6',{p:[0,18,5.4],rad:0.4});K.box(12,1.2,1,'#9AA3AC',{p:[-2,13.6,5.4],rad:0.4});K.box(14,1.2,1,'#9AA3AC',{p:[-1,10.6,5.4],rad:0.4});
-    for(let i=0;i<5;i++)K.box(i%2?4:6,0.8,0.8,'#5E7D96',{p:[15-(i%2?1:0),-14+i*6,4.9],rad:0.2});
-    K.box(12,5,2.4,'#D7E3EA',{p:[0,37.5,0],rad:1});K.tor(4,1.4,'#C9D3DA',{p:[0,42.6,0]});
-    [-7,7].forEach(x=>K.cyl(2.4,2.4,8,'#E6ECEF',{p:[x,-24,0]}));
-    K.cyl(4,4,12,'#EAF5FA',{m:'glass',p:[7,-34,0]});K.cyl(3.4,3.4,4,'#F6DE86',{p:[7,-37.6,0]});
-    K.tube([[7,-40,0],[7,-46,0],[2,-52,0],[-6,-54,0]],1.1,'#C9D3DA',{});K.box(5,6,4,'#5B8FC7',{p:[5.6,-47,0],rad:1});
+    // bolsa de suero de hospital: bolsa de plástico transparente con el líquido claro adentro (con su nivel), etiqueta
+    // impresa, escala, pestaña con ojal para colgarla y abajo el puerto, la cámara de goteo con la gota, la manguera y la pinza
+    const PL='#E8F4FA',LQ='#BFE2F4',TB='#D7E6EE';
+    K.box(42,58,9,PL,{m:'glass',p:[0,8,0],rad:4.5});
+    K.box(38,42,6.4,LQ,{m:'glass',p:[0,-1.5,0],rad:3});
+    K.box(38,0.8,6.6,'#9FD0EA',{p:[0,19.6,0],rad:0.3});
+    K.box(24,15,0.8,WH,{p:[-2,8,4.9],rad:1});K.box(14,2,1,'#3F82C4',{p:[-4,12.4,5.4],rad:0.5});K.box(16,1.2,1,'#9AA3AC',{p:[-3,8.6,5.4],rad:0.4});K.box(12,1.2,1,'#9AA3AC',{p:[-5,5.6,5.4],rad:0.4});
+    for(let i=0;i<6;i++)K.box(i%2?3:5.5,0.8,0.8,'#5E7D96',{p:[16.5-(i%2?1.2:0),-16+i*5.6,4.9],rad:0.2});
+    K.ext('M-8 0 L8 0 L6 -11 Q0 -13 -6 -11 Z M-2.6 -6 A2.6 2.6 0 1 0 2.6 -6 A2.6 2.6 0 1 0 -2.6 -6 Z',2,PL,{bevel:0.5,p:[0,36.6,0]});
+    K.cyl(2.2,2.2,7,'#F2F2EE',{p:[-7,-24.5,0]});K.cyl(2.4,2.4,7,'#F2F2EE',{p:[6,-24.5,0]});K.cyl(2.8,2.8,2,'#5B8FC7',{p:[-7,-28.6,0]});
+    K.cyl(4.2,4.2,13,PL,{m:'glass',p:[6,-34,0]});K.cyl(3.6,3.6,4.5,LQ,{p:[6,-38,0]});K.sph(1.3,'#7FC1E6',{p:[6,-32,0],s:[1,1.3,1]});
+    K.tube([[6,-41,0],[6,-47,0],[3,-53,0],[-6,-56,0],[-16,-55,0]],1.1,TB,{});K.box(6,7,5,'#3F82C4',{p:[5.2,-48.5,0],rad:1.2});
   },
   // Curita con almohadilla y orificios, en relieve
   'o_curita.a'(K){
@@ -1072,25 +1079,20 @@ export const MODELS={
     K.cyl(20.2,17.4,40,'#8FD0F2',{p:[0,-7,0]});
     K.tube([[6,-22,2],[14,20,-2],[18,44,-4]],1.8,'#E2683E',{});
   },
-  // Diván de psicoanálisis con tapete persa, cabecera y cojines
+  // Diván de Freud: patas cortas, colchón con tapete rojo y cenefa, cabecera con cojines y manta a los pies
   'o_divan.a'(K){
-    // diván de psicoanálisis: estructura de madera con patas torneadas, colchón cubierto con un tapete persa
-    // (rojo con franjas doradas y azules y flecos), cabecera inclinada con cojines
-    const RUG='#9C3428',GD='#D7A94E',NV='#2E4A6A',WD='#5E3A22';
-    [[-36,-11],[-36,11],[36,-11],[36,11]].forEach(([x,z])=>K.lathe([[0.01,-32],[2.6,-32],[3.4,-28.5],[2.2,-25.5],[3.2,-22],[0.01,-21.5]],WD,{m:'wood',p:[x,0,z]}));
-    K.box(80,6,28,WD,{p:[0,-19,0],rad:1.5,m:'wood'});
-    K.box(80,11,28,RUG,{p:[0,-10.5,0],rad:3.5});
-    const hd=K.group({p:[-31,-4,0],r:[0,0,38]});
-    K.box(26,10,28,RUG,{parent:hd,p:[0,4,0],rad:3.5});
-    // franjas del tapete: arriba del colchón, cayendo por el frente y por la cabecera
-    // dibujo del tapete: cenefa dorada a lo largo y rombos azules
-    [-11,11].forEach(z=>K.box(66,0.5,1.4,GD,{p:[6,-4.8,z],rad:0.2}));
-    [-1,1].forEach(sd=>{K.box(80.4,1.2,0.6,GD,{p:[0,-6.6,sd*14.1],rad:0.3});K.box(80.4,1.2,0.6,GD,{p:[0,-14.4,sd*14.1],rad:0.3});
-      [-26,-9,8,25].forEach(x=>K.box(4.4,4.4,0.6,NV,{p:[x,-10.5,sd*14.15],r:[0,0,45],rad:0.3}))});
-    for(let x=-38;x<=38;x+=2.4)K.cyl(0.35,0.35,2.6,'#EADBB8',{p:[x,-17.2,14.3]});
-    // cojines: uno grande crema y uno chico rojo oscuro
-    K.sph(10,'#EFE3C8',{p:[-26,6,0],s:[0.55,1.15,1.25],r:[0,0,38]});
-    K.sph(7,'#7E2A22',{p:[-19,1,6],s:[0.6,1,1],r:[0,0,25]});
+    // diván de psicoanálisis (el de Freud): estructura de madera con patas cortas, colchón alto cubierto con un tapete
+    // persa rojo con cenefa dorada, cabecera levantada con tres cojines, y la manta crema doblada a los pies
+    const RUG='#A3362A',RUD='#7E2A22',GD='#D9AE55',WD='#5E3A22';
+    [[-36,-11],[-36,11],[36,-11],[36,11]].forEach(([x,z])=>K.cyl(3,2.2,9,WD,{m:'wood',p:[x,-27,z]}));
+    K.box(82,7,30,WD,{p:[0,-19.5,0],rad:1.6,m:'wood'});
+    K.box(82,13,30,RUG,{p:[0,-9.5,0],rad:4.5});
+    [-1,1].forEach(sd=>{K.box(80,2,0.6,GD,{p:[0,-9.5,sd*15.1],rad:0.4});K.box(80,1,0.6,'#2E4A6A',{p:[0,-12.6,sd*15.1],rad:0.3})});
+    K.box(66,0.6,1.6,GD,{p:[6,-2.7,10],rad:0.2});K.box(66,0.6,1.6,GD,{p:[6,-2.7,-10],rad:0.2});
+    const hd=K.group({p:[-33,-3,0],r:[0,0,40]});
+    K.box(24,12,30,RUG,{parent:hd,p:[0,5,0],rad:4.5});K.box(22,0.6,1.6,GD,{parent:hd,p:[0,11.3,10],rad:0.2});
+    K.box(15,13,8,'#B8433A',{p:[-27,9,-6],r:[0,0,32],rad:4.5});K.box(15,13,8,'#C79A55',{p:[-25,8,4],r:[0,0,26],rad:4.5});K.box(12,10,7,'#5C6B3A',{p:[-18,4,11],r:[0,0,18],rad:3.8});
+    K.box(18,4,31,'#EFE6D2',{p:[28,-2.2,0],rad:1.8});K.box(18,12,1.4,'#EFE6D2',{p:[28,-8.6,15.4],rad:0.6});
   },
   // Pelota de terapia con costuras de gajos y válvula
   'o_pelota.a'(K){

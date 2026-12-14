@@ -105,49 +105,60 @@ var PAS=(function(){
  var GRIP={x:13,y:44,r:-28,p:"agarre"};
  function wv(t,per){return Math.sin(t*2*Math.PI/per)}
  function burst(t,on,off){var c=t%(on+off);return c<on?Math.sin(Math.PI*c/on):0}
- /* v130: poses rehechas. Cada escena es una secuencia de «tiempos»: casi siempre las dos manos agarradas de la orilla
-    (como las ilustraciones de personaje en ventana) y, por turnos, la derecha (o las dos) hace un gesto completo y regresa.
-    Así cambia de pose seguido sin quedarse con una mano tapándole la cara. */
+ /* v136: las manos hacen algo solo cuando hay una razón. Antes cada escena era un bucle de gestos (saludo, pulgar, señalar,
+    festejar…) que se repetía cada pocos segundos aunque no pasara nada, y la mano libre cambiaba de pose sola: se veía sin
+    sentido. Ahora en reposo las dos manos se agarran de la orilla, y un gesto completo (entra, se sostiene y regresa) sale:
+    al llegar a la pregunta, cuando Rumbo dice algo (el gesto va con lo que dice) o, si llevas un rato sin tocar nada,
+    una pista (señalar el mapa, las edades…). Después vuelve a agarrarse de la orilla. */
  var GR={x:87,y:44,r:28,p:"agarre"};
- function seq(B,t){var T=0;B.forEach(function(b){T+=b.d});var c=t%T,k=0;while(c>B[k].d){c-=B[k].d;k++}var b=B[k];
-  var R=b.R||GR,L=b.L||GRIP;if(R.p==="saludo")R={x:R.x,y:R.y,r:R.r+18*wv(t,.55),p:R.p};return {R:R,L:L,b:b}}
- /* v135: la mirada va con la mano: si señala o está agarrado viendo la pregunta, mira hacia ella; si saluda, festeja,
-    cuenta o hace pulgar arriba, te mira a ti (antes miraba abajo al mapa mientras levantaba las manos) */
- function mk(B,face,look){return function(t){var o=seq(B,t),p=o.R.p,toYou=/^(saludo|celebra|pulgar|uno|dos|tres|abierta)$/.test(p)||o.L.p==="celebra";
-  o.face=face;o.look=o.b.lk!==undefined?o.b.lk:toYou?null:look||null;return o}}
- var HI={x:92,y:14,r:16,p:"saludo"},THUMB={x:90,y:24,r:6,p:"pulgar"},UPL={x:8,y:8,r:-22,p:"celebra"},UPR={x:92,y:8,r:22,p:"celebra"};
+ /* v135: la mirada va con la mano: si señala, mira hacia donde señala; si saluda, festeja o hace pulgar arriba, te mira a ti */
+ var HI={x:92,y:14,r:16,p:"saludo"},THUMB={x:90,y:24,r:6,p:"pulgar"},UPL={x:8,y:8,r:-22,p:"celebra"},UPR={x:92,y:8,r:22,p:"celebra"},
+  PTMAP={x:92,y:72,r:126,p:"señalar"},THINK={x:70,y:70,r:-26,p:"pensar"},OPEN={x:92,y:20,r:10,p:"abierta"};
+ /* por escena: in = al llegar, say = cuando habla (se turnan), hint = pista tras un rato quieto; look = a dónde mira al señalar */
  var POSE={
-  n:mk([{d:1.2,R:HI},{d:1.6},{d:1.6,R:THUMB},{d:1.6}],["joy","wink","excited","joy"]),
-  e:mk([{d:1.4},{d:2.4,R:{x:92,y:72,r:126,p:"señalar"}},{d:1.4},{d:1.3,R:UPR,L:UPL}],["joy","wow","excited","happy"],"#pvMap"),
-  g:mk([{d:1.4},{d:2,R:{x:70,y:70,r:-26,p:"pensar"}},{d:1.2},{d:1.6,R:THUMB}],["joy","wink","excited","happy"]),
-  a:mk([{d:1},{d:.8,R:{x:92,y:16,r:8,p:"uno"}},{d:.8,R:{x:92,y:16,r:8,p:"dos"}},{d:.8,R:{x:92,y:16,r:8,p:"tres"}},{d:1.1,R:{x:92,y:16,r:8,p:"abierta"}},{d:1.4}],["joy","wow","excited"],".ob-ages"),
-  fin:function(t){if(!ready())return mk([{d:1.6},{d:2,R:{x:92,y:72,r:126,p:"señalar"}}],["joy","wink","happy"])(t);
-   return mk([{d:1.8,R:UPR,L:UPL},{d:1.4},{d:1.8,R:THUMB}],["excited","joy","laugh","proud"])(t)}};
+  n:{in:[{d:1.5,R:HI}],say:[{d:1.3,R:THUMB}],hint:null,face:["joy","wink","happy"]},
+  e:{in:[{d:2.2,R:PTMAP}],say:[{d:1.3,R:THUMB},{d:1.5,R:PTMAP}],hint:[{d:2,R:PTMAP}],look:"#pvMap",face:["joy","happy","wink"]},
+  g:{in:[{d:1.8,R:THINK}],say:[{d:1.3,R:THUMB}],hint:null,face:["joy","wink","happy"]},
+  a:{in:[{d:1.6,R:OPEN}],say:[{d:1.3,R:THUMB}],hint:null,look:".ob-ages",face:["joy","happy"]},
+  fin:{in:[{d:1.8,R:UPR,L:UPL}],say:[{d:1.4,R:THUMB}],hint:null,face:["joy","proud","happy"]},
+  finNo:{in:[{d:2,R:PTMAP}],say:[{d:1.3,R:THUMB}],hint:null,face:["joy","happy"]}};
+ function poseOf(k){return k==="fin"&&!ready()?POSE.finNo:POSE[k]||POSE.n}
+ /* qué hace cada mano ahora: el gesto en curso o agarrada de la orilla */
+ function poCur(t){var G=PO.g,R=GR,L=GRIP,b=null;if(G&&t<G.t0+G.b.d){b=G.b;R=b.R||GR;L=b.L||GRIP}else PO.g=null;
+  if(R.p==="saludo")R={x:R.x,y:R.y,r:R.r+18*wv(t,.55),p:R.p};
+  var P=poseOf(PO.k),toYou=/^(saludo|celebra|pulgar|abierta)$/.test(R.p)||L.p==="celebra";
+  return {R:R,L:L,b:b,look:R.p==="señalar"?P.look||null:toYou?null:P.look||null,face:P.face}}
+ function gesture(t,list){if(!list||!list.length)return;PO.gi=(PO.gi||0)+1;PO.g={t0:t,b:list[PO.gi%list.length]}}
  var PO={raf:0,t0:0,k:"",H:null,fi:0,fT:0};
  function poEls(){var av=document.querySelector("#pv .pv-av");if(!av)return null;return {av:av,rb:av.querySelector(".rb"),R:av.querySelector(".pv-gl-pt"),L:av.querySelector(".pv-gl-grip")}}
  function poSet(el,h){var dr=Math.max(-16,Math.min(16,-(h.vx||0)*.55)),sc=1+(h.sc||0);el.style.left=h.x.toFixed(2)+"%";el.style.top=h.y.toFixed(2)+"%";
   el.style.transform="translate(-50%,-81%) rotate("+(h.r+dr).toFixed(1)+"deg) scale("+(sc*(1-(h.sc||0)*.3)).toFixed(3)+","+(sc).toFixed(3)+")"}
- function poStart(){var E=poEls();if(!E||typeof RUMBO==="undefined"||!RUMBO.handTo)return;var pv=$p("#pv"),k=pv.getAttribute("data-k")||"n",F=POSE[k]||POSE.n;
-  PO.k=k;PO.t0=performance.now();PO.fi=0;PO.fT=0;PO.lk=null;
-  if(E.rb){var f0=F(0,0);if(f0.look)E.rb.setAttribute("data-look",f0.look);else E.rb.removeAttribute("data-look");E.rb.classList.toggle("g-u",!!f0.up)}
-  if(!PO.H){var f1=F(0,0);PO.H={R:{x:f1.R.x,y:f1.R.y+30,r:f1.R.r,vx:0,vy:0,vr:0,p:""},L:{x:f1.L.x,y:f1.L.y+30,r:f1.L.r,vx:0,vy:0,vr:0,p:""}}}
-  if(rm()){var f2=F(0,0);["R","L"].forEach(function(s){var h=f2[s],el=E[s];if(!el)return;poSet(el,h);RUMBO.handTo(el.querySelector(".rbh"),h.p,0)});return}
+ function poStart(){var E=poEls();if(!E||typeof RUMBO==="undefined"||!RUMBO.handTo)return;var pv=$p("#pv"),k=pv.getAttribute("data-k")||"n";
+  PO.k=k;PO.t0=performance.now();PO.fi=0;PO.fT=0;PO.lk=null;PO.g=null;PO.tk=false;PO.act=0;PO.ui=0;gesture(0,poseOf(k).in);
+  if(!PO.uiB){PO.uiB=1;document.addEventListener("pointerdown",function(){PO.ui=(performance.now()-PO.t0)/1000},{passive:true})}var F=poCur;
+  if(E.rb){var f0=F(0);if(f0.look)E.rb.setAttribute("data-look",f0.look);else E.rb.removeAttribute("data-look");E.rb.classList.toggle("g-u",!!f0.up)}
+  if(!PO.H){var f1=F(0);PO.H={R:{x:f1.R.x,y:f1.R.y+30,r:f1.R.r,vx:0,vy:0,vr:0,p:""},L:{x:f1.L.x,y:f1.L.y+30,r:f1.L.r,vx:0,vy:0,vr:0,p:""}}}
+  if(rm()){var f2=F(0);["R","L"].forEach(function(s){var h=f2[s],el=E[s];if(!el)return;poSet(el,h);RUMBO.handTo(el.querySelector(".rbh"),h.p,0)});return}
   if(!PO.raf)PO.raf=requestAnimationFrame(poFrame)}
  function poFrame(now){PO.raf=0;var E=poEls();if(!E||!E.rb){PO.H=null;return}
-  var t=Math.max(0,(now-PO.t0)/1000),F=POSE[PO.k]||POSE.n,tk=E.rb.classList.contains("talking"),tg=F(t,tk),dt=Math.min(.05,(now-(PO.last||now))/1000);PO.last=now;
+  var t=Math.max(0,(now-PO.t0)/1000),tk=E.rb.classList.contains("talking"),P=poseOf(PO.k);
+  /* empieza a hablar: un gesto que acompaña lo que dice (si no está ya en uno); quieto un rato: una pista */
+  if(tk&&!PO.tk&&!PO.g&&t>.8)gesture(t,P.say);if(tk)PO.act=t;PO.tk=tk;
+  if(!PO.g&&P.hint&&t-Math.max(PO.act||0,PO.ui||0)>9){PO.act=t;gesture(t,P.hint)}
+  var tg=poCur(t),dt=Math.min(.05,(now-(PO.last||now))/1000);PO.last=now;
   ["R","L"].forEach(function(s){var h=PO.H[s],g=tg[s],el=E[s];if(!el)return;
-   var gy=g.y+(s==="R"&&tk&&PO.k!=="fin"?-2.4*Math.abs(wv(t,.42)):0),gr=g.r+(s==="R"&&tk?4*wv(t,.84):0);
+   var gst=g.p!=="agarre",gy=g.y+(s==="R"&&tk&&gst&&PO.k!=="fin"?-1.6*Math.abs(wv(t,.42)):0),gr=g.r+(s==="R"&&tk&&gst?3*wv(t,.84):0);
    var gp=g.p;
-   /* v131: la mano que no está haciendo nada no se queda igual: cambia entre varias poses de reposo (agarrada de la orilla,
-      apoyada, colgando, tamborileando los dedos, un apretón), cada mano a su ritmo para que no se muevan igual */
-   if(g.p==="agarre"){var cy=(t+(s==="L"?0:6.3))%15;gp=cy<3.6?"agarre":cy<5.2?"tambor"+(Math.floor(t*7)%4):cy<8.6?"apoyada":cy<9.1?"apretar":cy<12?"agarre":"colgada"}
+   /* la mano que está agarrada de la orilla se queda agarrada; muy de vez en cuando (cada ~20 s, cada mano a su tiempo)
+      tamborilea los dedos un momento sobre la orilla, como quien espera */
+   if(g.p==="agarre"){var cy=(t+(s==="L"?0:10))%20;gp=cy>16&&cy<17.6?"tambor"+(Math.floor(t*7)%4):"agarre"}
    var K=s==="R"?130:120,C=s==="R"?20:19;
    h.vx+=(-K*(h.x-g.x)-C*h.vx)*dt;h.x+=h.vx*dt;h.vy+=(-K*(h.y-gy)-C*h.vy)*dt;h.y+=h.vy*dt;h.vr+=(-K*(h.r-gr)-C*h.vr)*dt;h.r+=h.vr*dt;
    h.sv=(h.sv||0)+(-300*(h.sc||0)-14*(h.sv||0))*dt;h.sc=(h.sc||0)+h.sv*dt;
    poSet(el,h);
    var hv=el.querySelector(".rbh");if(hv&&RUMBO.palmTf){var lg=Math.max(-22,Math.min(22,-h.vr*.06))*(s==="R"?1:-1);hv.__lag=lg;if(!hv.__raf&&hv.__h){var pgx=hv.querySelector(".hk-pg");if(pgx)pgx.setAttribute("transform",RUMBO.palmTf((hv.__h.w||0)+lg+1.5*Math.sin(t*1.7+(s==="R"?0:2)),hv.__h.cu||0))}}
    var calm=/^(apretar|apoyada|colgada|agarre|tambor)/;if(h.p!==gp){if(h.p&&!(calm.test(gp)&&calm.test(h.p))&&gp.indexOf("pensar")<0)h.sv+=2.2;var tb=gp.indexOf("tambor")===0;h.p=gp;h.jt=t+(tb?9:1.5);RUMBO.handTo(el.querySelector(".rbh"),gp,tb?110:gp==="apretar"||gp.indexOf("pensar")===0?160:340)}
-   else if(t>(h.jt||0)&&RUMBO.HPS&&RUMBO.HPS[gp]){h.jt=t+1.8+Math.random()*2.2;var Q=RUMBO.HPS[gp],c=Q.c.slice(),k2=Math.floor(Math.random()*4);c[k2]=Math.min(1,c[k2]+.22);var sv2=el.querySelector(".rbh");
+   else if(t>(h.jt||0)&&RUMBO.HPS&&RUMBO.HPS[gp]){h.jt=t+4+Math.random()*4;var Q=RUMBO.HPS[gp],c=Q.c.slice(),k2=Math.floor(Math.random()*4);c[k2]=Math.min(1,c[k2]+.22);var sv2=el.querySelector(".rbh");
     RUMBO.handTo(sv2,{c:c,s:Q.s*(1+(Math.random()-.5)*.08),t:Q.t+(Math.random()-.5)*10,v:Q.v},260);setTimeout(function(){if(h.p===gp)RUMBO.handTo(sv2,gp,320)},300)}});
   var lk=tg.look||"";if(lk!==PO.lk){PO.lk=lk;if(lk)E.rb.setAttribute("data-look",lk);else E.rb.removeAttribute("data-look")}
   if(!tk&&t-PO.fT>3.4){PO.fT=t;var L=tg.face,m=L[PO.fi++%L.length];if(typeof mood==="function")try{mood(E.rb,m,PO.fi%2?"nod":null)}catch(e){}}
@@ -179,7 +190,7 @@ var PAS=(function(){
   function end(){if(ok)return;ok=true;T.forEach(clearTimeout);fin();el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},650)}
   function pose(p){if(hv)hv.classList.toggle("grip",p==="agarre")}
   T.push(setTimeout(function(){pose("agarre",180);sf("tap")},820),setTimeout(function(){sf("book")},900),
-   setTimeout(function(){pose("abierta",240)},1800),setTimeout(function(){if(el.querySelector(".pj-seal")){sf("stamp");FX.buzz([20,30,20])}},1800));
+   setTimeout(function(){pose("abierta",240)},1290),setTimeout(function(){if(el.querySelector(".pj-seal")){sf("stamp");FX.buzz([20,30,20])}},1800));
   el.onclick=end;T.push(setTimeout(end,2900))}
 
  /* ================= piezas comunes ================= */
@@ -277,27 +288,62 @@ var PAS=(function(){
   Object.keys(G.e).forEach(function(k){var c=G.e[k].c,d=Math.hypot(q.x-c[0],q.y-c[1]);if(d<bd){bd=d;best=k}});if(best)pickEdo(best)}
  /* el tamaño del mundo: que México llene el espacio entre las pestañas y lo de abajo; si queda más ancho que la pantalla
     (celular) se arrastra de lado. La cámara empieza viendo el centro del país (o tu último lugar). */
- var PAN={x:0,y:0,min:0,max:0,ymin:0,ymax:0,dv:400,k:1,pw:0,moved:false},TILT=32,PERS=1200;
+ /* v136: el mundo se mueve libre: arrastras en cualquier dirección (cualquier parte puede llegar al centro), con dos dedos
+    (o la rueda del ratón) lo acercas o alejas, y al soltar sigue deslizándose un poco y frena. */
+ var PAN={x:0,y:0,z:1,vw:0,min:0,max:0,ymin:0,ymax:0,dv:400,k:1,pw:0,ww:0,wh:0,moved:false},TILT=32,PERS=1200,ZMIN=1,ZMAX=2.2;
  function fit(){var w=$p("#pvMap"),pl=$p("#lwPlane"),sv=$p("#pvSvg");if(!w||!pl||!sv)return;var W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
   var tb=$p("#obSums"),dk=$p(".lw-dock"),R=w.getBoundingClientRect(),top=tb?tb.getBoundingClientRect().bottom-R.top:H*.3,bot=dk?dk.offsetHeight:150;
   var hz=Math.max(H*.24,top+Math.min(70,H*.07)),vis=Math.max(120,H-hz-bot*.45),ca=Math.cos(TILT*Math.PI/180),sa=Math.sin(TILT*Math.PI/180);
   /* qué tan hondo se ve el plano (lo de abajo se acerca a la cámara): y en pantalla = d·cos·P/(P − d·sen) → d */
   var dv=vis*PERS/(ca*PERS+vis*sa),pw=W*1.16,k=Math.max(Math.min(pw/1060,dv/660),W<700?.72:W>=900?W*.92/1060:.5),ww=WIN[2]*k,wh=WIN[3]*k;
-  PAN.k=k;PAN.pw=pw;PAN.min=Math.min(0,pw-ww);PAN.max=ww<pw?(pw-ww)/2:0;if(ww<pw)PAN.min=PAN.max;PAN.dv=dv;PAN.ymax=-(-90-WIN[1])*k;PAN.ymin=Math.min(PAN.ymax,dv*.95-wh);
-  w.style.setProperty("--hz",hz.toFixed(0)+"px");pl.style.width=pw.toFixed(0)+"px";pl.style.height=Math.max(dv*3,wh+PAN.ymax+40).toFixed(0)+"px";
+  PAN.k=k;PAN.pw=pw;PAN.vw=W;PAN.dv=dv;PAN.ww=ww;PAN.wh=wh;bounds();
+  w.style.setProperty("--hz",hz.toFixed(0)+"px");pl.style.width=pw.toFixed(0)+"px";pl.style.height=Math.max(dv*3,wh*ZMAX+dv).toFixed(0)+"px";
   sv.style.width=ww.toFixed(0)+"px";sv.style.height=wh.toFixed(0)+"px";
   aim(TIP||"CMX",true)}
- function aim(id,now){var c=where(id);if(!c||!PAN.pw)return;panTo(PAN.pw/2-(c[0]-WIN[0])*PAN.k,PAN.dv*.42-(c[1]-WIN[1])*PAN.k,now)}
+ /* límites: puedes recorrer todo el mapa, pero sus orillas no entran a la vista (nunca se ve dónde se acaba el mundo) */
+ function bounds(){var z=PAN.z,W=PAN.vw||PAN.pw/1.16,ww=PAN.ww*z,wh=PAN.wh*z,l=(PAN.pw-W)/2,r=(PAN.pw+W)/2;
+  if(ww>W){PAN.max=l+8;PAN.min=r-ww-8}else{var c=(PAN.pw-ww)/2;PAN.max=c+40;PAN.min=c-40}
+  PAN.ymax=-6;PAN.ymin=Math.min(PAN.ymax,PAN.dv*1.02-wh)}
+ function aim(id,now){var c=where(id);if(!c||!PAN.pw)return;var kz=PAN.k*PAN.z;panTo(PAN.pw/2-(c[0]-WIN[0])*kz,PAN.dv*.42-(c[1]-WIN[1])*kz,now)}
  function cl(v,a,b){return Math.max(a,Math.min(b,v))}
- function panSet(sv){sv.style.setProperty("--px",PAN.x.toFixed(1)+"px");sv.style.setProperty("--py",PAN.y.toFixed(1)+"px")}
+ function panSet(sv){sv.style.setProperty("--px",PAN.x.toFixed(1)+"px");sv.style.setProperty("--py",PAN.y.toFixed(1)+"px");sv.style.setProperty("--pz",PAN.z.toFixed(3))}
  function panTo(x,y,now){var sv=$p("#pvSvg");if(!sv)return;PAN.x=cl(x,PAN.min,PAN.max);PAN.y=cl(y,PAN.ymin,PAN.ymax);sv.classList.toggle("glide",!now&&!rm());panSet(sv);if(!now)setTimeout(tip,rm()?0:460);else requestAnimationFrame(tip)}
- function bindPan(){var w=$p("#pvMap");if(!w)return;var x0=0,y0=0,p0=0,q0=0,id=null;
-  w.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".ob-zoom"))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;p0=PAN.x;q0=PAN.y;PAN.moved=false});
-  w.addEventListener("pointermove",function(e){if(e.pointerId!==id)return;var dx=e.clientX-x0,dy=e.clientY-y0;if(!PAN.moved&&Math.hypot(dx,dy)<9)return;
-   if(!PAN.moved){PAN.moved=true;try{w.setPointerCapture(id)}catch(x){}var t=$p("#lwTip");if(t)t.hidden=true}
-   var sv=$p("#pvSvg");PAN.x=cl(p0+dx,PAN.min-30,PAN.max+30);PAN.y=cl(q0+dy*1.15,PAN.ymin-30,PAN.ymax+30);sv.classList.remove("glide");panSet(sv)});
-  function up(e){if(e.pointerId!==id)return;id=null;if(PAN.moved){panTo(PAN.x,PAN.y,false);setTimeout(function(){PAN.moved=false},60)}}
-  w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up)}
+ /* acercar o alejar dejando quieto el punto (fx, fy) de la vista */
+ function zoomAt(z,fx,fy){z=cl(z,ZMIN*.9,ZMAX*1.08);var r=z/PAN.z;PAN.x=fx-(fx-PAN.x)*r;PAN.y=fy-(fy-PAN.y)*r;PAN.z=z;bounds()}
+ /* soft: pasado el límite se mueve con resistencia (como las listas del celular) */
+ function soft(v,a,b){return v<a?a-(a-v)*.35:v>b?b+(v-b)*.35:v}
+ function bindPan(){var w=$p("#pvMap");if(!w)return;var P={},x0=0,y0=0,p0=0,q0=0,d0=0,z0=1,m0=null,vx=0,vy=0,lt=0,raf=0,pl=$p("#lwPlane");
+  var n=function(){return Object.keys(P).length},sv=function(){return $p("#pvSvg")};
+  /* de la pantalla al plano: x tal cual (respecto al plano), y estirada por la inclinación */
+  var loc=function(cx,cy){var r=pl.getBoundingClientRect();return [cx-r.left,(cy-r.top)*1.15]};
+  var stop=function(){if(raf){cancelAnimationFrame(raf);raf=0}};
+  var start=function(){var ks=Object.keys(P);if(ks.length===1){var a=P[ks[0]];x0=a.x;y0=a.y;p0=PAN.x;q0=PAN.y}
+   else if(ks.length>=2){var a2=P[ks[0]],b2=P[ks[1]];d0=Math.hypot(a2.x-b2.x,a2.y-b2.y)||1;z0=PAN.z;m0=[(a2.x+b2.x)/2,(a2.y+b2.y)/2];p0=PAN.x;q0=PAN.y;PAN.moved=true}};
+  w.addEventListener("pointerdown",function(e){if(e.target.closest&&(e.target.closest(".ob-zoom")||e.target.closest(".lw-tabs")||e.target.closest(".lw-dock")))return;stop();
+   P[e.pointerId]={x:e.clientX,y:e.clientY};if(n()===1)PAN.moved=false;vx=vy=0;lt=performance.now();start()});
+  w.addEventListener("pointermove",function(e){var a=P[e.pointerId];if(!a)return;var px=a.x,py=a.y;a.x=e.clientX;a.y=e.clientY;var k=n(),s=sv();if(!s)return;
+   if(k===1){var dx=a.x-x0,dy=a.y-y0;if(!PAN.moved&&Math.hypot(dx,dy)<9)return;
+    if(!PAN.moved){PAN.moved=true;try{w.setPointerCapture(e.pointerId)}catch(x){}var t=$p("#lwTip");if(t)t.hidden=true}
+    var now=performance.now(),dt=Math.max(8,now-lt);lt=now;vx=vx*.6+(a.x-px)/dt*.4;vy=vy*.6+(a.y-py)*1.15/dt*.4;
+    PAN.x=soft(p0+dx,PAN.min,PAN.max);PAN.y=soft(q0+dy*1.15,PAN.ymin,PAN.ymax)}
+   else{var ks=Object.keys(P),A=P[ks[0]],B=P[ks[1]],d=Math.hypot(A.x-B.x,A.y-B.y)||1,m=[(A.x+B.x)/2,(A.y+B.y)/2];
+    try{w.setPointerCapture(e.pointerId)}catch(x){}var t2=$p("#lwTip");if(t2)t2.hidden=true;
+    PAN.x=p0;PAN.y=q0;PAN.z=z0;var f=loc(m0[0],m0[1]);zoomAt(z0*d/d0,f[0],f[1]);PAN.x+=m[0]-m0[0];PAN.y+=(m[1]-m0[1])*1.15;vx=vy=0}
+   s.classList.remove("glide");panSet(s)});
+  function up(e){if(!P[e.pointerId])return;delete P[e.pointerId];var k=n();if(k>0){start();return}
+   if(!PAN.moved)return;var s=sv();if(!s)return;
+   if(PAN.z<ZMIN||PAN.z>ZMAX){var c=loc(innerWidth/2,innerHeight*.55);zoomAt(cl(PAN.z,ZMIN,ZMAX),c[0],c[1])}bounds();
+   /* inercia: sigue con la velocidad del dedo y frena (≈ medio segundo); luego regresa a los límites si se pasó */
+   if(rm()||Math.hypot(vx,vy)<.05||performance.now()-lt>90){panTo(PAN.x,PAN.y,false);setTimeout(function(){PAN.moved=false},60);return}
+   var last=performance.now();s.classList.remove("glide");
+   (function fl(now){var dt=Math.min(32,now-last);last=now;PAN.x+=vx*dt;PAN.y+=vy*dt;var fr=Math.pow(.994,dt);vx*=fr;vy*=fr;
+    if(PAN.x<PAN.min||PAN.x>PAN.max)vx*=.7;if(PAN.y<PAN.ymin||PAN.y>PAN.ymax)vy*=.7;panSet(s);
+    if(Math.hypot(vx,vy)>.02)raf=requestAnimationFrame(fl);else{raf=0;panTo(PAN.x,PAN.y,false);setTimeout(function(){PAN.moved=false},60)}})(last)}
+  w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up);
+  /* computadora: la rueda acerca o aleja donde está el cursor */
+  w.addEventListener("wheel",function(e){if(e.target.closest&&(e.target.closest(".lw-dock")||e.target.closest(".lw-tabs")))return;e.preventDefault();stop();var s=sv();if(!s)return;
+   var f=loc(e.clientX,e.clientY);zoomAt(cl(PAN.z*Math.exp(-e.deltaY*.0022),ZMIN,ZMAX),f[0],f[1]);PAN.x=cl(PAN.x,PAN.min,PAN.max);PAN.y=cl(PAN.y,PAN.ymin,PAN.ymax);
+   s.classList.remove("glide");panSet(s);var t=$p("#lwTip");if(t)t.hidden=true;clearTimeout(w.__wt);w.__wt=setTimeout(tip,180)},{passive:false})}
 
  /* ---------- estudios: seis respuestas grandes ---------- */
  function pageG(){return head("¿En qué grado vas?","")+
@@ -395,7 +441,7 @@ var PAS=(function(){
   if(!nk())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},rm()?0:500)}
  function bindScene(i){busy=false;var k=i<SC.length?SC[i].k:"fin",g=$p("#pvGo");
   if(k==="e"){each(document.querySelectorAll("#pvSvg,#pvZm"),function(m){m.addEventListener("click",mapTap)});
-   PAN.moved=false;bindPan();refresh();fit();setTimeout(fit,rm()?0:420);
+   PAN.moved=false;PAN.z=1;bindPan();refresh();fit();setTimeout(fit,rm()?0:420);
    var q=$p("#mxQ");q.addEventListener("input",function(){listFill(q.value)});q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$p("#mxL [data-id]");if(b)b.click()}});
    g.onclick=function(){go(ed||edDone?2:nextOpen(1))}}
   if(k==="g"){each(document.querySelectorAll(".ob-g"),function(b){b.onclick=function(){pickGrado(b)}});g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu grado primero.","think","tilt");return}go(ed||edDone?3:nextOpen(2))}}
