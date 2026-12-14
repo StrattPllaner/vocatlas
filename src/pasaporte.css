@@ -503,6 +503,8 @@
 
 @media (min-width:900px){
  .ob-top{left:50%;right:auto;width:min(560px,calc(100% - 300px));translate:-50% 0}
+ /* v135: en edición aparece «regresar» y su regla (left:72px) le ganaba al centrado: la barra se corría a la izquierda */
+ #flow:has(#flBack:not([hidden])) .ob-top{left:50%}
  .pv[data-mode=q] .pv-rumbo{left:calc(50% - 260px)}
  .ob-s{top:calc(var(--pv-top) + 196px)}
  .ob-map-s{max-height:46vh}
@@ -673,7 +675,7 @@
 .ob-zr{stroke:#14323F}
 .ob-pin{pointer-events:none}
 .ob-pin circle{stroke:#fff;stroke-width:3.5}
-.ob-pin.is-live circle{fill:#1C5FC0}
+.ob-pin.is-job circle{fill:#1C5FC0}
 .ob-pin.is-go circle{fill:#5A3FB8}
 .ob-pin svg{overflow:visible}
 .ob-pin path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -684,7 +686,7 @@
 .ob-sum{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px 8px 8px;border:1.5px solid var(--line-2,rgba(20,50,63,.16));border-radius:14px;background:var(--surface,#FFFBF2);color:var(--ink);font:600 15px/1.25 var(--ff);text-align:left;cursor:pointer}
 .ob-sum b{font-weight:800}
 .ob-sum i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
-.ob-sum i.is-live{background:#2F80ED}.ob-sum i.is-go{background:#7B5CE0}
+.ob-sum i.is-job{background:#2F80ED}.ob-sum i.is-go{background:#7B5CE0}
 .ob-sum i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ob-sum.is-on{border-color:currentColor;box-shadow:0 0 0 2px color-mix(in srgb,#2F80ED 25%,transparent)}
 .ob-sum.is-on[data-m="go"]{box-shadow:0 0 0 2px color-mix(in srgb,#7B5CE0 30%,transparent)}
@@ -712,8 +714,8 @@
 .lw-tab span{display:grid;gap:2px;min-width:0}
 .lw-tab b{font:800 14px/1.12 var(--ff)}
 .lw-tab small{font:600 12.5px/1.2 var(--ff);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.lw-tab.is-live[aria-selected="true"]{border-color:#D9473A;background:#FFF1EE}
-.lw-tab.is-live[aria-selected="true"] i{background:#E04B3A}
+.lw-tab.is-job[aria-selected="true"]{border-color:#D9473A;background:#FFF1EE}
+.lw-tab.is-job[aria-selected="true"] i{background:#E04B3A}
 .lw-tab.is-go[aria-selected="true"]{border-color:#6E55D6;background:#F3F0FF}
 .lw-tab.is-go[aria-selected="true"] i{background:#7B5CE0}
 .lw-tab[aria-selected="true"] i svg{stroke:#fff}
@@ -750,12 +752,12 @@
 .lw-glow{fill:url(#lwGl)}
 .lw-psh{fill:#14323F;opacity:.28}
 .lw-pd{stroke-width:2.4;stroke-linejoin:round}
-.lw-pin.is-live .lw-pd{fill:#E04B3A;stroke:#8E2219}
+.lw-pin.is-job .lw-pd{fill:#E04B3A;stroke:#8E2219}
 .lw-pin.is-go .lw-pd{fill:#7B5CE0;stroke:#43309A}
 .lw-pin.is-go .lw-glow{opacity:.6}
 .lw-pi{fill:#fff}
 .lw-pic path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.lw-pin.is-live .lw-pic path{stroke:#C23A2A}.lw-pin.is-go .lw-pic path{stroke:#5E43C4}
+.lw-pin.is-job .lw-pic path{stroke:#C23A2A}.lw-pin.is-go .lw-pic path{stroke:#5E43C4}
 .lw-ps{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.55}
 .lw-pin.drop .lw-pb{transform-box:fill-box;transform-origin:50% 100%;animation:lwDrop .55s cubic-bezier(.3,1.5,.5,1) both}
 .lw-pin.drop .lw-psh{transform-box:fill-box;transform-origin:center;animation:lwSh .55s ease-out both}
@@ -766,7 +768,7 @@
 .lw-tip::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0;border-radius:0 0 3px 0}
 .lw-tip b{font:800 17px/1.1 var(--ff)}
 .lw-tip small{font:700 12.5px/1.1 var(--ff);color:#5B6B70}
-.lw-tip.is-live small{color:#C23A2A}.lw-tip.is-go small{color:#5E43C4}
+.lw-tip.is-job small{color:#C23A2A}.lw-tip.is-go small{color:#5E43C4}
 .lw-tip.in{animation:lwTip .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes lwTip{from{opacity:0;scale:.7;transform-origin:50% 100%}}
 .lw .ob-zoom{position:absolute;left:8px;top:8px;bottom:auto;width:27%;z-index:2;padding:4px;border-radius:14px;background:rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(20,50,63,.2);display:grid;gap:2px}
@@ -778,7 +780,7 @@
  :root:not([data-theme=light]) .lw-cl{opacity:.25}
  :root:not([data-theme=light]) .lw-plane{background:radial-gradient(120% 60% at 50% 0,#3E7DA6 0,#245E89 45%,#17476C 100%)}
  :root:not([data-theme=light]) .lw-plane::after{background:linear-gradient(rgba(70,110,140,.7),rgba(70,110,140,0))}
- :root:not([data-theme=light]) .lw-tab.is-live[aria-selected="true"]{background:#3A2422}
+ :root:not([data-theme=light]) .lw-tab.is-job[aria-selected="true"]{background:#3A2422}
  :root:not([data-theme=light]) .lw-tab.is-go[aria-selected="true"]{background:#2A2546}
  :root:not([data-theme=light]) .lw .ob-zoom{background:rgba(20,40,54,.9)}
  :root:not([data-theme=light]) .lw .ob-zoom small{color:#C9D6DC}}
@@ -787,9 +789,99 @@
 :root[data-theme=dark] .lw-cl{opacity:.25}
 :root[data-theme=dark] .lw-plane{background:radial-gradient(120% 60% at 50% 0,#3E7DA6 0,#245E89 45%,#17476C 100%)}
 :root[data-theme=dark] .lw-plane::after{background:linear-gradient(rgba(70,110,140,.7),rgba(70,110,140,0))}
-:root[data-theme=dark] .lw-tab.is-live[aria-selected="true"]{background:#3A2422}
+:root[data-theme=dark] .lw-tab.is-job[aria-selected="true"]{background:#3A2422}
 :root[data-theme=dark] .lw-tab.is-go[aria-selected="true"]{background:#2A2546}
 :root[data-theme=dark] .lw .ob-zoom{background:rgba(20,40,54,.9)}
 :root[data-theme=dark] .lw .ob-zoom small{color:#C9D6DC}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lw .ob-st:not(.on):not(.go){fill:#86B36C;stroke:#5F8E4A}:root:not([data-theme=light]) .lw-cty path{fill:#A9BE97;stroke:#8DA27B}}
 :root[data-theme=dark] .lw .ob-st:not(.on):not(.go){fill:#86B36C;stroke:#5F8E4A}:root[data-theme=dark] .lw-cty path{fill:#A9BE97;stroke:#8DA27B}
+
+/* ===== v135: «Tus lugares» a pantalla completa — el pasaporte te sube al cielo =====
+   El cielo y el mundo ocupan toda la pantalla; arriba Rumbo y las dos pestañas (estudiar / trabajar), abajo el buscador y
+   el botón sobre un degradado. El plano del mapa lo dimensiona fit() (ancho y --hz, la altura del horizonte) y se arrastra
+   de lado con --px. Al entrar, unas nubes tapan todo y se abren mientras el mundo sube. */
+.pv[data-k=e]{background:linear-gradient(#8CC8EC,#CFEAF7 46%,#EAF6FB)}
+.ob-s[data-k=e]{top:0;overflow:hidden;padding:0}
+.ob-s[data-k=e] .ob-in{max-width:none;min-height:0;height:100%;margin:0;position:relative}
+.ob-s[data-k=e] .lw{position:absolute;inset:0;height:auto;margin:0;border-radius:0;box-shadow:none;--hz:34vh;
+ background:linear-gradient(#86C3EA 0,#BCE0F4 calc(var(--hz) - 40px),#E6F5FB calc(var(--hz) + 30px));perspective:1200px;perspective-origin:50% var(--hz);touch-action:none;user-select:none;-webkit-user-select:none}
+.ob-s[data-k=e] .lw-sky{inset:0 0 auto;height:var(--hz)}
+.ob-s[data-k=e] .lw-sun{right:9%;top:auto;bottom:34px;width:40px;height:40px}
+.ob-s[data-k=e] .lw-cl.c1{top:auto;bottom:22px;left:14%}.ob-s[data-k=e] .lw-cl.c2{top:auto;bottom:58px;left:58%}.ob-s[data-k=e] .lw-cl.c3{top:auto;bottom:10px;left:70%}
+.ob-s[data-k=e] .lw-plane{left:50%;right:auto;top:var(--hz);width:116%;height:150%;aspect-ratio:auto;transform:translateX(-50%) rotateX(32deg);transform-origin:50% 0;border-radius:50% 50% 0 0/90px 90px 0 0}
+.ob-s[data-k=e] .lw-svg{right:auto;bottom:auto;transform:translate(var(--px,0),var(--py,0));will-change:transform;touch-action:none}
+.ob-s[data-k=e] .lw-svg.glide{transition:transform .45s cubic-bezier(.25,.8,.3,1)}
+/* pestañas: flotan sobre el cielo, debajo de Rumbo */
+.ob-s[data-k=e] .lw-tabs{position:absolute;z-index:5;left:calc(14px + var(--sal));right:calc(14px + var(--sar));top:calc(var(--pv-top) + 204px);max-width:540px;margin:0 auto}
+.ob-s[data-k=e] .lw-tab{background:rgba(255,253,247,.94);box-shadow:0 6px 16px -8px rgba(20,50,63,.45);min-height:58px}
+.ob-s[data-k=e] .lw-tab[aria-selected=false]{border-color:transparent}
+/* abajo: buscador y botón sobre un degradado del color de la app */
+.lw-dock{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:34px calc(16px + var(--sar)) calc(12px + var(--sab)) calc(16px + var(--sal));
+ background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),color-mix(in srgb,var(--bg) 88%,transparent) 34px,var(--bg));pointer-events:none}
+.lw-dock>*{pointer-events:auto;max-width:540px;margin-left:auto;margin-right:auto}
+.lw-dock .ob-find{position:relative;margin:0 auto 8px}
+.lw-dock .ob-field{min-height:46px;border-width:1.5px}
+.lw-dock .ob-res{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin:0;padding:4px 10px;border-radius:14px;background:var(--surface,#FFFBF2);box-shadow:0 10px 26px -10px rgba(20,50,63,.45)}
+.lw-dock .ob-res:empty{display:none}
+.lw-dock .ob-rs:last-child{border-bottom:0}
+.lw-dock .ob-rs[aria-pressed=true]::after{content:"✓";font:800 15px/1 var(--ff);color:#5E43C4}
+.lw-dock .ob-none{margin:6px 0}
+.lw-dock .ob-act{position:static;margin:0 auto;padding:0;background:none}
+/* «Centro»: el recuadro plano de los estados chiquitos, arriba del buscador */
+.ob-s[data-k=e] .lw .ob-zoom{top:auto;left:calc(12px + var(--sal));bottom:calc(150px + var(--sab));width:min(31%,168px);z-index:4}
+/* lo que tienes en la pestaña abierta se ve fuerte; lo de la otra, apenas */
+.lw .ob-st.go,.lw .ob-st.job,.lw .ob-ct.go,.lw .ob-ct.job{fill:#A2CE84;stroke:#82B565}
+.lw[data-m=go] .ob-st.go,.lw[data-m=go] .ob-st.go:hover,.lw[data-m=go] .ob-ct.go{fill:#C8BEF7;stroke:#6E55D6}
+.lw[data-m=job] .ob-st.job,.lw[data-m=job] .ob-st.job:hover,.lw[data-m=job] .ob-ct.job{fill:#F6C2B6;stroke:#D9473A}
+.lw[data-m=go] .ob-st.job:not(.go),.lw[data-m=go] .ob-ct.job:not(.go){fill:#C9D9B3}
+.lw[data-m=job] .ob-st.go:not(.job),.lw[data-m=job] .ob-ct.go:not(.job){fill:#C9D9B3}
+.lw .ob-ct{cursor:pointer;transition:fill .25s}
+@media (hover:hover){.lw .ob-ct:not(.go):not(.job):hover{fill:#DCE9CD}}
+.lw-pin.is-back{opacity:.55}
+.lw-pin.is-back .lw-pb{transform-box:fill-box;transform-origin:50% 100%;scale:.72}
+.lw-pin.is-back .lw-glow{display:none}
+/* el viaje: nubes que tapan la pantalla y se abren mientras el mundo sube */
+.lw-fog{position:absolute;inset:0;z-index:6;pointer-events:none;display:none}
+.lw.up .lw-fog{display:block}
+.lw-fog i{position:absolute;width:90vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,rgba(255,255,255,.9) 78%,rgba(255,255,255,0));animation:lwFog 1.05s cubic-bezier(.5,0,.6,1) .05s forwards}
+.lw-fog i:nth-child(1){left:-40vmax;top:-20vmax;--fx:-60vmax;--fy:-20vmax}
+.lw-fog i:nth-child(2){right:-40vmax;top:-10vmax;--fx:60vmax;--fy:-25vmax}
+.lw-fog i:nth-child(3){left:-35vmax;bottom:-25vmax;--fx:-55vmax;--fy:25vmax}
+.lw-fog i:nth-child(4){right:-35vmax;bottom:-20vmax;--fx:60vmax;--fy:30vmax}
+@keyframes lwFog{0%{translate:0 0;opacity:1}70%{opacity:1}100%{translate:var(--fx) var(--fy);opacity:0}}
+.lw.up .lw-plane{animation:lwRise 1.1s cubic-bezier(.2,.75,.25,1) both}
+@keyframes lwRise{from{translate:0 34vh;opacity:.2}to{translate:0 0;opacity:1}}
+.lw.up .lw-sun{animation:lwSun 1.1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes lwSun{from{translate:0 60px;opacity:0}}
+.ob-s[data-k=e] .lw-tabs,.ob-s[data-k=e] .lw-dock{animation:lwUi .5s cubic-bezier(.2,.8,.3,1) .55s both}
+@keyframes lwUi{from{opacity:0;translate:0 10px}}
+@media (prefers-reduced-motion:reduce){.lw-fog{display:none!important}.lw.up .lw-plane,.lw.up .lw-sun,.ob-s[data-k=e] .lw-tabs,.ob-s[data-k=e] .lw-dock{animation:none!important}.ob-s[data-k=e] .lw-plane.glide{transition:none}}
+@media (min-width:900px){.ob-s[data-k=e] .lw-tabs{top:calc(var(--pv-top) + 200px)}.ob-s[data-k=e] .lw .ob-zoom{width:180px}}
+@media (max-height:700px){.ob-s[data-k=e] .lw-tabs{top:calc(var(--pv-top) + 158px)}.ob-s[data-k=e] .lw-tab{min-height:50px;padding:6px 9px}.ob-s[data-k=e] .lw-tab small{-webkit-line-clamp:1}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pv[data-k=e]{background:linear-gradient(#173A5A,#2A5677 46%,#3F6E8C)}
+ :root:not([data-theme=light]) .ob-s[data-k=e] .lw{background:linear-gradient(#173A5A 0,#2A5677 calc(var(--hz) - 40px),#3F6E8C calc(var(--hz) + 30px))}
+ :root:not([data-theme=light]) .ob-s[data-k=e] .lw-tab{background:rgba(20,34,44,.94)}
+ :root:not([data-theme=light]) .lw-fog i{background:radial-gradient(closest-side,#5F7F96 62%,rgba(95,127,150,.9) 78%,rgba(95,127,150,0))}
+ :root:not([data-theme=light]) .lw .ob-ct:not(.go):not(.job){fill:#A9BE97}}
+:root[data-theme=dark] .pv[data-k=e]{background:linear-gradient(#173A5A,#2A5677 46%,#3F6E8C)}
+:root[data-theme=dark] .ob-s[data-k=e] .lw{background:linear-gradient(#173A5A 0,#2A5677 calc(var(--hz) - 40px),#3F6E8C calc(var(--hz) + 30px))}
+:root[data-theme=dark] .ob-s[data-k=e] .lw-tab{background:rgba(20,34,44,.94)}
+:root[data-theme=dark] .lw-fog i{background:radial-gradient(closest-side,#5F7F96 62%,rgba(95,127,150,.9) 78%,rgba(95,127,150,0))}
+:root[data-theme=dark] .lw .ob-ct:not(.go):not(.job){fill:#A9BE97}
+.pv[data-k=e] .pv-sc .pv-saved{bottom:calc(168px + var(--sab))}
+.lw-tip::after{left:var(--ax,50%)}
+
+/* v135: el guante que abre el pasaporte sigue la orilla de la tapa (mismas marcas de tiempo que el giro) */
+.pj-cv{animation:pjOpen2 .95s linear .9s both}
+@keyframes pjOpen2{0%{transform:rotateY(0)}14%{transform:rotateY(-10deg)}21.2%{transform:rotateY(-12.8deg)}28.3%{transform:rotateY(-21.1deg)}35.5%{transform:rotateY(-34.3deg)}42.7%{transform:rotateY(-51.5deg)}49.8%{transform:rotateY(-71.5deg)}57.0%{transform:rotateY(-93.0deg)}64.2%{transform:rotateY(-114.5deg)}71.3%{transform:rotateY(-134.5deg)}78.5%{transform:rotateY(-151.7deg)}85.7%{transform:rotateY(-164.9deg)}92.8%{transform:rotateY(-173.2deg)}100.0%{transform:rotateY(-176.0deg)}}
+.pj-hand{right:auto;left:calc(100% - var(--bw)*.26);top:41%;width:calc(var(--bw)*.52);transform-origin:20% 50%;z-index:3;animation:pjHandIn .55s cubic-bezier(.25,.9,.35,1) .25s both,pjHandF .95s linear .9s both,pjHandOut .4s ease-in 1.85s forwards;filter:drop-shadow(0 5px 5px rgba(20,40,60,.22))}
+.pj-hand .pjg{display:block;width:100%;height:auto;overflow:visible}
+.pj-hand .pjg-c{display:none}.pj-hand.grip .pjg-c{display:inline}.pj-hand.grip .pjg-o{display:none}
+@keyframes pjHandIn{from{transform:translate(120%,30%) rotate(14deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+@keyframes pjHandF{0%{translate:0 0;scale:1}14%{translate:calc(var(--bw)*-.02) -3px;scale:1}21.2%{translate:calc(var(--bw)*-0.025) -5.2px;scale:1.040}28.3%{translate:calc(var(--bw)*-0.067) -6.6px;scale:1.065}35.5%{translate:calc(var(--bw)*-0.174) -8.6px;scale:1.101}42.7%{translate:calc(var(--bw)*-0.377) -10.8px;scale:1.141}49.8%{translate:calc(var(--bw)*-0.683) -12.5px;scale:1.171}57.0%{translate:calc(var(--bw)*-1.052) -13.0px;scale:1.180}64.2%{translate:calc(var(--bw)*-1.414) -12.1px;scale:1.164}71.3%{translate:calc(var(--bw)*-1.701) -10.1px;scale:1.128}78.5%{translate:calc(var(--bw)*-1.880) -7.7px;scale:1.085}85.7%{translate:calc(var(--bw)*-1.965) -5.6px;scale:1.047}92.8%{translate:calc(var(--bw)*-1.993) -4.2px;scale:1.021}100.0%{translate:calc(var(--bw)*-1.998) -3.7px;scale:1.013}}
+@keyframes pjHandOut{to{opacity:0;transform:translate(-20%,-60%) rotate(-10deg)}}
+.pj-fr{animation:pjOff 0s linear 1.43s forwards}.pj-in{animation:pjOn 0s linear 1.43s forwards}
+.pj.out .pj-fr{animation:none}
+
+/* v135: el mapa se funde con el mar en sus orillas (en pantallas anchas la tierra se cortaba en línea recta al terminar el dibujo) */
+.ob-s[data-k=e] .lw-svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}

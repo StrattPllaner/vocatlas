@@ -517,7 +517,16 @@ var RUMBO=(function(){
    '<ellipse cx="'+Q(-5.6)+'" cy="92.4" rx="2.9" ry="1.5" transform="rotate('+(side<0?-14:14)+' '+Q(-5.6)+' 92.4)" fill="#fff" opacity=".26"/>'+
    '<path d="M'+Q(-2.1)+' 87.2L'+Q(1.5)+' 89.4M'+Q(1.5)+' 87.2L'+Q(-2.1)+' 89.4M'+Q(-2.4)+' 89.6L'+Q(1.2)+' 91.6M'+Q(1.2)+' 89.6L'+Q(-2.4)+' 91.6" stroke="'+FUR_INK+'" stroke-width=".9" stroke-linecap="round"/>';
   /* v129: sin piernas ni borde de algodón: solo la bota, un poco más arriba, metida bajo el cuerpo (como las manos sueltas) */
-  return grp(cls,hx,74.8,grp("rk-knee"+L,hx,81,grp("rk-ft"+L,hx,88.4,'<g transform="translate(0 -3.4)">'+foot+'</g>')))}
+  /* v135: la suela, para cuando se sienta con las piernas hacia ti: se ve la planta del tenis (punta ancha arriba, tacón abajo),
+     con el borde del color de la bota, el dibujo de la suela y el tacón separado. Escondida hasta que .rb.sit la muestra. */
+  var sx=+Q(-1.6),sk=side<0?-1:1,T=function(x,y){return (sx+x*sk).toFixed(2)+' '+y.toFixed(2)},SS=rbShade(SSOLE,.28);
+  var sole='<g class="rk-sole" transform="rotate('+(side<0?-16:16)+' '+sx.toFixed(2)+' 93)">'+
+   '<path d="M'+T(-6.6,88.4)+'C'+T(-7.4,82.6)+' '+T(6.4,81.8)+' '+T(6.4,87.6)+'C'+T(6.4,91.4)+' '+T(4.6,94.4)+' '+T(4.4,97.4)+'C'+T(4.2,101.8)+' '+T(-4.8,101.8)+' '+T(-5,97.6)+'C'+T(-5.2,94.4)+' '+T(-6.2,91.6)+' '+T(-6.6,88.4)+'Z" fill="'+SBOOT+'"'+sl(1.2)+'/>'+
+   '<path d="M'+T(-5.2,88.6)+'C'+T(-5.8,84.2)+' '+T(5,83.6)+' '+T(5,88)+'C'+T(5,91.2)+' '+T(3.4,93.6)+' '+T(3.2,95.4)+'L'+T(-3.8,95.4)+'C'+T(-4,93.6)+' '+T(-4.8,91.4)+' '+T(-5.2,88.6)+'Z" fill="'+SSOLE+'"/>'+
+   '<path d="M'+T(-3.6,96.6)+'L'+T(3,96.6)+'C'+T(3,100)+' '+T(-3.6,100)+' '+T(-3.6,96.6)+'Z" fill="'+SSOLE+'"/>'+
+   '<path d="M'+T(-3.6,86.2)+'L'+T(3.4,86.2)+'M'+T(-4.4,88.4)+'L'+T(4.2,88.4)+'M'+T(-4.2,90.6)+'L'+T(3.6,90.6)+'M'+T(-3.6,92.8)+'L'+T(2.8,92.8)+'M'+T(-2.2,98.2)+'L'+T(1.6,98.2)+'" stroke="'+SS+'" stroke-width=".85" stroke-linecap="round"/>'+
+   '<path d="M'+T(-4.6,87)+'Q'+T(-4.4,84.6)+' '+T(-1.8,84.2)+'" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".55"/></g>';
+  return grp(cls,hx,74.8,grp("rk-knee"+L,hx,81,grp("rk-ft"+L,hx,88.4,'<g class="rk-foot" transform="translate(0 -3.4)">'+foot+'</g>'+sole)))}
  /* cara de Rumbo (modelo T): la referencia cara-rumbo.svg usada tal cual (CARA, la inyecta build.py).
     Sus subtrazos se reparten en piezas sin cambiar su forma: el ojo izquierdo y la sonrisa vienen unidos en el dibujo,
     así que se separan con dos recortes complementarios. Cada pieza tiene su pivote en su centro (coordenadas de la referencia). */
@@ -767,13 +776,18 @@ var RUMBO=(function(){
     if(window.__mapMv){if(st.inMap==null)st.inMap=!!(svg.closest&&svg.closest("#mapbox"));if(st.inMap&&!svg.parentNode.classList.contains("walk"))continue}
     /* el Rumbo de la avioneta en 3D no copia el dibujo plano: no hace falta moverlo */
     if(st.p3==null){var pr=svg.parentNode;st.p3=!!(pr&&pr.closest&&pr.closest('.tw-pilot'))}if(st.p3&&svg.parentNode.classList.contains('is-3d'))continue;
-    step(svg,st,dt,rm,now)}
+    /* v135: si un Rumbo falla en un cuadro, los demás siguen y el ciclo no se rompe (antes un error paraba la animación
+       de todos hasta el siguiente arranque, cada 600 ms: se veía trabado) */
+    try{step(svg,st,dt,rm,now)}catch(err){if(!st.errd){st.errd=1;try{console.warn("rumbo",err)}catch(x){}}}}
    if(any)raf=requestAnimationFrame(frame);
   }
   function go(){if(!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}}
   document.addEventListener("visibilitychange",go);
   /* registra los Rumbo que aparecen después */
-  setInterval(function(){for(var i=0;i<list.length;i++)if(!ST.get(list[i]))init(list[i]);go()},600);
+  /* v135: y se revisa a mano si un Rumbo marcado «no se ve» ya se ve: el IntersectionObserver a veces no avisa cuando el mapa
+     vuelve de estar oculto (content-visibility) y el Rumbo del mapa se quedaba congelado segundos o hasta que lo movías */
+  setInterval(function(){var W=innerWidth,H=innerHeight;for(var i=0;i<list.length;i++){var s=list[i];if(!ST.get(s))init(s);
+    if(VIS.get(s)===false){var r=s.getBoundingClientRect();if(r.width>0&&r.bottom>0&&r.right>0&&r.top<H&&r.left<W)VIS.set(s,true)}}go()},600);
   /* biblioteca de poses de mano: c curvatura de [pulgar, índice, medio, anular] (0 recto, 1 doblado), s apertura, t ángulo del pulgar, v vista (1 palma, −1 dorso) */
   var HPOSE={relajada:{c:[.14,.22,.3,.4],s:.98,t:-62,v:-1},saludo:{c:[0,0,0,0],s:1.25,t:-74,v:1,w:-6},"señalar":{c:[.7,0,1,1],s:.9,t:-20,v:-1},pulgar:{c:[0,1,1,1],s:.8,t:-92,v:1,r:82},
    "puño":{c:[.6,1,1,1],s:.8,t:-24,v:-1},paz:{c:[.7,0,0,1],s:1.7,t:-22,v:1},uno:{c:[.7,0,1,1],s:.9,t:-20,v:1},dos:{c:[.7,0,0,1],s:1.1,t:-20,v:1},tres:{c:[.7,0,0,0],s:1.1,t:-20,v:1},

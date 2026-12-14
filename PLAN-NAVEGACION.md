@@ -291,3 +291,28 @@ Medido con WebKit y con Chrome con el procesador frenado 6×, tocando carreras s
 - **`tools/hornear-simbolos.html?views=1`**: cada símbolo de frente, de lado y por detrás para revisarlo al girar. `still(k,size,yaw)` acepta el ángulo.
 - **Corregidos (41):** molécula de agua real (104.5°, sin enlace H-H); globo con continentes reales doblados sobre la esfera; silla con travesaños en H; lámpara con pantalla unida a la articulación; gráfica que sale de una pila de monedas; dos engranes que engranan (mismo paso); pelota sin rayas sueltas; puente con torres sobre sus bases y orillas; micrófono sujeto por la horquilla; lupa limpia con brillo; placa con estrella de cinco puntas; lupa recargada en las barras; dado con caras opuestas que suman 7 y solo el uno rojo; cohete con aletas abajo y franja al ras; gota sobre la hoja; lápiz sobre la tableta; microscopio con platina, lámpara y objetivos unidos; pata de perro de verdad (pelo y cojinetes); personas hombro con hombro; una sola chispa; núcleo de protones y neutrones; silbato con cordón por la argolla; balón con pentágonos al ras; tenis nuevo; cubiertos sobre mantel con tenedor de cuatro dientes; surcos de la zanahoria al ras; rompecabezas sin lunares; pluma sobre la hoja; burbujas de pensamiento en cadena; foco con filamento sostenido; bolsa de suero completa; sillón dental unido; espejo dental unido al cuello; gorro de chef sin hueco; croquetas sobre la comida; muleta con abrazadera; frasco ámbar opaco con una etiqueta; gota colgando del gotero; mano del mortero apoyada; balanza con tres cadenas al borde de cada platillo; alcancía con ojos visibles y moneda entrando; brillos de manzana y tubos sobre la superficie.
 - Aprendido: `K.ext` dibuja con y hacia abajo (por eso varios modelos usan un grupo volteado 180° en x); las capas muy delgadas no llevan tinta (`userData.ink=1`) porque su propio contorno las tapa.
+
+## v135: «Tus lugares» a pantalla completa, Rumbo sin trabas, guante nuevo y símbolos contra fotos
+- **Tus lugares ocupa toda la pantalla:** el pasaporte «te sube al cielo» y ves el mundo en un plano inclinado de borde a borde (cielo, sol, bruma y horizonte curvo). Se arrastra con el dedo en 2D (`PAN`, umbral 9 px; un arrastre no cuenta como toque) y se centra solo en lo elegido (`aim`). En pantallas anchas el mapa se agranda (≥ 92 % del ancho) y sus orillas se funden con el mar (máscara), sin cortes rectos.
+- **Dos pestañas: «Donde quiero estudiar» (morado) y «Donde quiero trabajar» (rojo, maletín).** «Donde vivo» se quitó. Se guardan en `S.edoGo` y `S.edoJob` (nuevo, mismo filtro al cargar). Se pueden elegir estados y países vecinos, que también se tocan en el mapa. Lo de la otra pestaña se ve atrás, más tenue. El buscador encuentra estados y países.
+- `edoMain()` decide el estado para escuelas, puertas y claridad: el primer `edoGo` con escuelas; si no, el `S.edo` viejo; si no, el primer `edoGo`. `lugarN(id)` da el nombre de un estado o un país. El pasaporte, el renglón de MRZ, Yo y Ajustes dicen «Estudiar en … · Trabajar en …».
+- **Ajustes → «Mis lugares»** abre el pasaporte directo en este mapa (`FL.pasAt`) y cierra antes los Ajustes, como los demás renglones. Antes el pasaporte se abría detrás de la hoja y parecía que el botón no hacía nada.
+- **Barra de pasos en computadora:** al editar aparece «regresar» y su regla (`left:72px`) le ganaba al centrado; la barra se corría a la izquierda. Arreglado en el `@media (min-width:900px)`.
+- **Grado y Edad** se quedan como están: son listas que se leen mejor en columna. Se dejó propuesto pasarlos al mismo cielo si se quiere unificar.
+- **Guante del pasaporte:** una sola pieza (silueta unida con un filtro), dorso con tres costuras y puño. Abre con los dedos estirados y aprieta para tomar la tapa (`.grip`). La mano ya no está dentro del lienzo que gira, así que no se deforma.
+- **Rumbo mira a donde apunta:** si la mano señala la escena, la mirada la sigue; en saludos y festejos mira al frente.
+- **Rumbo sentado enseña las suelas** (`.rk-sole`: suela con orilla, dibujo y tacón) y ya no tapa el pasaporte de su cabina: no recibe toques.
+- **Rumbo ya no se queda congelado:** había cuatro causas.
+  - La visibilidad que reporta el `IntersectionObserver` podía quedarse vieja; ahora también se revisa a mano.
+  - Un dedo sin `pointerup` dejaba el mapa «agarrado»; ahora se limpia con un nuevo toque principal y con `lostpointercapture`.
+  - La pantalla de arriba (`__top`) quedaba vieja al cerrar una lección (`stale()` en `src/pausa.js`).
+  - Un error en un cuadro mataba el ciclo; ahora el paso va dentro de `try/catch`.
+  - Prueba de estrés: 9 de 9 corridas limpias (Chrome con el procesador 4× más lento y WebKit).
+- **Símbolos contra fotos (cuatro pasadas):**
+  - Se descargaron fotos de referencia de Wikimedia Commons para cada objeto.
+  - Rehechos: diván, perro, gato, huella, cubrebocas, termómetro, jeringa, hilo dental, hoja con gota, globo terráqueo, receta, matraz, pluma fuente, collar, marcapasos, trofeo, tenis, bata, cepillo, mazo, casco, muleta, liga y casa con corazón.
+  - La auditoría de piezas sueltas solo marca lo que va adentro a propósito: burbujas, núcleo, organelos y conectores del marcapasos.
+  - Se volvieron a hornear las 132 fotos fijas.
+- **Revisión de errores:** recorrido completo de usuario nuevo (`smoke`): pasaporte, metas, temas, carreras, mapa, carrera, las 5 pestañas, «Mis lugares», cerrar, recargar y modo noche.
+  - Pasó dos veces en Chrome con el procesador 4× más lento (390 px, 360 px oscuro, 1280 px) y en WebKit, sin errores, sin cargas fallidas y sin perder datos.
+  - Transiciones medidas igual que v134 (`qa/perf-transiciones.mjs`).

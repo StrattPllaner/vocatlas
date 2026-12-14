@@ -15,4 +15,8 @@
  new MutationObserver(function(ms){if(t)return;for(var i=0;i<ms.length;i++){var g=ms[i].target;if(!(g.ownerSVGElement||g.tagName==="svg")){t=setTimeout(upd,60);return}}}).observe(document.documentElement,{childList:true,subtree:true});
  /* v130: lo que está en una pantalla completa encendida que no es la app (pasaporte, meta, temas) también se anima:
     el Rumbo del pasaporte abierto desde Yo quedaba congelado (sin boca ni sonrisa) porque no estaba dentro de la vista de Yo */
- window.__shown=function(el){if(!window.__top&&el&&el.closest){var sc=el.closest(".screen");if(sc&&sc.id!=="app"&&sc.classList.contains("on"))return true}var T=window.__top||(document.body.classList.contains("lp-open")?document.getElementById("plaza"):null)||window.__view;return !T||T.contains(el)}})();
+ /* v135: la capa de arriba se revisa también al usarla: una lección que se cierra quitándole «on» (sin quitarla del DOM) no
+    avisa al observador (solo ve nodos que entran o salen) y dejaba a todos los Rumbo de abajo congelados */
+ function stale(T){return !T.isConnected||(T.classList.contains("lp-lesson")&&!T.classList.contains("on"))}
+ var chk=0;
+ window.__shown=function(el){if(window.__top){var n=performance.now();if(n-chk>200){chk=n;if(stale(window.__top))upd()}}if(!window.__top&&el&&el.closest){var sc=el.closest(".screen");if(sc&&sc.id!=="app"&&sc.classList.contains("on"))return true}var T=window.__top||(document.body.classList.contains("lp-open")?document.getElementById("plaza"):null)||window.__view;return !T||T.contains(el)}})();

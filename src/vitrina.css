@@ -1053,8 +1053,15 @@ img.sy-sp.sy-off{animation-play-state:paused}
 /* v129: Rumbo sentado en el tapete: baja el cuerpo y las botas quedan por delante, un poco abiertas */
 .cb-rb.pf-stage{will-change:translate}
 .cb-rb .rb svg{transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
-.cb-rb .rb.sit svg{translate:0 9%}
+.cb-rb .rb.sit svg{translate:0 7%}
 .cb-rb .rb .rk-legL,.cb-rb .rb .rk-legR{transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
-.cb-rb .rb.sit .rk-legL{translate:-4px -6px}
-.cb-rb .rb.sit .rk-legR{translate:4px -6px}
+/* v135: sentado de verdad: el cuerpo baja hasta el piso y las piernas salen hacia ti, así que se ven las suelas
+   (antes solo subían los pies y parecía que se agachaba) */
+.rk-sole{opacity:0;transition:opacity .12s .1s}
+.rk-foot{transition:opacity .12s .1s}
+.cb-rb .rb.sit .rk-foot{opacity:0}
+.cb-rb .rb.sit .rk-sole{opacity:1}
+.cb-rb .rb.sit .rk-legL{translate:-2% -5%}
+.cb-rb .rb.sit .rk-legR{translate:2% -5%}
+.cb-rb.pf-stage,.cb-rb.pf-stage *{pointer-events:none!important}
 @media (prefers-reduced-motion:reduce){.cb-rb .rb.sit svg{translate:none}}

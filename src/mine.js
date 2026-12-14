@@ -15,7 +15,7 @@ function inArea(a){return C.filter(function(c){return c.area===a})}
 function areaScore(a){var sc=inArea(a).filter(function(c){return picked(c.id)}).map(function(c){return scoreOf(c.id)});if(!sc.length)return null;var mx=Math.max.apply(null,sc),mean=sc.reduce(function(x,y){return x+y},0)/sc.length;return Math.round(mx*.6+mean*.4)}
 function topCareer(){
  var best=null,bs=-1,L=MC();if(!L.length)L=C;
- L.forEach(function(c){var s=scoreOf(c.id)+(hasData(c.id)?.5:0)+AFF[c.id].aff*.01;if(s>bs){bs=s;best=c}});
+ L.forEach(function(c){var s=scoreOf(c.id)+(hasData(c.id)?.5:0)+(AFF[c.id]?AFF[c.id].aff:0)*.01;if(s>bs){bs=s;best=c}});
  return best;
 }
 function backOut(t){var c1=1.3,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}

@@ -55,7 +55,7 @@ var PUERTAS=(function(){
   d.donde.forEach(function(x){if(edo&&x.edo.indexOf(edo)<0)return;var u=escUni(x.u);if(!u||seenU[u.id])return;seenU[u.id]=1;out.push({u:u,x:x})});
   return out.sort(function(a,b){return (a.u.tipo==="publica"?0:1)-(b.u.tipo==="publica"?0:1)})}
  function edoNow(id){var d=CAT.uni&&CAT.uni.car&&CAT.uni.car[id];if(!d)return null;var has={};d.donde.forEach(function(x){x.edo.forEach(function(e){has[e]=1})});
-  var m=S.edo&&S.edo!==EDO_NONE?S.edo:null;return m&&has[m]?m:has.CMX?"CMX":Object.keys(has)[0]}
+  var m=edoMain();return m&&has[m]?m:has.CMX?"CMX":Object.keys(has)[0]}
  function edoName(e){var o=typeof edoById==="function"&&edoById(e);return o?o.n:(ESC_EDO[e]||e)}
  function noUni(){return '<div class="pt-empty">'+(CAT.uni?'Todavía no tenemos universidades verificadas para esta carrera. No las vamos a inventar.':'Las universidades se están descargando. Revisa tu conexión y vuelve a abrir esta puerta.')+'</div>'}
  /* ---------- lo que hay detrás de cada puerta: poco texto, cifras grandes y claras; las fuentes van juntas al final ---------- */

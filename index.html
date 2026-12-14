@@ -4472,6 +4472,8 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 
 @media (min-width:900px){
  .ob-top{left:50%;right:auto;width:min(560px,calc(100% - 300px));translate:-50% 0}
+ /* v135: en edición aparece «regresar» y su regla (left:72px) le ganaba al centrado: la barra se corría a la izquierda */
+ #flow:has(#flBack:not([hidden])) .ob-top{left:50%}
  .pv[data-mode=q] .pv-rumbo{left:calc(50% - 260px)}
  .ob-s{top:calc(var(--pv-top) + 196px)}
  .ob-map-s{max-height:46vh}
@@ -4642,7 +4644,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .ob-zr{stroke:#14323F}
 .ob-pin{pointer-events:none}
 .ob-pin circle{stroke:#fff;stroke-width:3.5}
-.ob-pin.is-live circle{fill:#1C5FC0}
+.ob-pin.is-job circle{fill:#1C5FC0}
 .ob-pin.is-go circle{fill:#5A3FB8}
 .ob-pin svg{overflow:visible}
 .ob-pin path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -4653,7 +4655,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .ob-sum{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px 8px 8px;border:1.5px solid var(--line-2,rgba(20,50,63,.16));border-radius:14px;background:var(--surface,#FFFBF2);color:var(--ink);font:600 15px/1.25 var(--ff);text-align:left;cursor:pointer}
 .ob-sum b{font-weight:800}
 .ob-sum i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
-.ob-sum i.is-live{background:#2F80ED}.ob-sum i.is-go{background:#7B5CE0}
+.ob-sum i.is-job{background:#2F80ED}.ob-sum i.is-go{background:#7B5CE0}
 .ob-sum i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ob-sum.is-on{border-color:currentColor;box-shadow:0 0 0 2px color-mix(in srgb,#2F80ED 25%,transparent)}
 .ob-sum.is-on[data-m="go"]{box-shadow:0 0 0 2px color-mix(in srgb,#7B5CE0 30%,transparent)}
@@ -4681,8 +4683,8 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .lw-tab span{display:grid;gap:2px;min-width:0}
 .lw-tab b{font:800 14px/1.12 var(--ff)}
 .lw-tab small{font:600 12.5px/1.2 var(--ff);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.lw-tab.is-live[aria-selected="true"]{border-color:#D9473A;background:#FFF1EE}
-.lw-tab.is-live[aria-selected="true"] i{background:#E04B3A}
+.lw-tab.is-job[aria-selected="true"]{border-color:#D9473A;background:#FFF1EE}
+.lw-tab.is-job[aria-selected="true"] i{background:#E04B3A}
 .lw-tab.is-go[aria-selected="true"]{border-color:#6E55D6;background:#F3F0FF}
 .lw-tab.is-go[aria-selected="true"] i{background:#7B5CE0}
 .lw-tab[aria-selected="true"] i svg{stroke:#fff}
@@ -4719,12 +4721,12 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .lw-glow{fill:url(#lwGl)}
 .lw-psh{fill:#14323F;opacity:.28}
 .lw-pd{stroke-width:2.4;stroke-linejoin:round}
-.lw-pin.is-live .lw-pd{fill:#E04B3A;stroke:#8E2219}
+.lw-pin.is-job .lw-pd{fill:#E04B3A;stroke:#8E2219}
 .lw-pin.is-go .lw-pd{fill:#7B5CE0;stroke:#43309A}
 .lw-pin.is-go .lw-glow{opacity:.6}
 .lw-pi{fill:#fff}
 .lw-pic path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.lw-pin.is-live .lw-pic path{stroke:#C23A2A}.lw-pin.is-go .lw-pic path{stroke:#5E43C4}
+.lw-pin.is-job .lw-pic path{stroke:#C23A2A}.lw-pin.is-go .lw-pic path{stroke:#5E43C4}
 .lw-ps{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.55}
 .lw-pin.drop .lw-pb{transform-box:fill-box;transform-origin:50% 100%;animation:lwDrop .55s cubic-bezier(.3,1.5,.5,1) both}
 .lw-pin.drop .lw-psh{transform-box:fill-box;transform-origin:center;animation:lwSh .55s ease-out both}
@@ -4735,7 +4737,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .lw-tip::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0;border-radius:0 0 3px 0}
 .lw-tip b{font:800 17px/1.1 var(--ff)}
 .lw-tip small{font:700 12.5px/1.1 var(--ff);color:#5B6B70}
-.lw-tip.is-live small{color:#C23A2A}.lw-tip.is-go small{color:#5E43C4}
+.lw-tip.is-job small{color:#C23A2A}.lw-tip.is-go small{color:#5E43C4}
 .lw-tip.in{animation:lwTip .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes lwTip{from{opacity:0;scale:.7;transform-origin:50% 100%}}
 .lw .ob-zoom{position:absolute;left:8px;top:8px;bottom:auto;width:27%;z-index:2;padding:4px;border-radius:14px;background:rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(20,50,63,.2);display:grid;gap:2px}
@@ -4747,7 +4749,7 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  :root:not([data-theme=light]) .lw-cl{opacity:.25}
  :root:not([data-theme=light]) .lw-plane{background:radial-gradient(120% 60% at 50% 0,#3E7DA6 0,#245E89 45%,#17476C 100%)}
  :root:not([data-theme=light]) .lw-plane::after{background:linear-gradient(rgba(70,110,140,.7),rgba(70,110,140,0))}
- :root:not([data-theme=light]) .lw-tab.is-live[aria-selected="true"]{background:#3A2422}
+ :root:not([data-theme=light]) .lw-tab.is-job[aria-selected="true"]{background:#3A2422}
  :root:not([data-theme=light]) .lw-tab.is-go[aria-selected="true"]{background:#2A2546}
  :root:not([data-theme=light]) .lw .ob-zoom{background:rgba(20,40,54,.9)}
  :root:not([data-theme=light]) .lw .ob-zoom small{color:#C9D6DC}}
@@ -4756,12 +4758,102 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 :root[data-theme=dark] .lw-cl{opacity:.25}
 :root[data-theme=dark] .lw-plane{background:radial-gradient(120% 60% at 50% 0,#3E7DA6 0,#245E89 45%,#17476C 100%)}
 :root[data-theme=dark] .lw-plane::after{background:linear-gradient(rgba(70,110,140,.7),rgba(70,110,140,0))}
-:root[data-theme=dark] .lw-tab.is-live[aria-selected="true"]{background:#3A2422}
+:root[data-theme=dark] .lw-tab.is-job[aria-selected="true"]{background:#3A2422}
 :root[data-theme=dark] .lw-tab.is-go[aria-selected="true"]{background:#2A2546}
 :root[data-theme=dark] .lw .ob-zoom{background:rgba(20,40,54,.9)}
 :root[data-theme=dark] .lw .ob-zoom small{color:#C9D6DC}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lw .ob-st:not(.on):not(.go){fill:#86B36C;stroke:#5F8E4A}:root:not([data-theme=light]) .lw-cty path{fill:#A9BE97;stroke:#8DA27B}}
 :root[data-theme=dark] .lw .ob-st:not(.on):not(.go){fill:#86B36C;stroke:#5F8E4A}:root[data-theme=dark] .lw-cty path{fill:#A9BE97;stroke:#8DA27B}
+
+/* ===== v135: «Tus lugares» a pantalla completa — el pasaporte te sube al cielo =====
+   El cielo y el mundo ocupan toda la pantalla; arriba Rumbo y las dos pestañas (estudiar / trabajar), abajo el buscador y
+   el botón sobre un degradado. El plano del mapa lo dimensiona fit() (ancho y --hz, la altura del horizonte) y se arrastra
+   de lado con --px. Al entrar, unas nubes tapan todo y se abren mientras el mundo sube. */
+.pv[data-k=e]{background:linear-gradient(#8CC8EC,#CFEAF7 46%,#EAF6FB)}
+.ob-s[data-k=e]{top:0;overflow:hidden;padding:0}
+.ob-s[data-k=e] .ob-in{max-width:none;min-height:0;height:100%;margin:0;position:relative}
+.ob-s[data-k=e] .lw{position:absolute;inset:0;height:auto;margin:0;border-radius:0;box-shadow:none;--hz:34vh;
+ background:linear-gradient(#86C3EA 0,#BCE0F4 calc(var(--hz) - 40px),#E6F5FB calc(var(--hz) + 30px));perspective:1200px;perspective-origin:50% var(--hz);touch-action:none;user-select:none;-webkit-user-select:none}
+.ob-s[data-k=e] .lw-sky{inset:0 0 auto;height:var(--hz)}
+.ob-s[data-k=e] .lw-sun{right:9%;top:auto;bottom:34px;width:40px;height:40px}
+.ob-s[data-k=e] .lw-cl.c1{top:auto;bottom:22px;left:14%}.ob-s[data-k=e] .lw-cl.c2{top:auto;bottom:58px;left:58%}.ob-s[data-k=e] .lw-cl.c3{top:auto;bottom:10px;left:70%}
+.ob-s[data-k=e] .lw-plane{left:50%;right:auto;top:var(--hz);width:116%;height:150%;aspect-ratio:auto;transform:translateX(-50%) rotateX(32deg);transform-origin:50% 0;border-radius:50% 50% 0 0/90px 90px 0 0}
+.ob-s[data-k=e] .lw-svg{right:auto;bottom:auto;transform:translate(var(--px,0),var(--py,0));will-change:transform;touch-action:none}
+.ob-s[data-k=e] .lw-svg.glide{transition:transform .45s cubic-bezier(.25,.8,.3,1)}
+/* pestañas: flotan sobre el cielo, debajo de Rumbo */
+.ob-s[data-k=e] .lw-tabs{position:absolute;z-index:5;left:calc(14px + var(--sal));right:calc(14px + var(--sar));top:calc(var(--pv-top) + 204px);max-width:540px;margin:0 auto}
+.ob-s[data-k=e] .lw-tab{background:rgba(255,253,247,.94);box-shadow:0 6px 16px -8px rgba(20,50,63,.45);min-height:58px}
+.ob-s[data-k=e] .lw-tab[aria-selected=false]{border-color:transparent}
+/* abajo: buscador y botón sobre un degradado del color de la app */
+.lw-dock{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:34px calc(16px + var(--sar)) calc(12px + var(--sab)) calc(16px + var(--sal));
+ background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),color-mix(in srgb,var(--bg) 88%,transparent) 34px,var(--bg));pointer-events:none}
+.lw-dock>*{pointer-events:auto;max-width:540px;margin-left:auto;margin-right:auto}
+.lw-dock .ob-find{position:relative;margin:0 auto 8px}
+.lw-dock .ob-field{min-height:46px;border-width:1.5px}
+.lw-dock .ob-res{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin:0;padding:4px 10px;border-radius:14px;background:var(--surface,#FFFBF2);box-shadow:0 10px 26px -10px rgba(20,50,63,.45)}
+.lw-dock .ob-res:empty{display:none}
+.lw-dock .ob-rs:last-child{border-bottom:0}
+.lw-dock .ob-rs[aria-pressed=true]::after{content:"✓";font:800 15px/1 var(--ff);color:#5E43C4}
+.lw-dock .ob-none{margin:6px 0}
+.lw-dock .ob-act{position:static;margin:0 auto;padding:0;background:none}
+/* «Centro»: el recuadro plano de los estados chiquitos, arriba del buscador */
+.ob-s[data-k=e] .lw .ob-zoom{top:auto;left:calc(12px + var(--sal));bottom:calc(150px + var(--sab));width:min(31%,168px);z-index:4}
+/* lo que tienes en la pestaña abierta se ve fuerte; lo de la otra, apenas */
+.lw .ob-st.go,.lw .ob-st.job,.lw .ob-ct.go,.lw .ob-ct.job{fill:#A2CE84;stroke:#82B565}
+.lw[data-m=go] .ob-st.go,.lw[data-m=go] .ob-st.go:hover,.lw[data-m=go] .ob-ct.go{fill:#C8BEF7;stroke:#6E55D6}
+.lw[data-m=job] .ob-st.job,.lw[data-m=job] .ob-st.job:hover,.lw[data-m=job] .ob-ct.job{fill:#F6C2B6;stroke:#D9473A}
+.lw[data-m=go] .ob-st.job:not(.go),.lw[data-m=go] .ob-ct.job:not(.go){fill:#C9D9B3}
+.lw[data-m=job] .ob-st.go:not(.job),.lw[data-m=job] .ob-ct.go:not(.job){fill:#C9D9B3}
+.lw .ob-ct{cursor:pointer;transition:fill .25s}
+@media (hover:hover){.lw .ob-ct:not(.go):not(.job):hover{fill:#DCE9CD}}
+.lw-pin.is-back{opacity:.55}
+.lw-pin.is-back .lw-pb{transform-box:fill-box;transform-origin:50% 100%;scale:.72}
+.lw-pin.is-back .lw-glow{display:none}
+/* el viaje: nubes que tapan la pantalla y se abren mientras el mundo sube */
+.lw-fog{position:absolute;inset:0;z-index:6;pointer-events:none;display:none}
+.lw.up .lw-fog{display:block}
+.lw-fog i{position:absolute;width:90vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,rgba(255,255,255,.9) 78%,rgba(255,255,255,0));animation:lwFog 1.05s cubic-bezier(.5,0,.6,1) .05s forwards}
+.lw-fog i:nth-child(1){left:-40vmax;top:-20vmax;--fx:-60vmax;--fy:-20vmax}
+.lw-fog i:nth-child(2){right:-40vmax;top:-10vmax;--fx:60vmax;--fy:-25vmax}
+.lw-fog i:nth-child(3){left:-35vmax;bottom:-25vmax;--fx:-55vmax;--fy:25vmax}
+.lw-fog i:nth-child(4){right:-35vmax;bottom:-20vmax;--fx:60vmax;--fy:30vmax}
+@keyframes lwFog{0%{translate:0 0;opacity:1}70%{opacity:1}100%{translate:var(--fx) var(--fy);opacity:0}}
+.lw.up .lw-plane{animation:lwRise 1.1s cubic-bezier(.2,.75,.25,1) both}
+@keyframes lwRise{from{translate:0 34vh;opacity:.2}to{translate:0 0;opacity:1}}
+.lw.up .lw-sun{animation:lwSun 1.1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes lwSun{from{translate:0 60px;opacity:0}}
+.ob-s[data-k=e] .lw-tabs,.ob-s[data-k=e] .lw-dock{animation:lwUi .5s cubic-bezier(.2,.8,.3,1) .55s both}
+@keyframes lwUi{from{opacity:0;translate:0 10px}}
+@media (prefers-reduced-motion:reduce){.lw-fog{display:none!important}.lw.up .lw-plane,.lw.up .lw-sun,.ob-s[data-k=e] .lw-tabs,.ob-s[data-k=e] .lw-dock{animation:none!important}.ob-s[data-k=e] .lw-plane.glide{transition:none}}
+@media (min-width:900px){.ob-s[data-k=e] .lw-tabs{top:calc(var(--pv-top) + 200px)}.ob-s[data-k=e] .lw .ob-zoom{width:180px}}
+@media (max-height:700px){.ob-s[data-k=e] .lw-tabs{top:calc(var(--pv-top) + 158px)}.ob-s[data-k=e] .lw-tab{min-height:50px;padding:6px 9px}.ob-s[data-k=e] .lw-tab small{-webkit-line-clamp:1}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pv[data-k=e]{background:linear-gradient(#173A5A,#2A5677 46%,#3F6E8C)}
+ :root:not([data-theme=light]) .ob-s[data-k=e] .lw{background:linear-gradient(#173A5A 0,#2A5677 calc(var(--hz) - 40px),#3F6E8C calc(var(--hz) + 30px))}
+ :root:not([data-theme=light]) .ob-s[data-k=e] .lw-tab{background:rgba(20,34,44,.94)}
+ :root:not([data-theme=light]) .lw-fog i{background:radial-gradient(closest-side,#5F7F96 62%,rgba(95,127,150,.9) 78%,rgba(95,127,150,0))}
+ :root:not([data-theme=light]) .lw .ob-ct:not(.go):not(.job){fill:#A9BE97}}
+:root[data-theme=dark] .pv[data-k=e]{background:linear-gradient(#173A5A,#2A5677 46%,#3F6E8C)}
+:root[data-theme=dark] .ob-s[data-k=e] .lw{background:linear-gradient(#173A5A 0,#2A5677 calc(var(--hz) - 40px),#3F6E8C calc(var(--hz) + 30px))}
+:root[data-theme=dark] .ob-s[data-k=e] .lw-tab{background:rgba(20,34,44,.94)}
+:root[data-theme=dark] .lw-fog i{background:radial-gradient(closest-side,#5F7F96 62%,rgba(95,127,150,.9) 78%,rgba(95,127,150,0))}
+:root[data-theme=dark] .lw .ob-ct:not(.go):not(.job){fill:#A9BE97}
+.pv[data-k=e] .pv-sc .pv-saved{bottom:calc(168px + var(--sab))}
+.lw-tip::after{left:var(--ax,50%)}
+
+/* v135: el guante que abre el pasaporte sigue la orilla de la tapa (mismas marcas de tiempo que el giro) */
+.pj-cv{animation:pjOpen2 .95s linear .9s both}
+@keyframes pjOpen2{0%{transform:rotateY(0)}14%{transform:rotateY(-10deg)}21.2%{transform:rotateY(-12.8deg)}28.3%{transform:rotateY(-21.1deg)}35.5%{transform:rotateY(-34.3deg)}42.7%{transform:rotateY(-51.5deg)}49.8%{transform:rotateY(-71.5deg)}57.0%{transform:rotateY(-93.0deg)}64.2%{transform:rotateY(-114.5deg)}71.3%{transform:rotateY(-134.5deg)}78.5%{transform:rotateY(-151.7deg)}85.7%{transform:rotateY(-164.9deg)}92.8%{transform:rotateY(-173.2deg)}100.0%{transform:rotateY(-176.0deg)}}
+.pj-hand{right:auto;left:calc(100% - var(--bw)*.26);top:41%;width:calc(var(--bw)*.52);transform-origin:20% 50%;z-index:3;animation:pjHandIn .55s cubic-bezier(.25,.9,.35,1) .25s both,pjHandF .95s linear .9s both,pjHandOut .4s ease-in 1.85s forwards;filter:drop-shadow(0 5px 5px rgba(20,40,60,.22))}
+.pj-hand .pjg{display:block;width:100%;height:auto;overflow:visible}
+.pj-hand .pjg-c{display:none}.pj-hand.grip .pjg-c{display:inline}.pj-hand.grip .pjg-o{display:none}
+@keyframes pjHandIn{from{transform:translate(120%,30%) rotate(14deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+@keyframes pjHandF{0%{translate:0 0;scale:1}14%{translate:calc(var(--bw)*-.02) -3px;scale:1}21.2%{translate:calc(var(--bw)*-0.025) -5.2px;scale:1.040}28.3%{translate:calc(var(--bw)*-0.067) -6.6px;scale:1.065}35.5%{translate:calc(var(--bw)*-0.174) -8.6px;scale:1.101}42.7%{translate:calc(var(--bw)*-0.377) -10.8px;scale:1.141}49.8%{translate:calc(var(--bw)*-0.683) -12.5px;scale:1.171}57.0%{translate:calc(var(--bw)*-1.052) -13.0px;scale:1.180}64.2%{translate:calc(var(--bw)*-1.414) -12.1px;scale:1.164}71.3%{translate:calc(var(--bw)*-1.701) -10.1px;scale:1.128}78.5%{translate:calc(var(--bw)*-1.880) -7.7px;scale:1.085}85.7%{translate:calc(var(--bw)*-1.965) -5.6px;scale:1.047}92.8%{translate:calc(var(--bw)*-1.993) -4.2px;scale:1.021}100.0%{translate:calc(var(--bw)*-1.998) -3.7px;scale:1.013}}
+@keyframes pjHandOut{to{opacity:0;transform:translate(-20%,-60%) rotate(-10deg)}}
+.pj-fr{animation:pjOff 0s linear 1.43s forwards}.pj-in{animation:pjOn 0s linear 1.43s forwards}
+.pj.out .pj-fr{animation:none}
+
+/* v135: el mapa se funde con el mar en sus orillas (en pantallas anchas la tierra se cortaba en línea recta al terminar el dibujo) */
+.ob-s[data-k=e] .lw-svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -6088,10 +6180,17 @@ img.sy-sp.sy-off{animation-play-state:paused}
 /* v129: Rumbo sentado en el tapete: baja el cuerpo y las botas quedan por delante, un poco abiertas */
 .cb-rb.pf-stage{will-change:translate}
 .cb-rb .rb svg{transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
-.cb-rb .rb.sit svg{translate:0 9%}
+.cb-rb .rb.sit svg{translate:0 7%}
 .cb-rb .rb .rk-legL,.cb-rb .rb .rk-legR{transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
-.cb-rb .rb.sit .rk-legL{translate:-4px -6px}
-.cb-rb .rb.sit .rk-legR{translate:4px -6px}
+/* v135: sentado de verdad: el cuerpo baja hasta el piso y las piernas salen hacia ti, así que se ven las suelas
+   (antes solo subían los pies y parecía que se agachaba) */
+.rk-sole{opacity:0;transition:opacity .12s .1s}
+.rk-foot{transition:opacity .12s .1s}
+.cb-rb .rb.sit .rk-foot{opacity:0}
+.cb-rb .rb.sit .rk-sole{opacity:1}
+.cb-rb .rb.sit .rk-legL{translate:-2% -5%}
+.cb-rb .rb.sit .rk-legR{translate:2% -5%}
+.cb-rb.pf-stage,.cb-rb.pf-stage *{pointer-events:none!important}
 @media (prefers-reduced-motion:reduce){.cb-rb .rb.sit svg{translate:none}}
 /*@iso-css-fin*/
 </style>
@@ -6514,7 +6613,7 @@ var S=blankState();
 function OBJ(x,d){return x&&typeof x==="object"&&!Array.isArray(x)?x:(d===undefined?{}:d)}
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);S.interests=Array.isArray(p.interests)?p.interests.filter(function(x){return typeof x==="string"}):[];S.custom=(Array.isArray(p.custom)?p.custom:[]).filter(function(w){return typeof w==="string"}).map(function(w){return w.replace(/\s+/g," ").trim()}).filter(function(w,i,a){return w.length>1&&a.findIndex(function(x){return topicKey(x)===topicKey(w)})===i});S.res=OBJ(p.res);S.rate=OBJ(p.rate);S.seen=OBJ(p.seen);S.st=OBJ(p.st);S.chest=OBJ(p.chest);S.at=p.at||null;S.edo=typeof p.edo==="string"?p.edo:null;S.nick=typeof p.nick==="string"?p.nick.slice(0,20):"";S.grado=typeof p.grado==="string"?p.grado:null;S.edad=typeof p.edad==="number"&&p.edad>0&&p.edad<100?p.edad:null;S.meta=OBJ(p.meta,null);S.flow=typeof p.flow==="string"?p.flow:null;S.stp=OBJ(p.stp);S.pk=p.pk?1:0;
  /* mapa personal: quien ya tenía avance con el mapa completo conserva sus carreras con avance como elegidas y ve una vez la pantalla de elección */
- S.skin=typeof p.skin==="string"?p.skin:null;S.days=Array.isArray(p.days)?p.days.filter(function(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x)}).slice(-60):[];S.dia=p.dia&&typeof p.dia==="object"?p.dia:{};S.edoGo=Array.isArray(p.edoGo)?p.edoGo.filter(function(x){return typeof x==="string"&&/^[A-Z]{3}$/.test(x)}).slice(0,32):[];S.door=p.door&&typeof p.door==="object"?p.door:{};S.chest=p.chest&&typeof p.chest==="object"?p.chest:(S.chest||{});["les","int","auto","ver","lp","bet","mig","skw"].forEach(function(k){S[k]=p[k]&&typeof p[k]==="object"?p[k]:{}});S.ip=Array.isArray(p.ip)?p.ip:[];S.ipd=p.ipd&&typeof p.ipd.a==="string"?p.ipd:null;S.pick=Array.isArray(p.pick)?p.pick.filter(function(id,i,a){return byId[id]&&a.indexOf(id)===i}):C.filter(function(c){return S.res[c.id]||S.rate[c.id]!=null||(S.st[c.id]&&S.st[c.id].hace)}).map(function(c){return c.id})}}catch(e){}
+ S.skin=typeof p.skin==="string"?p.skin:null;S.days=Array.isArray(p.days)?p.days.filter(function(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x)}).slice(-60):[];S.dia=p.dia&&typeof p.dia==="object"?p.dia:{};S.edoGo=Array.isArray(p.edoGo)?p.edoGo.filter(function(x){return typeof x==="string"&&/^[A-Z]{3}$/.test(x)}).slice(0,32):[];S.edoJob=Array.isArray(p.edoJob)?p.edoJob.filter(function(x){return typeof x==="string"&&/^[A-Z]{3}$/.test(x)}).slice(0,32):[];S.door=p.door&&typeof p.door==="object"?p.door:{};S.chest=p.chest&&typeof p.chest==="object"?p.chest:(S.chest||{});["les","int","auto","ver","lp","bet","mig","skw"].forEach(function(k){S[k]=p[k]&&typeof p[k]==="object"?p[k]:{}});S.ip=Array.isArray(p.ip)?p.ip:[];S.ipd=p.ipd&&typeof p.ipd.a==="string"?p.ipd:null;S.pick=Array.isArray(p.pick)?p.pick.filter(function(id,i,a){return byId[id]&&a.indexOf(id)===i}):C.filter(function(c){return S.res[c.id]||S.rate[c.id]!=null||(S.st[c.id]&&S.st[c.id].hace)}).map(function(c){return c.id})}}catch(e){}
 S.interests=S.interests.filter(function(id){return LAB[id]});
 /* si el navegador no deja guardar (modo privado estricto, almacenamiento lleno), se avisa una sola vez */
 var saveWarned=false;
@@ -7663,6 +7762,10 @@ function hintSeen(){try{return localStorage.getItem("vocatlas_hint")==="1"}catch
 box.addEventListener("pointerdown",function(e){
  if(e.target.closest(".zoom,.clar,.walkbar,.stick,.actbtn,.addc"))return;
  stopAnim();
+ /* v135: un dedo nuevo que empieza solo (isPrimary) borra los que se quedaron «puestos» sin su pointerup: en Safari a veces
+    no llega el soltar (algo se abre encima) y el mapa creía que seguía un dedo: el siguiente toque contaba como pellizco y
+    __mapMv se quedaba prendido para siempre, con Rumbo congelado */
+ if(e.isPrimary&&ptrs.size){ptrs.clear();lastD=0;down=null}
  try{box.setPointerCapture(e.pointerId)}catch(err){}
  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===1){down={t:e.target,x:e.clientX,y:e.clientY,moved:false,pinch:false};vel={x:0,y:0,t:performance.now()}}
@@ -7718,6 +7821,7 @@ box.addEventListener("pointerup",endPtr);
 $("#mlayer").addEventListener("keydown",function(e){var gh=e.target.closest&&e.target.closest(".ghost");if(gh&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPicker("edit",gh.getAttribute("data-a"));return}var g=e.target.closest&&e.target.closest(".mpin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();goTo(g.getAttribute("data-id"))}});
 $("#mlayer").addEventListener("focusin",function(e){var g=e.target.closest&&e.target.closest(".mpin");if(!g||!KBD)return;var c=byId[g.getAttribute("data-id")],n=NODES[c.id],f=framing(n[0],n[1]-30,Math.max(view.s,.85));animView(f.s,f.tx,f.ty,T.med)});
 box.addEventListener("pointercancel",endPtr);
+box.addEventListener("lostpointercapture",endPtr);
 box.addEventListener("wheel",function(e){
  e.preventDefault();hideHint();
  var r=boxR(),dy=e.deltaY*(e.deltaMode===1?33:1);
@@ -8254,7 +8358,12 @@ var EDOS=[
 var EDO_NONE="no";
 function normQ(t){return String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim()}
 function edoById(id){for(var i=0;i<EDOS.length;i++)if(EDOS[i].id===id)return EDOS[i];return null}
-function edoName(){var e=edoById(S.edo);return e?e.n:""}
+/* v135: nombre corto de un lugar del pasaporte: estado de México o país vecino (los del mapa de «Tus lugares») */
+function lugarN(id){var e=edoById(id);if(e)return id==="CMX"?"CDMX":e.n;var v=typeof CAT!=="undefined"&&CAT.mxv&&CAT.mxv.p&&CAT.mxv.p[id];return v?v.n:""}
+/* v135: el estado que manda para escuelas y becas: primero donde quieres estudiar (si ahí hay escuelas), luego donde vives
+   (dato viejo: el pasaporte ya no lo pregunta) y luego cualquier estado de México donde quieras estudiar */
+function edoMain(){var g=(S.edoGo||[]).filter(function(x){return !!edoById(x)});for(var i=0;i<g.length;i++)if(edoOk(g[i]))return g[i];if(S.edo&&S.edo!==EDO_NONE&&edoById(S.edo))return S.edo;return g[0]||null}
+function edoName(){var e=edoById(edoMain());return e?e.n:""}
 /* cada palabra escrita debe ser el inicio de alguna palabra del nombre o de un alias */
 function edoSearch(q){
  var w=normQ(q).split(" ").filter(function(x){return x&&x!=="de"&&x!=="del"&&x!=="la"});
@@ -8302,8 +8411,8 @@ function yoMeta(){
  }
  pr=Math.max(0,Math.min(1,pr));
  var where;
- if(S.edo&&S.edo!==EDO_NONE){
-  var of=ofertaEn(S.edo);
+ if(edoMain()){
+  var of=ofertaEn(edoMain());
   where=(of.unis.length||of.becas.length)?'':'<h3>Pronto habrá opciones en '+esc(en)+'</h3><p>Estamos reuniendo universidades y becas de tu estado con fuentes oficiales. Aquí aparecerán en cuanto estén listas.</p>';
  }else if(S.edo===EDO_NONE)where='<h3>Universidades y becas</h3><p>Pronto.</p>';
  else where='<h3>Universidades y becas</h3><p>Pronto, para tu estado.</p>';
@@ -8670,7 +8779,7 @@ function ppUpd(){
  if(!PP)return;
  ppSet("ppN",S.nick);ppSet("ppG",gradoName(S.grado));
  ppSet("ppA",typeof S.edad==="number"?S.edad+" años":S.edad==="no"?"Prefiero no decirlo":"");
- ppSet("ppE",(edoName()||(S.edo===EDO_NONE?"Otro estado":""))+((S.edoGo||[]).length?" · estudiar en "+S.edoGo.map(function(e){var o=edoById(e);return e==="CMX"?"CDMX":o?o.n:e}).join(", "):""));
+ ppSet("ppE",(function(){var g=(S.edoGo||[]).map(lugarN).filter(Boolean).join(", "),j=(S.edoJob||[]).map(lugarN).filter(Boolean).join(", ");return (g?"Estudiar en "+g:"")+(g&&j?" · ":"")+(j?"Trabajar en "+j:"")||edoName()})());
  var ok=nickOk(S.nick)&&!!S.grado,st=$("#ppS");
  if(st&&ok!==st.classList.contains("on")){st.classList.toggle("on",ok);if(ok)mood(SCRB,"happy","jump")}
 }
@@ -9468,7 +9577,16 @@ var RUMBO=(function(){
    '<ellipse cx="'+Q(-5.6)+'" cy="92.4" rx="2.9" ry="1.5" transform="rotate('+(side<0?-14:14)+' '+Q(-5.6)+' 92.4)" fill="#fff" opacity=".26"/>'+
    '<path d="M'+Q(-2.1)+' 87.2L'+Q(1.5)+' 89.4M'+Q(1.5)+' 87.2L'+Q(-2.1)+' 89.4M'+Q(-2.4)+' 89.6L'+Q(1.2)+' 91.6M'+Q(1.2)+' 89.6L'+Q(-2.4)+' 91.6" stroke="'+FUR_INK+'" stroke-width=".9" stroke-linecap="round"/>';
   /* v129: sin piernas ni borde de algodón: solo la bota, un poco más arriba, metida bajo el cuerpo (como las manos sueltas) */
-  return grp(cls,hx,74.8,grp("rk-knee"+L,hx,81,grp("rk-ft"+L,hx,88.4,'<g transform="translate(0 -3.4)">'+foot+'</g>')))}
+  /* v135: la suela, para cuando se sienta con las piernas hacia ti: se ve la planta del tenis (punta ancha arriba, tacón abajo),
+     con el borde del color de la bota, el dibujo de la suela y el tacón separado. Escondida hasta que .rb.sit la muestra. */
+  var sx=+Q(-1.6),sk=side<0?-1:1,T=function(x,y){return (sx+x*sk).toFixed(2)+' '+y.toFixed(2)},SS=rbShade(SSOLE,.28);
+  var sole='<g class="rk-sole" transform="rotate('+(side<0?-16:16)+' '+sx.toFixed(2)+' 93)">'+
+   '<path d="M'+T(-6.6,88.4)+'C'+T(-7.4,82.6)+' '+T(6.4,81.8)+' '+T(6.4,87.6)+'C'+T(6.4,91.4)+' '+T(4.6,94.4)+' '+T(4.4,97.4)+'C'+T(4.2,101.8)+' '+T(-4.8,101.8)+' '+T(-5,97.6)+'C'+T(-5.2,94.4)+' '+T(-6.2,91.6)+' '+T(-6.6,88.4)+'Z" fill="'+SBOOT+'"'+sl(1.2)+'/>'+
+   '<path d="M'+T(-5.2,88.6)+'C'+T(-5.8,84.2)+' '+T(5,83.6)+' '+T(5,88)+'C'+T(5,91.2)+' '+T(3.4,93.6)+' '+T(3.2,95.4)+'L'+T(-3.8,95.4)+'C'+T(-4,93.6)+' '+T(-4.8,91.4)+' '+T(-5.2,88.6)+'Z" fill="'+SSOLE+'"/>'+
+   '<path d="M'+T(-3.6,96.6)+'L'+T(3,96.6)+'C'+T(3,100)+' '+T(-3.6,100)+' '+T(-3.6,96.6)+'Z" fill="'+SSOLE+'"/>'+
+   '<path d="M'+T(-3.6,86.2)+'L'+T(3.4,86.2)+'M'+T(-4.4,88.4)+'L'+T(4.2,88.4)+'M'+T(-4.2,90.6)+'L'+T(3.6,90.6)+'M'+T(-3.6,92.8)+'L'+T(2.8,92.8)+'M'+T(-2.2,98.2)+'L'+T(1.6,98.2)+'" stroke="'+SS+'" stroke-width=".85" stroke-linecap="round"/>'+
+   '<path d="M'+T(-4.6,87)+'Q'+T(-4.4,84.6)+' '+T(-1.8,84.2)+'" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".55"/></g>';
+  return grp(cls,hx,74.8,grp("rk-knee"+L,hx,81,grp("rk-ft"+L,hx,88.4,'<g class="rk-foot" transform="translate(0 -3.4)">'+foot+'</g>'+sole)))}
  /* cara de Rumbo (modelo T): la referencia cara-rumbo.svg usada tal cual (CARA, la inyecta build.py).
     Sus subtrazos se reparten en piezas sin cambiar su forma: el ojo izquierdo y la sonrisa vienen unidos en el dibujo,
     así que se separan con dos recortes complementarios. Cada pieza tiene su pivote en su centro (coordenadas de la referencia). */
@@ -9907,13 +10025,18 @@ var RUMBO=(function(){
     if(window.__mapMv){if(st.inMap==null)st.inMap=!!(svg.closest&&svg.closest("#mapbox"));if(st.inMap&&!svg.parentNode.classList.contains("walk"))continue}
     /* el Rumbo de la avioneta en 3D no copia el dibujo plano: no hace falta moverlo */
     if(st.p3==null){var pr=svg.parentNode;st.p3=!!(pr&&pr.closest&&pr.closest('.tw-pilot'))}if(st.p3&&svg.parentNode.classList.contains('is-3d'))continue;
-    step(svg,st,dt,rm,now)}
+    /* v135: si un Rumbo falla en un cuadro, los demás siguen y el ciclo no se rompe (antes un error paraba la animación
+       de todos hasta el siguiente arranque, cada 600 ms: se veía trabado) */
+    try{step(svg,st,dt,rm,now)}catch(err){if(!st.errd){st.errd=1;try{console.warn("rumbo",err)}catch(x){}}}}
    if(any)raf=requestAnimationFrame(frame);
   }
   function go(){if(!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}}
   document.addEventListener("visibilitychange",go);
   /* registra los Rumbo que aparecen después */
-  setInterval(function(){for(var i=0;i<list.length;i++)if(!ST.get(list[i]))init(list[i]);go()},600);
+  /* v135: y se revisa a mano si un Rumbo marcado «no se ve» ya se ve: el IntersectionObserver a veces no avisa cuando el mapa
+     vuelve de estar oculto (content-visibility) y el Rumbo del mapa se quedaba congelado segundos o hasta que lo movías */
+  setInterval(function(){var W=innerWidth,H=innerHeight;for(var i=0;i<list.length;i++){var s=list[i];if(!ST.get(s))init(s);
+    if(VIS.get(s)===false){var r=s.getBoundingClientRect();if(r.width>0&&r.bottom>0&&r.right>0&&r.top<H&&r.left<W)VIS.set(s,true)}}go()},600);
   /* biblioteca de poses de mano: c curvatura de [pulgar, índice, medio, anular] (0 recto, 1 doblado), s apertura, t ángulo del pulgar, v vista (1 palma, −1 dorso) */
   var HPOSE={relajada:{c:[.14,.22,.3,.4],s:.98,t:-62,v:-1},saludo:{c:[0,0,0,0],s:1.25,t:-74,v:1,w:-6},"señalar":{c:[.7,0,1,1],s:.9,t:-20,v:-1},pulgar:{c:[0,1,1,1],s:.8,t:-92,v:1,r:82},
    "puño":{c:[.6,1,1,1],s:.8,t:-24,v:-1},paz:{c:[.7,0,0,1],s:1.7,t:-22,v:1},uno:{c:[.7,0,1,1],s:.9,t:-20,v:1},dos:{c:[.7,0,0,1],s:1.1,t:-20,v:1},tres:{c:[.7,0,0,0],s:1.1,t:-20,v:1},
@@ -10408,7 +10531,7 @@ if(typeof window!=="undefined")window.__RUMBO=RUMBO;
    cada cuadro) y al caminar volteaba de lado. Para volver a prenderlo basta con R3D_ON=true. */
 var R3D_ON=false;
 (function(){if(!R3D_ON||typeof window==="undefined"||!window.WebGLRenderingContext)return;
- function go(){import("./vendor/3d/rumbo3d.js?v=fcf817b180").then(function(m){m.auto()}).catch(function(){})}
+ function go(){import("./vendor/3d/rumbo3d.js?v=2c7ca5d0a3").then(function(m){m.auto()}).catch(function(){})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
 
 /* ================= navegación: un solo botón de regresar y un historial propio =================
@@ -10574,7 +10697,11 @@ var NUBES=(function(){
  new MutationObserver(function(ms){if(t)return;for(var i=0;i<ms.length;i++){var g=ms[i].target;if(!(g.ownerSVGElement||g.tagName==="svg")){t=setTimeout(upd,60);return}}}).observe(document.documentElement,{childList:true,subtree:true});
  /* v130: lo que está en una pantalla completa encendida que no es la app (pasaporte, meta, temas) también se anima:
     el Rumbo del pasaporte abierto desde Yo quedaba congelado (sin boca ni sonrisa) porque no estaba dentro de la vista de Yo */
- window.__shown=function(el){if(!window.__top&&el&&el.closest){var sc=el.closest(".screen");if(sc&&sc.id!=="app"&&sc.classList.contains("on"))return true}var T=window.__top||(document.body.classList.contains("lp-open")?document.getElementById("plaza"):null)||window.__view;return !T||T.contains(el)}})();
+ /* v135: la capa de arriba se revisa también al usarla: una lección que se cierra quitándole «on» (sin quitarla del DOM) no
+    avisa al observador (solo ve nodos que entran o salen) y dejaba a todos los Rumbo de abajo congelados */
+ function stale(T){return !T.isConnected||(T.classList.contains("lp-lesson")&&!T.classList.contains("on"))}
+ var chk=0;
+ window.__shown=function(el){if(window.__top){var n=performance.now();if(n-chk>200){chk=n;if(stale(window.__top))upd()}}if(!window.__top&&el&&el.closest){var sc=el.closest(".screen");if(sc&&sc.id!=="app"&&sc.classList.contains("on"))return true}var T=window.__top||(document.body.classList.contains("lp-open")?document.getElementById("plaza"):null)||window.__view;return !T||T.contains(el)}})();
 
 /* ================= ilustración isométrica: biblioteca =================
    Proyección 2:1. Coordenadas del mundo (x, y en el suelo; z hacia arriba) → pantalla.
@@ -13930,7 +14057,7 @@ var SIMB=(function(){
    Con «reducir movimiento» se quedan quietos. Tocar un símbolo le da una vuelta rápida. */
 var SPIN=(function(){
  var mod=null,T=0,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches,BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
- function load(){return mod||(mod=import("./vendor/3d/sym3d.js?v=fcf817b180").catch(function(){mod=null;return null}))}
+ function load(){return mod||(mod=import("./vendor/3d/sym3d.js?v=2c7ca5d0a3").catch(function(){mod=null;return null}))}
  var NOGL=false;
  /* fuera de la pantalla no giran (no gastan) */
  var IO="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("sy-off",!e.isIntersecting)})}):null;
@@ -14605,7 +14732,7 @@ var TORRE=(function(I){
  /* los seis símbolos 3D de la carrera (media/sym), uno por unidad */
  function symKey(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return q.id+"."+q.v}return ""}
  /* símbolos 3D vivos: el motor se carga solo al abrir una espiral */
- var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){/* en teléfono y tableta quedan las imágenes fijas: el WebGL en vivo trababa la ruta */if(COARSE||!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("./vendor/3d/sym3d.js?v=fcf817b180"))).then(function(m){m.mount(host)}).catch(function(){})}
+ var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){/* en teléfono y tableta quedan las imágenes fijas: el WebGL en vivo trababa la ruta */if(COARSE||!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("./vendor/3d/sym3d.js?v=2c7ca5d0a3"))).then(function(m){m.mount(host)}).catch(function(){})}
  function symImg(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return "media/sym/"+q.id+"."+q.v+".webp"}return ""}
  function has(id){return !!byId[id]&&typeof ISO!=="undefined"}
  /* la cima: medalla de oro con rosa de los vientos (el rumbo), corona de laurel y listón del color de la carrera.
@@ -14742,7 +14869,7 @@ var TORRE=(function(I){
   '<path d="M41 77H59M50 77V86" stroke="#5B4A3A" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="77" r="2.6" fill="#E3A845" stroke="#3A3026" stroke-width="1"/></g>';
  /* Rumbo en 3D en la cabina (se ve bien desde cualquier ángulo); si no hay WebGL, queda el dibujo plano de frente */
  var RB3D=null;function drive3d(host){var pl=host.querySelector(".tw-pilot");if(typeof R3D_ON==="undefined"||!R3D_ON||!pl||!window.WebGLRenderingContext||pl.__r3)return;pl.__r3=1;
-  (RB3D||(RB3D=import("./vendor/3d/rumbo3d.js?v=fcf817b180"))).then(function(m){var r=m.mount(pl,{px:150});if(r)pl.classList.add("is-3d")}).catch(function(){})}
+  (RB3D||(RB3D=import("./vendor/3d/rumbo3d.js?v=2c7ca5d0a3"))).then(function(m){var r=m.mount(pl,{px:150});if(r)pl.classList.add("is-3d")}).catch(function(){})}
  function drive(host){setTimeout(function(){drive3d(host)},120);var rb=host.querySelector(".tw-pilot .rb");if(!rb)return;rb.classList.add("drive");rb.classList.remove("float");rb.setAttribute("data-pose-l","puño");rb.setAttribute("data-pose-r","puño");
   var root=rb.querySelector(".rk-root"),hd=rb.querySelector(".rk-handL");if(root&&hd&&!root.querySelector(".rk-wheel")){var t=document.createElementNS("http://www.w3.org/2000/svg","g");t.innerHTML=WHEEL;root.insertBefore(t.firstChild,hd)}}
  /* ---------- arma la escena ---------- */
@@ -15757,7 +15884,7 @@ function inArea(a){return C.filter(function(c){return c.area===a})}
 function areaScore(a){var sc=inArea(a).filter(function(c){return picked(c.id)}).map(function(c){return scoreOf(c.id)});if(!sc.length)return null;var mx=Math.max.apply(null,sc),mean=sc.reduce(function(x,y){return x+y},0)/sc.length;return Math.round(mx*.6+mean*.4)}
 function topCareer(){
  var best=null,bs=-1,L=MC();if(!L.length)L=C;
- L.forEach(function(c){var s=scoreOf(c.id)+(hasData(c.id)?.5:0)+AFF[c.id].aff*.01;if(s>bs){bs=s;best=c}});
+ L.forEach(function(c){var s=scoreOf(c.id)+(hasData(c.id)?.5:0)+(AFF[c.id]?AFF[c.id].aff:0)*.01;if(s>bs){bs=s;best=c}});
  return best;
 }
 function backOut(t){var c1=1.3,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}
@@ -16182,14 +16309,14 @@ window.addEventListener("load",function(){setTimeout(function(){if(typeof carPre
    Primero lo de tu estado; cada costo y requisito trae su fuente, y lo que no está confirmado lo dice. */
 var ESC_EDO={CMX:"CDMX",MOR:"Morelos",MEX:"Edomex"};
 /* lo que dice la pastilla de Escuelas: cuántas hay en tu estado, o que todavía no hay datos de tu estado */
-function escCount2(id){var d=CAT.uni.car[id],m=S.edo&&S.edo!==EDO_NONE?S.edo:null;if(!m)return d.donde.length+" opciones";var n=d.donde.filter(function(x){return x.edo.indexOf(m)>=0}).length,e=edoById(m);return n?n+" en "+(ESC_EDO[m]||(e?e.n:m)):"Pronto en "+(e?e.n:m)}
+function escCount2(id){var d=CAT.uni.car[id],m=edoMain();if(!m)return d.donde.length+" opciones";var n=d.donde.filter(function(x){return x.edo.indexOf(m)>=0}).length,e=edoById(m);return n?n+" en "+(ESC_EDO[m]||(e?e.n:m)):"Pronto en "+(e?e.n:m)}
 /* las universidades no van dentro de la página: se descargan al abrir la app (y quedan guardadas sin conexión) */
 (function(){if(!CAT.unisrc||!window.fetch)return;fetch(CAT.unisrc).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){CAT.uni=j;
  if(typeof curView!=="undefined"&&curView==="yo"&&typeof renderYo==="function")renderYo(true)}).catch(function(){})})();
 function escHas(id){return !!(CAT.uni&&CAT.uni.car&&CAT.uni.car&&CAT.uni.car[id]&&CAT.uni.car[id].donde.length)}
 function escUni(uid){var L=(CAT.uni&&CAT.uni.unis)||[];for(var i=0;i<L.length;i++)if(L[i].id===uid)return L[i];return null}
 /* tu estado, si está en la región que cubrimos */
-function escMine(){return S.edo&&ESC_EDO[S.edo]?S.edo:null}
+function escMine(){var m=edoMain();return m&&ESC_EDO[m]?m:null}
 function escLink(f){return /^https?:\/\//.test(f||"")?'<a href="'+esc(f)+'" target="_blank" rel="noopener">fuente</a>':esc(f||"")}
 /* hoja de escuelas: eliges el estado y ves solo lo de ese estado. Empieza en tu estado; si ahí todavía no hay
    escuelas verificadas, lo dice y ofrece los estados que sí tenemos (nunca inventa opciones) */
@@ -16201,7 +16328,7 @@ function escItem(x){var u=escUni(x.u);if(!u)return "";
   (u.url?'<a class="es-site" href="'+esc(u.url)+'" target="_blank" rel="noopener">Sitio oficial de '+esc(u.n)+'</a>':'')+'</details></li>'}
 function escSheet(id,edo){if(typeof PUERTAS!=="undefined"){PUERTAS.sheet("escuelas",id,edo);return}
  var c=byId[id],d=CAT.uni.car[id],has={};d.donde.forEach(function(x){x.edo.forEach(function(e){has[e]=(has[e]||0)+1})});
- var cur=edo||(S.edo&&S.edo!==EDO_NONE&&edoById(S.edo)?S.edo:(has.CMX?"CMX":Object.keys(has)[0]));
+ var cur=edo||(edoMain()||(has.CMX?"CMX":Object.keys(has)[0]));
  var list=d.donde.filter(function(x){return x.edo.indexOf(cur)>=0}).sort(function(a,b){var ua=escUni(a.u),ub=escUni(b.u);return (ua&&ua.tipo==="publica"?0:1)-(ub&&ub.tipo==="publica"?0:1)});
  var opts=EDOS.map(function(e){return '<option value="'+e.id+'"'+(e.id===cur?' selected':'')+'>'+esc(e.n)+(has[e.id]?' ('+has[e.id]+')':'')+'</option>'}).join("");
  var en=edoById(cur),h='<h3>Dónde estudiar '+esc(c.name)+'</h3><label class="es-pick"><span>Estado</span><select id="esEdo">'+opts+'</select></label>';
@@ -16217,7 +16344,7 @@ function escSheet(id,edo){if(typeof PUERTAS!=="undefined"){PUERTAS.sheet("escuel
 /* en Yo: tus carreras y cuántas opciones hay para cada una en tu estado */
 function escYo(){
  if(!CAT.uni)return "";var mine=escMine(),cs=MC().filter(function(c){return escHas(c.id)});if(!cs.length)return "";
- var h='<section class="at-sec es-yo"><div class="at-sh"><h3>Dónde estudiarlas</h3></div><p class="pf-lead">'+(mine?'Universidades en '+ESC_EDO[mine]+' para tus carreras.':'Por ahora tenemos Morelos y CDMX.'+(S.edo&&S.edo!==EDO_NONE?' Pronto llega tu estado.':' Elige tu estado abajo para ver primero lo más cerca.'))+'</p><div class="ui-card pf-list">';
+ var h='<section class="at-sec es-yo"><div class="at-sh"><h3>Dónde estudiarlas</h3></div><p class="pf-lead">'+(mine?'Universidades en '+ESC_EDO[mine]+' para tus carreras.':'Por ahora tenemos Morelos y CDMX.'+(edoMain()?' Pronto llega tu estado.':' Elige tu estado abajo para ver primero lo más cerca.'))+'</p><div class="ui-card pf-list">';
  cs.forEach(function(c){var d=CAT.uni.car[c.id],n=mine?d.donde.filter(function(x){return x.edo.indexOf(mine)>=0}).length:d.donde.length;
   h+='<button type="button" class="pf-row" data-esc="'+c.id+'"><span class="pf-row-ic" style="color:'+c.color+'">'+ico("book")+'</span><span class="pf-row-t"><b>'+esc(c.name)+'</b><span>'+(n?n+' opci'+(n===1?'ón':'ones')+(mine?' en '+ESC_EDO[mine]:''):'Sin opciones en '+ESC_EDO[mine]+'; mira CDMX')+'</span></span>'+ico("next","pf-chev")+'</button>'});
  return h+'</div></section>'}
@@ -16310,7 +16437,7 @@ var PUERTAS=(function(){
   d.donde.forEach(function(x){if(edo&&x.edo.indexOf(edo)<0)return;var u=escUni(x.u);if(!u||seenU[u.id])return;seenU[u.id]=1;out.push({u:u,x:x})});
   return out.sort(function(a,b){return (a.u.tipo==="publica"?0:1)-(b.u.tipo==="publica"?0:1)})}
  function edoNow(id){var d=CAT.uni&&CAT.uni.car&&CAT.uni.car[id];if(!d)return null;var has={};d.donde.forEach(function(x){x.edo.forEach(function(e){has[e]=1})});
-  var m=S.edo&&S.edo!==EDO_NONE?S.edo:null;return m&&has[m]?m:has.CMX?"CMX":Object.keys(has)[0]}
+  var m=edoMain();return m&&has[m]?m:has.CMX?"CMX":Object.keys(has)[0]}
  function edoName(e){var o=typeof edoById==="function"&&edoById(e);return o?o.n:(ESC_EDO[e]||e)}
  function noUni(){return '<div class="pt-empty">'+(CAT.uni?'Todavía no tenemos universidades verificadas para esta carrera. No las vamos a inventar.':'Las universidades se están descargando. Revisa tu conexión y vuelve a abrir esta puerta.')+'</div>'}
  /* ---------- lo que hay detrás de cada puerta: poco texto, cifras grandes y claras; las fuentes van juntas al final ---------- */
@@ -17160,7 +17287,7 @@ function renderYo(keep){
     Por el ojo de buey se ve el mar; arriba cuelgan banderitas con los colores de tus carreras. */
  var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return pfTier(c.id)>=1}).length;
  var GR=PF_GEAR;
- var ps=[!!S.nick,!!S.edo,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
+ var ps=[!!S.nick,!!S.edo||(S.edoGo||[]).length>0,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoJob||[]).length>0||(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
  /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
  var FL=MS.slice(0,9),bunt='<svg class="cb-bunt" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 4Q200 34 410 4" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
   FL.map(function(c,i){var t=(i+.5)/FL.length,x=-10+420*t,y=4+30*4*t*(1-t)*.98;return '<path class="cb-fl" style="--k:'+i+';transform-origin:'+x.toFixed(1)+'px '+y.toFixed(1)+'px" d="M'+(x-9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+(x+9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+x.toFixed(1)+' '+(y+17).toFixed(1)+'Z" fill="'+c.color+'"/>'}).join("")+'</svg>';
@@ -17229,10 +17356,10 @@ var PF_GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 function ajHTML(){var NP=S.pick.length,nt=S.interests.length+S.custom.length,en=edoName();
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
- var go=(S.edoGo||[]).filter(function(id){return !!edoById(id)}).map(function(id){return id==="CMX"?"CDMX":edoById(id).n}).join(", ");
+ var nm=function(L){return (L||[]).map(lugarN).filter(Boolean).join(", ")},go=nm(S.edoGo),jb=nm(S.edoJob);
  return '<p class="aj-h">Tú</p>'+
   r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
-  r2("edoRow","globe","Mis estados",(en?"Vives en "+esc(en):"Sin elegir")+(go?" · estudiar en "+go:""),"#2E9E62")+
+  r2("edoRow","globe","Mis lugares",go||jb?(go?"Estudiar en "+esc(go):"")+(go&&jb?" · ":"")+(jb?"Trabajar en "+esc(jb):""):"Sin elegir","#2E9E62")+
   r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
   r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
   r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
@@ -17254,14 +17381,15 @@ function ajBind(){var el=AJSUB;if(!el)return;var q=function(s){return el.querySe
  q("#edPick").onclick=later(function(){openPicker("edit")});
  q("#chg").onclick=later(function(){appToQuiz()});
  q("#fmOpen").onclick=FAM.open;
- q("#edoRow").onclick=openEdos;
+ q("#edoRow").onclick=later(openEdos);
  if(q("#ctOut"))q("#ctOut").onclick=CUENTA.confirmOut;
  if(q("#ctPrem"))q("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  q("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");ajRefresh()};
  each(el.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();ajRefresh();if(curView==="yo")renderYo(true)}});
 }
 /* tus estados: el globo con dónde vives y dónde quieres estudiar, en una hoja */
-function openEdos(){var el=document.createElement("div");el.className="ui-sheet pf-edsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","yEdoLab");
+/* v135: «Mis lugares» abre el pasaporte directo en el mapa de pantalla completa (antes era una hoja con dos botones) */
+function openEdos(){if(typeof FL!=="undefined"&&typeof showFlow==="function"){FL.pasAt=1;showFlow("perfil",1,"edit");return}var el=document.createElement("div");el.className="ui-sheet pf-edsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","yEdoLab");
  el.innerHTML='<div class="grab"></div><h3 id="yEdoLab">Mis estados</h3>'+edoWidget("y","yEdoLab")+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
  var close=uiLayer(el,true,function(){ajRefresh()});el.querySelector("[data-a]").onclick=close;
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
@@ -17440,9 +17568,9 @@ var PAS=(function(){
  function edoTxt(){var e=edoById(S.edo);return e?(e.id==="CMX"?"CDMX":e.n):S.edo===EDO_NONE?"Fuera de México":""}
  function edadTxt(){return typeof S.edad==="number"?(S.edad>=22?"22 o más":S.edad+" años"):S.edad==="no"?"Reservada":""}
  function gradoTxt(){return S.grado==="otro"?"Otro grado":S.grado?gradoName(S.grado):""}
- function goName(id){var e=edoById(id);return id==="CMX"?"CDMX":e?e.n:id}
- function goTxt(){var g=(S.edoGo||[]).filter(function(x){return !!edoById(x)}).map(goName);return g.length>2?g.slice(0,-1).join(", ")+" y "+g[g.length-1]:g.join(" y ")}
- function done(i){if(i>=SC.length)return ready();var k=SC[i].k;return k==="n"?!!nk():k==="g"?!!S.grado:k==="a"?S.edad!=null&&S.edad!=="":!!S.edo||(S.edoGo||[]).length>0}
+ function goName(id){return typeof lugarN==="function"?lugarN(id):id}
+ function goTxt(k){var g=((k==="job"?S.edoJob:S.edoGo)||[]).filter(function(x){return !!goName(x)&&goName(x)!==x}).map(goName);return g.length>2?g.slice(0,-1).join(", ")+" y "+g[g.length-1]:g.join(" y ")}
+ function done(i){if(i>=SC.length)return ready();var k=SC[i].k;return k==="n"?!!nk():k==="g"?!!S.grado:k==="a"?S.edad!=null&&S.edad!=="":!!S.edo||(S.edoGo||[]).length>0||(S.edoJob||[]).length>0}
  function ready(){return done(0)&&done(2)}
  function nextOpen(from){for(var i=from+1;i<SC.length;i++)if(!done(i))return i;for(var j=0;j<SC.length;j++)if(!done(j)&&SC[j].req)return j;return SC.length}
  function up(t){return String(t||"").toUpperCase()}
@@ -17497,8 +17625,11 @@ var PAS=(function(){
     Así cambia de pose seguido sin quedarse con una mano tapándole la cara. */
  var GR={x:87,y:44,r:28,p:"agarre"};
  function seq(B,t){var T=0;B.forEach(function(b){T+=b.d});var c=t%T,k=0;while(c>B[k].d){c-=B[k].d;k++}var b=B[k];
-  var R=b.R||GR,L=b.L||GRIP;if(R.p==="saludo")R={x:R.x,y:R.y,r:R.r+18*wv(t,.55),p:R.p};return {R:R,L:L}}
- function mk(B,face,look){return function(t){var o=seq(B,t);o.face=face;o.look=look||null;return o}}
+  var R=b.R||GR,L=b.L||GRIP;if(R.p==="saludo")R={x:R.x,y:R.y,r:R.r+18*wv(t,.55),p:R.p};return {R:R,L:L,b:b}}
+ /* v135: la mirada va con la mano: si señala o está agarrado viendo la pregunta, mira hacia ella; si saluda, festeja,
+    cuenta o hace pulgar arriba, te mira a ti (antes miraba abajo al mapa mientras levantaba las manos) */
+ function mk(B,face,look){return function(t){var o=seq(B,t),p=o.R.p,toYou=/^(saludo|celebra|pulgar|uno|dos|tres|abierta)$/.test(p)||o.L.p==="celebra";
+  o.face=face;o.look=o.b.lk!==undefined?o.b.lk:toYou?null:look||null;return o}}
  var HI={x:92,y:14,r:16,p:"saludo"},THUMB={x:90,y:24,r:6,p:"pulgar"},UPL={x:8,y:8,r:-22,p:"celebra"},UPR={x:92,y:8,r:22,p:"celebra"};
  var POSE={
   n:mk([{d:1.2,R:HI},{d:1.6},{d:1.6,R:THUMB},{d:1.6}],["joy","wink","excited","joy"]),
@@ -17512,7 +17643,7 @@ var PAS=(function(){
  function poSet(el,h){var dr=Math.max(-16,Math.min(16,-(h.vx||0)*.55)),sc=1+(h.sc||0);el.style.left=h.x.toFixed(2)+"%";el.style.top=h.y.toFixed(2)+"%";
   el.style.transform="translate(-50%,-81%) rotate("+(h.r+dr).toFixed(1)+"deg) scale("+(sc*(1-(h.sc||0)*.3)).toFixed(3)+","+(sc).toFixed(3)+")"}
  function poStart(){var E=poEls();if(!E||typeof RUMBO==="undefined"||!RUMBO.handTo)return;var pv=$p("#pv"),k=pv.getAttribute("data-k")||"n",F=POSE[k]||POSE.n;
-  PO.k=k;PO.t0=performance.now();PO.fi=0;PO.fT=0;
+  PO.k=k;PO.t0=performance.now();PO.fi=0;PO.fT=0;PO.lk=null;
   if(E.rb){var f0=F(0,0);if(f0.look)E.rb.setAttribute("data-look",f0.look);else E.rb.removeAttribute("data-look");E.rb.classList.toggle("g-u",!!f0.up)}
   if(!PO.H){var f1=F(0,0);PO.H={R:{x:f1.R.x,y:f1.R.y+30,r:f1.R.r,vx:0,vy:0,vr:0,p:""},L:{x:f1.L.x,y:f1.L.y+30,r:f1.L.r,vx:0,vy:0,vr:0,p:""}}}
   if(rm()){var f2=F(0,0);["R","L"].forEach(function(s){var h=f2[s],el=E[s];if(!el)return;poSet(el,h);RUMBO.handTo(el.querySelector(".rbh"),h.p,0)});return}
@@ -17533,6 +17664,7 @@ var PAS=(function(){
    var calm=/^(apretar|apoyada|colgada|agarre|tambor)/;if(h.p!==gp){if(h.p&&!(calm.test(gp)&&calm.test(h.p))&&gp.indexOf("pensar")<0)h.sv+=2.2;var tb=gp.indexOf("tambor")===0;h.p=gp;h.jt=t+(tb?9:1.5);RUMBO.handTo(el.querySelector(".rbh"),gp,tb?110:gp==="apretar"||gp.indexOf("pensar")===0?160:340)}
    else if(t>(h.jt||0)&&RUMBO.HPS&&RUMBO.HPS[gp]){h.jt=t+1.8+Math.random()*2.2;var Q=RUMBO.HPS[gp],c=Q.c.slice(),k2=Math.floor(Math.random()*4);c[k2]=Math.min(1,c[k2]+.22);var sv2=el.querySelector(".rbh");
     RUMBO.handTo(sv2,{c:c,s:Q.s*(1+(Math.random()-.5)*.08),t:Q.t+(Math.random()-.5)*10,v:Q.v},260);setTimeout(function(){if(h.p===gp)RUMBO.handTo(sv2,gp,320)},300)}});
+  var lk=tg.look||"";if(lk!==PO.lk){PO.lk=lk;if(lk)E.rb.setAttribute("data-look",lk);else E.rb.removeAttribute("data-look")}
   if(!tk&&t-PO.fT>3.4){PO.fT=t;var L=tg.face,m=L[PO.fi++%L.length];if(typeof mood==="function")try{mood(E.rb,m,PO.fi%2?"nod":null)}catch(e){}}
   PO.raf=requestAnimationFrame(poFrame)}
  function poStop(){if(PO.raf){cancelAnimationFrame(PO.raf);PO.raf=0}PO.H=null}
@@ -17545,20 +17677,24 @@ var PAS=(function(){
  /* al abrirlo desde Yo (v129, rehecha): el pasaporte sube a la mesa, la mano de Rumbo (la misma mano articulada del personaje)
     llega abierta, cierra los dedos sobre la orilla de la tapa y la abre; adentro ya está TU hoja (foto, nombre, grado, dónde vives
     y la línea de máquina) y, si está completa, cae el sello. Luego la cámara entra a la hoja. Tocar en cualquier momento la salta. */
- function introHTML(){var H=typeof RUMBO!=="undefined"&&RUMBO.hand?RUMBO.hand("abierta",0):'',
+ /* v135: la mano del intro es un guante dibujado para este momento (una sola silueta con su contorno, visto por el dorso con las
+    tres costuras y el pulgar abajo): antes era la mano articulada girada y, al voltearse con la tapa, se veía al revés y con los
+    dedos sueltos. Ahora va fuera de la tapa y sigue su orilla en 2D (calculada con el coseno del giro), así nunca se voltea. */
+ var PJG='<svg class="pjg" viewBox="0 0 64 44" aria-hidden="true"><defs><filter id="pjgO" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="d"/><feFlood flood-color="#4B2A13"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#pjgO)"><g class="pjg-o"><rect x="7" y="7.2" width="26" height="7.4" rx="3.7" transform="rotate(-5 30 11)" fill="#FFFDF8"/><rect x="4" y="14.6" width="29" height="7.6" rx="3.8" fill="#FFFDF8"/><rect x="8" y="22" width="25" height="7.2" rx="3.6" transform="rotate(5 30 25)" fill="#FFFDF8"/></g><g class="pjg-c"><rect x="17" y="7.6" width="16" height="7.4" rx="3.7" fill="#FFFDF8"/><rect x="15" y="14.8" width="18" height="7.6" rx="3.8" fill="#FFFDF8"/><rect x="17" y="22" width="16" height="7.2" rx="3.6" fill="#FFFDF8"/></g><rect x="23" y="27" width="13" height="7" rx="3.5" transform="rotate(32 30 30)" fill="#FFFDF8"/><path d="M27 8.5C33 5.5 44 6 47 10V30C44 34.5 33 35 27 31Z" fill="#FFFDF8"/><path d="M45.5 9.2L55.5 7.2Q57.2 7 57.2 8.8V31.2Q57.2 33 55.5 32.8L45.5 30.8Z" fill="#FFFDF8"/></g><g fill="none" stroke-linecap="round"><g class="pjg-o" stroke="#4B2A13" stroke-width="1"><path d="M9.5 14.5H22"/><path d="M10 22.3H22.5"/></g><g class="pjg-c" stroke="#4B2A13" stroke-width="1"><path d="M18.5 14.9H25"/><path d="M18.5 22.2H25"/><path d="M19 11.2Q17.4 11.2 17.6 9.2M17 18.6Q15.4 18.6 15.6 16.6M19 25.6Q17.4 25.6 17.6 23.6" stroke="#BCC5D6"/></g><path d="M26.5 31.5Q24.5 30.8 24.8 28.8" stroke="#4B2A13" stroke-width=".9"/><path d="M31 14.2H40.5M30.6 19.8H40.5M31 25.4H40.5" stroke="#8C96AA" stroke-width="1.15"/><path d="M47 31.5V8.5" stroke="#4B2A13" stroke-width="1"/><path d="M50 9.5V30.3M53 9V30.8" stroke="#D6DCE8" stroke-width="1.1"/></g><path d="M29 30.5C34 33.6 43 33.4 46 29.8V31C43 34.5 33 35 27.5 31.6Z" fill="#D6DCE8"/></svg>';
+ function introHTML(){var H=PJG,
    ph=typeof RUMBO!=="undefined"&&RUMBO.svg?'<span class="rb ob-phrb" data-mood="joy">'+RUMBO.svg("U",null,null,S.skin||null)+'</span>':'';
   function ln(l,v){return '<span class="pj-f"><small>'+l+'</small><b>'+esc(v||"—")+'</b></span>'}
   return '<div class="pj" id="pvIntro" aria-hidden="true"><div class="pj-book">'+
    '<div class="pj-pg"><div class="pj-hd">'+vlogo("pj-v",1)+'<b>Pasaporte de explorador</b></div>'+
-    '<div class="pj-bd"><span class="pj-ph">'+ph+'</span><span class="pj-fs">'+ln("Nombre",nk())+ln("Grado",gradoTxt())+ln("Vive en",edoTxt())+'</span></div>'+
+    '<div class="pj-bd"><span class="pj-ph">'+ph+'</span><span class="pj-fs">'+ln("Nombre",nk())+ln("Grado",gradoTxt())+ln("Estudiar en",goTxt()||edoTxt())+'</span></div>'+
     '<pre class="pj-mrz">'+esc(mrz())+'</pre>'+(ready()?'<i class="pj-seal">'+zarparSeal()+'</i>':'')+'</div>'+
    '<div class="pj-cv"><div class="pj-fr">'+vlogo("pj-emb",1)+'<b>Pasaporte</b><small>de explorador · Vocatlas</small>'+(nk()?'<em>'+esc(nk())+'</em>':'')+'</div><div class="pj-in">'+vlogo("pj-wm",1)+'</div>'+
-    '<i class="pj-hand">'+H+'</i></div></div></div>'}
- function intro(fin){var el=$p("#pvIntro");if(!el){fin();return}var ok=false,T=[],hv=el.querySelector(".pj-hand .rbh");
+    '</div><i class="pj-hand">'+H+'</i></div></div>'}
+ function intro(fin){var el=$p("#pvIntro");if(!el){fin();return}var ok=false,T=[],hv=el.querySelector(".pj-hand");
   function end(){if(ok)return;ok=true;T.forEach(clearTimeout);fin();el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},650)}
-  function pose(p,ms){if(hv&&typeof RUMBO!=="undefined"&&RUMBO.handTo)try{RUMBO.handTo(hv,p,ms)}catch(e){}}
+  function pose(p){if(hv)hv.classList.toggle("grip",p==="agarre")}
   T.push(setTimeout(function(){pose("agarre",180);sf("tap")},820),setTimeout(function(){sf("book")},900),
-   setTimeout(function(){pose("abierta",240)},1500),setTimeout(function(){if(el.querySelector(".pj-seal")){sf("stamp");FX.buzz([20,30,20])}},1800));
+   setTimeout(function(){pose("abierta",240)},1800),setTimeout(function(){if(el.querySelector(".pj-seal")){sf("stamp");FX.buzz([20,30,20])}},1800));
   el.onclick=end;T.push(setTimeout(end,2900))}
 
  /* ================= piezas comunes ================= */
@@ -17568,27 +17704,34 @@ var PAS=(function(){
  /* una respuesta: renglón grande con su texto, una línea chiquita y la marca a la derecha */
  function opt(cls,attrs,on,label,sub,multi){return '<button type="button" class="ob-o '+cls+'" '+attrs+' role="'+(multi?'checkbox':'radio')+'" aria-checked="'+on+'"><span class="ob-o-t"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><i class="ob-mk'+(multi?' sq':'')+'" aria-hidden="true">'+CHK+'</i></button>'}
 
- /* ---------- v131: lugares — México visto como sobre un globo (como la referencia del usuario) ----------
-    Cielo con sol y nubes; el mapa va en un plano inclinado con el horizonte curvo; la tierra es verde con orilla de arena y
-    un borde de tierra abajo (copias corridas del mismo dibujo), agua clara junto a la costa, arbolitos y pines que caen con
-    su globito. Arriba dos pestañas: «Donde vivo» (uno) y «Donde quiero estudiar o trabajar» (los que quieras). Los estados
-    chiquitos del centro se tocan en el recuadro «Centro» (plano, sin inclinar). Datos: mexico-estados.json + vecinos.json. */
+ /* ---------- v135: lugares a pantalla completa — el pasaporte te sube al cielo ----------
+    Al llegar a esta pregunta el cielo ocupa toda la pantalla (las nubes se abren) y abajo se ve el mundo: México en un plano
+    inclinado con el horizonte curvo, sus vecinos y el mar. Arriba dos pestañas: «Donde quiero estudiar» y «Donde quiero
+    trabajar» (los que quieras en cada una). Se tocan estados y también países vecinos; en el celular el mundo se arrastra de
+    lado. «Donde vivo» ya no se pregunta (si ya lo tenías guardado, S.edo se queda y sigue sirviendo para las escuelas).
+    Guarda en S.edoGo (estudiar) y S.edoJob (trabajar). Datos: mexico-estados.json + vecinos.json. */
  function geo(){return typeof CAT!=="undefined"&&CAT.mx?CAT.mx:null}
  function vec(){return typeof CAT!=="undefined"&&CAT.mxv&&CAT.mxv.p?CAT.mxv.p:null}
- var ZOOM=["CMX","MOR","MEX","TLA"],MM="live",TIP=null;
- var HOME='<path d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',CAP='<path d="M2 9.5L12 5l10 4.5L12 14Z"/><path d="M6 11.6v4.4c2 2 10 2 12 0v-4.4M21 10v5"/>';
+ var ZOOM=["CMX","MOR","MEX","TLA"],MM="go",TIP=null;
+ var CAP='<path d="M2 9.5L12 5l10 4.5L12 14Z"/><path d="M6 11.6v4.4c2 2 10 2 12 0v-4.4M21 10v5"/>',
+  JOB='<rect x="3" y="7.5" width="18" height="12" rx="2.2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18"/>';
+ function L(k){return (k==="job"?S.edoJob:S.edoGo)||[]}
+ function cty(id){var V=vec();return V&&V[id]?V[id]:null}
+ function okId(id){return !!(edoById(id)||cty(id))}
  function bbox(ids){var G=geo(),b=[1e9,1e9,-1e9,-1e9];ids.forEach(function(id){var q=G.e[id].b;b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])]});return b}
  function zbox(){var Z=bbox(ZOOM),zc=[(Z[0]+Z[2])/2,(Z[1]+Z[3])/2],zw=(Z[2]-Z[0])*1.22,zh=(Z[3]-Z[1])*1.22;return [zc[0]-zw/2,zc[1]-zh/2,zw,zh]}
- function stCls(id){var go=(S.edoGo||[]).indexOf(id)>-1;return 'ob-st'+(S.edo===id?' on':'')+(go?' go':'')}
- function stP(ids){var G=geo();return ids.map(function(id){return '<path class="'+stCls(id)+'" data-id="'+id+'" d="'+G.e[id].d+'"><title>'+esc(goName(id))+'</title></path>'}).join("")}
+ function stCls(id,base){var g=L("go").indexOf(id)>-1,j=L("job").indexOf(id)>-1;return base+(g?' go':'')+(j?' job':'')}
+ function stP(ids){var G=geo();return ids.map(function(id){return '<path class="'+stCls(id,"ob-st")+'" data-id="'+id+'" d="'+G.e[id].d+'"><title>'+esc(goName(id))+'</title></path>'}).join("")}
  var BB=1.38;/* lo que va parado (pines, árboles) se estira para que el plano inclinado no lo aplaste */
- function pinG(id,kind,drop){var e=geo().e[id];if(!e)return '';var live=kind==="live";
-  return '<g class="lw-pin is-'+kind+(drop&&!rm()?' drop':'')+'" data-pin="'+id+'" transform="translate('+e.c[0]+' '+e.c[1]+') scale(1 '+BB+')">'+
+ function where(id){var e=geo().e[id];if(e)return e.c;var c=cty(id);return c&&c.c?c.c:null}
+ function pinG(id,kind,drop){var c=where(id);if(!c)return '';
+  return '<g class="lw-pin is-'+kind+(drop&&!rm()?' drop':'')+'" data-pin="'+id+'" transform="translate('+c[0]+' '+c[1]+') scale(1 '+BB+')">'+
    '<ellipse class="lw-glow" rx="34" ry="14"/><ellipse class="lw-psh" rx="9" ry="3.4"/>'+
    '<g class="lw-pb"><path class="lw-pd" d="M0 0C-4 -9 -17 -21 -17 -33A17 17 0 1 1 17 -33C17 -21 4 -9 0 0Z"/><circle class="lw-pi" cy="-33" r="11"/>'+
-   '<svg x="-8.5" y="-41.5" width="17" height="17" viewBox="0 0 24 24" class="lw-pic">'+(live?HOME:CAP)+'</svg><path class="lw-ps" d="M-9 -40A11 11 0 0 1 -2 -46" /></g></g>'}
- function pins(drop){var h="";(S.edoGo||[]).forEach(function(id){if(id!==S.edo)h+=pinG(id,"go",drop===id)});if(geo().e[S.edo])h+=pinG(S.edo,"live",drop===S.edo);return h}
- /* arbolitos y montañitas fijos en estados grandes (no estorban a los pines porque van corridos del centro) */
+   '<svg x="-8.5" y="-41.5" width="17" height="17" viewBox="0 0 24 24" class="lw-pic">'+(kind==="job"?JOB:CAP)+'</svg><path class="lw-ps" d="M-9 -40A11 11 0 0 1 -2 -46" /></g></g>'}
+ /* los pines de la pestaña abierta van al frente; los de la otra se ven atrás, más chiquitos */
+ function pins(drop){var o=MM==="job"?"go":"job",h="",fr=L(MM);
+  L(o).forEach(function(id){if(fr.indexOf(id)<0)h+=pinG(id,o+" is-back",false)});fr.forEach(function(id){h+=pinG(id,MM,drop===id)});return h}
  var DECO=[["t",250,170],["t",330,250],["m",420,300],["t",520,350],["t",610,250],["m",300,120],["t",860,520],["t",930,470],["t",700,560],["t",180,90],["m",560,420]];
  function deco(){return DECO.map(function(d){var t='translate('+d[1]+' '+d[2]+') scale(1 '+BB+')';
   return d[0]==="t"?'<g class="lw-tr" transform="'+t+'"><ellipse cy="1" rx="8" ry="3"/><rect x="-1.6" y="-10" width="3.2" height="10" rx="1"/><circle cy="-16" r="8.5"/><circle cx="-3" cy="-19" r="3" class="hl"/></g>':
@@ -17596,8 +17739,8 @@ var PAS=(function(){
  var WIN=[-60,-150,1120,860];
  function mapSVG(){var G=geo();if(!G)return '';var V=vec(),all=Object.keys(G.e),land="",lines="";
   if(V)Object.keys(V).forEach(function(k){land+='<path d="'+V[k].d+'"/>'});all.forEach(function(id){land+='<path d="'+G.e[id].d+'"/>'});
-  if(V)Object.keys(V).forEach(function(k){lines+='<path d="'+V[k].d+'"/>'});
-  return '<svg class="lw-svg" id="pvSvg" viewBox="'+WIN.join(" ")+'" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mapa de México: toca un estado">'+
+  if(V)Object.keys(V).forEach(function(k){lines+='<path class="'+stCls(k,"ob-ct")+'" data-id="'+k+'" d="'+V[k].d+'"><title>'+esc(V[k].n)+'</title></path>'});
+  return '<svg class="lw-svg" id="pvSvg" viewBox="'+WIN.join(" ")+'" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mapa de México y sus vecinos: toca un estado o un país">'+
    '<defs><g id="lwL">'+land+'</g><radialGradient id="lwGl"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".85"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient></defs>'+
    '<use href="#lwL" class="lw-halo"/><use href="#lwL" class="lw-cliff" transform="translate(0 18)"/><use href="#lwL" class="lw-sand" transform="translate(0 9)"/><use href="#lwL" class="lw-beach"/>'+
    '<g class="lw-cty">'+lines+'</g><g id="obSts">'+stP(all)+'</g>'+
@@ -17606,45 +17749,70 @@ var PAS=(function(){
  function zoomSVG(){var G=geo();if(!G)return '';var R=zbox(),all=Object.keys(G.e),inZ=all.filter(function(id){var q=G.e[id].b;return q[2]>R[0]&&q[0]<R[0]+R[2]&&q[3]>R[1]&&q[1]<R[1]+R[3]});
   return '<svg class="ob-zin" id="pvZm" viewBox="'+R.map(function(x){return x.toFixed(1)}).join(" ")+'" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Centro del país, en grande">'+stP(inZ)+
    ZOOM.map(function(id){var c=G.e[id].c,n=id==="CMX"?"CDMX":id==="MEX"?"Edomex":(edoById(id)||{}).n||id;return '<text class="ob-zt" x="'+c[0]+'" y="'+(c[1]+(id==="MEX"?-11:id==="CMX"?1.5:2))+'">'+esc(n)+'</text>'}).join("")+'</svg>'}
- function tabHTML(){var l=edoTxt(),g=goTxt();
-  return '<button type="button" role="tab" class="lw-tab is-live" data-m="live" aria-selected="'+(MM==="live")+'"><i><svg viewBox="0 0 24 24">'+HOME+'</svg></i><span><b>Donde vivo</b><small>'+(l?esc(l):'Toca tu estado')+'</small></span></button>'+
-   '<button type="button" role="tab" class="lw-tab is-go" data-m="go" aria-selected="'+(MM==="go")+'"><i><svg viewBox="0 0 24 24">'+CAP+'</svg></i><span><b>Donde quiero estudiar o trabajar</b><small>'+(g?esc(g):'Los que quieras')+'</small></span></button>'}
- function pageE(){MM=S.edo?"go":"live";TIP=S.edo&&geo()&&geo().e[S.edo]?S.edo:null;
-  return head("Tus lugares","")+
+ function lst(k){var g=L(k).filter(okId).map(goName);return g.length>2?g.slice(0,-1).join(", ")+" y "+g[g.length-1]:g.join(" y ")}
+ function tabHTML(){var g=lst("go"),j=lst("job");
+  return '<button type="button" role="tab" class="lw-tab is-go" data-m="go" aria-selected="'+(MM==="go")+'"><i><svg viewBox="0 0 24 24">'+CAP+'</svg></i><span><b>Donde quiero estudiar</b><small>'+(g?esc(g):'Los que quieras')+'</small></span></button>'+
+   '<button type="button" role="tab" class="lw-tab is-job" data-m="job" aria-selected="'+(MM==="job")+'"><i><svg viewBox="0 0 24 24">'+JOB+'</svg></i><span><b>Donde quiero trabajar</b><small>'+(j?esc(j):'Los que quieras')+'</small></span></button>'}
+ function pageE(){MM=L("go").length||!L("job").length?"go":"job";var fr=L(MM);TIP=fr.length?fr[fr.length-1]:null;
+  return '<h2 class="ob-q pv-focus sr" id="pvQ" tabindex="-1">Tus lugares</h2>'+
+   '<div class="lw'+(rm()?'':' up')+'" id="pvMap" data-m="'+MM+'"><div class="lw-sky" aria-hidden="true"><i class="lw-sun"></i><i class="lw-cl c1"></i><i class="lw-cl c2"></i><i class="lw-cl c3"></i></div>'+
+   '<div class="lw-plane" id="lwPlane">'+mapSVG()+'</div><div class="lw-tip" id="lwTip" hidden><b></b><small></small></div>'+
+   '<div class="ob-zoom">'+zoomSVG()+'<small>Centro</small></div>'+
+   '<div class="lw-fog" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>'+
    '<div class="lw-tabs" id="obSums" role="tablist" aria-label="Qué marcas en el mapa">'+tabHTML()+'</div>'+
-   '<div class="lw" id="pvMap" data-m="'+MM+'"><div class="lw-sky" aria-hidden="true"><i class="lw-sun"></i><i class="lw-cl c1"></i><i class="lw-cl c2"></i><i class="lw-cl c3"></i></div>'+
-   '<div class="lw-plane">'+mapSVG()+'</div><div class="lw-tip" id="lwTip" hidden><b></b><small></small></div>'+
-   '<div class="ob-zoom">'+zoomSVG()+'<small>Centro</small></div></div>'+
-   '<div class="ob-find"><label class="sr" for="mxQ">Busca un estado</label><input id="mxQ" class="ob-field" type="search" placeholder="'+(MM==="live"?'Escribe dónde vives':'Escribe un estado')+'" autocomplete="off" aria-controls="mxL"><div class="ob-res" id="mxL" role="group" aria-label="Estados"></div></div>'+
-   '<button type="button" class="ob-link" id="pgAbroad" aria-pressed="'+(S.edo===EDO_NONE)+'">Vivo fuera de México</button>'+
-   act('',goBtn(done(1)?'Continuar':'Saltar'))}
- function setMode(m,say2){MM=m;var w=$p("#pvMap");if(w)w.setAttribute("data-m",m);refresh();
-  if(say2)talk(m==="live"?"¿En qué estado vives?":"¿Dónde te gustaría estudiar o trabajar? Toca todos los que quieras.","happy","look");var q=$p("#mxQ");if(q)q.placeholder=m==="live"?"Escribe dónde vives":"Escribe un estado"}
- function tip(){var t=$p("#lwTip"),w=$p("#pvMap");if(!t||!w)return;var pg=TIP&&w.querySelector('[data-pin="'+TIP+'"] .lw-pb');if(!pg){t.hidden=true;return}
-  var r=pg.getBoundingClientRect(),R=w.getBoundingClientRect(),live=TIP===S.edo;
-  t.querySelector("b").textContent=goName(TIP);t.querySelector("small").textContent=live?"Vives aquí":"Quieres estudiar o trabajar aquí";
-  t.className="lw-tip is-"+(live?"live":"go");t.hidden=false;t.style.left=(r.left+r.width/2-R.left)+"px";t.style.top=(r.top-R.top-6)+"px";
+   '<div class="lw-dock"><div class="ob-find"><label class="sr" for="mxQ">Busca un estado o un país</label><input id="mxQ" class="ob-field" type="search" placeholder="Escribe un estado o un país" autocomplete="off" aria-controls="mxL"><div class="ob-res" id="mxL" role="group" aria-label="Lugares"></div></div>'+
+   act('',goBtn(done(1)?'Continuar':'Saltar'))+'</div>'}
+ function setMode(m,say2){MM=m;var w=$p("#pvMap");if(w)w.setAttribute("data-m",m);var fr=L(m);TIP=fr.length?fr[fr.length-1]:null;refresh();
+  if(say2)talk(m==="job"?"¿Y dónde te gustaría trabajar? Toca todos los que quieras.":"¿Dónde te gustaría estudiar? Toca todos los que quieras.","happy","look")}
+ function tip(){var t=$p("#lwTip"),w=$p("#pvMap");if(!t||!w)return;var pg=TIP&&w.querySelector('[data-pin="'+TIP+'"]:not(.is-back) .lw-pb');if(!pg){t.hidden=true;return}
+  var r=pg.getBoundingClientRect(),R=w.getBoundingClientRect(),g=L("go").indexOf(TIP)>-1,j=L("job").indexOf(TIP)>-1;
+  t.querySelector("b").textContent=goName(TIP);t.querySelector("small").textContent=g&&j?"Estudiar y trabajar aquí":j?"Quieres trabajar aquí":"Quieres estudiar aquí";
+  t.className="lw-tip is-"+MM;t.hidden=false;var hw=t.offsetWidth/2+8;t.style.left=Math.max(hw,Math.min(R.width-hw,r.left+r.width/2-R.left))+"px";t.style.top=(r.top-R.top-6)+"px";
   if(!rm()){t.classList.remove("in");void t.offsetWidth;t.classList.add("in")}}
- function refresh(drop){each(document.querySelectorAll(".ob-st"),function(p){p.setAttribute("class",stCls(p.getAttribute("data-id")))});var P=$p("#obPins");if(P)P.innerHTML=pins(drop);
-  var sm=$p("#obSums");if(sm){sm.innerHTML=tabHTML();each(sm.querySelectorAll("[data-m]"),function(b){b.onclick=function(){sf("toggle");setMode(b.getAttribute("data-m"),true)}})}
+ function refresh(drop){each(document.querySelectorAll(".lw .ob-st,.lw .ob-ct,#pvZm .ob-st"),function(p){var c=p.getAttribute("class").indexOf("ob-ct")>-1?"ob-ct":"ob-st";p.setAttribute("class",stCls(p.getAttribute("data-id"),c))});var P=$p("#obPins");if(P)P.innerHTML=pins(drop);
+  var sm=$p("#obSums");if(sm){sm.innerHTML=tabHTML();each(sm.querySelectorAll("[data-m]"),function(b){b.onclick=function(){if(b.getAttribute("data-m")===MM)return;sf("toggle");setMode(b.getAttribute("data-m"),true)}})}
   var g=$p("#pvGo");if(g)g.firstChild.nodeValue=done(1)?"Continuar":"Saltar";prog();
   if(drop&&!rm())setTimeout(tip,420);else requestAnimationFrame(tip)}
  function showEdo(){refresh()}
- function pickEdo(id){if(busy)return;var G=geo(),e=edoById(id);if(!e||!G.e[id])return;if(MM==="go"){toggleStudy(id);return}S.edo=id;save();
-  var ab=$p("#pgAbroad");if(ab)ab.setAttribute("aria-pressed","false");TIP=id;
-  sf("pop");FX.buzz(8);refresh(id);
-  talk("¡"+(id==="CMX"?"La CDMX":e.n)+"! Ahora dime: ¿dónde te gustaría estudiar o trabajar?","happy","jump");
-  setTimeout(function(){if(cur===1)setMode("go",false)},rm()?0:1100)}
- function toggleStudy(id){var g=(S.edoGo||[]).slice(),k=g.indexOf(id);if(k>-1)g.splice(k,1);else g.push(id);S.edoGo=g;save();
-  if(k>-1){TIP=S.edo&&geo().e[S.edo]?S.edo:null;refresh();sf("pop");talk("Quitado.","happy");return}
-  TIP=id;refresh(id);sf("note");FX.buzz(8);talk(edoOk(id)?"¡"+goName(id)+"! Ahí ya tengo escuelas para ti.":"¡"+goName(id)+"! Anotado. Todavía no tengo escuelas ahí, pero ya vienen.","happy","jump")}
- function listFill(q){var L=$p("#mxL");if(!L)return;if(!q){L.innerHTML="";return}var r=edoSearch(q).slice(0,5);
-  L.innerHTML=r.map(function(e){return '<button type="button" class="ob-rs" data-id="'+e.id+'">'+esc(e.n)+(edoOk(e.id)?'<small>con escuelas</small>':'')+'</button>'}).join("")||'<p class="ob-none">No encontré ese estado.</p>';
-  each(L.querySelectorAll("[data-id]"),function(b){b.onclick=function(){var q2=$p("#mxQ");if(q2){q2.value="";q2.blur()}L.innerHTML="";pickEdo(b.getAttribute("data-id"))}})}
- /* en el plano inclinado se toca el estado mismo; en el recuadro plano también vale tocar cerca */
- function mapTap(e){var t=e.target,id=t&&t.getAttribute&&t.getAttribute("data-id");if(id){pickEdo(id);return}
+ /* tocar un lugar lo pone o lo quita de la pestaña abierta */
+ function pickEdo(id){if(busy||!okId(id))return;var k=MM,g=L(k).slice(),i=g.indexOf(id),nm=goName(id);if(i>-1)g.splice(i,1);else g.push(id);
+  if(k==="job")S.edoJob=g;else S.edoGo=g;save();
+  if(i>-1){var fr=L(k);TIP=fr.length?fr[fr.length-1]:null;refresh();sf("pop");talk("Quitado.","happy");return}
+  TIP=id;refresh(id);sf("note");FX.buzz(8);
+  talk(k==="job"?"¡"+nm+"! Anotado para trabajar.":edoOk(id)?"¡"+nm+"! Ahí ya tengo escuelas para ti.":edoById(id)?"¡"+nm+"! Anotado. Todavía no tengo escuelas ahí, pero ya vienen.":"¡"+nm+"! Anotado. Por ahora mis escuelas son de México.","happy","jump");
+  if(edDone)savedMaybe(1)}
+ function norm(t){t=String(t||"").toLowerCase();return t.normalize?t.normalize("NFD").replace(/[̀-ͯ]/g,""):t}
+ function listFill(q){var Lr=$p("#mxL");if(!Lr)return;if(!q){Lr.innerHTML="";return}var r=edoSearch(q).slice(0,4).map(function(e){return {id:e.id,n:e.id==="CMX"?"CDMX":e.n,s:edoOk(e.id)?'con escuelas':''}}),V=vec()||{},nq=norm(q).trim();
+  Object.keys(V).forEach(function(k){if(nq.length>1&&norm(V[k].n).indexOf(nq)>-1)r.push({id:k,n:V[k].n,s:'país'})});r=r.slice(0,5);
+  Lr.innerHTML=r.map(function(e){var on=L(MM).indexOf(e.id)>-1;return '<button type="button" class="ob-rs" data-id="'+e.id+'" aria-pressed="'+on+'">'+esc(e.n)+(e.s?'<small>'+e.s+'</small>':'')+'</button>'}).join("")||'<p class="ob-none">No lo encontré. Prueba con un estado de México o un país vecino.</p>';
+  each(Lr.querySelectorAll("[data-id]"),function(b){b.onclick=function(){var q2=$p("#mxQ");if(q2){q2.value="";q2.blur()}Lr.innerHTML="";var id=b.getAttribute("data-id");if(L(MM).indexOf(id)<0)pickEdo(id);else{TIP=id;refresh()}aim(id)}})}
+ /* en el plano inclinado se toca el estado o el país mismo; en el recuadro plano también vale tocar cerca */
+ function mapTap(e){if(PAN.moved)return;var t=e.target,id=t&&t.getAttribute&&t.getAttribute("data-id");if(id){pickEdo(id);return}
   var svg=e.currentTarget,G=geo();if(!svg||svg.id!=="pvZm"||!svg.getScreenCTM)return;var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svg.getScreenCTM().inverse()),best=null,bd=14;
   Object.keys(G.e).forEach(function(k){var c=G.e[k].c,d=Math.hypot(q.x-c[0],q.y-c[1]);if(d<bd){bd=d;best=k}});if(best)pickEdo(best)}
+ /* el tamaño del mundo: que México llene el espacio entre las pestañas y lo de abajo; si queda más ancho que la pantalla
+    (celular) se arrastra de lado. La cámara empieza viendo el centro del país (o tu último lugar). */
+ var PAN={x:0,y:0,min:0,max:0,ymin:0,ymax:0,dv:400,k:1,pw:0,moved:false},TILT=32,PERS=1200;
+ function fit(){var w=$p("#pvMap"),pl=$p("#lwPlane"),sv=$p("#pvSvg");if(!w||!pl||!sv)return;var W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
+  var tb=$p("#obSums"),dk=$p(".lw-dock"),R=w.getBoundingClientRect(),top=tb?tb.getBoundingClientRect().bottom-R.top:H*.3,bot=dk?dk.offsetHeight:150;
+  var hz=Math.max(H*.24,top+Math.min(70,H*.07)),vis=Math.max(120,H-hz-bot*.45),ca=Math.cos(TILT*Math.PI/180),sa=Math.sin(TILT*Math.PI/180);
+  /* qué tan hondo se ve el plano (lo de abajo se acerca a la cámara): y en pantalla = d·cos·P/(P − d·sen) → d */
+  var dv=vis*PERS/(ca*PERS+vis*sa),pw=W*1.16,k=Math.max(Math.min(pw/1060,dv/660),W<700?.72:W>=900?W*.92/1060:.5),ww=WIN[2]*k,wh=WIN[3]*k;
+  PAN.k=k;PAN.pw=pw;PAN.min=Math.min(0,pw-ww);PAN.max=ww<pw?(pw-ww)/2:0;if(ww<pw)PAN.min=PAN.max;PAN.dv=dv;PAN.ymax=-(-90-WIN[1])*k;PAN.ymin=Math.min(PAN.ymax,dv*.95-wh);
+  w.style.setProperty("--hz",hz.toFixed(0)+"px");pl.style.width=pw.toFixed(0)+"px";pl.style.height=Math.max(dv*3,wh+PAN.ymax+40).toFixed(0)+"px";
+  sv.style.width=ww.toFixed(0)+"px";sv.style.height=wh.toFixed(0)+"px";
+  aim(TIP||"CMX",true)}
+ function aim(id,now){var c=where(id);if(!c||!PAN.pw)return;panTo(PAN.pw/2-(c[0]-WIN[0])*PAN.k,PAN.dv*.42-(c[1]-WIN[1])*PAN.k,now)}
+ function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+ function panSet(sv){sv.style.setProperty("--px",PAN.x.toFixed(1)+"px");sv.style.setProperty("--py",PAN.y.toFixed(1)+"px")}
+ function panTo(x,y,now){var sv=$p("#pvSvg");if(!sv)return;PAN.x=cl(x,PAN.min,PAN.max);PAN.y=cl(y,PAN.ymin,PAN.ymax);sv.classList.toggle("glide",!now&&!rm());panSet(sv);if(!now)setTimeout(tip,rm()?0:460);else requestAnimationFrame(tip)}
+ function bindPan(){var w=$p("#pvMap");if(!w)return;var x0=0,y0=0,p0=0,q0=0,id=null;
+  w.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".ob-zoom"))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;p0=PAN.x;q0=PAN.y;PAN.moved=false});
+  w.addEventListener("pointermove",function(e){if(e.pointerId!==id)return;var dx=e.clientX-x0,dy=e.clientY-y0;if(!PAN.moved&&Math.hypot(dx,dy)<9)return;
+   if(!PAN.moved){PAN.moved=true;try{w.setPointerCapture(id)}catch(x){}var t=$p("#lwTip");if(t)t.hidden=true}
+   var sv=$p("#pvSvg");PAN.x=cl(p0+dx,PAN.min-30,PAN.max+30);PAN.y=cl(q0+dy*1.15,PAN.ymin-30,PAN.ymax+30);sv.classList.remove("glide");panSet(sv)});
+  function up(e){if(e.pointerId!==id)return;id=null;if(PAN.moved){panTo(PAN.x,PAN.y,false);setTimeout(function(){PAN.moved=false},60)}}
+  w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up)}
 
  /* ---------- estudios: seis respuestas grandes ---------- */
  function pageG(){return head("¿En qué grado vas?","")+
@@ -17677,7 +17845,7 @@ var PAS=(function(){
   return '<text x="'+x+'" y="'+y+'" font-size="'+fs+'" font-weight="'+(w||800)+'" text-anchor="middle"'+fit+(ex||'')+'>'+esc(t)+'</text>'}
  function zarparSeal(){return '<svg viewBox="0 0 230 84" aria-hidden="true"><g filter="url(#pvInkF)" fill="none" stroke="'+SEAL+'"><rect x="4" y="4" width="222" height="76" rx="10" stroke-width="4.5"/><rect x="12" y="12" width="206" height="60" rx="5" stroke-width="1.6"/></g><g filter="url(#pvInkF)" fill="'+SEAL+'">'+tx(115,47,"LISTO PARA ZARPAR",22,188,900,' letter-spacing="1"')+tx(115,64,"✦ "+hoy()+" ✦",9,110,900,' letter-spacing="2"')+'</g></svg>'}
  function mrz(){function cl(t){return plain(t).replace(/[^A-Z0-9]+/g,"<")}function pad(t){t=t.slice(0,30);while(t.length<30)t+="<";return t}
-  return pad("P<VOC"+cl(nk())+"<<")+"\n"+pad(passNo()+"<"+(typeof S.edad==="number"?S.edad:"")+"<"+(S.edo===EDO_NONE?"EXT":S.edo||"")+"<"+(S.edoGo||[]).join("<")+"<<")}
+  return pad("P<VOC"+cl(nk())+"<<")+"\n"+pad(passNo()+"<"+(typeof S.edad==="number"?S.edad:"")+"<"+(S.edo===EDO_NONE?"EXT":S.edo||"")+"<"+(S.edoGo||[]).join("<")+"<"+(S.edoJob||[]).join("<")+"<<")}
  function rankLine(){if(typeof PF_RANKS==="undefined"||typeof pfLessons!=="function")return "";var n=pfLessons(),r=pfRank(n);
   return '<div class="ob-rank"><b>Rango: '+r.n+'</b><small>'+(r.next?'Sube con cada lección. Te '+(r.left===1?'falta 1':'faltan '+r.left)+' para '+r.next+'.':'Llegaste al rango más alto.')+'</small><i class="ob-rk-bar" role="progressbar" aria-label="Avance a '+(r.next||r.n)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(r.p*100)+'"><i style="width:'+Math.round(r.p*100)+'%"></i></i></div>'}
  function field(i,lab,val){return '<button type="button" class="ob-f" data-i="'+i+'"><span>'+lab+'</span><b'+(val?'':' class="is-empty"')+'>'+esc(val||"Agregar")+'</b></button>'}
@@ -17686,7 +17854,7 @@ var PAS=(function(){
    '<div class="ob-pass" id="pvData"><div class="ob-pass-h">'+vlogo("ob-pv",1)+'<b>Pasaporte de explorador</b>'+(passNo()?'<span title="Tu número de alumno">Alumno No. '+passNo()+'</span>':'<span class="ob-nonum">Sin número de alumno</span>')+'</div>'+
    '<div class="ob-pass-b"><button type="button" class="ob-ph" data-i="0" aria-label="Cambiar tu nombre">'+ph+'</button>'+
    '<div class="ob-pass-n">'+field(0,"Nombre",nk())+'</div></div>'+
-   '<div class="ob-fs">'+field(2,"Grado",gradoTxt())+field(3,"Edad",edadTxt())+field(1,"Vive en",edoTxt())+field(1,"Estudiar o trabajar en",goTxt())+'</div>'+
+   '<div class="ob-fs">'+field(2,"Grado",gradoTxt())+field(3,"Edad",edadTxt())+field(1,"Estudiar en",goTxt())+field(1,"Trabajar en",goTxt("job"))+'</div>'+
    '<pre class="ob-mrz" aria-hidden="true">'+esc(mrz())+'</pre>'+(r?'<i class="ob-zarpar" id="pvSeal">'+zarparSeal()+'</i>':'')+'</div>'+
    rankLine()+act('',goBtn(r?(ed?'Guardar y seguir':'¡Zarpar!'):(!done(0)?'Poner mi nombre':'Elegir mi grado')))}
 
@@ -17723,7 +17891,7 @@ var PAS=(function(){
  function focusQ(first){var f=$p("#pvSc .ob-s:last-child .pv-focus")||$p("#pvSc .pv-focus");if(f&&!first)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},rm()?0:400)}
  function talkFor(i,first){var n=nk();
   if(i===0)return first?null:talk(n?"¿Cambiamos tu nombre?":"¿Cómo te llamo?","joy","look");
-  if(i===1)return talk(S.edo?"¿Dónde te gustaría estudiar o trabajar? Toca los estados que quieras.":n?"¡Mucho gusto, "+n+"! ¿Dónde vives?":"¿Dónde vives?","happy","look");
+  if(i===1)return talk(MM==="job"?"¿Dónde te gustaría trabajar? Toca los estados o países que quieras.":"¿Dónde te gustaría estudiar? Toca los estados o países que quieras.","happy","look");
   if(i===2)return talk("¿En qué grado vas?","happy","look");
   if(i===3)return talk("¿Y cuántos años tienes?","happy","tilt");
   return talk(ready()?"¡Mira tu pasaporte!":"Nos falta poquito.","happy",ready()?"jump":null)}
@@ -17742,10 +17910,8 @@ var PAS=(function(){
   if(!nk())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},rm()?0:500)}
  function bindScene(i){busy=false;var k=i<SC.length?SC[i].k:"fin",g=$p("#pvGo");
   if(k==="e"){each(document.querySelectorAll("#pvSvg,#pvZm"),function(m){m.addEventListener("click",mapTap)});
-   refresh();
+   PAN.moved=false;bindPan();refresh();fit();setTimeout(fit,rm()?0:420);
    var q=$p("#mxQ");q.addEventListener("input",function(){listFill(q.value)});q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$p("#mxL [data-id]");if(b)b.click()}});
-   $p("#pgAbroad").onclick=function(){var first=S.edo!==EDO_NONE;S.edo=EDO_NONE;save();this.setAttribute("aria-pressed","true");each(document.querySelectorAll(".ob-st.on"),function(p){p.classList.remove("on")});
-    showEdo("Fuera de México");prog();sf("pop");talk("¡Bienvenido desde lejos! Igual te acompaño.","happy","tilt");if(first&&edDone)savedMaybe(1)};
    g.onclick=function(){go(ed||edDone?2:nextOpen(1))}}
   if(k==="g"){each(document.querySelectorAll(".ob-g"),function(b){b.onclick=function(){pickGrado(b)}});g.onclick=function(){if(g.getAttribute("aria-disabled")){talk("Elige tu grado primero.","think","tilt");return}go(ed||edDone?3:nextOpen(2))}}
   if(k==="a"){each(document.querySelectorAll(".ob-age"),function(b){b.onclick=function(){ageSet(+b.getAttribute("data-a"),b)}});var nb=$p("#pgNoAge");nb.onclick=function(){ageSet("no",nb)};
@@ -17773,8 +17939,11 @@ var PAS=(function(){
   each(document.querySelectorAll("#obSteps .ob-sg"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(moving||closing||i===cur)return;
    if(i>0&&!done(0)){talk("Primero dime cómo te llamo.","happy","tilt");return}go(i)}});
   var first=ready()?SC.length:nextOpen(-1);
+  /* desde «Mis lugares» en Yo se entra directo al mapa, sin la animación de abrir el pasaporte */
+  if(typeof FL!=="undefined"&&FL.pasAt!=null){var at=FL.pasAt;FL.pasAt=null;var it=$p("#pvIntro");if(it)it.remove();go(at);return}
   intro(function(){go(first)})}
  function drop(){poStop();closing=false;busy=false;moving=false}
+ var rzT=0;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(function(){if(cur===1&&$p("#pvMap"))fit()},120)});
  return {shell:shell,start:start,drop:drop,hero:hero,wire:wire,show:function(i){go(i)}};
 })();
 

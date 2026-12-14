@@ -94,18 +94,18 @@ export const MODELS={
     K.sph(15,RE,{p:O});
     [1,-1].forEach(s=>{const H=[O[0]+s*Math.sin(a)*L,O[1]-Math.cos(a)*L,s*3];K.sph(10.5,WH,{p:H});K.tube([O,H],3,'#8994A0',{nocap:true})});
   },
-  // Matraz de laboratorio con líquido verde y engrane de ingeniería
+  // Matraz con tapón, líquido, marcas de medida y recuadro blanco (sin engrane)
   'quimicaing.a'(K){
-
-    // v131: matraz con tapón de corcho y el engrane como collar alrededor del cuello (se ve bien desde cualquier lado;
-    // antes el engrane iba al lado y de perfil parecía un bloque gris)
+    // matraz Erlenmeyer de vidrio con tapón de corcho, líquido verde con burbujas, marcas de medida impresas y su
+    // recuadro blanco para rotular (como el de laboratorio); el engrane dorado del cuello se quitó: estorbaba
     K.lathe([[0.01,-30],[26,-30],[28.5,-27],[10,10],[10,26],[12,28],[12,30],[0.01,30]],'#DDF1FA',{m:'membrane'});
     K.lathe([[0.01,-29],[25.4,-29],[27.2,-27.2],[19.4,-10],[0.01,-10]],GR);
     K.lathe([[0.01,-10.4],[19.2,-10.4],[19.4,-9.2],[0.01,-9.2]],'#7FD08A');
-    [[-9,-20,10],[4,-16,12],[-3,-12,14],[10,-24,8],[0,-4,6]].forEach(([x,y,z],i)=>K.sph(i%2?1.6:2.4,'#C8F3D0',{p:[x,y,z]}));
+    [[-9,-20,10],[4,-16,12],[-3,-13,14],[10,-24,8]].forEach(([x,y,z],i)=>K.sph(i%2?1.6:2.4,'#C8F3D0',{p:[x,y,z]}));
     K.lathe([[0.01,28],[9.6,28],[10.4,34],[11,40],[0.01,40]],WO);
-    const gr=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2,r=(Math.floor(i/2)%2)?17:20.5;gr.push([Math.cos(a)*r,Math.sin(a)*r])}
-    K.shape(gr,[circ(0,0,10.6,32)],5,GO,{m:'gold',p:[0,16,0],r:[90,0,0],bevel:1});
+    const rr=y=>28.5-(y+27)*(18.5/37),tl=Math.atan(18.5/37)*180/Math.PI;
+    [-18,-8,2].forEach((y,i)=>{const ar=i==1?26:16;K.tor(rr(y)+0.3,0.32,'#7C8C99',{p:[0,y,0],r:[90,0,(70-ar/2)],arc:ar})});
+    const y0=-16,r0=rr(y0),a=Math.asin(-10/r0);K.box(9,6,0.5,'#FFFFFF',{p:[Math.sin(a)*(r0+0.3),y0,Math.cos(a)*(r0+0.3)],r:[-tl,a*180/Math.PI,0],rad:0.6});
   },
   // Torre de destilación con platos, tuberías y válvulas
   'quimicaing.b'(K){
@@ -115,31 +115,37 @@ export const MODELS={
     K.tube([[14,-6,0],[28,-6,0],[28,-34,0]],2.4,GY,{m:'metal',tension:0});K.cyl(4,4,3,OR,{p:[28,-36,0]});
     K.cyl(18,18,4,'#5B6670',{p:[0,-46,0]});K.sph(4,OR,{p:[0,-26,13]});
   },
-  // Globo terráqueo con continentes y bandera
+  // Globo de escritorio: esfera con continentes, eje inclinado, meridiano de latón y pie torneado
   'rrii.a'(K){
-    K.sph(30,BL,{});
-    // continentes de verdad (contorno en longitud/latitud), doblados sobre la esfera para que vayan pegados a ella
-    const k=Math.PI/180*30;/* grados → unidades sobre la superficie (radio 30) */
-    const land=(poly)=>{const m=K.shape(poly.map(([lo,la])=>[lo*k,la*k]),[],0.7,GR,{bevel:0.2});
+    // globo de escritorio: esfera con continentes, eje inclinado 23.5°, meridiano de latón y pie torneado
+    const R=26,cy=10,tilt=-23.5,BRS='#C9A24A';
+    const G=K.group({p:[0,cy,0],r:[0,0,tilt]});
+    K.sph(R,'#4C8FCF',{parent:G});
+    const k=Math.PI/180*R;
+    const land=(poly)=>{const m=K.shape(poly.map(([lo,la])=>[lo*k,la*k]),[],0.6,GR,{bevel:0.2,parent:G});
       let g=m.geometry.toNonIndexed();const P=g.attributes.position.array,out=[];
       const sub=(A,B,C,d)=>{const e=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);const m1=Math.max(e(A,B),e(B,C),e(C,A));
-        if(m1<1.6||d>7){out.push(...A,...B,...C);return}
+        if(m1<1.4||d>7){out.push(...A,...B,...C);return}
         const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2];const ab=mid(A,B),bc=mid(B,C),ca=mid(C,A);
         sub(A,ab,ca,d+1);sub(ab,B,bc,d+1);sub(ca,bc,C,d+1);sub(ab,bc,ca,d+1)};
       for(let i=0;i<P.length;i+=9)sub([P[i],P[i+1],P[i+2]],[P[i+3],P[i+4],P[i+5]],[P[i+6],P[i+7],P[i+8]],0);
-      const v=new THREE.Vector3();for(let i=0;i<out.length;i+=3){const lo=out[i]/k,la=out[i+1]/k,r=30.15+out[i+2];
-        v.setFromSphericalCoords(r,(90-la)*Math.PI/180,lo*Math.PI/180);out[i]=v.x;out[i+1]=v.y;out[i+2]=v.z}
+      const v=new THREE.Vector3();for(let i=0;i<out.length;i+=3){const lo=out[i]/k,la=out[i+1]/k,r=R+0.12+out[i+2];
+        v.setFromSphericalCoords(r,(90-la)*Math.PI/180,(lo+20)*Math.PI/180);out[i]=v.x;out[i+1]=v.y;out[i+2]=v.z}
       const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
-      /* normales hacia afuera de la esfera: se sombrea igual que el globo y el contorno no sale picudo */
-      const nn=new Float32Array(out.length);for(let i=0;i<out.length;i+=3){const l=Math.hypot(out[i],out[i+1],out[i+2]);nn[i]=out[i]/l;nn[i+1]=out[i+1]/l;nn[i+2]=out[i+2]/l}ng.setAttribute('normal',new THREE.BufferAttribute(nn,3));m.geometry.dispose();m.geometry=ng;m.userData.ink=1/* sin contorno: una capa tan delgada se tapaba con su propia tinta */};
-    // América del Norte, Groenlandia, América del Sur, Eurasia con África, Australia
+      const nn=new Float32Array(out.length);for(let i=0;i<out.length;i+=3){const l=Math.hypot(out[i],out[i+1],out[i+2]);nn[i]=out[i]/l;nn[i+1]=out[i+1]/l;nn[i+2]=out[i+2]/l}ng.setAttribute('normal',new THREE.BufferAttribute(nn,3));m.geometry.dispose();m.geometry=ng;m.userData.ink=1};
     land([[-165,65],[-140,70],[-95,71],[-78,62],[-58,52],[-66,44],[-80,32],[-81,25],[-97,19],[-84,10],[-78,8],[-92,15],[-106,22],[-117,32],[-125,46],[-136,58],[-160,58]]);
     land([[-52,61],[-22,70],[-24,81],[-58,81],[-70,76]]);
     land([[-80,9],[-60,11],[-35,-5],[-40,-22],[-57,-37],[-68,-54],[-75,-46],[-71,-18],[-81,-4]]);
     land([[-17,15],[-10,36],[-9,44],[-2,48],[5,58],[22,70],[60,72],[100,76],[140,72],[170,66],[160,58],[140,50],[122,38],[120,22],[108,12],[100,2],[95,15],[80,8],[72,20],[58,25],[51,12],[43,12],[40,-15],[32,-30],[20,-35],[12,-18],[9,4],[-8,5]]);
     land([[114,-22],[130,-12],[142,-11],[153,-27],[146,-39],[132,-32],[115,-34]]);
-    // alfiler con banderita clavado en el globo
-    K.cyl(1.4,1.4,24,GY,{m:'metal',p:[14,36,8],r:[0,0,-20]});K.ext('M0 0 L18 5 L0 10 Z',1.4,RE,{bevel:0.4,p:[18,36,8],r:[0,0,-20]});
+    // meridiano: medio aro de latón que pasa por los polos, con los pernos del eje
+    K.tor(R+3.2,1.3,BRS,{m:'metal',parent:G,r:[0,0,-90],arc:180});
+    [1,-1].forEach(s=>{K.cyl(1.1,1.1,4.4,BRS,{m:'metal',parent:G,p:[0,s*(R+1.4),0]});K.sph(1.7,BRS,{m:'metal',parent:G,p:[0,s*(R+3.2),0]})});
+    // pie: del extremo de abajo del meridiano baja un cuello curvo a la base torneada
+    const a=(tilt)*Math.PI/180,bx=-Math.sin(a)*-(R+3.2)*-1,by=cy-Math.cos(a)*(R+3.2);
+    K.tube([[bx,by,0],[bx*0.55,by-5,0],[0,-33,0]],1.6,BRS,{m:'metal'});
+    K.lathe([[0.01,-44],[17,-44],[18,-42.5],[16.5,-40.5],[9,-39],[5,-36.5],[3.2,-33],[0.01,-32]],'#7A5434',{m:'wood'});
+    K.tor(16.8,0.9,BRS,{m:'metal',r:[90,0,0],p:[0,-41.2,0]});
   },
   // Pasaporte con escudo dorado
   'rrii.b'(K){
@@ -210,13 +216,21 @@ export const MODELS={
     K.cyl(3,3,36,BR,{m:'wood',p:[48,2,0],r:[0,0,90],parent:g});
     [16,10].forEach(r=>K.tor(r,0.8,'#3A4652',{p:[0,-4.4,0],r:[90,0,0],parent:g}));K.box(10,0.8,3,'#5B6670',{p:[0,-4.6,0],parent:g,rad:0.3});
   },
-  // Plumilla de pluma fuente dorada
+  // Pluma fuente: plumín con ranura, alimentador, sección, aro y cuerpo largo
   'grafico.a'(K){
+    // pluma fuente completa: plumín dorado con su ranura y el orificio de respiración, alimentador negro por debajo,
+    // sección para los dedos, aro dorado, cuerpo largo y remate
     const g=K.group({r:[0,0,-35]});
-    K.lathe([[0.01,0],[12,0],[11,10],[7,24],[3,34],[0.01,38]],GO,{m:'gold',s:[1,1,0.45],parent:g});
-    [5.6,-5.6].forEach(z=>{K.box(1,20,0.6,'#7A5A1A',{p:[0,22,z*0.9],parent:g});K.cyl(2.2,2.2,0.6,'#7A5A1A',{p:[0,12,z],r:[90,0,0],parent:g})});
-    K.cyl(10,12,14,'#2B3540',{p:[0,-7,0],parent:g});K.cyl(12.4,12.4,3,GO,{m:'gold',p:[0,-15,0],parent:g});
-    K.cyl(12,11,30,'#2B3540',{p:[0,-32,0],parent:g});K.sph(11,'#2B3540',{p:[0,-47,0],s:[1,0.5,1],parent:g});
+    const nib=[[0.01,0],[12,0],[11,10],[7,24],[3,34],[0.01,38]],rn=y=>{for(let i=1;i<nib.length;i++)if(y<=nib[i][1]){const[a0,b0]=nib[i-1],[a1,b1]=nib[i];return a0+(a1-a0)*(y-b0)/(b1-b0)}return 0};
+    K.ext('M-12 2 L12 2 C12 -9 9.6 -24 0 -46 C-9.6 -24 -12 -9 -12 2 Z',1.4,GO,{m:'gold',bevel:0.6,p:[0,0,1.6],parent:g});
+    K.lathe([[0.01,-2],[9,-2],[7,10],[4,22],[0.01,27]],'#1E242B',{s:[1,1,0.3],p:[0,0,-2.4],parent:g});
+    K.tube([[0,15,2.95],[0,45.4,2.95]],0.34,'#5A4210',{parent:g,nocap:true});
+    K.cyl(1.7,1.7,0.4,'#5A4210',{p:[0,14,2.9],r:[90,0,0],parent:g});
+    K.tube([[-7,7,2.95],[0,10,2.95],[7,7,2.95]],0.26,'#B8861C',{parent:g,nocap:true});
+    K.cyl(10.5,12.4,16,'#1E242B',{p:[0,-8,0],parent:g});
+    K.cyl(12.8,12.8,3,GO,{m:'gold',p:[0,-17.5,0],parent:g});
+    K.cyl(12.4,12.4,52,'#22303D',{p:[0,-45,0],parent:g});
+    K.cyl(12.6,12.6,2,GO,{m:'gold',p:[0,-68,0],parent:g});K.sph(12.4,'#22303D',{p:[0,-71,0],s:[1,0.4,1],parent:g});
   },
 
   // Dos engranes trabados (gris y naranja)
@@ -445,14 +459,17 @@ export const MODELS={
     for(let i=0;i<9;i++)[8.1,-8.1].forEach(z=>K.cyl(1.2,1.2,0.6,'#2B4A6E',{p:[-22+i*6,2,z],r:[90,0,0]}));
     K.box(8,4,10,'#2B4A6E',{p:[39,2,0],rad:2});
   },
-  // Hoja con nervaduras y gota de agua
+  // Hoja con tallo y nervaduras, y gota de rocío en forma de domo
   'ambiental.a'(K){
-    const g=K.group({r:[0,0,-30]});
-    K.ext('M0 -46 C26 -30 30 10 0 46 C-30 10 -26 -30 0 -46 Z',8,GR,{bevel:3,parent:g});
-    K.tube([[0,-50,0],[0,40,0]],1.4,'#2F7F3E',{parent:g});
-    [[-30,1],[-14,1],[2,1],[18,1],[-30,-1],[-14,-1],[2,-1],[18,-1]].forEach(([y,sd])=>[6.6,-6.6].forEach(z=>K.tube([[0,y,z],[sd*14,y+10,z]],0.7,'#2F7F3E',{parent:g,nocap:true})));
-    // gota de rocío apoyada sobre la hoja (antes flotaba aparte), con su brillo
-    K.sph(8.5,'#8CC8EC',{p:[-6,-10,11.2],s:[1,1,0.6],parent:g});K.sph(2.2,'#FFFFFF',{p:[-8.6,-7.4,15.6],parent:g});
+    // hoja delgada con su tallo, nervadura central y nervaduras curvas, y una gota de rocío: domo transparente
+    // apoyado sobre la hoja, con su brillo
+    const g=K.group({r:[0,0,-30]});const VN='#3F8F45';
+    K.ext('M0 -44 C25 -28 28 10 0 44 C-28 10 -25 -28 0 -44 Z',2.6,GR,{bevel:1.2,parent:g});
+    K.tube([[0,-56,-0.4],[0,-44,1.4],[0,0,2.2],[0,38,1.6]],1.2,VN,{parent:g});
+    K.tube([[0,-44,-1.6],[0,0,-2.2],[0,38,-1.6]],1,VN,{parent:g});
+    [-26,-12,2,16].forEach(y=>[1,-1].forEach(sd=>K.tube([[0,y,2.1],[sd*8,y+6,2.1],[sd*15,y+14,1.6]],0.55,VN,{parent:g,nocap:true})));
+    K.sph(8,'#BFE5F7',{p:[-7,-6,2.2],s:[1,0.95,0.58],parent:g});
+    K.sph(2.2,'#FFFFFF',{p:[-9.6,-3,5.8],s:[1,0.75,0.5],parent:g});K.sph(1,'#FFFFFF',{p:[-3.6,-10,5.6],parent:g});
   },
   // Aerogenerador: torre, góndola, rotor y tres aspas
   'ambiental.b'(K){
@@ -529,43 +546,79 @@ export const MODELS={
     K.box(10,6,1,RE,{p:[-18,-4,11.3],rad:1});K.box(24,8,16,BK,{p:[-6,-30,0],rad:2});
   },
 
-  // Pata de perro: pelo con cojinetes y una cruz de veterinario
+  // Pata de perro desde abajo: cojinetes de los dedos, cojinete grande y uñas
   'veterinaria.a'(K){
-    // pata de perro vista desde abajo: pelo, cojinete grande con la cruz y cuatro deditos, todo pegado
-    const F='#C8925A',P='#4A2E22',A=39,B=36,C=12.6,cy=2;
-    K.sph(30,F,{p:[0,cy,0],s:[A/30,B/30,C/30]});
-    const zAt=(x,y)=>C*Math.sqrt(Math.max(0,1-(x/A)**2-((y-cy)/B)**2));
-    K.sph(22,P,{p:[0,-10,zAt(0,-10)-2.2],s:[1.05,0.82,0.3]});
-    [[-24,12,-25],[-9,23,-8],[9,23,8],[24,12,25]].forEach(([x,y,a])=>K.sph(8.4,P,{p:[x,y,zAt(x,y)-1.4],s:[0.85,1.12,0.42],r:[0,0,a]}));
-    const zc=zAt(0,-10)-2.2+22*0.3;K.box(15,4.6,2,WH,{p:[0,-10,zc],rad:1});K.box(4.6,15,2,WH,{p:[0,-10,zc],rad:1});
+    // pata de perro vista desde abajo: pie con pelo, cuatro cojinetes de los dedos en arco, el cojinete grande de tres lóbulos
+    // y las uñas asomando
+    const FUR='#C99A66',PAD='#4A3B3A',NL='#D8D2C8';
+    K.sph(26,FUR,{p:[0,0,-4],s:[1,1.08,0.5]});
+    [[-17,8,-18],[-6.5,17,-6],[6.5,17,6],[17,8,18]].forEach(([x,y,r])=>{K.sph(9.5,FUR,{p:[x*1.05,y*1.05,-3],s:[0.9,1,0.55]});
+      K.sph(6.4,PAD,{p:[x,y,5.4],s:[0.86,1.06,0.42],r:[0,0,r]});
+      K.cone(1.9,6,NL,{p:[x*1.24,y*1.24+3,1],r:[-25,0,-r]})});
+    [[-7,-9],[7,-9],[0,-13.5]].forEach(([x,y])=>K.sph(8,PAD,{p:[x,y,6],s:[1,0.9,0.36]}));
+    K.sph(10,PAD,{p:[0,-7,6.4],s:[1.2,0.75,0.34]});
   },
-  // Cabeza de perro: hocico, nariz, ojos, orejas caídas
+  // Cabeza de perro tipo beagle: hocico, nariz con fosas, ojos bajo la ceja y orejas caídas
   'o_perro.a'(K){
-    const C='#D9A06A';
-    K.sph(26,C,{s:[1,1,0.9]});
-    K.sph(14,'#F2D6B3',{p:[0,-10,16],s:[1,0.8,0.9]});
-    K.sph(5,'#2B2B2B',{p:[0,-4,28],s:[1.2,0.9,0.9]});
-    [-1,1].forEach(sd=>{K.sph(4,'#2B2B2B',{p:[sd*10,8,22]});K.sph(1.2,WH,{p:[sd*10-1,9.6,25.6]});
-      K.sph(11,'#8A5A36',{p:[sd*25,-4,0],s:[0.55,1.3,0.9],r:[0,0,sd*15]})});
-    K.tube([[-5,-16,26],[0,-19,27],[5,-16,26]],0.9,'#2B2B2B',{});
+    // cabeza de perro (tipo beagle) de tres cuartos: cráneo, hocico que sobresale, mejillas, nariz con fosas,
+    // ojos metidos bajo la ceja, franja clara de la frente al hocico y orejas largas caídas
+    const C='#C98A4E',CRM='#F3E2C8',EAR='#6E4326',NO='#2A2220';
+    K.sph(21,C,{p:[0,8,0],s:[1,0.95,1]});
+    K.sph(13,C,{p:[0,0,10],s:[1,0.95,1]});
+    [-1,1].forEach(sd=>K.sph(9,C,{p:[sd*9,-5,9]}));
+    K.sph(11,CRM,{p:[0,-6,17],s:[1.05,0.82,1.2]});
+    K.sph(6.5,CRM,{p:[0,-14,15],s:[1.1,0.7,1]});
+    // nariz: redonda y brillante, con dos fosas y un surco
+    K.sph(4.6,NO,{p:[0,-1.5,29],s:[1.35,0.9,0.95]});
+    [-1,1].forEach(sd=>K.sph(1,'#0E0B0A',{p:[sd*2.2,-2.4,33]}));
+    K.sph(1.1,'#FFFFFF',{p:[-1.8,0.6,32.4],s:[1.3,0.7,0.6]});
+    K.tube([[0,-5.6,30.2],[0,-9,28.6]],0.55,NO,{});
+    K.tube([[-8,-10.6,22.4],[-4,-11.6,26.4],[0,-9.2,28.6],[4,-11.6,26.4],[8,-10.6,22.4]],0.55,NO,{});
+    // ojos y cejas
+    [-1,1].forEach(sd=>{K.sph(4.2,'#2E1F14',{p:[sd*8.6,9,16.8]});K.sph(1.2,'#FFFFFF',{p:[sd*8.6-1.2,10.6,20.6]});
+      K.sph(4.4,C,{p:[sd*9,13.4,15.2],s:[1.2,0.55,0.9]});
+      // orejas: nacen arriba a los lados y cuelgan hasta la quijada
+      const e=K.group({p:[sd*17,16,0],r:[0,sd*-12,sd*10]});K.sph(6,EAR,{parent:e});K.sph(9.5,EAR,{parent:e,p:[sd*2.5,-14,0],s:[0.42,1.45,0.95]})});
   },
-  // Cabeza de gato: orejas con interior rosa, ojos, nariz, bigotes
+  // Cabeza de gato atigrado: orejas con interior rosa, ojos con pupila vertical, bigotes desde las almohadillas y la M en la frente
   'o_gato.a'(K){
-    const C='#B4BDC6';
-    K.sph(28,C,{s:[1.05,0.95,0.85]});
-    [-1,1].forEach(sd=>{const e=K.group({p:[sd*16,24,0],r:[0,0,-sd*20]});K.cone(10,20,C,{parent:e,seg:4,r:[0,45,0]});K.cone(6,12,PK,{parent:e,p:[0,-2,4],seg:4,r:[0,45,0]});
-      K.sph(5,'#9BD58A',{p:[sd*10,4,21],s:[0.9,1.2,0.5]});K.sph(2,BK,{p:[sd*10,4,23.4],s:[0.5,1.4,0.5]});
-      [-3,3].forEach(dy=>K.tube([[sd*12,-8+dy*0.3,20],[sd*38,-6+dy,16]],0.4,'#5B6670',{nocap:true}))});
-    K.cone(3,3,PK,{p:[0,-5,24],r:[180,0,0]});
+    // cabeza de gato atigrado: cabeza ancha en los cachetes, orejas triangulares con interior rosa, ojos almendrados
+    // con pupila vertical, almohadillas de los bigotes con los bigotes saliendo de ellas, nariz rosa y la «M» en la frente
+    const C='#A5A29C',DK='#6D6A66',WTE='#F2EFE9';
+    K.sph(23,C,{p:[0,4,0],s:[1.14,0.95,0.92]});
+    [-1,1].forEach(sd=>K.sph(9,C,{p:[sd*13,-4,9],s:[1,0.85,0.9]}));
+    const sz=(x,y)=>{const a=26.2,b=21.85,c=21.2,u=x/a,v=(y-4)/b,t=1-u*u-v*v;return t>0?c*Math.sqrt(t):0};
+    // orejas
+    [-1,1].forEach(sd=>{const e=K.group({p:[sd*14,22,0],r:[-8,sd*-18,sd*-16]});
+      K.ext('M-9.5 0 L0 -18 L9.5 0 Z',5,C,{parent:e,bevel:1.6});K.ext('M-5.6 -1.4 L0 -12.6 L5.6 -1.4 Z',1,'#E9A9B3',{parent:e,p:[0,0,3.2],bevel:0.5})});
+    // almohadillas de los bigotes, barbilla y nariz
+    [-1,1].forEach(sd=>K.sph(5.6,WTE,{p:[sd*4.4,-6.2,18.6],s:[1,0.85,0.9]}));
+    K.sph(4,WTE,{p:[0,-11.4,16.6],s:[1.1,0.8,0.9]});
+    K.ext('M-3 0 L3 0 L0 -2.8 Z',1.6,'#E58C9A',{p:[0,-1.6,23.4],bevel:0.6});
+    K.tube([[0,-4.8,23.6],[0,-6.6,23.4]],0.4,DK,{});K.tube([[-3.4,-8.6,22.2],[-1.4,-7.4,23.4],[0,-6.6,23.4],[1.4,-7.4,23.4],[3.4,-8.6,22.2]],0.4,DK,{});
+    // ojos
+    [-1,1].forEach(sd=>{const o=K.group({p:[sd*9.4,5,sz(sd*9.4,5)-1.6],r:[0,sd*20,sd*-8]});
+      K.sph(5,'#C3C24A',{parent:o,s:[1.15,0.82,0.45]});K.sph(4.2,'#1C1C1C',{parent:o,p:[0,0,0.7],s:[0.2,0.95,0.45]});K.sph(0.9,'#FFFFFF',{parent:o,p:[-1.4,1.4,2.2]});
+      K.tube([[sd*14.6,3.6,sz(sd*14.6,3.6)+0.2],[sd*9.4,8.4,sz(sd*9.4,8.4)+0.3],[sd*4.4,4.6,sz(sd*4.4,4.6)+0.2]],0.45,DK,{})});
+    // bigotes: tres de cada lado, salen de la almohadilla
+    [-1,1].forEach(sd=>[-1,0,1].forEach(i=>K.tube([[sd*7,-6.4+i*1.4,20.6],[sd*18,-5+i*3.2,20],[sd*29,-4.6+i*5.4,16]],0.28,'#F7F5F0',{nocap:true})));
+    // rayas: la «M» de la frente y rayas a los lados
   },
-  // Collar rojo con hebilla y placa dorada
+  // Collar plano con hebilla, agujeros, argolla y placa
   'o_collar.a'(K){
-    K.tor(28,4.5,RE,{s:[1,1,0.7]});
-    for(let i=0;i<10;i++){const a=Math.PI*0.65+i*0.17;K.cyl(1,1,2,'#B23A2E',{p:[Math.cos(a)*28,Math.sin(a)*28,3.4],r:[90,0,0]})}
-    K.box(12,12,10,ST,{m:'metal',p:[0,28,0],rad:2});K.box(6,8,11,'#5B6670',{p:[0,28,0],rad:1});
-    K.tor(3.4,1.1,GO,{m:'gold',p:[0,-33,0]});
-    K.cyl(11,11,2.6,GO,{m:'gold',p:[0,-46,0],r:[90,0,0]});
-    [1.6,-1.6].forEach(z=>K.ext('M0 -6 L1.8 -2 L6 -1.8 L2.8 1 L3.8 5.4 L0 3 L-3.8 5.4 L-2.8 1 L-6 -1.8 L-1.8 -2 Z',0.8,'#B8861C',{m:'gold',bevel:0.4,p:[0,-46,z]}));
+    // collar de perro: correa plana de nylon (no un aro redondo) un poco inclinada para verle la cara, hebilla de metal
+    // con su pasador, agujeros, y la argolla con la placa colgando
+    const G=K.group({r:[-60,0,0]});
+    K.lathe([[26.6,-4.2],[27.2,-5],[29,-5],[29.6,-4.2],[29.6,4.2],[29,5],[27.2,5],[26.6,4.2],[26.6,-4.2]],RE,{parent:G});
+    [-4.6,4.6].forEach(y=>K.tor(29.65,0.35,'#B23A2E',{p:[0,y,0],r:[90,0,0],parent:G}));
+    const fr=K.group({p:[0,0,30.4],parent:G});
+    K.box(15,2.2,1.6,ST,{m:'metal',p:[0,6.4,0],rad:0.6,parent:fr});K.box(15,2.2,1.6,ST,{m:'metal',p:[0,-6.4,0],rad:0.6,parent:fr});
+    K.box(2.2,15,1.6,ST,{m:'metal',p:[-6.4,0,0],rad:0.6,parent:fr});K.box(2.2,15,1.6,ST,{m:'metal',p:[6.4,0,0],rad:0.6,parent:fr});
+    K.box(10,1.3,1.3,'#C9D0D6',{m:'metal',p:[1.6,0,0.6],rad:0.5,parent:fr});
+    [24,34,44,54].forEach(d=>{const a=d*Math.PI/180;K.sph(1.25,'#5A1C16',{p:[Math.sin(a)*29.2,0,Math.cos(a)*29.2],parent:G})});
+    K.tor(4,1.1,ST,{m:'metal',p:[0,-27.6,-14],r:[0,0,0]});
+    K.cyl(10,10,2.2,GO,{m:'gold',p:[0,-41,-14],r:[90,0,0]});K.tor(10,0.6,'#C99A2A',{m:'gold',p:[0,-41,-12.9]});
+    K.ext('M-4 -2 L0 -6 L4 -2 L0 3 Z',0.6,'#B8861C',{m:'gold',bevel:0.3,p:[0,-41,-12.6]});
   },
 
   // Plato de acero para mascota con croquetas
@@ -586,12 +639,16 @@ export const MODELS={
     K.box(30,6,26,GY,{p:[0,-21,0],rad:2});K.box(60,4,1,'#3A4048',{p:[0,28,-11.4],rad:1});
     for(let i=0;i<5;i++)K.box(40,2,1,'#3A4048',{p:[0,18-i*6,-11.3],rad:0.6});K.box(18,8,3,'#4A5560',{p:[0,-6,-12],rad:2});
   },
-  // Marcapasos con su cable
+  // Marcapasos plano de titanio con cabezal, grabado y cable
   'o_marcapasos.a'(K){
-    K.cyl(24,24,9,ST,{m:'metal',r:[90,0,0],s:[1,1.1,1]});
-    K.box(22,12,10,'#E9E3D6',{p:[0,30,0],rad:3});
-    [5.2,-5.2].forEach(z=>K.tube([[-10,0,z],[-4,0,z],[-1,7,z],[3,-8,z],[6,0,z],[12,0,z]],0.8,'#3E9E78',{tension:0}));
-    K.tube([[6,36,0],[14,46,0],[30,44,4],[38,26,6],[40,4,4]],1.6,BK,{});
+    // marcapasos: carcasa plana de titanio con forma de D, cabezal transparente arriba con los conectores,
+    // grabado láser y el cable delgado que sale enroscado
+    K.ext('M-22 -10 L-22 8 C-22 22 -10 27 0 27 C10 27 22 22 22 8 L22 -10 C22 -14 18 -16 14 -16 L-14 -16 C-18 -16 -22 -14 -22 -10 Z',7,'#C3CBD3',{m:'metal',bevel:2});
+    K.box(30,12,8,'#EEF4F6',{m:'glass',p:[0,-21.5,0],rad:3.4});
+    [-7,5].forEach(x=>{K.cyl(2.2,2.2,9,'#9AA6B2',{m:'metal',p:[x,-21.5,0],r:[0,0,90]})});
+    K.box(14,1,0.4,'#8E99A4',{p:[0,4,5.3],rad:0.2});K.box(20,1,0.4,'#8E99A4',{p:[0,8,5.3],rad:0.2});K.box(10,1,0.4,'#8E99A4',{p:[0,12,5.3],rad:0.2});
+    K.tube([[15,-23,0],[26,-27,1],[33,-18,3],[32,2,4],[22,20,3],[4,30,1],[-14,32,-1],[-30,26,-2],[-36,12,-2]],1.1,'#4A5866',{});
+    K.cyl(1.4,1.4,4,'#C9D0D6',{m:'metal',p:[-36.6,9.6,-2],r:[0,0,-15]});
   },
   // Silla de ruedas
   'o_silla.a'(K){
@@ -696,29 +753,29 @@ export const MODELS={
     [6.5,-6.5].forEach(z=>{for(let i=0;i<12;i++){const a=i/12*Math.PI*2;K.box(i%3?1:1.6,i%3?3:5,0.6,'#3A4048',{p:[Math.sin(a)*23,Math.cos(a)*23,z],r:[0,0,-a*180/Math.PI],rad:0.2})}
       K.box(2,18,0.8,'#2B3540',{p:[0,8,z*1.05],rad:0.5});K.box(2,13,0.8,'#2B3540',{p:[5,-3,z*1.05],r:[0,0,-50],rad:0.5});K.sph(2.4,RE,{p:[0,0,z]})});
   },
-  // Trofeo: copa dorada con asas, estrella, pedestal y base con placa
+  // Trofeo: copa lisa, asas, cuello con nudo, pie y placa
   'o_trofeo.a'(K){
-    K.lathe([[0.01,-2],[6,-2],[16,6],[22,20],[24,34],[22,34],[20,22],[14,10],[0.01,4]],GO,{m:'gold'});
-    [-1,1].forEach(sd=>K.tor(9,2.2,GO,{m:'gold',p:[sd*24,22,0],arc:200,r:[0,0,sd<0?80:-100]}));
-    K.cyl(3,5,14,GO,{m:'gold',p:[0,-9,0]});K.cyl(10,12,4,GO,{m:'gold',p:[0,-18,0]});
-    K.box(34,14,24,'#6B4A2A',{m:'wood',p:[0,-27,0],rad:2});K.box(20,6,1,'#F3CB5E',{m:'gold',p:[0,-27,12.4],rad:0.6});
-    K.ext('M0 -9 L2.6 -3 L9 -2.8 L4 1.4 L5.6 8 L0 4.4 L-5.6 8 L-4 1.4 L-9 -2.8 L-2.6 -3 Z',2,'#FFF1B0',{m:'gold',bevel:0.6,p:[0,22,23.2]});
-    K.box(20,6,1,'#F3CB5E',{m:'gold',p:[0,-27,-12.4],rad:0.6});K.ext('M0 -9 L2.6 -3 L9 -2.8 L4 1.4 L5.6 8 L0 4.4 L-5.6 8 L-4 1.4 L-9 -2.8 L-2.6 -3 Z',2,'#FFF1B0',{m:'gold',bevel:0.6,p:[0,22,-23.2]});
+    // trofeo: copa lisa de una sola pieza con borde, dos asas, cuello con nudo, pie torneado y placa en la base de madera
+    K.lathe([[0.01,4],[8,4],[16,10],[21,20],[23,30],[24.4,36],[22.8,36.6],[21.4,31],[19.4,21.4],[14.4,12.6],[0.01,9]],GO,{m:'gold'});
+    [-1,1].forEach(sd=>K.tor(8.6,2,GO,{m:'gold',p:[sd*22.6,22,0],arc:200,r:[0,0,sd<0?80:-100]}));
+    K.lathe([[0.01,-16],[11,-16],[11.4,-14],[6,-12],[3,-6],[3,-2],[5.4,0],[5.4,2],[4,4.4],[0.01,5]],GO,{m:'gold'});
+    K.box(34,14,24,'#6B4A2A',{m:'wood',p:[0,-23,0],rad:2});K.box(20,6,1,'#F3CB5E',{m:'gold',p:[0,-23,12.4],rad:0.6});
   },
-  // Tenis deportivo de perfil
+  // Tenis para correr con suela, entresuela, talonera, puntera, lengüeta y agujetas
   'o_tenis.a'(K){
-    // tenis de perfil, punta hacia la derecha: suela de dos capas, empeine redondeado, boca del talón, lengüeta, agujetas y talonera
-    // (K.ext dibuja con y hacia abajo: fy voltea los contornos escritos con y hacia arriba)
-    const F=K.group({}),fy=d=>d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,x,y)=>x+' '+(-y));
-    K.ext(fy('M-40 -18 L40 -18 C47 -18 48 -10 44 -8 L-40 -8 C-45 -8 -45 -18 -40 -18 Z'),28,'#F2EEE6',{bevel:1.6,parent:F});
-    K.ext(fy('M-40 -21 L40 -21 C46 -21 47 -16 43 -16 L-40 -16 C-44 -16 -44 -21 -40 -21 Z'),28.6,'#E2683E',{bevel:1,parent:F});
-    K.ext(fy('M-41 -8 C-43 6 -42 14 -37 17 C-32 19 -27 15 -22 12 L-16 16 C-8 20 4 12 18 6 C30 2 42 0 44 -8 Z'),22,WH,{bevel:3.4,parent:F});
-    K.sph(8,'#3A4048',{p:[-30,17.4,0],s:[1.25,0.32,0.95]});
-    K.box(11,13,15,BL,{p:[-18,19,0],r:[0,0,-18],rad:4});
-    const bz=t=>{const u=1-t;return [u*u*u*-16+3*u*u*t*-8+3*u*t*t*4+t*t*t*18,u*u*u*16+3*u*u*t*20+3*u*t*t*12+t*t*t*6]};
-    const yAt=x=>{let a=0,b=1;for(let i=0;i<30;i++){const m=(a+b)/2;if(bz(m)[0]<x)a=m;else b=m}return bz(a)[1]};
-    [-9,-2,5,12].forEach(x=>{const y=yAt(x)+3.4;K.tube([[x,y,-10],[x+2,y+0.8,0],[x,y,10]],1,'#3A4048',{})});
-    K.box(8,18,22,BL,{p:[-41,5,0],rad:3.4});
+    // tenis para correr de perfil, punta a la derecha: suela de hule oscura, entresuela blanca con la punta levantada,
+    // empeine de malla, talonera y puntera de refuerzo, boca del talón, lengüeta y agujetas
+    const fy=d=>d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,x,y)=>x+' '+(-y));
+    K.ext(fy('M-41 -22 L38 -22 C46 -22 50 -16 47 -12 L-41 -14 C-46 -14 -46 -22 -41 -22 Z'),26,'#3A4048',{bevel:1.2});
+    K.ext(fy('M-41 -15 L44 -13 C48 -12 48 -7 44 -5 L-41 -6 C-46 -6 -46 -15 -41 -15 Z'),26.6,'#F4F1EA',{bevel:1.2});
+    K.ext(fy('M-41 -6 C-45 2 -44 10 -40 16 C-35 14 -28 12 -22 13 L-18 22 C-14 23 -10 20 -8 16 C2 10 18 4 34 1 C42 -1 46 -3 44 -5 Z'),20,'#D7DEE5',{bevel:3});
+    K.ext(fy('M-41 -6 C-45 2 -44 10 -40 15.4 L-33 13 C-31 6 -29 0 -27 -6 Z'),21.4,'#4B5A69',{bevel:3});
+    K.ext(fy('M28 -5 L44 -5 C46 -3 42 -0.6 34 1.4 C30 2 27 0 27 -2 Z'),21.4,'#4B5A69',{bevel:3});
+    K.sph(7.6,'#2B3138',{p:[-31,13.6,0],s:[1.15,0.3,0.78]});
+    const ly=x=>18-(x+10)*0.406;
+    [-9,-3,3].forEach(x=>K.tube([[x,ly(x)+2.2,-9.6],[x+1.4,ly(x)+3.6,0],[x,ly(x)+2.2,9.6]],0.9,'#F4F1EA',{}));
+    K.tube([[-12,ly(-12)+2.6,0],[-16,24,2],[-19,22,6]],0.8,'#F4F1EA',{});
+    [-1,1].forEach(sd=>K.tube([[-24,2,sd*13.2],[-8,6,sd*13.2],[12,1,sd*13]],0.9,BL,{nocap:false}));
   },
 
   // Cono de entrenamiento con franjas y base cuadrada
@@ -727,23 +784,41 @@ export const MODELS={
     K.cyl(4,20,56,OR,{p:[0,0,0]});
     [[-6,15.6,10.6],[10,10.4,5.6]].forEach(([y,rb,rt])=>K.cyl(rt+0.3,rb+0.3,8,WH,{p:[0,y,0],open:true}));
   },
-  // Receta médica: hoja con encabezado, Rx y líneas en ambas caras
+  // Receta médica: hoja con encabezado, ℞, indicaciones y firma en ambas caras
   'o_receta.a'(K){
-    K.box(60,78,3,WH,{rad:1.2});K.box(60,16,3.4,BL,{p:[0,31,0],rad:1.2});
-    [1.9,-1.9].forEach(z=>{const g=K.group({p:[0,0,z],r:[0,z<0?180:0,0]});
-      K.box(10,3,0.6,WH,{p:[22,31,0.2],rad:0.4,parent:g});K.box(3,10,0.6,WH,{p:[22,31,0.2],rad:0.4,parent:g});
-      K.tube([[-16,-4,0],[-16,16,0],[-6,16,0],[-4,11,0],[-6,6,0],[-16,6,0]],1.4,NA,{tension:0.3,parent:g});K.tube([[-9,6,0],[2,-6,0]],1.4,NA,{parent:g});K.tube([[-4,4,0],[6,10,0]],1.4,NA,{parent:g});
-      [-16,-22,-28].forEach((y,i)=>K.box(i==2?26:40,1.2,0.5,'#9AA3AC',{p:[i==2?-7:0,y,0],rad:0.3,parent:g}))});
+    // hoja de receta: encabezado azul con datos, el símbolo ℞ (R con la pierna cruzada), renglones y firma
+    const INK='#24416B';
+    K.box(58,78,1.6,'#FBFAF6',{rad:0.8});
+    K.box(58,15,1.9,BL,{p:[0,31.5,0],rad:0.8});
+    [1,-1].forEach(sd=>{const g=K.group({p:[0,0,sd*1.0],r:[0,sd<0?180:0,0]});
+      // cruz y datos del médico en el encabezado
+      K.box(8.4,2.6,0.5,WH,{p:[19,31.5,0.15],rad:0.3,parent:g});K.box(2.6,8.4,0.5,WH,{p:[19,31.5,0.15],rad:0.3,parent:g});
+      K.box(24,1.6,0.4,WH,{p:[-12,34,0.15],rad:0.3,parent:g});K.box(16,1.2,0.4,'#D7E6F6',{p:[-16,29.4,0.15],rad:0.3,parent:g});
+      // ℞: asta, panza redonda, pierna diagonal larga y el trazo que la cruza
+      const T=(pts,r)=>K.tube(pts.map(p=>[p[0],p[1],0.4]),r||1.25,INK,{parent:g,tension:0.5});
+      T([[-18,-2],[-18,18]]);
+      const bowl=[];for(let i=0;i<=12;i++){const t=-Math.PI/2+Math.PI*i/12;bowl.push([-12+Math.cos(t)*6.2,12+Math.sin(t)*5.6])}
+      T([[-18,17.6],...bowl.slice(0).reverse().map(p=>p).reverse().reverse(),[-18,6.4]].filter((p,i,A)=>i==0||i==A.length-1||true),1.25);
+      T([[-13.5,6.6],[-2,-6]]);T([[-8.8,-5.4],[-3.6,0.2],[1.6,5.6]].map(p=>[p[0]+1,p[1]-2]),1.1);
+      // renglones de la indicación y firma
+      [-14,-20,-26].forEach((y,i)=>K.box(i==2?24:40,1,0.4,'#A3ACB5',{p:[i==2?-8:0,y,0.2],rad:0.25,parent:g}));
+      T([[8,-31],[11,-28],[13,-31.5],[15.5,-28],[18,-31],[21,-29]],0.55);
+      K.box(18,0.5,0.4,'#A3ACB5',{p:[15,-33.4,0.2],rad:0.2,parent:g})});
   },
-  // Bata médica con mangas, solapas, botones, bolsillos y pluma
+  // Bata de laboratorio larga con solapas, bolsas, botones, pluma y martingala
   'o_bata.a'(K){
-    K.box(50,70,16,WH,{p:[0,-6,0],rad:6});
-    [-1,1].forEach(sd=>{K.cyl(7,8,54,WH,{p:[sd*30,-4,0],r:[0,0,sd*12]});
-      K.box(14,24,2,'#E6ECEF',{p:[sd*8,20,8.6],r:[0,0,sd*-20],rad:1});K.box(14,10,1.4,'#E1E6EA',{p:[sd*14,-26,8.4],rad:1})});
-    K.box(14,8,8,WH,{p:[0,30,-2],rad:3});
-    [16,2,-12].forEach(y=>K.sph(1.6,'#9AA3AC',{p:[4,y,8.6]}));
-    K.box(10,8,1.4,'#E1E6EA',{p:[14,10,8.4],rad:1});K.cyl(1,1,12,BL,{p:[12,14,9.4]});
-    K.box(2,50,1,'#E1E6EA',{p:[0,-14,-8.6],rad:0.5});K.box(30,5,2,'#E6ECEF',{p:[0,-14,-8.8],rad:1.6});[-12,12].forEach(x=>K.sph(1.4,'#9AA3AC',{p:[x,-14,-10]}));K.box(16,6,2,'#E6ECEF',{p:[0,30,-6],rad:2});
+    // bata de laboratorio larga (hasta la rodilla), un poco acampanada: solapas, botones, bolsas abajo y bolsa del pecho
+    // con pluma, mangas largas con puño, y por detrás la costura y la martingala
+    const fy=d=>d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,x,y)=>x+' '+(-y));
+    K.ext(fy('M-20 40 C-24 40 -26 36 -26 32 L-30 -56 L30 -56 L26 32 C26 36 24 40 20 40 Z'),14,WH,{bevel:3});
+    [-1,1].forEach(sd=>{K.cyl(7,8.6,64,WH,{p:[sd*31,4,0],r:[0,0,sd*9]});K.cyl(8.9,8.9,3.4,'#E6ECEF',{p:[sd*35.8,-25.6,0],r:[0,0,sd*9]});
+      K.ext(fy(sd>0?'M2 40 L12 40 L14 30 L10 28 L12 22 L2 6 Z':'M-2 40 L-12 40 L-14 30 L-10 28 L-12 22 L-2 6 Z'),0.8,'#E6ECEF',{bevel:0.3,p:[0,0,10.2]});
+      K.box(14,12,1,'#E8EDF1',{p:[sd*15,-30,10.2],rad:0.8});K.box(14,1,1.2,'#D3DAE0',{p:[sd*15,-24.4,10.4],rad:0.4})});
+    K.box(24,8,8,WH,{p:[0,38,-3],rad:3});
+    K.box(0.8,60,0.6,'#D3DAE0',{p:[2,-25,10.3],rad:0.2});
+    [-2,-16,-30].forEach(y=>K.sph(1.5,'#B8C1C9',{p:[5,y,10.4]}));
+    K.box(10,8,1,'#E8EDF1',{p:[-15,16,10.2],rad:0.8});K.cyl(1,1,11,BL,{p:[-13,19,10.9]});K.box(0.8,4,0.6,'#C9D0D6',{m:'metal',p:[-13,22,11.8],rad:0.2});
+    K.box(1,52,0.6,'#D3DAE0',{p:[0,-30,-10.3],rad:0.2});K.box(28,5,2,'#E6ECEF',{p:[0,-12,-10.4],rad:1.4});[-11,11].forEach(x=>K.sph(1.3,'#B8C1C9',{p:[x,-12,-11.6]}));
   },
   // Plato con comida y cubiertos sobre un mantel
   'nutricion.b'(K){
@@ -837,14 +912,20 @@ export const MODELS={
     K.box(30,20,3.6,'#F6E2CC',{rad:1.2,parent:g});
     for(const x of [-28,-20,20,28])for(const y of [-5,5])[1.6,-1.6].forEach(z=>K.cyl(0.9,0.9,0.4,'#B8875C',{p:[x,y,z],r:[90,0,0],parent:g}));
   },
-  // Cubrebocas con pliegues y ligas
+  // Cubrebocas quirúrgico curvo con tres pliegues, orillas cosidas, alambre de nariz y ligas hacia atrás
   'o_cubrebocas.a'(K){
-    const g=K.group({});
-    for(let i=0;i<3;i++)K.box(60,11,4,'#CFE8F7',{p:[0,10-i*10,-i*0.6],rad:2,parent:g});
-    K.box(60,34,1.2,'#BFE0F5',{p:[0,0,-2.6],rad:0.6,parent:g});
-    K.box(14,1.2,2,'#9AC4E0',{p:[0,16,2],rad:0.5,parent:g});
-    [-1,1].forEach(sd=>K.tube([[sd*30,12,-1],[sd*44,10,-8],[sd*44,-10,-8],[sd*30,-12,-1]],1,'#E6EEF4',{parent:g,nocap:true}));
-    for(let i=0;i<3;i++)K.box(58,1,1,'#A9CFE8',{p:[0,14-i*10,-3.6],rad:0.4});
+    // cubrebocas quirúrgico: tres pliegues curvos (cada uno monta sobre el de abajo), orillas cosidas, alambre de la nariz
+    // y ligas delgadas que van hacia atrás
+    const R=52,BLU='#BCDDF2',EDG='#D9ECF8';
+    const bent=(w,h,d,c,y,z)=>{const m=K.box(w,h,d,c,{rad:0});const g=new THREE.BoxGeometry(w,h,d,32,1,1);const P=g.attributes.position;
+      for(let i=0;i<P.count;i++){const x=P.getX(i),zz=P.getZ(i)+z,a=x/R;P.setXYZ(i,(R+zz)*Math.sin(a),P.getY(i)+y,(R+zz)*Math.cos(a)-R)}
+      g.computeVertexNormals();m.geometry.dispose();m.geometry=g;return m};
+    bent(60,34,0.8,'#A9CDE6',0,-0.6);
+    [[11,0.9],[0.5,0.5],[-10,0.1]].forEach(([y,z])=>{bent(60,11.6,1.1,BLU,y,z);bent(60,1.1,1.5,'#9CC6E4',y-5.6,z+0.3)});
+    bent(61,3,1.8,EDG,15.6,0.9);bent(61,3,1.8,EDG,-15.6,0.4);
+    bent(14,1,1,'#E8F2F9',15.8,1.9);
+    [-1,1].forEach(sd=>{const a=sd*30.5/R,x=(R+1)*Math.sin(a),z=(R+1)*Math.cos(a)-R;K.box(3,34,2,EDG,{p:[x,0,z],r:[0,sd*30.5/R*180/Math.PI,0],rad:0.8});
+      K.tube([[x,14,z],[x+sd*6,15,z-9],[x+sd*8,0,z-15],[x+sd*6,-15,z-9],[x,-14,z]],0.55,'#F4F7FA',{tension:0.5})});
   },
   // Sillón dental reclinado con lámpara
   'o_sillon.a'(K){
@@ -860,12 +941,16 @@ export const MODELS={
     K.tube([[-10,-32.5,-10],[-26,-20,-16],[-34,32,-16],[-22,42,-10],[-4,37.5,-1.5]],1.6,GY,{m:'metal'});
     K.cyl(7,5,5,ST,{m:'metal',p:[-4,34,0],r:[30,0,0]});K.cyl(5,5,0.6,'#FFF1B0',{p:[-4,31.6,1.4],r:[30,0,0]});
   },
-  // Cepillo de dientes con cerdas
+  // Cepillo dental de perfil con mango, cuello, cabeza y penachos
   'odontologia.b'(K){
-    const g=K.group({r:[0,0,-30]});
-    K.box(10,70,6,BL,{p:[0,-12,0],rad:3,parent:g});K.box(12,20,7,'#7FC8F0',{p:[0,-34,0],rad:3,parent:g});
-    K.box(10,22,4,BL,{p:[0,32,0],rad:2,parent:g});
-    for(let r=0;r<6;r++)for(let c=0;c<3;c++)K.cyl(1.2,1.2,10,c==1?'#7FC8F0':WH,{p:[-3+c*3,24+r*3.2,6.5],r:[90,0,0],parent:g});
+    // cepillo dental de perfil (como en las fotos): mango con agarre de hule, cuello delgado, cabeza y penachos
+    // de cerdas hacia arriba
+    const g=K.group({r:[0,0,28]});
+    K.cap(4.2,44,BL,{r:[0,0,90],p:[-16,0,0],parent:g});
+    K.box(16,9,9,'#7FC8F0',{p:[-26,0,0],rad:3.6,parent:g});
+    K.cyl(3.4,2.2,20,BL,{r:[0,0,90],p:[18,0.4,0],parent:g});
+    K.box(24,4.4,8.4,BL,{p:[38,0.8,0],rad:1.9,parent:g});
+    for(let c=0;c<7;c++)for(let r=0;r<3;r++)K.cyl(1.15,1.15,9,(c==1||c==4)?'#7FC8F0':WH,{p:[29+c*3,7.4,-2.6+r*2.6],parent:g});
   },
   // Espejo dental: mango, cuello y espejo
   'o_espejo.a'(K){
@@ -886,12 +971,16 @@ export const MODELS={
     for(let i=0;i<10;i++){const a=i/10*Math.PI*2;K.box(0.8,9,0.8,'#2C5E91',{p:[Math.cos(a)*6.1,37,Math.sin(a)*6.1],parent:g})}
     K.box(16,22,0.8,BL,{p:[0,0,6.7],rad:1,parent:g});K.box(16,22,0.8,BL,{p:[0,0,-6.7],rad:1,parent:g});
   },
-  // Hilo dental: dispensador con tapa y hilo saliendo
+  // Hilo dental: estuche con tapa abatible, ranura con cortador y el hilo saliendo
   'o_hilo.a'(K){
-    K.box(44,40,22,WH,{p:[0,-8,0],rad:6});K.box(46,14,24,'#5FB4D9',{p:[0,16,0],rad:6});
-    K.box(22,10,1,'#E3F2F9',{p:[0,-8,11.4],rad:1.4});K.box(16,1.4,1.4,'#5FB4D9',{p:[0,-8,12],rad:0.5});
-    K.tube([[16,22,0],[24,34,0],[34,38,0]],0.6,'#DDEFF7',{});
-    K.box(22,10,1,'#E3F2F9',{p:[0,-8,-11.4],rad:1.4});K.box(16,1.4,1.4,'#5FB4D9',{p:[0,-8,-12],rad:0.5});
+    // hilo dental: estuche redondeado blanco con tapa azul abatible, ranura arriba con su cortador de metal
+    // y el hilo blanco saliendo de ella
+    K.box(42,30,20,WH,{p:[0,-10,0],rad:8});
+    K.box(42.6,15,20.6,'#5FB4D9',{p:[0,10,0],rad:7});
+    K.box(42.8,1,20.8,'#3F8DB3',{p:[0,3,0],rad:0.4});
+    K.box(10,1.6,3,'#2D5F78',{p:[0,17.3,8],rad:0.6});K.box(8,1,1.6,'#C5CCD3',{m:'metal',p:[0,17.8,9.6],rad:0.3});
+    K.tube([[0,17.6,9.4],[0.6,18,11],[1.2,15.6,11.7],[1.8,11.4,11.5]],0.45,'#FFFFFF',{});
+    K.box(26,11,1,'#E3F2F9',{p:[0,-10,10.2],rad:2});K.box(18,1.6,1.2,'#5FB4D9',{p:[0,-10,10.6],rad:0.6});
   },
   // Camilla con colchón, almohada, barandal y ruedas
   'o_camilla.a'(K){
@@ -914,7 +1003,8 @@ export const MODELS={
     K.box(6,8,6,'#3A4048',{p:[0,30,0],rad:2});
     // abrazadera del antebrazo unida al tubo, abierta por detrás como las de verdad
     K.tube([[0,32,0],[0,40,0.6],[0,47,1]],2.4,ST,{m:'metal'});
-    const cu=[];for(let a=-50;a<=230;a+=10){const t=a*Math.PI/180;cu.push([8*Math.cos(t),47,-7+8*Math.sin(t)])}K.tube(cu,2.6,'#3A4048',{});
+    // la abrazadera es una banda (no una barra): tres aros pegados forman su altura
+    [43.6,46.8,50].forEach(y=>{const cu=[];for(let a=-50;a<=230;a+=10){const t=a*Math.PI/180;cu.push([8*Math.cos(t),y,-7+8*Math.sin(t)])}K.tube(cu,1.75,'#3A4048',{})});
     K.box(22,7,8,'#2B3540',{p:[10,10,0],rad:3});
     K.cyl(3.8,3,8,'#2B3540',{p:[0,-44,0]});
   },
@@ -982,16 +1072,25 @@ export const MODELS={
     K.cyl(20.2,17.4,40,'#8FD0F2',{p:[0,-7,0]});
     K.tube([[6,-22,2],[14,20,-2],[18,44,-4]],1.8,'#E2683E',{});
   },
-  // Diván de psicoanálisis
+  // Diván de psicoanálisis con tapete persa, cabecera y cojines
   'o_divan.a'(K){
-    [[-34,-11],[-34,11],[34,-11],[34,11]].forEach(([x,z])=>K.lathe([[0.01,-30],[2.4,-30],[3.4,-26],[2.2,-22],[3,-19],[0.01,-18]],'#6E4426',{m:'wood',p:[x,8,z]}));
-    K.box(82,8,28,'#6E3528',{p:[0,-8,0],rad:2});
-    K.box(80,9,26,'#8E4A3A',{p:[0,0,0],rad:4});
-    K.box(28,10,26,'#8E4A3A',{p:[-30,10,0],r:[0,0,35],rad:4});
-    for(let x=-16;x<=32;x+=12)[-6,6].forEach(z=>K.sph(1,'#5E2A1E',{p:[x,4.6,z]}));
-    K.sph(9,'#E9D8B4',{p:[-28,16,0],s:[1.2,0.55,1.1],r:[0,0,35]});
-    K.box(30,0.8,26.4,'#C9A04A',{p:[16,4.8,0],rad:0.3});K.box(30,12,0.8,'#C9A04A',{p:[16,-1,13.5],rad:0.3});
-    for(let x=3;x<=29;x+=3)K.cyl(0.35,0.35,3,'#E3C26A',{p:[x,-8.5,13.6]});
+    // diván de psicoanálisis: estructura de madera con patas torneadas, colchón cubierto con un tapete persa
+    // (rojo con franjas doradas y azules y flecos), cabecera inclinada con cojines
+    const RUG='#9C3428',GD='#D7A94E',NV='#2E4A6A',WD='#5E3A22';
+    [[-36,-11],[-36,11],[36,-11],[36,11]].forEach(([x,z])=>K.lathe([[0.01,-32],[2.6,-32],[3.4,-28.5],[2.2,-25.5],[3.2,-22],[0.01,-21.5]],WD,{m:'wood',p:[x,0,z]}));
+    K.box(80,6,28,WD,{p:[0,-19,0],rad:1.5,m:'wood'});
+    K.box(80,11,28,RUG,{p:[0,-10.5,0],rad:3.5});
+    const hd=K.group({p:[-31,-4,0],r:[0,0,38]});
+    K.box(26,10,28,RUG,{parent:hd,p:[0,4,0],rad:3.5});
+    // franjas del tapete: arriba del colchón, cayendo por el frente y por la cabecera
+    // dibujo del tapete: cenefa dorada a lo largo y rombos azules
+    [-11,11].forEach(z=>K.box(66,0.5,1.4,GD,{p:[6,-4.8,z],rad:0.2}));
+    [-1,1].forEach(sd=>{K.box(80.4,1.2,0.6,GD,{p:[0,-6.6,sd*14.1],rad:0.3});K.box(80.4,1.2,0.6,GD,{p:[0,-14.4,sd*14.1],rad:0.3});
+      [-26,-9,8,25].forEach(x=>K.box(4.4,4.4,0.6,NV,{p:[x,-10.5,sd*14.15],r:[0,0,45],rad:0.3}))});
+    for(let x=-38;x<=38;x+=2.4)K.cyl(0.35,0.35,2.6,'#EADBB8',{p:[x,-17.2,14.3]});
+    // cojines: uno grande crema y uno chico rojo oscuro
+    K.sph(10,'#EFE3C8',{p:[-26,6,0],s:[0.55,1.15,1.25],r:[0,0,38]});
+    K.sph(7,'#7E2A22',{p:[-19,1,6],s:[0.6,1,1],r:[0,0,25]});
   },
   // Pelota de terapia con costuras de gajos y válvula
   'o_pelota.a'(K){
@@ -1011,8 +1110,8 @@ export const MODELS={
     K.tube(band,2.2,'#4FB6A8',{});
     const handle=(A,d)=>{const L=Math.hypot(d[0],d[1]);const ux=d[0]/L,uy=d[1]/L,px=-uy,py=ux;const G=[A[0]+ux*13,A[1]+uy*13,A[2]];
       const E1=[G[0]+px*8,G[1]+py*8,G[2]],E2=[G[0]-px*8,G[1]-py*8,G[2]];
-      K.tube([A,E1],1.1,'#3A4048',{});K.tube([A,E2],1.1,'#3A4048',{});
-      K.cyl(3.8,3.8,15,'#2B3540',{p:G,r:[0,0,Math.atan2(py,px)*180/Math.PI-90]});K.sph(2.2,'#5B6670',{m:'metal',p:A})};
+      K.tube([A,E1],0.9,'#6B7682',{});K.tube([A,E2],0.9,'#6B7682',{});
+      K.cyl(3.4,3.4,19,'#2B3540',{p:G,r:[0,0,Math.atan2(py,px)*180/Math.PI-90]});[1,-1].forEach(e=>K.cyl(3.8,3.8,1.4,'#6B7682',{p:[G[0]+px*9.6*e,G[1]+py*9.6*e,G[2]],r:[0,0,Math.atan2(py,px)*180/Math.PI-90]}));K.sph(2.2,'#5B6670',{m:'metal',p:A})};
     handle(band[0],[-1,0.6]);handle(band[band.length-1],[0.3,-1]);
   },
   // Tubo de ensayo de vidrio con líquido y burbujas
@@ -1078,20 +1177,32 @@ export const MODELS={
     [15.3,-15.3].forEach(z=>{K.box(20,6,1.2,WH,{p:[0,-3,z],rad:0.6});K.box(6,20,1.2,WH,{p:[0,-3,z],rad:0.6})});
     K.box(6,4,2,GO,{m:'gold',p:[0,14,15.6],rad:0.6});
   },
-  // Termómetro de vidrio con bulbo rojo, columna y escala
+  // Termómetro clínico de vidrio con escala impresa por dentro, columna roja y bulbo
   'o_termometro.a'(K){
-    K.cyl(7,7,70,'#EDF6FA',{m:'glass',p:[0,10,0]});K.sph(7,'#EDF6FA',{m:'glass',p:[0,45,0]});
-    K.sph(11,RE,{p:[0,-30,0]});K.cyl(2.6,2.6,52,RE,{p:[0,0,0]});
-    for(let i=0;i<9;i++)K.box(i%2?3:5,0.8,1,'#5B6670',{p:[8.5,-12+i*6,0],rad:0.2});
+    // termómetro clínico de vidrio: tubo transparente con la escala impresa en una tira blanca adentro,
+    // la columna roja delgada y el bulbo abajo, también dentro del vidrio
+    K.cyl(6.2,6.2,70,'#EAF5FA',{m:'glass',p:[0,4,0]});K.sph(6.2,'#EAF5FA',{m:'glass',p:[0,39,0]});
+    K.cap(6.2,6,'#EAF5FA',{m:'glass',p:[0,-34,0]});
+    K.box(6.4,62,0.6,'#FBFAF5',{p:[0,6,-1.6],rad:0.2});
+    K.cap(4.2,6,RE,{p:[0,-34,0.2]});K.cyl(1.3,1.3,40,RE,{p:[0,-12,0.4]});
+    for(let i=0;i<=20;i++){const y=-26+i*2.8,big=i%5==0;K.box(big?3:1.8,0.32,0.3,'#3B4651',{p:[big?-1.6:-2.2,y,-1.1],rad:0.1});
+      if(big&&i<20)K.box(1.6,1.3,0.3,'#3B4651',{p:[2.2,y,-1.1],rad:0.2})}
   },
-  // Jeringa: barril de vidrio con líquido, émbolo, aletas y aguja
+  // Jeringa: barril con escala impresa, líquido, tapón, émbolo en cruz, aletas, pivote y aguja
   'enfermeria.b'(K){
+    // jeringa: barril transparente con la escala impresa sobre él, líquido, tapón de hule negro, émbolo con vástago en cruz
+    // y botón, aletas para los dedos, punta cónica, pivote de la aguja y aguja de metal
     const g=K.group({r:[0,0,-40]});
-    K.cyl(8,8,50,'#DDF1FA',{m:'glass',parent:g});K.cyl(7,7,28,'#E9677A',{p:[0,-10,0],parent:g});
-    K.box(30,3,8,ST,{m:'metal',p:[0,25,0],rad:1,parent:g});
-    K.cyl(2.2,2.2,22,'#C9D0D6',{p:[0,36,0],parent:g});K.cyl(7,7,3,BK,{p:[0,47,0],parent:g});
-    K.cyl(2.4,3.4,5,'#C9D0D6',{p:[0,-27,0],parent:g});K.cyl(0.6,0.6,22,ST,{m:'metal',p:[0,-40,0],parent:g});
-    for(let i=0;i<5;i++)K.box(4,0.7,0.6,BL,{p:[-6,-18+i*8,7.6],rad:0.2,parent:g});
+    K.cyl(7,7,46,'#E4F3FA',{m:'glass',parent:g});
+    K.cyl(6.3,6.3,26,'#E9677A',{p:[0,-9.5,0],parent:g});
+    K.cyl(6.4,6.4,3.2,'#2C2F33',{p:[0,5,0],parent:g});
+    K.box(2,24,9,'#F2F2F0',{p:[0,18,0],rad:0.4,parent:g});K.box(9,24,2,'#F2F2F0',{p:[0,18,0],rad:0.4,parent:g});
+    K.cyl(8,8,2,'#F2F2F0',{p:[0,31,0],parent:g});
+    K.box(28,2.4,11,'#F2F2F0',{p:[0,23.6,0],rad:1.1,parent:g});
+    K.cone(7,6,'#E4F3FA',{m:'glass',p:[0,-26,0],r:[180,0,0],parent:g});
+    K.cyl(2.6,3.2,6,'#7FC7A2',{p:[0,-31,0],parent:g});
+    K.cyl(0.55,0.55,22,'#C7CED6',{m:'metal',p:[0,-45,0],parent:g});
+    for(let i=0;i<=8;i++){const y=-20+i*5,big=i%2==0,w=big?4.4:2.6,x=-w/2+1.2;K.box(w,0.45,0.4,'#4C5866',{p:[x-1,y,Math.sqrt(49-(x-1)*(x-1))+0.05],r:[0,Math.asin((x-1)/7)*180/Math.PI,0],rad:0.1,parent:g})}
   },
   // Manzana con hendidura, tallo y hoja
   'nutricion.a'(K){
@@ -1112,10 +1223,12 @@ export const MODELS={
       [0,120,240].forEach(a=>{const t=a*Math.PI/180;K.tube([[x,30,0],[x+12.2*Math.cos(t),1,12.2*Math.sin(t)]],0.55,'#C9A23A',{m:'gold',nocap:true})});
       K.lathe([[0.01,-6],[9,-5],[12,-1],[12.5,0]],GO,{m:'gold',p:[x,1,0]})});
   },
-  // Mazo de juez con bandas doradas sobre su base
+  // Mazo a punto de golpear sobre la base, sin atravesarla
   'derecho.b'(K){
-    K.cyl(18,20,5,'#8F5E30',{m:'wood',p:[6,-30,0]});
-    const g=K.group({p:[-4,6,0],r:[0,0,32]});
+    // mazo de juez apoyado en la base de resonancia: la orilla de la cabeza (con aros dorados) toca la base
+    // y el mango sale hacia un lado
+    K.cyl(18,20,5,'#8F5E30',{m:'wood',p:[6,-30,0]});K.cyl(16,16,1,'#A36E3E',{m:'wood',p:[6,-27.2,0]});
+    const g=K.group({p:[-6,-5.2,0],r:[0,0,70]});
     K.cyl(10,10,40,WO,{m:'wood',r:[0,0,90],parent:g});
     [-14,14].forEach(x=>K.cyl(10.6,10.6,3,GO,{m:'gold',p:[x,0,0],r:[0,0,90],parent:g}));
     K.cyl(3.4,3,48,'#A36E3E',{m:'wood',p:[0,-28,0],parent:g});K.sph(4,'#8F5E30',{m:'wood',p:[0,-52,0],parent:g});
@@ -1184,11 +1297,13 @@ export const MODELS={
     K.tube([[0,6.6,0],[20,6,20],[30,4,30]],0.8,GO,{m:'gold',nocap:true});
     K.tube([[30,4,30],[30,-14,30]],0.9,GO,{m:'gold'});K.cyl(2.6,4,10,GO,{m:'gold',p:[30,-18,30]});
   },
-  // Casco de obra: casco con cresta y ala alrededor
+  // Casco de obra con visera al frente
   'civil.a'(K){
+    // casco de obra: domo con su cresta, ala corta alrededor y visera más larga al frente, y la calcomanía
     K.sph(30,YE,{s:[1,0.95,1.08]}).geometry=new THREE.SphereGeometry(30,48,24,0,Math.PI*2,0,Math.PI/2);
     K.cyl(31,31,3,YE,{p:[0,0.5,0],s:[1,1,1.08]});
-    K.cyl(40,40,2.4,'#E3B526',{p:[0,-1,9],s:[1,1,1.12],seg:64});
+    const br=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2,f=Math.max(0,Math.sin(a));br.push([Math.cos(a)*(34+f*f*9),Math.sin(a)*(35+f*f*11)])}
+    K.shape(br,null,2.4,'#E3B526',{p:[0,-1,0],r:[90,0,0],bevel:0.8});
     K.tor(29,3.4,'#F8DA6A',{p:[0,0,0],r:[0,90,0],arc:180,s:[1,1,1.08]});
     const st=K.group({p:[0,13,29.4],r:[-26,0,0]});K.cyl(7,7,1,'#E2683E',{r:[90,0,0],parent:st});K.box(6,1.6,1.4,WH,{rad:0.5,parent:st});
   },
@@ -1293,7 +1408,8 @@ export const MODELS={
     K.box(13,11,1,'#AEE0F2',{p:[-12,25,20.3],rad:0.4});K.box(13,1,1.6,'#FFFFFF',{p:[-12,25,20.6],rad:0.3});K.box(1,11,1.6,'#FFFFFF',{p:[-12,25,20.6],rad:0.3});
     [25.3,-25.3].forEach(x=>{K.box(1,11,13,'#AEE0F2',{p:[x,24,0],rad:0.4});K.box(1.6,1,13,'#FFFFFF',{p:[x,24,0],rad:0.3});K.box(1.6,11,1,'#FFFFFF',{p:[x,24,0],rad:0.3})});
     K.box(13,11,1,'#AEE0F2',{p:[0,25,-20.3],rad:0.4});K.box(13,1,1.6,'#FFFFFF',{p:[0,25,-20.6],rad:0.3});K.box(1,11,1.6,'#FFFFFF',{p:[0,25,-20.6],rad:0.3});
-    K.ext('M0 6 C-8 0 -10 -4 -8 -7 C-6 -10 -2 -9 0 -6 C2 -9 6 -10 8 -7 C10 -4 8 0 0 6 Z',2.4,RE,{bevel:0.8,p:[-12,12,21]});
+    // corazón en la pared, bajo la ventana (antes la tapaba)
+    K.ext('M0 6 C-8 0 -10 -4 -8 -7 C-6 -10 -2 -9 0 -6 C2 -9 6 -10 8 -7 C10 -4 8 0 0 6 Z',2,RE,{bevel:0.7,p:[-12,10.5,21],s:[0.68,0.68,1]});
   },
 };
 

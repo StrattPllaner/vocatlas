@@ -349,7 +349,7 @@ function renderYo(keep){
     Por el ojo de buey se ve el mar; arriba cuelgan banderitas con los colores de tus carreras. */
  var PC=(MC()[0]||{}).color||"#2F80ED",MS=MC(),MW=MS.filter(function(c){return pfTier(c.id)>=1}).length;
  var GR=PF_GEAR;
- var ps=[!!S.nick,!!S.edo,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
+ var ps=[!!S.nick,!!S.edo||(S.edoGo||[]).length>0,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoJob||[]).length>0||(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
  /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
  var FL=MS.slice(0,9),bunt='<svg class="cb-bunt" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 4Q200 34 410 4" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
   FL.map(function(c,i){var t=(i+.5)/FL.length,x=-10+420*t,y=4+30*4*t*(1-t)*.98;return '<path class="cb-fl" style="--k:'+i+';transform-origin:'+x.toFixed(1)+'px '+y.toFixed(1)+'px" d="M'+(x-9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+(x+9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+x.toFixed(1)+' '+(y+17).toFixed(1)+'Z" fill="'+c.color+'"/>'}).join("")+'</svg>';
@@ -418,10 +418,10 @@ var PF_GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 function ajHTML(){var NP=S.pick.length,nt=S.interests.length+S.custom.length,en=edoName();
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var r2=function(id,ic,t,sub,c){return '<button type="button" class="pf-r2" id="'+id+'" style="--tc:'+c+'"><span class="pf-r2-ic">'+ico(ic)+'</span><span class="pf-r2-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-r2-go")+'</button>'};
- var go=(S.edoGo||[]).filter(function(id){return !!edoById(id)}).map(function(id){return id==="CMX"?"CDMX":edoById(id).n}).join(", ");
+ var nm=function(L){return (L||[]).map(lugarN).filter(Boolean).join(", ")},go=nm(S.edoGo),jb=nm(S.edoJob);
  return '<p class="aj-h">Tú</p>'+
   r2("edPerf2","flag","Mi perfil y mi meta",(S.nick?esc(S.nick):"Sin apodo")+(S.grado?" · "+esc(gradoName(S.grado)):""),"#2F80ED")+
-  r2("edoRow","globe","Mis estados",(en?"Vives en "+esc(en):"Sin elegir")+(go?" · estudiar en "+go:""),"#2E9E62")+
+  r2("edoRow","globe","Mis lugares",go||jb?(go?"Estudiar en "+esc(go):"")+(go&&jb?" · ":"")+(jb?"Trabajar en "+esc(jb):""):"Sin elegir","#2E9E62")+
   r2("edPick","map","Mis carreras",NP+" en tu mapa","#2F86C6")+
   r2("chg","heart","Mis temas",nt+" tema"+(nt===1?"":"s")+" elegido"+(nt===1?"":"s"),"#D9487A")+
   r2("fmOpen","user","Mi familia",FAM.sub(),"#8A5CC7")+
@@ -443,14 +443,15 @@ function ajBind(){var el=AJSUB;if(!el)return;var q=function(s){return el.querySe
  q("#edPick").onclick=later(function(){openPicker("edit")});
  q("#chg").onclick=later(function(){appToQuiz()});
  q("#fmOpen").onclick=FAM.open;
- q("#edoRow").onclick=openEdos;
+ q("#edoRow").onclick=later(openEdos);
  if(q("#ctOut"))q("#ctOut").onclick=CUENTA.confirmOut;
  if(q("#ctPrem"))q("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  q("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");ajRefresh()};
  each(el.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();ajRefresh();if(curView==="yo")renderYo(true)}});
 }
 /* tus estados: el globo con dónde vives y dónde quieres estudiar, en una hoja */
-function openEdos(){var el=document.createElement("div");el.className="ui-sheet pf-edsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","yEdoLab");
+/* v135: «Mis lugares» abre el pasaporte directo en el mapa de pantalla completa (antes era una hoja con dos botones) */
+function openEdos(){if(typeof FL!=="undefined"&&typeof showFlow==="function"){FL.pasAt=1;showFlow("perfil",1,"edit");return}var el=document.createElement("div");el.className="ui-sheet pf-edsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","yEdoLab");
  el.innerHTML='<div class="grab"></div><h3 id="yEdoLab">Mis estados</h3>'+edoWidget("y","yEdoLab")+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
  var close=uiLayer(el,true,function(){ajRefresh()});el.querySelector("[data-a]").onclick=close;
  bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
