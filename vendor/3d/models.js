@@ -546,62 +546,74 @@ export const MODELS={
     K.box(10,6,1,RE,{p:[-18,-4,11.3],rad:1});K.box(24,8,16,BK,{p:[-6,-30,0],rad:2});
   },
 
-  // Huella de pata: cojinete grande de tres lóbulos y cuatro dedos en arco
+  // Huella de pata: cojinete en domo con tres lóbulos y cuatro dedos ovalados en arco
   'veterinaria.a'(K){
-    // huella de pata (el símbolo de veterinaria): cojinete grande de tres lóbulos y cuatro cojinetes de los dedos en arco,
-    // con volumen suave y brillo, sin pelo ni fondo (antes parecía una galleta)
-    const PAD='#6B4632',HL='#8A5E45';
-    [[-7.5,-10,0],[7.5,-10,0],[0,-14,0]].forEach(([x,y])=>K.sph(10,PAD,{p:[x,y,0],s:[1,0.86,0.42]}));
-    K.sph(12.5,PAD,{p:[0,-5,0.4],s:[1.32,0.84,0.44]});
-    K.sph(5.2,HL,{p:[-5,-1.6,4.6],s:[1.2,0.5,0.2]});
-    [[-21,9,-26],[-8,19,-8],[8,19,8],[21,9,26]].forEach(([x,y,r])=>{K.sph(7,PAD,{p:[x,y,0],s:[0.82,1.08,0.42],r:[0,0,r]});
-      K.sph(2.6,HL,{p:[x-1.2,y+2,2.6],s:[0.9,0.6,0.2],r:[0,0,r]})});
+    // v139: huella de pata limpia, como el ícono que todos reconocen: cojinete principal en domo con tres lóbulos abajo
+    // (una sola pieza extruida, no esferas encimadas) y cuatro dedos ovalados en arco; ligeramente inclinada para verle el volumen
+    const PAD='#5E3B28',HL='#86593F';
+    const G=K.group({r:[10,0,0],p:[0,0,0]});
+    K.ext('M -15 -7 C -8 -13 8 -13 15 -7 C 20 -2 23.5 6 23 12 C 22.5 20 16.5 25 11.5 21.5 C 9 19.6 7.6 12.5 5.6 12.5 C 3.6 12.5 3 23.5 0 23.5 C -3 23.5 -3.6 12.5 -5.6 12.5 C -7.6 12.5 -9 19.6 -11.5 21.5 C -16.5 25 -22.5 20 -23 12 C -23.5 6 -20 -2 -15 -7 Z',6,PAD,{parent:G,p:[0,-10,0],bevel:2.4});
+    K.sph(4,HL,{parent:G,p:[-9,-2,5.2],s:[1.4,0.55,0.25],r:[0,0,20]});
+    [[-23.5,13,28],[-9,24.5,9],[9,24.5,-9],[23.5,13,-28]].forEach(([x,y,r])=>{
+      K.sph(7.2,PAD,{parent:G,p:[x,y,0],s:[0.86,1.12,0.55],r:[0,0,r]});
+      K.sph(2.4,HL,{parent:G,p:[x-1.6,y+2.6,3.6],s:[1,0.7,0.25],r:[0,0,r]})});
   },
-  // Cabeza de perro tipo beagle: hocico, nariz con fosas, ojos bajo la ceja y orejas caídas
+  // Cabeza de perro de frente: hocico blanco, nariz negra grande, lengua, ojos con brillo y orejas largas caídas
   'o_perro.a'(K){
-    // cabeza de perro (tipo beagle) de tres cuartos: cráneo, hocico que sobresale, mejillas, nariz con fosas,
-    // ojos metidos bajo la ceja, franja clara de la frente al hocico y orejas largas caídas
-    const C='#C98A4E',CRM='#F3E2C8',EAR='#6E4326',NO='#2A2220';
-    K.sph(21,C,{p:[0,8,0],s:[1,0.95,1]});
-    K.sph(13,C,{p:[0,0,10],s:[1,0.95,1]});
-    [-1,1].forEach(sd=>K.sph(9,C,{p:[sd*9,-5,9]}));
-    K.sph(11,CRM,{p:[0,-6,17],s:[1.05,0.82,1.2]});
-    K.sph(6.5,CRM,{p:[0,-14,15],s:[1.1,0.7,1]});
-    // nariz: redonda y brillante, con dos fosas y un surco
-    K.sph(4.6,NO,{p:[0,-1.5,29],s:[1.35,0.9,0.95]});
-    [-1,1].forEach(sd=>K.sph(1,'#0E0B0A',{p:[sd*2.2,-2.4,33]}));
-    K.sph(1.1,'#FFFFFF',{p:[-1.8,0.6,32.4],s:[1.3,0.7,0.6]});
-    K.tube([[0,-5.6,30.2],[0,-9,28.6]],0.55,NO,{});
-    K.tube([[-8,-10.6,22.4],[-4,-11.6,26.4],[0,-9.2,28.6],[4,-11.6,26.4],[8,-10.6,22.4]],0.55,NO,{});
+    // v139: cabeza de perro de frente, estilo caricatura (como 🐶): cabeza color miel, franja blanca de la frente al hocico,
+    // hocico blanco que sobresale, nariz negra grande y brillante, boca sonriente con la lengua de fuera, ojos con brillo,
+    // cejas claras y orejas largas color café que caen a los lados
+    const C='#D49A5C',WT='#FFF4E4',EAR='#7A4A28',NO='#231B18',INK='#3A2618';
+    const A=21,B=20,Cz=19;
+    const sz=(x,y)=>{const u=x/A,v=(y-3)/B,t=1-u*u-v*v;return t>0?Cz*Math.sqrt(t):0};
+    K.sph(21,C,{p:[0,3,0],s:[1.000,0.952,0.905]});
+    // franja blanca de la frente
+    K.sph(10,WT,{p:[0,10,10.6],s:[0.460,1.000,0.800]});
+    // hocico
+    K.sph(12.5,WT,{p:[0,-8,12],s:[1.000,0.720,0.840]});
+    // nariz
+    K.sph(5.2,NO,{p:[0,-3,22],s:[1.000,0.692,0.654]});K.sph(1.3,'#FFFFFF',{p:[-2,-1.6,24.6],s:[1.4,0.8,0.5]});
+    // boca y lengua
+    K.tube([[0,-6.4,22],[0,-9.4,21.4]],0.55,INK,{});
+    K.tube([[-6.6,-9.6,19.4],[-3.4,-11.6,21],[0,-9.4,21.6],[3.4,-11.6,21],[6.6,-9.6,19.4]],0.55,INK,{});
+    K.sph(3.8,'#E8707E',{p:[1.4,-14,19.2],s:[0.789,1.000,0.421],r:[0,0,-8]});K.tube([[1.4,-11.8,20.6],[1.6,-16,20.4]],0.28,'#C4505E',{nocap:true});
     // ojos y cejas
-    [-1,1].forEach(sd=>{K.sph(4.2,'#2E1F14',{p:[sd*8.6,9,16.8]});K.sph(1.2,'#FFFFFF',{p:[sd*8.6-1.2,10.6,20.6]});
-      K.sph(4.4,C,{p:[sd*9,13.4,15.2],s:[1.2,0.55,0.9]});
-      // orejas: nacen arriba a los lados y cuelgan hasta la quijada
-      const e=K.group({p:[sd*17,16,0],r:[0,sd*-12,sd*10]});K.sph(6,EAR,{parent:e});K.sph(9.5,EAR,{parent:e,p:[sd*2.5,-14,0],s:[0.42,1.45,0.95]})});
+    [-1,1].forEach(sd=>{const x=sd*8.2,y=6.5,z=sz(x,y)-1.2;K.sph(3.6,'#201610',{p:[x,y,z],s:[1,1.1,0.8]});K.sph(1.2,'#FFFFFF',{p:[x-1.2,y+1.4,z+2.6]});
+      K.sph(3.2,'#F2D7AE',{p:[sd*8.8,12,sz(sd*8.8,12)-0.6],s:[1.000,0.437,0.500],r:[0,0,sd*-10]})});
+    // orejas largas que caen a los lados
+    [-1,1].forEach(sd=>{const e=K.group({p:[sd*17,15,-2],r:[0,sd*-10,sd*-14]});
+      K.sph(16,EAR,{parent:e,p:[sd*3,-13,0],s:[0.450,1.000,0.287]})});
   },
-  // Cabeza de gato atigrado: orejas con interior rosa, ojos con pupila vertical, bigotes desde las almohadillas y la M en la frente
+  // Cabeza de gato naranja atigrado de frente: orejas con interior rosa, ojos grandes, hocico blanco, nariz rosa y bigotes
   'o_gato.a'(K){
-    // cabeza de gato atigrado: cabeza ancha en los cachetes, orejas triangulares con interior rosa, ojos almendrados
-    // con pupila vertical, almohadillas de los bigotes con los bigotes saliendo de ellas, nariz rosa y la «M» en la frente
-    const C='#A5A29C',DK='#6D6A66',WTE='#F2EFE9';
-    K.sph(23,C,{p:[0,4,0],s:[1.14,0.95,0.92]});
-    [-1,1].forEach(sd=>K.sph(9,C,{p:[sd*13,-4,9],s:[1,0.85,0.9]}));
-    const sz=(x,y)=>{const a=26.2,b=21.85,c=21.2,u=x/a,v=(y-4)/b,t=1-u*u-v*v;return t>0?c*Math.sqrt(t):0};
+    // v139: cabeza de gato de frente, estilo caricatura (como 🐱): gato naranja atigrado, cabeza ancha, orejas en punta con
+    // interior rosa, ojos grandes verdes con pupila ovalada y brillo, hocico blanco de dos bolitas, nariz rosa en triángulo,
+    // boca en «w», bigotes oscuros y tres rayas en la frente
+    const C='#F0A04B',DK='#C86E22',WT='#FFF6EA',PK='#F28FA0',INK='#3A2618';
+    const A=25,B=21,Cz=19;
+    const sz=(x,y)=>{const u=x/A,v=(y-2)/B,t=1-u*u-v*v;return t>0?Cz*Math.sqrt(t):0};
+    K.sph(25,C,{p:[0,2,0],s:[1.000,0.840,0.760]});
+    [-1,1].forEach(sd=>K.sph(10,C,{p:[sd*15,-8,6],s:[1.1,0.8,0.9]}));
     // orejas
-    [-1,1].forEach(sd=>{const e=K.group({p:[sd*14,22,0],r:[-8,sd*-18,sd*-16]});
-      K.ext('M-9.5 0 L0 -18 L9.5 0 Z',5,C,{parent:e,bevel:1.6});K.ext('M-5.6 -1.4 L0 -12.6 L5.6 -1.4 Z',1,'#E9A9B3',{parent:e,p:[0,0,3.2],bevel:0.5})});
-    // almohadillas de los bigotes, barbilla y nariz
-    [-1,1].forEach(sd=>K.sph(5.6,WTE,{p:[sd*4.4,-6.2,18.6],s:[1,0.85,0.9]}));
-    K.sph(4,WTE,{p:[0,-11.4,16.6],s:[1.1,0.8,0.9]});
-    K.ext('M-3 0 L3 0 L0 -2.8 Z',1.6,'#E58C9A',{p:[0,-1.6,23.4],bevel:0.6});
-    K.tube([[0,-4.8,23.6],[0,-6.6,23.4]],0.4,DK,{});K.tube([[-3.4,-8.6,22.2],[-1.4,-7.4,23.4],[0,-6.6,23.4],[1.4,-7.4,23.4],[3.4,-8.6,22.2]],0.4,DK,{});
-    // ojos
-    [-1,1].forEach(sd=>{const o=K.group({p:[sd*9.4,5,sz(sd*9.4,5)-1.6],r:[0,sd*20,sd*-8]});
-      K.sph(5,'#C3C24A',{parent:o,s:[1.15,0.82,0.45]});K.sph(4.2,'#1C1C1C',{parent:o,p:[0,0,0.7],s:[0.2,0.95,0.45]});K.sph(0.9,'#FFFFFF',{parent:o,p:[-1.4,1.4,2.2]});
-      K.tube([[sd*14.6,3.6,sz(sd*14.6,3.6)+0.2],[sd*9.4,8.4,sz(sd*9.4,8.4)+0.3],[sd*4.4,4.6,sz(sd*4.4,4.6)+0.2]],0.45,DK,{})});
-    // bigotes: tres de cada lado, salen de la almohadilla
-    [-1,1].forEach(sd=>[-1,0,1].forEach(i=>K.tube([[sd*7,-6.4+i*1.4,20.6],[sd*18,-5+i*3.2,20],[sd*29,-4.6+i*5.4,16]],0.28,'#F7F5F0',{nocap:true})));
-    // rayas: la «M» de la frente y rayas a los lados
+    [-1,1].forEach(sd=>{const e=K.group({p:[sd*15,17,-1],r:[-6,sd*-14,sd*-14]});
+      K.ext('M-10 0 Q-6 -10 -1.2 -18.5 Q0 -20 1.2 -18.5 Q6 -10 10 0 Z',6,C,{parent:e,bevel:2});
+      K.ext('M-6 -1 Q-3.5 -8 -0.8 -13 Q0 -14 0.8 -13 Q3.5 -8 6 -1 Z',1.2,PK,{parent:e,p:[0,0,4],bevel:0.6})});
+    // rayas de la frente
+    [[-6.5,17,14],[0,18.5,0],[6.5,17,-14]].forEach(([x,y,r])=>K.sph(2.2,DK,{p:[x,y,sz(x,y)-1.5],s:[0.75,2.1,0.75],r:[-35,0,r]}));
+    [-1,1].forEach(sd=>[0,1].forEach(i=>{const x=sd*(21-i*1),y=6-i*6;K.tube([[x,y,sz(x,y)-0.5],[x-sd*4.5,y-1,sz(x-sd*4.5,y-1)-0.3]],0.85,DK,{})}));
+    // ojos grandes
+    [-1,1].forEach(sd=>{const x=sd*9,y=4,z=sz(x,y)-2.2;const o=K.group({p:[x,y,z],r:[0,sd*18,0]});
+      K.sph(6.4,'#FFFFFF',{parent:o,s:[1,1.12,0.5]});K.sph(5.2,'#8BC34A',{parent:o,p:[0,-0.2,1.2],s:[1,1.1,0.5]});
+      K.sph(3.2,'#1A1A1A',{parent:o,p:[0,-0.2,2.4],s:[0.62,1.15,0.45]});K.sph(1.4,'#FFFFFF',{parent:o,p:[-1.7,2,3.4]});K.sph(0.7,'#FFFFFF',{parent:o,p:[1.4,-2,3.3]})});
+    // hocico: dos bolitas blancas y la barbilla
+    [-1,1].forEach(sd=>K.sph(5.6,WT,{p:[sd*4.6,-8,15.4],s:[1,0.82,0.75]}));
+    K.sph(4,WT,{p:[0,-13,13],s:[1.1,0.75,0.8]});
+    // nariz y boca
+    K.ext('M-3.2 0 Q0 0.8 3.2 0 Q1.2 -3 0 -3.4 Q-1.2 -3 -3.2 0 Z',2,PK,{p:[0,-3.4,19.2],bevel:0.8});
+    K.tube([[0,-6.6,20.2],[0,-8,20.2]],0.3,'#B5705A',{});
+    K.tube([[-3.6,-9.4,19.8],[-1.8,-9.9,20.4],[0,-8.3,20.5],[1.8,-9.9,20.4],[3.6,-9.4,19.8]],0.3,'#B5705A',{});
+    // bigotes oscuros, tres por lado, saliendo del hocico
+    [-1,1].forEach(sd=>[-1,1].forEach(i=>K.tube([[sd*9,-8.6+i*1.2,17.6],[sd*16,-8.2+i*2.2,16.8],[sd*23,-8.4+i*3.6,14.4]],0.32,'#FBF6EE',{nocap:true})));
   },
   // Collar plano con hebilla, agujeros, argolla y placa
   'o_collar.a'(K){
@@ -714,12 +726,12 @@ export const MODELS={
     for(let i=0;i<4;i++)K.box(40.6,1,24.6,'#D9DCD6',{p:[0,-4-i*3.6,0],rad:0.5});
     K.cyl(7,5,10,'#2B3540',{p:[0,-22,0]});K.tube([[0,-26,0],[0,-36,0],[10,-44,6],[24,-42,10]],3,'#2B3540',{});
   },
-  // Átomo: núcleo y tres órbitas con electrones
+  // Átomo: núcleo grande de protones y neutrones con tres órbitas
   'fisica.a'(K){
-    // núcleo de protones (rojos) y neutrones (grises) del tamaño justo para que las órbitas lo rocen
-    [[0,0,0,RE],[6.4,2,2,'#A9B6C2'],[-6,2.6,1,RE],[1,6.6,-2,'#A9B6C2'],[0.6,-6.2,2,RE],[-2,-1,6.4,'#A9B6C2'],[2,1,-6.4,RE]].forEach(([x,y,z,c])=>K.sph(6,c,{p:[x,y,z]}));
-    [0,60,120].forEach((a,i)=>{const g=K.group({r:[0,0,a]});K.tor(36,1.6,BL,{parent:g,r:[90,0,0],s:[1,0.4,1]});
-      K.sph(3.6,'#5BD3F5',{p:[36*Math.cos(i),0,14.4*Math.sin(i)],parent:g})});
+    // v139: átomo con el núcleo más grande y claro (protones rojos y neutrones gris azulado) y tres órbitas con su electrón
+    [[0,0,0,RE],[7.6,2.4,2.4,'#7E93A8'],[-7.2,3,1.2,RE],[1.2,7.8,-2.4,'#7E93A8'],[0.8,-7.4,2.4,RE],[-2.4,-1.2,7.6,'#7E93A8'],[2.4,1.2,-7.6,RE],[-5,-5,-3,'#7E93A8'],[5,-4,4,RE]].forEach(([x,y,z,c])=>K.sph(7,c,{p:[x,y,z]}));
+    [0,60,120].forEach((a,i)=>{const g=K.group({r:[0,0,a]});K.tor(38,1.6,BL,{parent:g,r:[90,0,0],s:[1,0.4,1]});
+      K.sph(4,'#5BD3F5',{p:[38*Math.cos(i*2.1+0.6),0,15.2*Math.sin(i*2.1+0.6)],parent:g})});
   },
   // Imán de herradura con polos plateados y chispas
   'fisica.b'(K){
@@ -884,17 +896,19 @@ export const MODELS={
     K.cyl(7,4,5,'#3A4048',{p:[0,-23,0]});
   },
 
-  // Cofia de enfermera: banda alta doblada, alas a los lados, copa atrás, franja negra y cruz roja
+  // Cofia de enfermera: copa redondeada con cruz roja, banda delantera doblada y franja azul
   'enfermeria.a'(K){
-    // cofia de enfermera vista de frente: banda delantera alta y doblada hacia atrás arriba, alas que se doblan a los lados,
-    // copa redonda detrás, franja negra de graduada y la cruz roja al centro
-    const W2='#FBFAF6',SH='#E3E1DA';
-    K.box(50,26,30,W2,{p:[0,10,-8],rad:10});
-    K.ext('M-34 0 L34 0 L29 -27 Q0 -31 -29 -27 Z',3,W2,{bevel:0.9,p:[0,0,9],r:[-10,0,0]});
-    K.ext('M-29 0 L29 0 L27 -6 Q0 -9 -27 -6 Z',2.4,SH,{bevel:0.7,p:[0,27.2,5.4],r:[-62,0,0]});
-    [-1,1].forEach(sd=>K.ext('M0 0 L9 -3 L8 -24 L0 -27 Z',2.4,SH,{bevel:0.7,p:[sd*33.4,0,6],r:[-10,sd*-58,0],s:[sd,1,1]}));
-    K.box(64,2.4,1.2,'#2B2B30',{p:[0,22.6,13.6],r:[-10,0,0],rad:0.5});
-    const c=K.group({p:[0,10.5,12.4],r:[-10,0,0]});K.box(12,3.6,1.4,RE,{rad:0.6,parent:c});K.box(3.6,12,1.4,RE,{rad:0.6,parent:c});
+    // v139: cofia de enfermera reconocible: copa alta y redondeada atrás con la cruz roja, banda delantera doblada
+    // (más baja que la copa, para que la cruz se vea), alas dobladas a los lados y una franja azul delgada (antes la copa
+    // era una caja y la franja negra la hacía parecer un estuche)
+    const W2='#FBFAF6',SH='#E6E3DA';
+    const G=K.group({r:[-8,0,0],p:[0,-4,0]});
+    K.ext('M-27 0 L27 0 C29 -14 22 -30 0 -32 C-22 -30 -29 -14 -27 0 Z',14,W2,{parent:G,p:[0,4,-6],bevel:2.6});
+    K.ext('M-35 0 L35 0 L31 -15 Q0 -19 -31 -15 Z',3,W2,{parent:G,p:[0,-2,6],bevel:1});
+    K.ext('M-31 0 L31 0 L30 -3.4 Q0 -6 -30 -3.4 Z',1.6,SH,{parent:G,p:[0,13.6,7.2],bevel:0.5});
+    K.box(58,1.6,0.8,'#5FA8D9',{parent:G,p:[0,9.6,8.2],rad:0.4});
+    [-1,1].forEach(sd=>K.ext('M0 0 L9 -3 L8 -14 L0 -16 Z',2.4,SH,{parent:G,bevel:0.7,p:[sd*34.4,-2,4],r:[0,sd*-58,0],s:[sd,1,1]}));
+    const c=K.group({parent:G,p:[0,24,3.4]});K.box(12,4,1.6,RE,{rad:0.7,parent:c});K.box(4,12,1.6,RE,{rad:0.7,parent:c});
   },
   // Bolsa de suero transparente con líquido, etiqueta, escala, pestaña con ojal, cámara de goteo y manguera
   'o_suero.a'(K){
@@ -986,7 +1000,7 @@ export const MODELS={
     K.box(42.6,15,20.6,'#5FB4D9',{p:[0,10,0],rad:7});
     K.box(42.8,1,20.8,'#3F8DB3',{p:[0,3,0],rad:0.4});
     K.box(10,1.6,3,'#2D5F78',{p:[0,17.3,8],rad:0.6});K.box(8,1,1.6,'#C5CCD3',{m:'metal',p:[0,17.8,9.6],rad:0.3});
-    K.tube([[0,17.6,9.4],[0.6,18,11],[1.2,15.6,11.7],[1.8,11.4,11.5]],0.45,'#FFFFFF',{});
+    K.tube([[0,17.8,9.6],[2.4,20.4,10.6],[7,20,11.2],[10.4,15,11.4],[11.6,6,11.3],[12,-2,11.1]],0.42,'#FFFFFF',{});/* v139: el hilo sale y cae por un lado (antes casi no se veía) */
     K.box(26,11,1,'#E3F2F9',{p:[0,-10,10.2],rad:2});K.box(18,1.6,1.2,'#5FB4D9',{p:[0,-10,10.6],rad:0.6});
   },
   // Camilla con colchón, almohada, barandal y ruedas
@@ -1106,15 +1120,19 @@ export const MODELS={
     K.cyl(6,6,64.6,'#2E4E86',{r:[0,0,90]});
     for(let i=0;i<8;i++){for(let j=0;j<12;j++){const q=K.group({p:[-28+i*8,0,0],r:[j*30+(i%2)*15,0,0]});K.box(4.2,2.4,4.2,'#6E9FE4',{p:[0,14.4,0],rad:1,parent:q})}}
   },
-  // Liga de resistencia con dos agarraderas
+  // Liga de resistencia con manijas de espuma y la liga en U
   'o_liga2.a'(K){
-    const band=[[-30,16,0],[-16,26,6],[2,18,10],[16,2,4],[26,-14,-4],[30,-24,-6]];
-    K.tube(band,2.2,'#4FB6A8',{});
-    const handle=(A,d)=>{const L=Math.hypot(d[0],d[1]);const ux=d[0]/L,uy=d[1]/L,px=-uy,py=ux;const G=[A[0]+ux*13,A[1]+uy*13,A[2]];
-      const E1=[G[0]+px*8,G[1]+py*8,G[2]],E2=[G[0]-px*8,G[1]-py*8,G[2]];
-      K.tube([A,E1],0.9,'#6B7682',{});K.tube([A,E2],0.9,'#6B7682',{});
-      K.cyl(3.4,3.4,19,'#2B3540',{p:G,r:[0,0,Math.atan2(py,px)*180/Math.PI-90]});[1,-1].forEach(e=>K.cyl(3.8,3.8,1.4,'#6B7682',{p:[G[0]+px*9.6*e,G[1]+py*9.6*e,G[2]],r:[0,0,Math.atan2(py,px)*180/Math.PI-90]}));K.sph(2.2,'#5B6670',{m:'metal',p:A})};
-    handle(band[0],[-1,0.6]);handle(band[band.length-1],[0.3,-1]);
+    // v139: liga de resistencia con dos manijas (fisioterapia): manijas de espuma negra arriba a los lados y la liga gruesa
+    // de color colgando entre ellas en forma de U, con sus argollas de metal; antes parecía una manguera
+    const BD='#3FB3A3',FO='#2B3540',MT='#9AA6B2';
+    const L=[-24,22,0],R=[24,22,0];
+    K.tube([[-24,12,0],[-27,-6,2],[-18,-24,4],[0,-30,5],[18,-24,4],[27,-6,2],[24,12,0]],3.4,BD,{});
+    [L,R].forEach(([x,y],i)=>{const sd=i?1:-1;
+      K.tor(4.2,1,MT,{m:'metal',p:[x,y-8,0],r:[0,90,0]});
+      K.tube([[x-6,y,0],[x,y-6,0],[x+6,y,0]],0.9,MT,{m:'metal'});
+      K.cap(4.2,12,FO,{p:[x,y+4,0],r:[0,0,90]});
+      [-1,1].forEach(e=>K.cyl(4.8,4.8,1.6,'#4A5562',{p:[x+e*8.6,y+4,0],r:[0,0,90]}));
+      for(let k=-2;k<=2;k++)K.tor(4.3,0.35,'#1E262E',{p:[x+k*2.6,y+4,0],r:[0,90,0]})});
   },
   // Tubo de ensayo de vidrio con líquido y burbujas
   'quimica.b'(K){

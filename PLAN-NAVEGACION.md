@@ -361,3 +361,14 @@ Medido con WebKit y con Chrome con el procesador frenado 6×, tocando carreras s
   - **Nombres sin encimarse:** países, estados y mares, del más grande al más chico.
   - **Pantalla completa:** el mapa ocupa toda la pantalla, solo con una bruma suave detrás de la barra de avance. Los colores del mapa salen de variables CSS (`--m-*`), así el modo oscuro solo cambia CSS. Con movimiento reducido no hay animaciones.
 - Se conservan las pestañas, el buscador, `S.edoGo`/`S.edoJob`, la entrada desde Mis lugares (`FL.pasAt`) y `lugarN` (ahora conoce todos los países).
+
+## v139
+- **Revisión de los 132 símbolos, cada uno desde cuatro ángulos** (de frente, girado, de lado y por detrás), buscando piezas flotando o mal puestas y símbolos que no se parecen a lo que representan. No había piezas sueltas. Se rehicieron los que no se parecían:
+  - **Huella (veterinaria):** antes era una galleta de esferas encimadas. Ahora es el ícono que todos reconocen: cojinete en domo con tres lóbulos abajo (una sola pieza extruida) y cuatro dedos ovalados en arco, inclinada hacia la cámara para que se vean los lóbulos.
+  - **Gato:** antes era un gato gris de tres cuartos con ojos rasgados raros. Ahora es una cabeza de frente estilo caricatura: naranja atigrado, orejas en punta con interior rosa, ojos grandes verdes con brillo, hocico blanco, nariz rosa, boca en «w» y bigotes claros.
+  - **Perro:** antes era un beagle de tres cuartos. Ahora es una cabeza de frente: color miel con franja blanca, hocico blanco, nariz negra grande y brillante, lengua de fuera y orejas largas caídas.
+  - **Liga de fisioterapia:** antes parecía una manguera. Ahora es una liga gruesa en U con dos manijas de espuma y sus argollas.
+  - **Cofia de enfermería:** antes la copa era una caja y la franja negra la hacía parecer un estuche. Ahora tiene la copa redondeada con la cruz roja, una banda delantera doblada, alas y una franja azul delgada.
+  - **Átomo (física):** el núcleo es más grande y se distingue entre las órbitas.
+  - **Hilo dental:** el hilo ya se ve saliendo del estuche.
+- Regla para modelos (aprendida aquí): no escalar mucho una esfera de radio 1 (`K.sph(1,…,{s:[20,…]})`), porque el contorno de caricatura crece con ella. Hay que usar el radio real y una escala cercana a 1.
