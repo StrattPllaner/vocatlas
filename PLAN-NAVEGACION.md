@@ -326,3 +326,23 @@ Medido con WebKit y con Chrome con el procesador frenado 6×, tocando carreras s
 - **Vuelta en 3D:** la brújula es un disco con grosor (`.rk-rim`): se angosta hasta su canto, el canto se asoma del lado que toca, a media vuelta se ve la tapa trasera de latón (`.rk-back`), el gorro (domo) se angosta menos y las gafas corren por su frente; manos, botas y orejeras giran alrededor del cuerpo y la que queda atrás se esconde.
 - **Rumbo del mapa congelado (otra causa):** `__mapMv` seguía prendido mientras hubiera una animación pendiente aunque la cámara no se moviera (la entrada espera a que se abran las nubes). Ahora solo cuenta si la cámara cambió en los últimos 220 ms (`mvArm`).
 - **Símbolos rehechos contra fotos:** cofia de enfermería (parecía casco), huella de veterinaria (parecía galleta), bolsa de suero (transparente, con pestaña, goteo y manguera) y diván de Freud (patas, tapete con cenefa, cojines y manta a los pies).
+
+## v137
+- **Mapa de «Tus lugares», nuevo por completo.** Se quitó el plano inclinado en 3D: el dedo no coincidía con lo que se movía y se sentía chicloso. Ahora es un mapa plano, visto desde arriba. Al entrar se ve México completo entre las pestañas y el buscador.
+  - Al arrastrar, el mapa se mueve exactamente con el dedo. Al soltar sigue un poco y frena; en las orillas resiste y regresa.
+  - Para acercar: pellizcar alrededor de los dedos, doble toque, la rueda o el pellizco del trackpad (donde esté el cursor), o los botones + / − / «ver todo».
+  - Se ve nítido a cualquier acercamiento: mientras te mueves solo se desliza la imagen y al terminar se vuelve a dibujar (viewBox).
+  - Los pines siempre miden lo mismo en pantalla. Los nombres de los estados aparecen cuando su estado se ve lo bastante grande.
+  - Si tocas donde hay varios estados chiquitos (CDMX, Morelos, Tlaxcala…), primero se acerca ahí en lugar de adivinar.
+  - Arriba, el mapa se desvanece en el papel bajo Rumbo y las pestañas. Estados Unidos sigue hacia el norte sin un corte. Desapareció el recuadro «Centro».
+  - Se conservan las pestañas estudiar/trabajar, el buscador, la nube, `S.edoGo`/`S.edoJob`, el modo oscuro y el movimiento reducido (sin animaciones de cámara).
+- **La mano que abre el pasaporte, rehecha como una mano real al abrir un libro.** Antes se veía plana, de lado, y se deslizaba sobre la tapa. Ahora toma la orilla con el pulgar por fuera y los dedos por detrás, y gira con la tapa. Son tres vistas del mismo guante según el ángulo:
+  - de frente, pellizcando la tapa;
+  - a media vuelta, el puño rodeando la orilla;
+  - abierta, los dedos sobre el lado de adentro.
+  Al final suelta: levanta los dedos y se retira hacia la izquierda.
+- **Manos de Rumbo sin movimientos raros.**
+  - Ya no aparece un «palito» al voltear la mano entre palma y dorso: hay una escala mínima, el giro es más rápido y casi todas las poses miran de un solo lado.
+  - El estirón ahora son puños arriba de la cabeza, no «manos arriba».
+  - El brinco ya no levanta las manos.
+  - Los gestos espontáneos son menos frecuentes y corresponden al gesto de la cara.

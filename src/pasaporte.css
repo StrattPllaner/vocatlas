@@ -874,16 +874,63 @@
 /* v135: el guante que abre el pasaporte sigue la orilla de la tapa (mismas marcas de tiempo que el giro) */
 .pj-cv{animation:pjOpen2 .95s linear .9s both}
 @keyframes pjOpen2{0%{transform:rotateY(0)}14%{transform:rotateY(-10deg)}21.2%{transform:rotateY(-12.8deg)}28.3%{transform:rotateY(-21.1deg)}35.5%{transform:rotateY(-34.3deg)}42.7%{transform:rotateY(-51.5deg)}49.8%{transform:rotateY(-71.5deg)}57.0%{transform:rotateY(-93.0deg)}64.2%{transform:rotateY(-114.5deg)}71.3%{transform:rotateY(-134.5deg)}78.5%{transform:rotateY(-151.7deg)}85.7%{transform:rotateY(-164.9deg)}92.8%{transform:rotateY(-173.2deg)}100.0%{transform:rotateY(-176.0deg)}}
-.pj-hand{right:auto;left:calc(100% - var(--bw)*.26);top:41%;width:calc(var(--bw)*.52);transform-origin:20% 50%;z-index:3;animation:pjHandIn .55s cubic-bezier(.25,.9,.35,1) .25s both,pjHandF .95s linear .9s both,pjHandOut .42s cubic-bezier(.3,0,.5,1) 1.3s forwards;filter:drop-shadow(0 5px 5px rgba(20,40,60,.22))}
-.pj-hand .pjg{display:block;width:100%;height:auto;overflow:visible}
-.pj-hand .pjg-c{display:none}.pj-hand.grip .pjg-c{display:inline}.pj-hand.grip .pjg-o{display:none}
-@keyframes pjHandIn{from{transform:translate(120%,30%) rotate(14deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
-/* v136: la mano jala la orilla hasta levantar la tapa (≈ 50°) y la SUELTA: abre los dedos y se retira hacia arriba a la derecha;
-   la tapa termina de caer sola. Antes seguía la orilla hasta el otro lado y pasaba por encima de la hoja (atravesaba el pasaporte). */
-@keyframes pjHandF{0%{translate:0 0;scale:1}14%{translate:calc(var(--bw)*-.02) -3px;scale:1}21.2%{translate:calc(var(--bw)*-0.025) -5.2px;scale:1.040}28.3%{translate:calc(var(--bw)*-0.067) -6.6px;scale:1.065}35.5%{translate:calc(var(--bw)*-0.174) -8.6px;scale:1.101}42.7%,100%{translate:calc(var(--bw)*-0.377) -10.8px;scale:1.141}}
-@keyframes pjHandOut{0%{transform:none;opacity:1}55%{opacity:1}100%{opacity:0;transform:translate(240%,-80%) rotate(14deg) scale(1.06)}}
+.pj-hand{right:auto;left:calc(100% - var(--bw)*.27);top:39%;width:calc(var(--bw)*.54);aspect-ratio:100/70;transform-origin:50% 50%;z-index:3;
+ animation:pjHandIn .55s cubic-bezier(.25,.9,.35,1) .25s both,pjHandF .95s linear .9s both,pjHandOut .34s cubic-bezier(.3,0,.6,1) 1.74s forwards;filter:drop-shadow(0 5px 5px rgba(20,40,60,.22))}
+.pj-hand .pjv{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+/* vistas según el ángulo de la tapa (mismas marcas de tiempo que pjOpen2): (a) < 58°, (b) 58°–120°, (c) > 120° */
+.pj-hand .pjv-a{animation:pjVa .95s linear .9s both}.pj-hand .pjv-b{opacity:0;animation:pjVb .95s linear .9s both}.pj-hand .pjv-c{opacity:0;animation:pjVc .95s linear .9s both}
+@keyframes pjVa{0%,45%{opacity:1}45.1%,100%{opacity:0}}
+@keyframes pjVb{0%,45%{opacity:0}45.1%,65.9%{opacity:1}66%,100%{opacity:0}}
+@keyframes pjVc{0%,65.9%{opacity:0}66%,100%{opacity:1}}
+/* el pulgar llega levantado y aprieta al tomar la tapa; al final los dedos se levantan de la hoja */
+.pj-hand .pjh-th{transform-box:fill-box;transform-origin:100% 50%;transform:rotate(-16deg) translateY(-3px);transition:transform .14s cubic-bezier(.3,1.4,.5,1)}
+.pj-hand.grip .pjh-th{transform:none}
+.pj-hand .pjh-fg{transform-box:fill-box;transform-origin:0 50%;transition:transform .2s ease-out}
+.pj-hand.rel .pjh-fg{transform:rotate(-14deg) translate(-6%,-8%)}
+@keyframes pjHandIn{from{transform:translate(110%,30%) rotate(12deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+/* la mano sigue la orilla de la tapa de principio a fin (la orilla queda en medio de la caja de la mano) */
+@keyframes pjHandF{0%{translate:0 0;scale:1}14%{translate:calc(var(--bw)*-.02) -3px;scale:1}21.2%{translate:calc(var(--bw)*-0.025) -5.2px;scale:1.040}28.3%{translate:calc(var(--bw)*-0.067) -6.6px;scale:1.065}35.5%{translate:calc(var(--bw)*-0.174) -8.6px;scale:1.101}42.7%{translate:calc(var(--bw)*-0.377) -10.8px;scale:1.141}49.8%{translate:calc(var(--bw)*-0.683) -12.5px;scale:1.171}57.0%{translate:calc(var(--bw)*-1.052) -13.0px;scale:1.180}64.2%{translate:calc(var(--bw)*-1.414) -12.1px;scale:1.164}71.3%{translate:calc(var(--bw)*-1.701) -10.1px;scale:1.128}78.5%{translate:calc(var(--bw)*-1.880) -7.7px;scale:1.085}85.7%{translate:calc(var(--bw)*-1.965) -5.6px;scale:1.047}92.8%{translate:calc(var(--bw)*-1.993) -4.2px;scale:1.021}100.0%{translate:calc(var(--bw)*-1.998) -3.7px;scale:1.013}}
+@keyframes pjHandOut{0%{transform:none;opacity:1}100%{opacity:0;transform:translate(-55%,-35%) rotate(-12deg)}}
 .pj-fr{animation:pjOff 0s linear 1.43s forwards}.pj-in{animation:pjOn 0s linear 1.43s forwards}
 .pj.out .pj-fr{animation:none}
 
 /* v135: el mapa se funde con el mar en sus orillas (en pantallas anchas la tierra se cortaba en línea recta al terminar el dibujo) */
 .ob-s[data-k=e] .lw-svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+
+/* ================= v137: el mapa de «Tus lugares», nuevo: plano, visto desde arriba, con gestos exactos =================
+   Reemplaza el plano inclinado en 3D. #pvMap ocupa toda la pantalla y es el mar; el svg lo dimensiona y lo mueve el motor
+   de pasaporte.js (fit/draw/settle). Botones de zoom a la derecha, arriba del buscador. */
+.ob-s[data-k=e] .lw2{--sea:#AEDCF2;background:var(--sea);perspective:none;touch-action:none}
+/* arriba (Rumbo y las pestañas) el mapa se desvanece en el papel, para que se lea y el mapa tenga su ventana */
+.ob-s[data-k=e] .lw2::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:calc(var(--vpt,300px) + 10px);pointer-events:none;
+ background:linear-gradient(var(--bg,#F5EFE3) 0,var(--bg,#F5EFE3) calc(100% - 96px),color-mix(in srgb,var(--bg,#F5EFE3) 0%,transparent) 100%)}
+.ob-s[data-k=e] .lw2 .lw-sky{display:none}
+.ob-s[data-k=e] .lw2 .lw-plane{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;transform:none;border-radius:0;overflow:hidden;background:none;aspect-ratio:auto}
+.ob-s[data-k=e] .lw2 .lw-plane::after{display:none}
+.ob-s[data-k=e] .lw2 .lw-svg{position:absolute;right:auto;bottom:auto;-webkit-mask-image:none;mask-image:none;will-change:transform;touch-action:none;transition:none}
+.lw2 .lw-es{stop-color:var(--sea)}
+.lw2 .lw-edge{pointer-events:none}
+.lw2 .lw-halo{fill:#C9EAF7;stroke:#C9EAF7;stroke-width:26;opacity:.85}
+.lw2 .lw-cliff{fill:#B99A6E;stroke:#B99A6E;stroke-width:5}
+.lw2 .lw-beach{fill:#EFE2BC;stroke:#EFE2BC;stroke-width:7}
+.lw2 .lw-lbs{pointer-events:none;opacity:0;transition:opacity .25s}
+.lw2 .lw-lbs.on{opacity:1}
+.lw2 .lw-lbs text{font-family:var(--ff);font-weight:800;text-anchor:middle;dominant-baseline:middle;fill:#2E4A33;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-linejoin:round}
+/* botones: acercar, alejar, ver todo */
+.lw-ctl{position:absolute;z-index:5;right:calc(12px + var(--sar));bottom:calc(150px + var(--sab));display:grid;gap:6px}
+.lw-zb{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:rgba(255,253,247,.95);box-shadow:0 4px 12px -4px rgba(20,50,63,.4);color:#1F3D4A;cursor:pointer;touch-action:manipulation}
+.lw-zb:active{transform:scale(.94)}
+.lw-zb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lw-hint{position:absolute;z-index:4;left:50%;bottom:calc(158px + var(--sab));translate:-50% 0;margin:0;padding:7px 13px;border-radius:99px;background:rgba(20,50,63,.72);color:#fff;font:700 12.5px/1 var(--ff);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.lw-hint.off{opacity:0}
+.ob-s[data-k=e] .lw2.up .lw-plane{animation:lw2In .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes lw2In{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.ob-s[data-k=e] .lw2.up .lw-plane{animation:none}}
+@media (min-width:900px){.lw-ctl{bottom:calc(160px + var(--sab))}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ob-s[data-k=e] .lw2{--sea:#1F4F73;background:var(--sea)}
+ :root:not([data-theme=light]) .lw2 .lw-halo{fill:#2D6489;stroke:#2D6489}:root:not([data-theme=light]) .lw2 .lw-beach{fill:#BFB08A;stroke:#BFB08A}:root:not([data-theme=light]) .lw2 .lw-cliff{fill:#7E6A4C;stroke:#7E6A4C}
+ :root:not([data-theme=light]) .lw-zb{background:rgba(20,34,44,.94);color:#E6EEF2}:root:not([data-theme=light]) .lw2 .lw-lbs text{fill:#1E3324}}
+:root[data-theme=dark] .ob-s[data-k=e] .lw2{--sea:#1F4F73;background:var(--sea)}
+:root[data-theme=dark] .lw2 .lw-halo{fill:#2D6489;stroke:#2D6489}:root[data-theme=dark] .lw2 .lw-beach{fill:#BFB08A;stroke:#BFB08A}:root[data-theme=dark] .lw2 .lw-cliff{fill:#7E6A4C;stroke:#7E6A4C}
+:root[data-theme=dark] .lw-zb{background:rgba(20,34,44,.94);color:#E6EEF2}:root[data-theme=dark] .lw2 .lw-lbs text{fill:#1E3324}
+.lw2 .lw-cty path.lw-north{stroke:none;pointer-events:none}
