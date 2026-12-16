@@ -372,3 +372,29 @@ Medido con WebKit y con Chrome con el procesador frenado 6×, tocando carreras s
   - **Átomo (física):** el núcleo es más grande y se distingue entre las órbitas.
   - **Hilo dental:** el hilo ya se ve saliendo del estuche.
 - Regla para modelos (aprendida aquí): no escalar mucho una esfera de radio 1 (`K.sph(1,…,{s:[20,…]})`), porque el contorno de caricatura crece con ella. Hay que usar el radio real y una escala cercana a 1.
+
+## v140
+- **«Tus lugares» acomodado para que nada estorbe.** Antes las pestañas grandes iban arriba del mapa, y los botones, la pista y el buscador abajo; entre todo dejaban poco mapa. Ahora:
+  - **Arriba:** solo la barra de avance y Rumbo más chico (62 px). Su globo se esconde solo 5 segundos después de que termina de hablar y vuelve cuando habla.
+  - **Abajo, una sola hoja:**
+    - las dos pestañas compactas («Quiero estudiar» / «Quiero trabajar»), con cuántos lugares llevas;
+    - el buscador con lupa;
+    - tus lugares como fichas: tocar una te lleva volando a él y la × lo quita;
+    - el botón.
+    Los botones de acercar, alejar y volver a México van pegados a la hoja, a la derecha. En la computadora la hoja es una tarjeta a la izquierda y los botones van a su lado.
+  - **Se quitaron:** la nube flotante del nombre (ahora cada pin lleva su ficha con el nombre; el último marcado va en color) y la pista que tapaba el mapa.
+- **El mapa, como un atlas ilustrado:**
+  - **Costas:** anillos finos de agua siguiendo la costa.
+  - **Colores:** cada estado y cada país tiene su propio tono, para distinguirlos.
+  - **Dibujitos:** 1,017, generados con `datos/geo/deco_mapa.py` y guardados en `datos/geo/deco.json`, en la misma proyección:
+    - montañas a lo largo de las cordilleras (Rocallosas, las Sierras Madres, los Apalaches y los Andes);
+    - los volcanes del Eje Neovolcánico;
+    - cactus en los desiertos, palmeras en las costas tropicales, pinos en los bosques del norte, selva, árboles comunes;
+    - pirámides (Teotihuacan, Chichén Itzá y Palenque);
+    - olitas en el mar.
+    Cada uno tiene un nivel y aparece cuando hay lugar, así que no se amontonan.
+- **Más interactivo:**
+  - Al marcar un lugar, un avión vuela desde el lugar anterior dejando su estela, y al llegar cae el pin.
+  - Las fichas de abajo llevan a cada lugar.
+  - El nombre del estado no se repite cuando ya tiene su ficha.
+- **Se conserva:** `S.edoGo`/`S.edoJob`, el buscador (`#mxQ`/`#mxL`), las pestañas (`.lw-tab`), la entrada desde Mis lugares, el modo oscuro y el movimiento reducido (sin avión ni animaciones).

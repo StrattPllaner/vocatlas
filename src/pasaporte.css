@@ -955,3 +955,56 @@
 :root[data-theme=dark] .ob-s[data-k=e] .lw3{--sea:#1E4B6E;--m-shallow:#2A5F86;--m-cliff:#5E4E38;--m-beach:#A89A78;--m-cty:#6F8466;--m-cty-l:#56694F;--m-st:#7FA368;--m-st-l:#5D7F4A;--m-hov:#97BC7F;
  --m-go:#9C8FE0;--m-go-l:#B7A8FF;--m-job:#D98E80;--m-job-l:#FF8B7A;--m-other:#7F9470;--m-txt:#F2F6EE;--m-halo:rgba(10,25,20,.75);--m-cty-t:#C8D6C0;--m-sea-t:#9CC6E4;--m-cloud:#D9E4EC;
  background:radial-gradient(140% 90% at 50% 40%,#265A80 0,var(--sea) 55%,#163B58 100%)}
+
+/* ================= v140: «Tus lugares» acomodado para que nada estorbe =================
+   Arriba: la barra de avance y Rumbo chiquito (su globo se esconde solo). Abajo: una sola hoja con las dos pestañas, el
+   buscador, las fichas de tus lugares y el botón. Los botones de acercar van pegados a la hoja, a la derecha. En la
+   computadora la hoja es una tarjeta a la izquierda y el mapa ocupa el resto. */
+.pv[data-k=e] .pv-rumbo,.pv[data-k=e] .hb-rb.pv-av{--d:62px}
+.pv[data-k=e] .pv-rumbo{top:calc(var(--pv-top) + 54px);gap:10px;max-width:min(330px,calc(100% - 28px))}
+.pv[data-k=e] .pv-say{font-size:14px;line-height:1.3;padding:8px 12px;max-width:250px;box-shadow:0 6px 18px -8px rgba(20,50,63,.45);transition:opacity .35s ease,translate .35s ease}
+.pv[data-k=e].say-off .pv-say{opacity:0;translate:-10px 0}
+.ob-s[data-k=e] .lw4::after{height:calc(var(--pv-top,0px) + 62px)}
+.lw-sheet{position:absolute;z-index:6;left:0;right:0;bottom:0;display:grid;gap:9px;padding:12px calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));
+ background:var(--surface,#FFFBF2);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px -14px rgba(20,50,63,.45)}
+.lw-sheet>*{min-width:0}
+.lw-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink,#14323F) 7%,transparent)}
+.lw-sheet .lw-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 8px;border:0;border-radius:11px;background:none;color:var(--ink-2,#3A5560);font:800 14px/1 var(--ff);cursor:pointer;box-shadow:none;transition:background .2s,color .2s}
+.lw-sheet .lw-tab svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.lw-sheet .lw-tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-sheet .lw-tab.is-go[aria-selected=true]{background:#7B5CE0;color:#fff}
+.lw-sheet .lw-tab.is-job[aria-selected=true]{background:#E04B3A;color:#fff}
+.lw-n{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font:800 12px/1 var(--ff);background:color-mix(in srgb,currentColor 18%,transparent)}
+.lw-tab[aria-selected=true] .lw-n{background:rgba(255,255,255,.28)}
+.lw-find{position:relative;margin:0}
+.lw-find .ob-field{min-height:46px;padding-left:40px;border-width:1.5px}
+.lw-mag{position:absolute;left:13px;top:13px;width:20px;height:20px;fill:none;stroke:var(--ink-3,#5B6B70);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.lw-find .ob-res{position:absolute;left:0;right:0;bottom:calc(100% + 8px);margin:0;padding:4px 10px;border-radius:16px;background:var(--surface,#FFFBF2);box-shadow:0 12px 30px -10px rgba(20,50,63,.5);z-index:2}
+.lw-find .ob-res:empty{display:none}
+.lw-find .ob-rs:last-child{border-bottom:0}
+.lw-find .ob-rs[aria-pressed=true]::after{content:"✓";font:800 15px/1 var(--ff);color:#5E43C4}
+.lw-chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;min-height:34px;align-items:center;margin:0 calc(-14px - var(--sal)) 0 calc(-14px - var(--sal));padding:0 calc(14px + var(--sar)) 0 calc(14px + var(--sal))}
+.lw-chips::-webkit-scrollbar{display:none}
+.lw-chip{flex:none;display:flex;align-items:center;height:34px;border-radius:99px;background:color-mix(in srgb,var(--ink,#14323F) 7%,transparent);overflow:hidden}
+.lw-chip.on{background:color-mix(in srgb,#7B5CE0 18%,transparent)}
+.lw4[data-m=job] ~ .lw-sheet .lw-chip.on{background:color-mix(in srgb,#E04B3A 16%,transparent)}
+.lw-cg{height:100%;padding:0 4px 0 13px;border:0;background:none;color:var(--ink,#14323F);font:800 13.5px/1 var(--ff);cursor:pointer;white-space:nowrap}
+.lw-cx{width:32px;height:100%;display:grid;place-items:center;border:0;background:none;color:var(--ink-3,#5B6B70);cursor:pointer}
+.lw-cx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.lw-empty{margin:0;font:600 13.5px/1.3 var(--ff);color:var(--ink-3,#5B6B70)}
+.lw-sheet .ob-act{position:static;margin:0;padding:0;background:none}
+.lw-sheet .lw-ctl{position:absolute;right:calc(12px + var(--sar));bottom:calc(100% + 12px);display:grid;gap:0;padding:3px;border-radius:16px;background:rgba(255,253,247,.96);box-shadow:0 6px 16px -6px rgba(20,50,63,.45)}
+.lw-sheet .lw-zb{width:42px;height:42px;border-radius:12px;background:none;box-shadow:none}
+.lw-sheet .lw-zb+.lw-zb{border-top:1px solid color-mix(in srgb,var(--ink,#14323F) 10%,transparent);border-radius:0}
+.lw-sheet .lw-zb:last-child{border-radius:0 0 12px 12px}.lw-sheet .lw-zb:first-child{border-radius:12px 12px 0 0}
+.lw-sheet .lw-zb svg{stroke-width:2.3}
+.ob-s[data-k=e] .lw-sheet{animation:lwUi .5s cubic-bezier(.2,.8,.3,1) .35s both}
+@media (prefers-reduced-motion:reduce){.ob-s[data-k=e] .lw-sheet{animation:none}.pv[data-k=e] .pv-say{transition:none}}
+@media (max-height:700px){.lw-sheet{gap:7px;padding-top:9px}.lw-sheet .lw-tab{min-height:36px}.lw-find .ob-field{min-height:42px}.lw-mag{top:11px}.lw-sheet .ob-go{min-height:48px}}
+@media (min-width:900px){
+ .lw-sheet{left:calc(24px + var(--sal));right:auto;bottom:24px;width:360px;border-radius:22px;box-shadow:0 18px 40px -16px rgba(20,50,63,.5)}
+ .lw-chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+ .lw-sheet .lw-ctl{right:auto;left:calc(100% + 14px);bottom:0}
+ .pv[data-k=e] .pv-rumbo{top:calc(var(--pv-top) + 60px);left:calc(28px + var(--sal))}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lw-sheet .lw-ctl{background:rgba(20,34,44,.95)}:root:not([data-theme=light]) .ob-s[data-k=e] .lw4{--m-wave:rgba(190,220,240,.35)}}
+:root[data-theme=dark] .lw-sheet .lw-ctl{background:rgba(20,34,44,.95)}:root[data-theme=dark] .ob-s[data-k=e] .lw4{--m-wave:rgba(190,220,240,.35)}
