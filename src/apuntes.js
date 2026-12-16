@@ -38,7 +38,7 @@ var APUNTES=(function(){
   var close=uiLayer(el,true);el.querySelector(".ap-x").onclick=close;
   var page=el.querySelector(".ap-page");
   function show(k){id=k;each(el.querySelectorAll(".ap-tabs button"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-id")===k))});page.style.setProperty("--c",byId[k].color);
-   var sb=el.querySelector('.ap-tabs [aria-selected=true]');if(sb&&sb.scrollIntoView)sb.scrollIntoView({inline:"center",block:"nearest"});page.innerHTML='<h2 class="ap-tt" style="color:'+byId[k].color+'">'+h(byId[k].name)+'</h2><div class="ap-bd"></div>';body(k,page.querySelector(".ap-bd"));page.parentNode.scrollTop=0}
+   var sb=el.querySelector('.ap-tabs [aria-selected=true]'),st=sb&&sb.parentNode;if(st&&st.scrollWidth>st.clientWidth)st.scrollLeft=sb.offsetLeft-(st.clientWidth-sb.offsetWidth)/2;page.innerHTML='<h2 class="ap-tt" style="color:'+byId[k].color+'">'+h(byId[k].name)+'</h2><div class="ap-bd"></div>';body(k,page.querySelector(".ap-bd"));page.parentNode.scrollTop=0}
   each(el.querySelectorAll(".ap-tabs button"),function(b){b.onclick=function(){show(b.getAttribute("data-id"))}});show(id)}
  /* menú de tres barras: se abre en un recuadro arriba; se cierra al tocar fuera, con Esc o al elegir */
  function menu(btn){var m=document.querySelector(".mm-pop");if(m){m.__close();return}
@@ -47,9 +47,9 @@ var APUNTES=(function(){
    '<button type="button" role="menuitem" data-k="ap"><span class="mm-ic">'+ico("book")+'</span><span><b>Apuntes</b><small>Tu cuaderno de cada carrera</small></span></button>';
   document.body.appendChild(m);var r=btn.getBoundingClientRect();m.style.top=(r.bottom+8)+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";
   requestAnimationFrame(function(){m.classList.add("on")});btn.setAttribute("aria-expanded","true");
-  function out(e){if(!m.contains(e.target)&&!btn.contains(e.target))cl()}function key(e){if(e.key==="Escape"){cl();btn.focus()}}
+  function out(e){if(!m.contains(e.target)&&!btn.contains(e.target))cl()}function key(e){if(e.key==="Escape"){cl();btn.focus({preventScroll:true})}}
   function cl(){document.removeEventListener("pointerdown",out,true);document.removeEventListener("keydown",key);btn.setAttribute("aria-expanded","false");m.classList.remove("on");setTimeout(function(){m.remove()},RM()?0:180)}
   m.__close=cl;setTimeout(function(){document.addEventListener("pointerdown",out,true);document.addEventListener("keydown",key)},0);
   each(m.querySelectorAll("[data-k]"),function(b){b.onclick=function(){var k=b.getAttribute("data-k");cl();if(k==="car")openPicker("edit");else open()}});
-  var f=m.querySelector("button");if(f)f.focus()}
+  var f=m.querySelector("button");if(f)f.focus({preventScroll:true})}
  return {open:open,menu:menu,resumen:resumen}})();

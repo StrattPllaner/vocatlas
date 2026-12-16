@@ -115,12 +115,12 @@ var PUERTAS=(function(){
    '<div class="pt-body"><div class="pt-hero"><div class="pt-rb">'+(typeof skinOn==="function"&&RUMBO.SKINS[id]&&skinOn(id)?skinRb(id):rumboEl())+'</div><p class="pt-say">'+esc(SAY[d.k].replace("{c}",c.name))+'</p></div>'+
    '<div class="pt-content">'+body(d.k,id,c)+'</div>'+
    nav(id,u)+'</div></div>';
-  var close=uiLayer(el,false,function(){if(from&&from.focus)from.focus();sync(id)});
+  var close=uiLayer(el,false,function(){if(from&&from.focus)from.focus({preventScroll:true});sync(id)});
   el.querySelector(".pt-x").onclick=close;
   var rb=el.querySelector(".pt-rb .rb");if(rb&&typeof wireRumbo==="function")wireRumbo(rb);
   wire(el,id,u,close);
   if(typeof sfx==="function")sfx("ok");
-  setTimeout(function(){var x=el.querySelector(".pt-x");if(x)x.focus()},RM()?0:420)}
+  setTimeout(function(){var x=el.querySelector(".pt-x");if(x)x.focus({preventScroll:true})},RM()?0:420)}
  function nav(id,u){var o="";for(var i=0;i<D.length;i++){if(i===u)continue;var st=state(id,i);o+='<button type="button" class="pt-nb s-'+st+'" data-u="'+i+'"'+(st==="lock"?' aria-disabled="true"':'')+'><span class="pt-nd" style="background:'+D[i].col+'">'+(st==="lock"?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/></svg>':(i+1))+'</span><span><b>'+esc(D[i].t)+'</b><small>'+(st==="lock"?"Llave en el cofre "+(i+1):D[i].s)+'</small></span></button>'}
   return '<div class="pt-nav" role="navigation" aria-label="Otras puertas"><h4>Otras puertas</h4>'+o+'</div>'}
  function wire(el,id,u,close){
@@ -172,7 +172,7 @@ var PUERTAS=(function(){
     var an=fk.animate([{transform:"translate(0,0) rotate(0) scale(1)"},{transform:"translate("+(tx*.5)+"px,"+(ty*.5-90)+"px) rotate(-200deg) scale(.8)",offset:.55},{transform:"translate("+tx+"px,"+ty+"px) rotate(-360deg) scale(.32)"}],{duration:1100,easing:"cubic-bezier(.45,0,.3,1)",fill:"forwards"});
     an.onfinish=function(){fk.classList.add("in");setTimeout(function(){fk.remove()},260);door.classList.add("unlock");setTimeout(function(){door.classList.remove("unlock");o.done&&o.done(true)},900)}})}
   el.querySelector(".cer-go").onclick=function(){if(!d){close(function(){o.done&&o.done(false)});return}fly()};
-  setTimeout(function(){var b=el.querySelector(".cer-go");if(b)b.focus()},RM()?0:1500);
+  setTimeout(function(){var b=el.querySelector(".cer-go");if(b)b.focus({preventScroll:true})},RM()?0:1500);
   /* sin traje que mostrar, la llave se va sola a su puerta */
   if(d&&!o.skin)el.__auto=setTimeout(fly,RM()?600:3200)}
  /* para otras pantallas: el contenido de una puerta, sin la puerta */

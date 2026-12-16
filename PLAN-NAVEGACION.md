@@ -398,3 +398,19 @@ Medido con WebKit y con Chrome con el procesador frenado 6×, tocando carreras s
   - Las fichas de abajo llevan a cada lugar.
   - El nombre del estado no se repite cuando ya tiene su ficha.
 - **Se conserva:** `S.edoGo`/`S.edoJob`, el buscador (`#mxQ`/`#mxL`), las pestañas (`.lw-tab`), la entrada desde Mis lugares, el modo oscuro y el movimiento reducido (sin avión ni animaciones).
+
+## v141
+Revisión de bugs en toda la app con un explorador automático y un recorrido guiado por cada pestaña y subpantalla. Se probó en Chrome y Safari de celular, en la computadora y en modo día y noche. Lo encontrado y corregido:
+
+- **El mapa se corría de lado.** `#mapbox` tenía `overflow:hidden` y su contenido (nubes, orillas) mide mucho más que la pantalla. Un foco, un `scrollIntoView` o el teclado lo desplazaban hasta 213 px y la cabecera (logo, claridad, menú) quedaba fuera. Ahora es `overflow:clip`, que no se puede desplazar. Además, los `focus()` de menú, puertas, cuenta, Comparar y `uiFocus` llevan `preventScroll`. Las pestañas de Apuntes se centran moviendo solo su tira, sin `scrollIntoView`.
+- **Apuntes no tenía modo noche.** Se quedaba color crema, y el aviso de «cuaderno en blanco» salía vacío porque el texto era claro sobre fondo claro. Ahora usa los colores oscuros de la app, y el título y las unidades (color de la carrera) se aclaran.
+- **Comparar de noche.** Los nombres de las carreras, los ganadores, el marcador y «Cambiar» usaban el color de la carrera mezclado con azul oscuro, y no se leían en carreras azul marino. De noche ahora se mezclan con crema; «Cambiar» va en azul claro.
+- **Mis carreras.** «Coincide con…» usaba los colores de advertencia (mostaza, café de noche). Ahora usa los de «bien» (verde salvia).
+- **Tus lugares de noche (v140).** La pestaña elegida no se pintaba de morado o rojo porque una regla vieja de modo noche era más específica. Se corrigió la especificidad.
+- **Lecciones.** `LEC.open` ignora una segunda apertura mientras ya hay una lección abierta. Con teclado se podía llegar al «Empezar» de la isla, que queda debajo, y se encimaban dos lecciones.
+
+**Revisado y bien:**
+- Sin errores de JavaScript ni archivos faltantes (60 referencias y 50 carreras con lecciones).
+- Cine aparece como «Próximamente» a propósito.
+- La app abre de día salvo que se elija «Noche», también a propósito.
+- Las tarjetas de «Tus Rumbos» entran escalonadas en ~1 s.

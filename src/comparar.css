@@ -126,7 +126,11 @@
  .cx2-side[data-s=a]{background:linear-gradient(160deg,color-mix(in srgb,var(--ka) 40%,#10232C),color-mix(in srgb,var(--ka) 18%,#10232C))}
  .cx2-side[data-s=b]{background:linear-gradient(200deg,color-mix(in srgb,var(--kb) 40%,#10232C),color-mix(in srgb,var(--kb) 18%,#10232C))}
  .cx2-duo>div>b:first-child{background:color-mix(in srgb,var(--ka) 22%,transparent)}.cx2-duo>div>b:last-child{background:color-mix(in srgb,var(--kb) 22%,transparent)}
- .cx2-vs{background:#F6EFE2;color:#14323F}}
+ .cx2-vs{background:#F6EFE2;color:#14323F}
+ /* el color de cada carrera se aclara para leerse sobre el fondo oscuro (algunas son azul marino) */
+ .cx2-side u{color:var(--cielo-300)}
+ .cx2-sc>b.a{color:color-mix(in srgb,var(--ka) 60%,#F6EFE2)}.cx2-sc>b.b{color:color-mix(in srgb,var(--kb) 60%,#F6EFE2)}
+ .cx2-n.a.is-w,.cx2-hd b.a{color:color-mix(in srgb,var(--ka) 55%,#F6EFE2)}.cx2-n.b.is-w,.cx2-hd b.b{color:color-mix(in srgb,var(--kb) 55%,#F6EFE2)}}
 @media (prefers-reduced-motion:reduce){.cx2 *{animation:none!important}}
 /* tableta y compu: cuadrícula con lugares fijos */
 @media (min-width:860px){

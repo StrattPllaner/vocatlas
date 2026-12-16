@@ -325,6 +325,8 @@ var LEC=(function(){
  function close(){if(!L)return;if(L.won){var l0=L,w0=l0.el.querySelector(".lc-win");if(w0)w0.remove();fin2(l0);return}NAV.drop(L.nav);var el=L.el;el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260);var l=L;L=null;if(l.onClose)l.onClose()}
  /* abre una lección. ctx: {unit, unitName, unitEnd, color, resume} */
  function open(id,les,ctx,onDone,onClose){
+  /* una sola lección a la vez: un segundo toque mientras la primera se descarga no abre otra encima */
+  if(L&&L.el&&L.el.isConnected)return;
   ctx=ctx||{};var c=byId[id]||{name:"",color:"#3F7DA6"},cards=ctx.v2?v2Cards(id,les,ctx.v2):les.tarjetas.slice();
   if(ctx.unitEnd)cards.push({tipo:"autoevaluacion"});
   var el=document.createElement("div");el.className="lc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",les.titulo);

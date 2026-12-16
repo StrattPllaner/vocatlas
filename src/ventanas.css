@@ -454,3 +454,22 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .lc-eb{color:color-mix(in srgb,var(--c,#8FC9E8) 45%,#FFFFFF)!important}
  .at-link{color:#8FC9E8!important}
 }
+
+/* apuntes en modo noche: la libreta toma los colores oscuros de la app; el título (color de la carrera) se aclara */
+@media (prefers-color-scheme:dark){
+ .ap-in{background:var(--c-bg)}
+ .ap-hd,.ap-hd h3{color:var(--c-ink)}.ap-hd small{color:var(--c-ink-3)}
+ .ap-tabs button{background:var(--c-surface);color:var(--c-ink);box-shadow:none;border:1px solid var(--c-line)}
+ .ap-tabs button[aria-selected=true]{background:var(--c-ink);color:var(--tinta-900);border-color:var(--c-ink)}
+ .ap-book{background:var(--c-surface);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+ .ap-page{color:var(--c-ink)}
+ .ap-tt{color:color-mix(in srgb,var(--c) 50%,#F6EFE2)!important}
+ .ap-u{background:var(--c-bg)}.ap-u>header{border-bottom-color:var(--c-line)}
+ .ap-l{background:var(--c-surface)}.ap-l>h4{color:var(--c-ink)}
+ .ap-l.is-lock{background:transparent;border-color:var(--c-line-2)}.ap-l.is-lock h4{color:var(--c-ink-3)}
+ .ap-q{background:var(--c-bg)}.ap-q b{color:var(--c-ink)}
+ .ap-clave{background:rgba(242,193,78,.14)}
+ .ap-empty{background:rgba(242,193,78,.14);color:var(--c-ink)}
+ .ap-mut{color:var(--c-ink-3)}
+ .ap-u>header small{color:color-mix(in srgb,var(--c) 50%,#F6EFE2)}.ap-u>header span{color:var(--c-ink-3)}
+ .ap-q small{color:var(--c-ink-2)}.ap-dato b{color:var(--c-ink)}.ap-dato small{color:var(--c-ink-3)}}

@@ -101,7 +101,7 @@ function renderComparar(){
 var CX_TABS=[["dinero","Dinero","$"],["tu","Tú","♥"],["estudiar","Estudiarla","✎"],["elegir","Elegir","★"]];
 function cxTabs(v){var tl=v.querySelector(".cx2-tabs");if(!tl)return;var bs=[].slice.call(tl.querySelectorAll("[role=tab]"));
  function go(id,focus,dir){var on=v.querySelector("#cxp-"+id);if(!on)return;CMP.tab=id;
-  bs.forEach(function(b){var y=b.getAttribute("data-t")===id;b.setAttribute("aria-selected",y);b.tabIndex=y?0:-1;if(y&&focus)b.focus()});
+  bs.forEach(function(b){var y=b.getAttribute("data-t")===id;b.setAttribute("aria-selected",y);b.tabIndex=y?0:-1;if(y&&focus)b.focus({preventScroll:true})});
   each(v.querySelectorAll(".cx2-pane"),function(p){p.hidden=p!==on});
   if(!RM()){on.classList.remove("cx2-in","cx2-inL");void on.offsetWidth;on.classList.add(dir<0?"cx2-inL":"cx2-in")}
   if(typeof sfx==="function")sfx("tap");

@@ -131,7 +131,7 @@ var CUENTA=(function(){
    busy1(true);
    if(fg)return auth("sendOobCode",{requestType:"PASSWORD_RESET",email:em}).then(function(){busy1(false);paint("in");note("Listo. Revisa tu correo (y la carpeta de spam).")},function(e){busy1(false);fail(e)});
    auth(up?"signUp":"signInWithPassword",{email:em,password:pw,returnSecureToken:true}).then(function(j){setSession(j);if(up)verificar().catch(function(){});return done()},function(e){busy1(false);fail(e)})};
-  setTimeout(function(){var f=scr&&scr.querySelector(A.lastEmail&&!fg?"#ctP":"#ctE");if(f&&matchMedia("(pointer:fine)").matches)f.focus()},60)}
+  setTimeout(function(){var f=scr&&scr.querySelector(A.lastEmail&&!fg?"#ctP":"#ctE");if(f&&matchMedia("(pointer:fine)").matches)f.focus({preventScroll:true})},60)}
  function busy1(b){if(!scr)return;[].forEach.call(scr.querySelectorAll("button,input"),function(x){x.disabled=b})}
  function fail(e){if(!scr)return;var x=scr.querySelector("#ctX");x.classList.remove("is-ok");x.textContent=msg(e);var rb=scr.querySelector(".rb");if(rb)rb.setAttribute("data-mood","meh");
   var c=e&&e.code||"",ip=/EMAIL|PASSWORD|CREDENTIALS/.test(c)?scr.querySelector(/PASSWORD/.test(c)?"#ctP":"#ctE"):null;if(ip){ip.setAttribute("aria-invalid","true");ip.oninput=function(){ip.removeAttribute("aria-invalid")}}}

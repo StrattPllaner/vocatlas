@@ -182,7 +182,7 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;st
 nav button:active svg{transform:scale(.84)}
 
 /* ================= mapa ================= */
-#mapbox{position:absolute;inset:0;touch-action:none;overflow:hidden;cursor:grab;background:var(--sea-bg);-webkit-user-select:none;user-select:none}
+#mapbox{position:absolute;inset:0;touch-action:none;overflow:hidden;overflow:clip;cursor:grab;background:var(--sea-bg);-webkit-user-select:none;user-select:none}
 #mapbox:active{cursor:grabbing}
 /* entrada al mapa: nubes cercanas que se abren más rápido que el mar (paralaje) mientras la cámara baja a la isla de Rumbo */
 #mapwrap{position:absolute;inset:0}
@@ -1663,7 +1663,7 @@ body.lp-open #amb{visibility:hidden}body.lp-open #amb *{animation-play-state:pau
 .pk-card b{font:var(--fw-sb) var(--fs-md)/var(--lh-snug) var(--ff)}
 .pk-card small{font:var(--fw-m) var(--fs-xs)/1.25 var(--ff);color:var(--c-ink-3)}
 .pk-card[aria-checked=true] small{color:var(--c-sel-ink)}
-.pk-why{margin-top:6px;padding:6px 8px;border-radius:var(--r-2);background:var(--c-warn-bg);color:var(--c-warn-ink);font:var(--fw-m) var(--fs-xs)/1.3 var(--ff);font-style:normal}
+.pk-why{margin-top:6px;padding:6px 8px;border-radius:var(--r-2);background:var(--c-ok-bg);color:var(--c-ok-ink);font:var(--fw-m) var(--fs-xs)/1.3 var(--ff);font-style:normal}
 .pk-ck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:var(--bw) solid var(--c-line-2);background:var(--c-surface);color:transparent}
 .pk-ck .ui-ico{width:16px;height:16px;stroke-width:3.2}
 .pk-card[aria-checked=true] .pk-ck{background:var(--c-ok);border-color:var(--c-ok-edge);color:#FFFFFF}
@@ -3185,7 +3185,11 @@ img.tw-img.tw-back{opacity:.62;filter:saturate(.7)}
  .cx2-side[data-s=a]{background:linear-gradient(160deg,color-mix(in srgb,var(--ka) 40%,#10232C),color-mix(in srgb,var(--ka) 18%,#10232C))}
  .cx2-side[data-s=b]{background:linear-gradient(200deg,color-mix(in srgb,var(--kb) 40%,#10232C),color-mix(in srgb,var(--kb) 18%,#10232C))}
  .cx2-duo>div>b:first-child{background:color-mix(in srgb,var(--ka) 22%,transparent)}.cx2-duo>div>b:last-child{background:color-mix(in srgb,var(--kb) 22%,transparent)}
- .cx2-vs{background:#F6EFE2;color:#14323F}}
+ .cx2-vs{background:#F6EFE2;color:#14323F}
+ /* el color de cada carrera se aclara para leerse sobre el fondo oscuro (algunas son azul marino) */
+ .cx2-side u{color:var(--cielo-300)}
+ .cx2-sc>b.a{color:color-mix(in srgb,var(--ka) 60%,#F6EFE2)}.cx2-sc>b.b{color:color-mix(in srgb,var(--kb) 60%,#F6EFE2)}
+ .cx2-n.a.is-w,.cx2-hd b.a{color:color-mix(in srgb,var(--ka) 55%,#F6EFE2)}.cx2-n.b.is-w,.cx2-hd b.b{color:color-mix(in srgb,var(--kb) 55%,#F6EFE2)}}
 @media (prefers-reduced-motion:reduce){.cx2 *{animation:none!important}}
 /* tableta y compu: cuadrícula con lugares fijos */
 @media (min-width:860px){
@@ -3967,6 +3971,25 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .lc-eb{color:color-mix(in srgb,var(--c,#8FC9E8) 45%,#FFFFFF)!important}
  .at-link{color:#8FC9E8!important}
 }
+
+/* apuntes en modo noche: la libreta toma los colores oscuros de la app; el título (color de la carrera) se aclara */
+@media (prefers-color-scheme:dark){
+ .ap-in{background:var(--c-bg)}
+ .ap-hd,.ap-hd h3{color:var(--c-ink)}.ap-hd small{color:var(--c-ink-3)}
+ .ap-tabs button{background:var(--c-surface);color:var(--c-ink);box-shadow:none;border:1px solid var(--c-line)}
+ .ap-tabs button[aria-selected=true]{background:var(--c-ink);color:var(--tinta-900);border-color:var(--c-ink)}
+ .ap-book{background:var(--c-surface);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+ .ap-page{color:var(--c-ink)}
+ .ap-tt{color:color-mix(in srgb,var(--c) 50%,#F6EFE2)!important}
+ .ap-u{background:var(--c-bg)}.ap-u>header{border-bottom-color:var(--c-line)}
+ .ap-l{background:var(--c-surface)}.ap-l>h4{color:var(--c-ink)}
+ .ap-l.is-lock{background:transparent;border-color:var(--c-line-2)}.ap-l.is-lock h4{color:var(--c-ink-3)}
+ .ap-q{background:var(--c-bg)}.ap-q b{color:var(--c-ink)}
+ .ap-clave{background:rgba(242,193,78,.14)}
+ .ap-empty{background:rgba(242,193,78,.14);color:var(--c-ink)}
+ .ap-mut{color:var(--c-ink-3)}
+ .ap-u>header small{color:color-mix(in srgb,var(--c) 50%,#F6EFE2)}.ap-u>header span{color:var(--c-ink-3)}
+ .ap-q small{color:var(--c-ink-2)}.ap-dato b{color:var(--c-ink)}.ap-dato small{color:var(--c-ink-3)}}
 /* ================= el pasaporte como viaje (v3) ================= */
 #flow[data-step=perfil] .fl-slot,#flow[data-step=perfil] .fl-right,#flow[data-step=metas] .fl-slot,#flow[data-step=metas] .fl-right{display:none!important}
 #flow[data-step=perfil] .fl-left,#flow[data-step=metas] .fl-left{flex:1 1 auto!important;box-shadow:none}
@@ -4941,8 +4964,8 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .lw-sheet .lw-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 8px;border:0;border-radius:11px;background:none;color:var(--ink-2,#3A5560);font:800 14px/1 var(--ff);cursor:pointer;box-shadow:none;transition:background .2s,color .2s}
 .lw-sheet .lw-tab svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .lw-sheet .lw-tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lw-sheet .lw-tab.is-go[aria-selected=true]{background:#7B5CE0;color:#fff}
-.lw-sheet .lw-tab.is-job[aria-selected=true]{background:#E04B3A;color:#fff}
+.lw-sheet .lw-seg .lw-tab.is-go[aria-selected=true]{background:#7B5CE0;color:#fff;border-color:transparent}
+.lw-sheet .lw-seg .lw-tab.is-job[aria-selected=true]{background:#E04B3A;color:#fff;border-color:transparent}
 .lw-n{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font:800 12px/1 var(--ff);background:color-mix(in srgb,currentColor 18%,transparent)}
 .lw-tab[aria-selected=true] .lw-n{background:rgba(255,255,255,.28)}
 .lw-find{position:relative;margin:0}
@@ -14794,6 +14817,8 @@ var LEC=(function(){
  function close(){if(!L)return;if(L.won){var l0=L,w0=l0.el.querySelector(".lc-win");if(w0)w0.remove();fin2(l0);return}NAV.drop(L.nav);var el=L.el;el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260);var l=L;L=null;if(l.onClose)l.onClose()}
  /* abre una lección. ctx: {unit, unitName, unitEnd, color, resume} */
  function open(id,les,ctx,onDone,onClose){
+  /* una sola lección a la vez: un segundo toque mientras la primera se descarga no abre otra encima */
+  if(L&&L.el&&L.el.isConnected)return;
   ctx=ctx||{};var c=byId[id]||{name:"",color:"#3F7DA6"},cards=ctx.v2?v2Cards(id,les,ctx.v2):les.tarjetas.slice();
   if(ctx.unitEnd)cards.push({tipo:"autoevaluacion"});
   var el=document.createElement("div");el.className="lc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",les.titulo);
@@ -15754,7 +15779,7 @@ function renderComparar(){
 var CX_TABS=[["dinero","Dinero","$"],["tu","Tú","♥"],["estudiar","Estudiarla","✎"],["elegir","Elegir","★"]];
 function cxTabs(v){var tl=v.querySelector(".cx2-tabs");if(!tl)return;var bs=[].slice.call(tl.querySelectorAll("[role=tab]"));
  function go(id,focus,dir){var on=v.querySelector("#cxp-"+id);if(!on)return;CMP.tab=id;
-  bs.forEach(function(b){var y=b.getAttribute("data-t")===id;b.setAttribute("aria-selected",y);b.tabIndex=y?0:-1;if(y&&focus)b.focus()});
+  bs.forEach(function(b){var y=b.getAttribute("data-t")===id;b.setAttribute("aria-selected",y);b.tabIndex=y?0:-1;if(y&&focus)b.focus({preventScroll:true})});
   each(v.querySelectorAll(".cx2-pane"),function(p){p.hidden=p!==on});
   if(!RM()){on.classList.remove("cx2-in","cx2-inL");void on.offsetWidth;on.classList.add(dir<0?"cx2-inL":"cx2-in")}
   if(typeof sfx==="function")sfx("tap");
@@ -16658,12 +16683,12 @@ var PUERTAS=(function(){
    '<div class="pt-body"><div class="pt-hero"><div class="pt-rb">'+(typeof skinOn==="function"&&RUMBO.SKINS[id]&&skinOn(id)?skinRb(id):rumboEl())+'</div><p class="pt-say">'+esc(SAY[d.k].replace("{c}",c.name))+'</p></div>'+
    '<div class="pt-content">'+body(d.k,id,c)+'</div>'+
    nav(id,u)+'</div></div>';
-  var close=uiLayer(el,false,function(){if(from&&from.focus)from.focus();sync(id)});
+  var close=uiLayer(el,false,function(){if(from&&from.focus)from.focus({preventScroll:true});sync(id)});
   el.querySelector(".pt-x").onclick=close;
   var rb=el.querySelector(".pt-rb .rb");if(rb&&typeof wireRumbo==="function")wireRumbo(rb);
   wire(el,id,u,close);
   if(typeof sfx==="function")sfx("ok");
-  setTimeout(function(){var x=el.querySelector(".pt-x");if(x)x.focus()},RM()?0:420)}
+  setTimeout(function(){var x=el.querySelector(".pt-x");if(x)x.focus({preventScroll:true})},RM()?0:420)}
  function nav(id,u){var o="";for(var i=0;i<D.length;i++){if(i===u)continue;var st=state(id,i);o+='<button type="button" class="pt-nb s-'+st+'" data-u="'+i+'"'+(st==="lock"?' aria-disabled="true"':'')+'><span class="pt-nd" style="background:'+D[i].col+'">'+(st==="lock"?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/></svg>':(i+1))+'</span><span><b>'+esc(D[i].t)+'</b><small>'+(st==="lock"?"Llave en el cofre "+(i+1):D[i].s)+'</small></span></button>'}
   return '<div class="pt-nav" role="navigation" aria-label="Otras puertas"><h4>Otras puertas</h4>'+o+'</div>'}
  function wire(el,id,u,close){
@@ -16715,7 +16740,7 @@ var PUERTAS=(function(){
     var an=fk.animate([{transform:"translate(0,0) rotate(0) scale(1)"},{transform:"translate("+(tx*.5)+"px,"+(ty*.5-90)+"px) rotate(-200deg) scale(.8)",offset:.55},{transform:"translate("+tx+"px,"+ty+"px) rotate(-360deg) scale(.32)"}],{duration:1100,easing:"cubic-bezier(.45,0,.3,1)",fill:"forwards"});
     an.onfinish=function(){fk.classList.add("in");setTimeout(function(){fk.remove()},260);door.classList.add("unlock");setTimeout(function(){door.classList.remove("unlock");o.done&&o.done(true)},900)}})}
   el.querySelector(".cer-go").onclick=function(){if(!d){close(function(){o.done&&o.done(false)});return}fly()};
-  setTimeout(function(){var b=el.querySelector(".cer-go");if(b)b.focus()},RM()?0:1500);
+  setTimeout(function(){var b=el.querySelector(".cer-go");if(b)b.focus({preventScroll:true})},RM()?0:1500);
   /* sin traje que mostrar, la llave se va sola a su puerta */
   if(d&&!o.skin)el.__auto=setTimeout(fly,RM()?600:3200)}
  /* para otras pantallas: el contenido de una puerta, sin la puerta */
@@ -16765,7 +16790,7 @@ var APUNTES=(function(){
   var close=uiLayer(el,true);el.querySelector(".ap-x").onclick=close;
   var page=el.querySelector(".ap-page");
   function show(k){id=k;each(el.querySelectorAll(".ap-tabs button"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-id")===k))});page.style.setProperty("--c",byId[k].color);
-   var sb=el.querySelector('.ap-tabs [aria-selected=true]');if(sb&&sb.scrollIntoView)sb.scrollIntoView({inline:"center",block:"nearest"});page.innerHTML='<h2 class="ap-tt" style="color:'+byId[k].color+'">'+h(byId[k].name)+'</h2><div class="ap-bd"></div>';body(k,page.querySelector(".ap-bd"));page.parentNode.scrollTop=0}
+   var sb=el.querySelector('.ap-tabs [aria-selected=true]'),st=sb&&sb.parentNode;if(st&&st.scrollWidth>st.clientWidth)st.scrollLeft=sb.offsetLeft-(st.clientWidth-sb.offsetWidth)/2;page.innerHTML='<h2 class="ap-tt" style="color:'+byId[k].color+'">'+h(byId[k].name)+'</h2><div class="ap-bd"></div>';body(k,page.querySelector(".ap-bd"));page.parentNode.scrollTop=0}
   each(el.querySelectorAll(".ap-tabs button"),function(b){b.onclick=function(){show(b.getAttribute("data-id"))}});show(id)}
  /* menú de tres barras: se abre en un recuadro arriba; se cierra al tocar fuera, con Esc o al elegir */
  function menu(btn){var m=document.querySelector(".mm-pop");if(m){m.__close();return}
@@ -16774,11 +16799,11 @@ var APUNTES=(function(){
    '<button type="button" role="menuitem" data-k="ap"><span class="mm-ic">'+ico("book")+'</span><span><b>Apuntes</b><small>Tu cuaderno de cada carrera</small></span></button>';
   document.body.appendChild(m);var r=btn.getBoundingClientRect();m.style.top=(r.bottom+8)+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";
   requestAnimationFrame(function(){m.classList.add("on")});btn.setAttribute("aria-expanded","true");
-  function out(e){if(!m.contains(e.target)&&!btn.contains(e.target))cl()}function key(e){if(e.key==="Escape"){cl();btn.focus()}}
+  function out(e){if(!m.contains(e.target)&&!btn.contains(e.target))cl()}function key(e){if(e.key==="Escape"){cl();btn.focus({preventScroll:true})}}
   function cl(){document.removeEventListener("pointerdown",out,true);document.removeEventListener("keydown",key);btn.setAttribute("aria-expanded","false");m.classList.remove("on");setTimeout(function(){m.remove()},RM()?0:180)}
   m.__close=cl;setTimeout(function(){document.addEventListener("pointerdown",out,true);document.addEventListener("keydown",key)},0);
   each(m.querySelectorAll("[data-k]"),function(b){b.onclick=function(){var k=b.getAttribute("data-k");cl();if(k==="car")openPicker("edit");else open()}});
-  var f=m.querySelector("button");if(f)f.focus()}
+  var f=m.querySelector("button");if(f)f.focus({preventScroll:true})}
  return {open:open,menu:menu,resumen:resumen}})();
 
 /* ================= Claridad: qué carrera te late más, hacia qué área te inclinas y cómo cambia día a día =================
@@ -18477,7 +18502,7 @@ var CUENTA=(function(){
    busy1(true);
    if(fg)return auth("sendOobCode",{requestType:"PASSWORD_RESET",email:em}).then(function(){busy1(false);paint("in");note("Listo. Revisa tu correo (y la carpeta de spam).")},function(e){busy1(false);fail(e)});
    auth(up?"signUp":"signInWithPassword",{email:em,password:pw,returnSecureToken:true}).then(function(j){setSession(j);if(up)verificar().catch(function(){});return done()},function(e){busy1(false);fail(e)})};
-  setTimeout(function(){var f=scr&&scr.querySelector(A.lastEmail&&!fg?"#ctP":"#ctE");if(f&&matchMedia("(pointer:fine)").matches)f.focus()},60)}
+  setTimeout(function(){var f=scr&&scr.querySelector(A.lastEmail&&!fg?"#ctP":"#ctE");if(f&&matchMedia("(pointer:fine)").matches)f.focus({preventScroll:true})},60)}
  function busy1(b){if(!scr)return;[].forEach.call(scr.querySelectorAll("button,input"),function(x){x.disabled=b})}
  function fail(e){if(!scr)return;var x=scr.querySelector("#ctX");x.classList.remove("is-ok");x.textContent=msg(e);var rb=scr.querySelector(".rb");if(rb)rb.setAttribute("data-mood","meh");
   var c=e&&e.code||"",ip=/EMAIL|PASSWORD|CREDENTIALS/.test(c)?scr.querySelector(/PASSWORD/.test(c)?"#ctP":"#ctE"):null;if(ip){ip.setAttribute("aria-invalid","true");ip.oninput=function(){ip.removeAttribute("aria-invalid")}}}
@@ -18716,7 +18741,7 @@ document.addEventListener("input",function(e){var t=e.target;if(!t||t.type!=="ra
 var KBD=false;
 document.addEventListener("keydown",function(e){if(e.key==="Tab")KBD=true},true);
 document.addEventListener("pointerdown",function(){KBD=false},true);
-function uiFocus(el){if(el&&KBD)el.focus()}
+function uiFocus(el){if(el&&KBD)el.focus({preventScroll:true})}
 function uiLayer(el,scrim,onClose){
  var sc=null;
  if(scrim){sc=document.createElement("div");sc.className="ui-scrim";document.body.appendChild(sc);sc.onclick=close}
