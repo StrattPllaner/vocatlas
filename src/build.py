@@ -1,7 +1,12 @@
-# inyecta los módulos isométricos en index.html entre marcadores (se puede correr muchas veces)
+# arma la app publicable a partir de src/ (se puede correr muchas veces):
+#   src/pagina.html (marcado) + src/base.css + src/*.css  -> app/vocatlas.<huella>.css
+#   src/app.js (núcleo) + src/*.js + datos/               -> app/vocatlas.<huella>.js
+#   y escribe index.html, version.json y la lista de sw.js. Al final revisa el presupuesto de peso.
+# index.html, app/ y version.json son GENERADOS: no se editan a mano.
 import os
 src=os.path.dirname(os.path.abspath(__file__))+'/'
-p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html');s=open(p).read()
+ROOT=os.path.join(src,'..')+'/'
+s=open(src+'app.js',encoding='utf-8').read()
 import re,json
 # cara de Rumbo: se toma tal cual de cara-rumbo.svg (un solo path, evenodd); se separa en sus subtrazos sin tocar su forma
 cs=open(os.path.join(src,'..','cara-rumbo.svg')).read()
@@ -27,9 +32,12 @@ for f in sorted(glob.glob(D+'carreras/*.json')):
     c['src']='datos/carreras/'+c['id']+'.json?v='+hashlib.sha1(raw).hexdigest()[:10]
     cat['car'][c['id']]=c
 # mapa de México para el pasaporte (Natural Earth, dominio público; ver DATOS.md)
-cat['mx']=json.load(open(D+'geo/mexico-estados.json'))
-cat['mxv']=json.load(open(D+'geo/vecinos.json'))
-cat['mxd']=json.load(open(D+'geo/deco.json'))
+# (solo lo usa «Tus lugares»: se descarga al abrir el pasaporte, no al abrir la app; aquí queda solo el nombre de cada país)
+_geo={'m':json.load(open(D+'geo/mexico-estados.json')),'v':json.load(open(D+'geo/vecinos.json')),'d':json.load(open(D+'geo/deco.json'))}
+_gb=json.dumps(_geo,ensure_ascii=False,separators=(',',':')).encode()
+open(D+'geo/mapa.json','wb').write(_gb)
+cat['geosrc']='datos/geo/mapa.json?v='+hashlib.sha1(_gb).hexdigest()[:10]
+cat['mxn']={k:{'n':v['n']} for k,v in _geo['v']['p'].items()}
 cat['sym']=sorted(f[:-5] for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','media','sym')) if f.endswith('.webp'))
 import hashlib
 _v3=hashlib.sha1(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','vendor','3d',f),'rb').read() for f in sorted(os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','vendor','3d'))) if f.endswith('.js'))).hexdigest()[:10]
@@ -43,16 +51,52 @@ _cfg={k:_fc.get(k,'') for k in ('apiKey','projectId','authDomain','appId')} if _
 js+=open(src+'cuenta.js').read().replace('var CTA_CFG={apiKey:"",projectId:"",authDomain:"",appId:""};','var CTA_CFG='+json.dumps(_cfg)+';')+'\n'
 js+=open(src+'familia.js').read()+'\n'
 css=open(src+'iso.css').read()+open(src+'mine.css').read()+open(src+'perfil.css').read()+open(src+'ruta.css').read()+open(src+'intereses.css').read()+open(src+'comparar.css').read()+open(src+'ancho.css').read()+open(src+'simbolos.css').read()+open(src+'sueldo.css').read()+open(src+'puertas.css').read()+open(src+'ventanas.css').read()+open(src+'pasaporte.css').read()+open(src+'explica.css').read()+open(src+'familia.css').read()+open(src+'cuenta.css').read()+open(src+'nav.css').read()+open(src+'nubes.css').read()+open(src+'probar.css').read()+open(src+'vitrina.css').read()
-def put(s,a,b,body,anchor,before=True):
-    if a in s:
-        i=s.index(a);j=s.index(b,i)+len(b);return s[:i]+a+'\n'+body+b+s[j:]
-    k=s.index(anchor);blk=a+'\n'+body+b+'\n'
-    return s[:k]+blk+s[k:]
-s=put(s,'/*@iso-css*/','/*@iso-css-fin*/',css,'</style>')
+def put(s,a,b,body):
+    i=s.index(a);j=s.index(b,i)+len(b);return s[:i]+a+'\n'+body+b+s[j:]
+css=open(src+'base.css',encoding='utf-8').read()+'/*@iso-css*/\n'+css+'/*@iso-css-fin*/\n'
 # carreras nuevas (datos/carreras-extra.json): se suman a la lista C de la app
 ex=[{k:x[k] for k in ('id','name','area','sub','color','tags','desc','q','o','r')} for x in json.load(open(D+'carreras-extra.json'))]
-s=put(s,'/*@extra*/','/*@extra-fin*/','C=C.concat('+json.dumps(ex,ensure_ascii=False,separators=(',',':'))+');\n','/*@extra*/')
+s=put(s,'/*@extra*/','/*@extra-fin*/','C=C.concat('+json.dumps(ex,ensure_ascii=False,separators=(',',':'))+');\n')
 js=js.replace('__V3D__',_v3)
-s=put(s,'/*@iso-js*/','/*@iso-js-fin*/',js,'/* ================= sistema de diseño: iconos, sonidos y catálogo #kit')
-open(p,'w').write(s)
-print('ok',len(s))
+s=put(s,'/*@iso-js*/','/*@iso-js-fin*/',js)
+
+# ---------- archivos publicables con huella en el nombre (se guardan para siempre en el celular) ----------
+import gzip
+H=lambda b:hashlib.sha1(b).hexdigest()[:10]
+pag=open(src+'pagina.html',encoding='utf-8').read()
+APPV=H((pag+css+s).encode())
+s=s.replace('"__APPV__"','"'+APPV+'"')
+cssb=css.encode();jsb=s.encode()
+jsn='app/vocatlas.'+H(jsb)+'.js'
+os.makedirs(ROOT+'app',exist_ok=True)
+for f in os.listdir(ROOT+'app'):
+    if f.startswith('vocatlas.') and 'app/'+f!=jsn:os.remove(ROOT+'app/'+f)
+open(ROOT+jsn,'wb').write(jsb)
+# los estilos van dentro de la página: llegan con el primer paquete y la pantalla de carga se pinta sin esperar otro archivo
+# (medido: como archivo aparte, en red lenta la carga salía 0.6 s después). El código, aparte y con huella.
+html=pag.replace('<!--@css-->','<style>\n'+css+'</style>').replace('<!--@js-->','<script src="'+jsn+'"></script>')
+open(ROOT+'index.html','w',encoding='utf-8').write(html)
+open(ROOT+'version.json','w').write(json.dumps({'v':APPV})+'\n')
+# service worker: nombre de caché por versión y lista de archivos de la app
+sw=open(ROOT+'sw.js',encoding='utf-8').read()
+sw=re.sub(r'var V = "[^"]*";','var V = "vocatlas-'+APPV+'";',sw)
+sw=re.sub(r'var APP = \[[^\]]*\];','var APP = '+json.dumps([jsn])+';',sw)
+open(ROOT+'sw.js','w',encoding='utf-8').write(sw)
+
+# ---------- presupuesto de peso (comprimido con gzip, como lo manda GitHub Pages) ----------
+# aviso = hay que ponerle atención; tope = el build falla. Ver docs/RENDIMIENTO.md
+PRES=[('index.html (marcado y estilos)',html.encode(),145,155),(jsn,jsb,525,560)]
+gz=lambda b:len(gzip.compress(b,9))/1024
+mal=False;tot=0
+print('peso comprimido (KB)        actual  aviso  tope')
+for n,b,av,tp in PRES:
+    k=gz(b);tot+=k;flag='  ← PASA DEL TOPE' if k>tp else '  ← aviso' if k>av else ''
+    if k>tp:mal=True
+    print('  %-26s %6.0f %6d %5d%s'%(n if not n.startswith('app/') else n.split('.')[0]+'.'+n.split('.')[-1],k,av,tp,flag))
+print('  %-26s %6.0f'%('primera carga (total)',tot))
+# contenido por carrera: se baja al abrir la carrera; ninguna debe tardar en abrir
+for f in sorted(glob.glob(D+'carreras/*.json')):
+    k=gz(open(f,'rb').read())
+    if k>60:print('  carrera %s pesa %.0f KB (tope 60)'%(os.path.basename(f),k));mal=True
+print('versión',APPV)
+if mal:raise SystemExit('el presupuesto de peso no se cumple (ver arriba)')

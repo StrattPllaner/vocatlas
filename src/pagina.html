@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EFE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D2129" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vocatlas">
+<title>Vocatlas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>try{var r=localStorage.getItem("vocatlas_v1");if(r){var o=JSON.parse(r);if((o.interests&&o.interests.length)||o.nick||o.flow)document.documentElement.className+=" ret"}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500..800&family=Nunito:wght@400..1000&display=swap" rel="stylesheet">
+<!--@css-->
+<script>
+/* tema elegido en el perfil (auto, light, dark): las reglas @media (prefers-color-scheme) se reescriben para obedecerlo */
+(function(){
+ var MQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null,ORIG=[],cur="auto";
+ /* de día siempre, salvo que la persona elija otra cosa en su perfil */
+ cur="light";try{cur=localStorage.getItem("vocatlas_tema")||"light"}catch(e){}
+ function walk(rules){for(var i=0;i<rules.length;i++){var r=rules[i];if(r.media&&/prefers-color-scheme/.test(r.media.mediaText))ORIG.push([r,r.media.mediaText]);if(r.cssRules&&r.type!==1)walk(r.cssRules)}}
+ function apply(){
+  if(!ORIG.length){for(var i=0;i<document.styleSheets.length;i++){try{walk(document.styleSheets[i].cssRules)}catch(e){/* hoja de otro origen (fuentes): no se puede leer ni hace falta */}}}
+  var YES="(min-width: 0px)",NO="(max-width: 0px)";
+  ORIG.forEach(function(o){var t=o[1];if(cur!=="auto")t=t.replace(/\(prefers-color-scheme:\s*dark\)/g,cur==="dark"?YES:NO).replace(/\(prefers-color-scheme:\s*light\)/g,cur==="dark"?NO:YES);try{o[0].media.mediaText=t}catch(e){}});
+  var d=dark();document.documentElement.style.colorScheme=cur==="auto"?"":d?"dark":"light";
+  var m=document.querySelectorAll('meta[name="theme-color"]');for(var k=0;k<m.length;k++){if(!m[k]._c)m[k]._c=m[k].getAttribute("content");m[k].setAttribute("content",cur==="auto"?m[k]._c:d?"#0D2129":"#F6EFE2")}
+ }
+ function dark(){return cur==="dark"||(cur!=="light"&&!!(MQ&&MQ.matches))}
+ window.TEMA={get:function(){return cur},set:function(v){cur=v==="dark"||v==="light"?v:"auto";try{localStorage.setItem("vocatlas_tema",cur)}catch(e){}apply()},dark:dark,mq:MQ};
+ if(cur!=="auto")apply();
+})();
+</script>
+</head>
+<body>
+
+<div id="boot" role="status" aria-label="Cargando Vocatlas">
+  <div class="bt2">
+    <div class="bt4" aria-hidden="true">
+     <div class="bt4-v"><svg class="bt4-cmp" viewBox="-80 60 636 636">
+       <g class="bt4-ring"><path class="bt4-seg" style="--a:0" d="M537.3 398.9 A300 300 0 0 1 464.4 574.8"/><path class="bt4-seg" style="--a:45" d="M434.8 604.4 A300 300 0 0 1 258.9 677.3"/><path class="bt4-seg" style="--a:90" d="M217.1 677.3 A300 300 0 0 1 41.2 604.4"/><path class="bt4-seg" style="--a:135" d="M11.6 574.8 A300 300 0 0 1 -61.3 398.9"/><path class="bt4-seg" style="--a:180" d="M-61.3 357.1 A300 300 0 0 1 11.6 181.2"/><path class="bt4-seg" style="--a:225" d="M41.2 151.6 A300 300 0 0 1 217.1 78.7"/><path class="bt4-seg" style="--a:270" d="M258.9 78.7 A300 300 0 0 1 434.8 151.6"/><path class="bt4-seg" style="--a:315" d="M464.4 181.2 A300 300 0 0 1 537.3 357.1"/><path class="bt4-tk" style="--a:30" d="M471.8 513.0 L458.0 505.0"/><path class="bt4-tk" style="--a:60" d="M373.0 611.8 L365.0 598.0"/><path class="bt4-tk" style="--a:120" d="M103.0 611.8 L111.0 598.0"/><path class="bt4-tk" style="--a:150" d="M4.2 513.0 L18.0 505.0"/><path class="bt4-tk" style="--a:210" d="M4.2 243.0 L18.0 251.0"/><path class="bt4-tk" style="--a:240" d="M103.0 144.2 L111.0 158.0"/><path class="bt4-tk" style="--a:300" d="M373.0 144.2 L365.0 158.0"/><path class="bt4-tk" style="--a:330" d="M471.8 243.0 L458.0 251.0"/>
+        <text class="bt4-l" style="--a:270" x="238" y="153" text-anchor="middle" dominant-baseline="central">N</text><text class="bt4-l" style="--a:90" x="238" y="603" text-anchor="middle" dominant-baseline="central">S</text><text class="bt4-l" style="--a:0" x="463" y="378" text-anchor="middle" dominant-baseline="central">E</text><text class="bt4-l" style="--a:180" x="13" y="378" text-anchor="middle" dominant-baseline="central">O</text></g>
+      </svg>
+      <!-- cada manecilla es su propio svg: así el giro lo hace la tarjeta gráfica y no se traba mientras carga la app -->
+      <svg class="bt4-logo bt4-hl" viewBox="44 62 388 388"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="#8E929C"/></g></svg>
+      <svg class="bt4-logo bt4-hr" viewBox="44 62 388 388"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="#26408A"/></g></svg>
+      <svg class="bt4-logo" viewBox="44 62 388 388"><circle cx="238" cy="378" r="41" fill="var(--bg,#F7F5EA)" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg>
+      <span class="bt4-w bt4-wa"><span class="bt4-wi"><i style="--i:0">o</i><i style="--i:1">c</i><i style="--i:2">a</i><i style="--i:3">t</i><i style="--i:4">l</i><i style="--i:5">a</i><i style="--i:6">s</i></span></span></div>
+     <span class="bt4-w bt4-ws">ocatlas</span>
+     <script>/* centra el logo solo antes de que salga la palabra (mitad del ancho de la palabra) */(function(){var b=document.querySelector("#boot .bt4"),w=b&&b.querySelector(".bt4-ws");if(!w)return;function m(){b.style.setProperty("--sx",(w.getBoundingClientRect().width/2).toFixed(1)+"px")}m();try{document.fonts.load('900 64px "Nunito"').then(m,m)}catch(e){}})();</script>
+    </div>
+    <span id="logob" style="display:none"></span>
+    <p class="bt-say bt2-say" id="btSay" hidden></p>
+    <div class="bt2-bar" hidden id="btTrail" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div hidden><svg><path id="btRoute" d="M0 0L1 1"/><g id="btStops"></g></svg><div id="btRb"></div></div>
+  </div>
+</div>
+
+<div id="flow" class="screen" data-step="">
+  <div id="sky" aria-hidden="true"><i class="st" style="left:5%;top:7%;--d:2.2s"></i><i class="st" style="left:12%;top:22%;--d:3.1s"></i><i class="st" style="left:19%;top:4%;--d:2.7s"></i><i class="st" style="left:27%;top:31%;--d:3.4s"></i><i class="st" style="left:33%;top:12%;--d:2.4s"></i><i class="st" style="left:41%;top:26%;--d:3.8s"></i><i class="st" style="left:48%;top:6%;--d:2.9s"></i><i class="st" style="left:55%;top:19%;--d:2.3s"></i><i class="st" style="left:63%;top:9%;--d:3.3s"></i><i class="st" style="left:69%;top:28%;--d:2.6s"></i><i class="st" style="left:76%;top:15%;--d:3.5s"></i><i class="st" style="left:84%;top:4%;--d:2.8s"></i><i class="st" style="left:91%;top:24%;--d:3.0s"></i><i class="st" style="left:96%;top:11%;--d:2.5s"></i><i class="st" style="left:8%;top:44%;--d:3.6s"></i><i class="st" style="left:23%;top:52%;--d:2.4s"></i><i class="st" style="left:88%;top:46%;--d:3.2s"></i><i class="st" style="left:72%;top:60%;--d:2.7s"></i><i class="st" style="left:15%;top:70%;--d:3.1s"></i><i class="st" style="left:93%;top:72%;--d:2.6s"></i></div>
+  <div class="fl-left">
+    <header class="fl-top" aria-label="Vocatlas, registro">
+      <button type="button" class="nv-btn nv-back fl-back" id="flBack" aria-label="Regresar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+      <span class="logo" id="logof"></span><span class="wm">Vocatlas</span>
+      <ol class="fl-steps" id="flSteps" hidden><li><span>Pasaporte</span></li><li><span>Ruta</span></li><li><span>Intereses</span></li><li><span>Mapa</span></li></ol>
+    </header>
+    <div class="fl-main" id="flMain"><div class="fl-slot" id="flSlot"></div><div class="fl-in" id="flBody"></div></div>
+    <footer class="fl-foot"><div class="fl-foot-in" id="flFoot"></div></footer>
+  </div>
+  <div class="fl-right" id="flRight"></div>
+</div>
+
+<div id="quiz" class="screen">
+  <div class="qscroll">
+    <div class="qwrap">
+      <div class="qtop"><button type="button" class="nv-btn nv-back" id="qback" aria-label="Regresar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="logo" id="logoq"></span><span class="wm">Vocatlas</span></div>
+      <div class="qhead q2-head">
+        <div class="q2-hero"><span class="q2-rb"><span id="rq"></span></span><p class="q2-say" id="qSay" aria-live="polite">¡Toca todo lo que te emocione!</p></div>
+        <h1>¿Qué te apasiona?</h1>
+        <p>Elige al menos 3. Con eso armo tu mapa.</p>
+      </div>
+      <button type="button" class="q2-test" id="qTest"><span class="q2-test-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M10 4v5l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V4"/><path d="M7.5 15h9"/></svg></span><span class="q2-test-t"><b>¿No sabes qué elegir? Haz el test</b><small>60 actividades, unos 5 minutos. Te dice tus 3 tipos de interés y te recomienda carreras.</small></span><span class="q2-test-go" aria-hidden="true">›</span></button>
+      <div class="q2-or"><span>o elige temas</span></div>
+      <div id="chips" class="chips q2-grid"></div>
+      <div class="addrow q2-add"><input id="custom" type="text" class="field" placeholder="¿Falta algo? Escríbelo" maxlength="30" enterkeyhint="done" autocomplete="off"><button type="button" id="addc" class="btn">Agregar</button></div>
+    </div>
+  </div>
+  <div class="qfoot q2-foot">
+    <div class="qfoot-in">
+      <div class="qstat"><span class="pips" id="pips"><i></i><i></i><i></i></span><span id="qcount"></span></div>
+      <p class="q2-aim" id="qAim" aria-live="polite"></p>
+      <button type="button" id="go" class="btn primary wide" disabled>Armar mi mapa</button>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="screen">
+  <main>
+    <section id="v-map" class="view on">
+      <div id="mapbox">
+        <div id="mapwrap"><svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg><svg id="fx" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="fxw"></g></svg><div id="amb" aria-hidden="true"></div><div id="osea" aria-hidden="true"></div></div>
+        <div id="cwall" aria-hidden="true"><i class="cw-t"></i><i class="cw-b"></i><i class="cw-l"></i><i class="cw-r"></i></div><div id="mlayer"></div>
+        <svg id="occl" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="occw"></g></svg>
+        <div id="mapskel" class="mapskel" aria-hidden="true"></div>
+        <div class="mlogo" aria-label="Vocatlas" role="img"><svg viewBox="44 62 388 388" aria-hidden="true"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M80 108L110 98L256 334L222 352Z" fill="currentColor"/><path d="M80 78L110 98L80 108Z" fill="#9FB3C4"/><path d="M396 108L366 98L220 334L254 352Z" fill="currentColor"/><path d="M396 78L366 98L396 108Z" fill="#2F80ED"/></g><circle cx="238" cy="378" r="41" fill="#1C5FC0" stroke="currentColor" stroke-width="24"/><circle cx="238" cy="378" r="11" fill="currentColor"/></svg><span>ocatlas</span></div>
+        <button type="button" class="clar glass" id="clar" aria-label="Claridad vocacional. Abrir tu Atlas">
+          <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+            <defs><clipPath id="rcR"><rect x="24" y="0" width="24" height="48"/></clipPath><clipPath id="rcL"><rect x="0" y="0" width="24" height="48"/></clipPath></defs>
+            <circle cx="24" cy="24" r="19" class="ring-track"/>
+            <g clip-path="url(#rcR)"><path id="ringA" class="ring-arc" d="M24 5A19 19 0 0 0 24 43"/></g>
+            <g clip-path="url(#rcL)"><path id="ringB" class="ring-arc" d="M24 5A19 19 0 0 1 24 43"/></g>
+          </svg>
+          <b id="pct" class="num">0%</b>
+        </button>
+        <div class="zoom">
+          <button type="button" id="zin" class="fab glass" aria-label="Acercar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" id="zout" class="fab glass" aria-label="Alejar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <button type="button" id="zfit" class="fab glass" aria-label="Ver todo el mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+        </div>
+        <div class="hint glass" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.6a6 6 0 0 1-4.6-2.2L3.6 15.4a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg><span id="hintTx">Toca un edificio y Rumbo te lleva caminando. Arrastra para moverte y pellizca para acercar.</span></div>
+                <div class="walkbar glass" id="walkbar" aria-live="polite"><span class="sw" id="wsw"></span><span class="wt" id="wtx"></span><button type="button" class="btn sm" id="wskip">Ir directo</button></div>
+        <button type="button" id="addCar" class="addc glass mm-btn" aria-label="Menú: mis carreras y apuntes" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </section>
+    <section id="v-probar" class="view"></section>
+    <section id="v-comparar" class="view"></section>
+    <section id="v-atlas" class="view"></section>
+    <section id="v-yo" class="view"></section>
+  </main>
+  <nav class="glass" id="nav">
+    <span class="ind" id="ind"></span>
+    <button type="button" data-v="map" class="on"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</button>
+    <button type="button" data-v="probar"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Probar</button>
+    <button type="button" data-v="comparar"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M3 15l2-8 2 8a2.5 2.5 0 0 1-4 0zM17 15l2-8 2 8a2.5 2.5 0 0 1-4 0z"/></svg>Comparar</button>
+    <button type="button" data-v="atlas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Claridad</button>
+    <button type="button" data-v="yo"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Yo</button>
+  </nav>
+</div>
+
+<div id="plaza" class="screen" role="dialog" aria-modal="true"></div>
+<div id="test" class="screen" role="dialog" aria-modal="true"></div>
+<div id="pick" class="screen" role="dialog" aria-modal="true" aria-label="Elige las carreras que quieres explorar"></div>
+<div id="iris" aria-hidden="true"></div>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+
+<!--@js-->
+</body>
+</html>

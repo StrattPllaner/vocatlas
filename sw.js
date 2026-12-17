@@ -1,8 +1,10 @@
 /* Vocatlas: funciona sin conexión.
    La página se pide primero a la red (así siempre llega la versión nueva) y, si no hay red, sale de la copia guardada.
    Íconos y fuentes salen de la copia y se actualizan por detrás. */
-var V = "vocatlas-v142";
-var SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/favicon-32.png"].concat(["tap","tab","toggle","tick","pop","coin","ok","win","shine","up","swipe","whoosh","no","err","stamp","book"].map(function (k) { return "media/sfx/" + k + ".m4a" }));
+/* V y APP los escribe src/build.py en cada build: la caché cambia de nombre con cada versión publicada */
+var V = "vocatlas-f2e5346744";
+var APP = ["app/vocatlas.9596ceff59.js"];
+var SHELL = APP.concat(["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/favicon-32.png"].concat(["tap","tab","toggle","tick","pop","coin","ok","win","shine","up","swipe","whoosh","no","err","stamp","book"].map(function (k) { return "media/sfx/" + k + ".m4a" })));
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL) }).then(function () { return self.skipWaiting() }));
@@ -32,6 +34,12 @@ self.addEventListener("fetch", function (e) {
     e.respondWith(fromNetwork(req, "index.html", true).catch(function () {
       return caches.match("index.html").then(function (r) { return r || caches.match("./") });
     }));
+    return;
+  }
+  /* código de la app (app/vocatlas.<huella>.js): el nombre cambia con cada versión, así que la copia guardada
+     nunca está vieja: se sirve directo, sin red */
+  if (url.origin === location.origin && /\/app\/vocatlas\.[0-9a-f]+\.js$/.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(function (hit) { return hit || fromNetwork(req) }));
     return;
   }
   /* código (.js): primero la red, revalidando con el servidor, para que un arreglo llegue en la siguiente apertura;
