@@ -586,21 +586,28 @@
  animation:pjUp .6s cubic-bezier(.2,1.2,.4,1) both,pjSlide .8s cubic-bezier(.45,0,.3,1) .9s both}
 @keyframes pjUp{from{transform:translateY(40vh) rotate(-8deg) scale(.86);opacity:0}60%{opacity:1}}
 @keyframes pjSlide{to{transform:translateX(calc(var(--bw)*.5))}}
-/* la hoja de adentro */
-.pj-pg{position:absolute;inset:0;border-radius:4px 12px 12px 4px;overflow:hidden;background:#FBF7EC;color:#14323F;
- box-shadow:0 1px 0 rgba(20,50,63,.08),0 24px 40px -20px rgba(20,50,63,.55),inset 8px 0 12px -10px rgba(20,50,63,.35);display:flex;flex-direction:column}
-.pj-hd{display:flex;align-items:center;gap:6%;padding:7% 8%;background:#173F70;color:#E9C46A}
-.pj-hd b{font:900 calc(var(--bw)*.05)/1.1 var(--ff);letter-spacing:.12em;text-transform:uppercase}
-.pj-v{width:calc(var(--bw)*.08);height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:3}
-.pj-bd{display:flex;gap:7%;padding:9% 8% 0}
-.pj-ph{position:relative;flex:none;width:36%;aspect-ratio:.82;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#E4F0F7,#CFE3EF);box-shadow:0 0 0 1.5px rgba(20,50,63,.12)}
-.pj-fs{flex:1;min-width:0;display:flex;flex-direction:column;gap:9%}
-.pj-f{display:grid;gap:2px;min-width:0}
-.pj-f small{font:800 calc(var(--bw)*.034)/1 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#5E7480}
-.pj-f b{font:850 calc(var(--bw)*.058)/1.1 var(--ff);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pj-f:first-child b{font-size:calc(var(--bw)*.08)}
-.pj-mrz{margin:auto 0 0;padding:6% 8%;border-top:1px solid rgba(20,50,63,.1);font:600 calc(var(--bw)*.034)/1.5 ui-monospace,Menlo,monospace;color:#3C5361;white-space:pre;overflow:hidden}
-.pj-seal{position:absolute;right:5%;top:52%;width:50%;rotate:-12deg;opacity:0;scale:1.8;animation:pjSeal .35s cubic-bezier(.2,1.6,.4,1) 1.75s forwards}
+/* v144 · la hoja de datos de adentro: la misma composición que la hoja final (encabezado, foto y nombre, cuatro datos, línea
+   de máquina), para que al terminar la apertura se lea como un solo movimiento y no como dos hojas distintas encimadas */
+.pj-pg{position:absolute;inset:0;border-radius:3px 10px 10px 3px;overflow:hidden;color:#14323F;display:flex;flex-direction:column;
+ background:linear-gradient(90deg,rgba(20,50,63,.10),rgba(20,50,63,0) 7%),#FBF7EC;
+ box-shadow:0 1px 0 rgba(20,50,63,.08),0 24px 40px -20px rgba(20,50,63,.55)}
+.pj-hd{display:flex;align-items:center;gap:5%;padding:6.5% 8% 6.5% 10%;background:#173F70;color:#E9C46A}
+.pj-hd b{font:800 calc(var(--bw)*.046)/1.15 var(--ff);letter-spacing:.12em;text-transform:uppercase}
+.pj-v{width:calc(var(--bw)*.075);height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:3}
+.pj-bd{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2% 8% 0 10%;min-height:0}
+.pj-who{display:flex;align-items:center;gap:7%}
+.pj-ph{position:relative;flex:none;width:38%;aspect-ratio:.82;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#E4F0F7,#CFE3EF);box-shadow:0 0 0 1.5px rgba(20,50,63,.12)}
+.pj-ph .rb{position:absolute;left:-8%;right:-8%;bottom:-22%}
+.pj-ph .rb svg{display:block;width:100%;height:auto}
+.pj-fs{display:grid;grid-template-columns:1fr 1fr;gap:9% 7%}
+.pj-f{display:grid;gap:3px;min-width:0}
+.pj-f small{font:800 calc(var(--bw)*.032)/1 var(--ff);letter-spacing:.08em;text-transform:uppercase;color:#5E7480}
+.pj-f b{font:800 calc(var(--bw)*.054)/1.15 var(--ff);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-f b.is-empty{color:#9AA8B0;font-weight:700}
+.pj-nm{flex:1;min-width:0}
+.pj-nm b{font-size:calc(var(--bw)*.1);line-height:1.05;white-space:normal;overflow-wrap:anywhere}
+.pj-mrz{margin:0;padding:5.5% 8% 6% 10%;border-top:1px solid rgba(20,50,63,.1);font:600 calc(var(--bw)*.031)/1.5 ui-monospace,Menlo,monospace;color:#3C5361;white-space:pre;overflow:hidden}
+.pj-seal{position:absolute;right:4%;bottom:2.5%;width:46%;rotate:-8deg;opacity:0;scale:1.8;animation:pjSeal .35s cubic-bezier(.2,1.6,.4,1) 1.85s forwards}
 .pj-seal svg{display:block;width:100%;height:auto}
 @keyframes pjSeal{to{opacity:.92;scale:1}}
 /* la tapa: gira sobre su lomo */
@@ -615,22 +622,37 @@
 .pj-fr small{font:800 calc(var(--bw)*.045)/1 var(--ff);letter-spacing:.08em;opacity:.8}
 .pj-fr em{position:absolute;left:8%;right:8%;bottom:8%;text-align:center;font:900 calc(var(--bw)*.12)/1.05 var(--ff);font-style:normal;overflow-wrap:anywhere;
  background:linear-gradient(180deg,#FFF1BE,#E9C46A 45%,#B98A2C);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(4,20,44,.7))}
-/* el revés de la tapa: papel con la V de agua (se ve cuando ya pasó la mitad del giro) */
-.pj-in{transform:rotateY(180deg);display:grid;place-items:center;visibility:hidden;border-radius:12px 4px 4px 12px;background:#F3ECDC;box-shadow:inset -10px 0 16px -10px rgba(20,50,63,.3);animation:pjOn 0s linear 1.32s forwards}
-.pj-wm{width:40%;height:auto;fill:none;stroke:#173F70;stroke-width:2.4;opacity:.12}
+/* el revés de la tapa: papel de guarda con el emblema en relieve y un marco fino, como el interior de una tapa de verdad */
+.pj-in{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5%;visibility:hidden;border-radius:10px 3px 3px 10px;
+ background:linear-gradient(270deg,rgba(20,50,63,.16),rgba(20,50,63,0) 9%),#EFE6D2;color:#173F70;animation:pjOn 0s linear 1.32s forwards}
+.pj-in::before{content:"";position:absolute;inset:7%;border:1.5px solid rgba(23,63,112,.16);border-radius:6px}
+.pj-wm{width:34%;height:auto;fill:none;stroke:currentColor;stroke-width:2.4;opacity:.22}
+.pj-in b{font:800 calc(var(--bw)*.042)/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;opacity:.4}
 @keyframes pjOff{to{visibility:hidden}}
 @keyframes pjOn{to{visibility:visible}}
-/* la mano de Rumbo: llega abierta, cierra los dedos en la orilla (lo hace el script) y se va con la tapa */
-.pj-hand{position:absolute;right:-17%;top:40%;width:42%;pointer-events:none;transform-origin:30% 60%;animation:pjHand 1.5s cubic-bezier(.3,.7,.3,1) .3s both;filter:drop-shadow(0 6px 6px rgba(20,40,60,.25))}
-.pj-hand .rbh{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-90deg)}
-@keyframes pjHand{0%{opacity:0;transform:translate(150%,40%) rotate(20deg)}15%{opacity:1}36%{transform:translate(0,0) rotate(0)}
- 42%{transform:translate(-4%,1%) scale(.95)}46%,78%{opacity:1;transform:translate(0,0) scale(.97)}100%{opacity:0;transform:translate(10%,-30%) scale(.92) rotate(-12deg)}}
-/* entrar: la cámara se mete a la hoja */
+/* la mano: el guante de Rumbo (RUMBO.hand) va DENTRO de la tapa y gira con ella en 3D, como una mano que de verdad abre un libro.
+   Dos caras: por fuera se ve el dorso agarrando la orilla (dedos sobre la tapa, puño afuera); al pasar de 90° se ve la palma
+   con el pulgar sobre el lado de adentro. Cada cara está centrada en la orilla; el script cambia la pose de los dedos. */
+.pj-hf,.pj-hb{position:absolute;top:50%;left:100%;width:64%;aspect-ratio:1;margin:-32% 0 0 -32%;pointer-events:none}
+.pj-hf .rbh,.pj-hb .rbh{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 3px rgba(10,30,50,.28))}
+.pj-hf .rbh{transform:rotate(-90deg) translateY(-20%)}
+/* el pulgar queda del otro lado de la tapa: no se ve. Al pasar de 90° la mano ya acompaña la tapa por dentro (dedos sobre el
+   lado de adentro), como cuando terminas de pasar una tapa y la asientas */
+.pj-hf .hk-t1,.pj-hb .hk-t1{display:none}
+.pj-hf{animation:pjHin .55s cubic-bezier(.2,.9,.3,1) .3s both}
+@keyframes pjHin{from{opacity:0;transform:translate(130%,25%) rotate(14deg)}40%{opacity:1}to{transform:none}}
+.pj-hb{transform:rotateY(180deg);visibility:hidden;animation:pjOn 0s linear 1.32s forwards,pjHout .45s cubic-bezier(.4,0,.7,.4) 1.9s forwards}
+.pj-hb .rbh{transform:scaleX(-1) rotate(-90deg) translateY(-20%)}
+/* suelta la tapa: abre los dedos y se aleja hacia afuera (dentro de esta cara volteada, -x es hacia la orilla) */
+@keyframes pjHout{to{opacity:0;transform:rotateY(180deg) translate(-75%,35%) rotate(-14deg)}}
+/* entrar: la cámara se acerca un poco y todo se funde con la hoja final (ya no hay acercamiento grande con dos hojas encimadas) */
+.pj{transition:opacity .3s cubic-bezier(.4,0,.9,.6)}
 .pj.out{opacity:0;pointer-events:none}
-.pj.out .pj-book{animation:none;transform:translateX(calc(var(--bw)*.5)) scale(2.6)}
+/* la hoja vuela al lugar exacto de la hoja final (--fx/--fy/--fk los mide el script) mientras se funde */
+.pj.out .pj-book{animation:none;transform:translate(calc(var(--bw)*.5 + var(--fx,0px)),var(--fy,0px)) scale(var(--fk,1.08));transition:transform .42s cubic-bezier(.3,0,.2,1)}
 .pj.out .pj-cv{animation:none;transform:rotateY(-176deg)}
-.pj.out .pj-fr{visibility:hidden}.pj.out .pj-in{visibility:visible}.pj.out .pj-hand{opacity:0;animation:none}.pj.out .pj-seal{animation:none;opacity:.92;scale:1}
-@media (prefers-color-scheme:dark){.pj-pg{background:#F3EEE2}}
+.pj.out .pj-fr,.pj.out .pj-hf,.pj.out .pj-hb{visibility:hidden;animation:none}.pj.out .pj-in{visibility:visible}.pj.out .pj-seal{animation:none;opacity:.92;scale:1}
+@media (prefers-color-scheme:dark){.pj-pg{background:linear-gradient(90deg,rgba(20,50,63,.10),rgba(20,50,63,0) 7%),#F3EEE2}}
 @media (prefers-reduced-motion:reduce){.pj{display:none}}
 
 /* ================= v129: la barra de partes como recorrido =================
@@ -874,25 +896,9 @@
 /* v135: el guante que abre el pasaporte sigue la orilla de la tapa (mismas marcas de tiempo que el giro) */
 .pj-cv{animation:pjOpen2 .95s linear .9s both}
 @keyframes pjOpen2{0%{transform:rotateY(0)}14%{transform:rotateY(-10deg)}21.2%{transform:rotateY(-12.8deg)}28.3%{transform:rotateY(-21.1deg)}35.5%{transform:rotateY(-34.3deg)}42.7%{transform:rotateY(-51.5deg)}49.8%{transform:rotateY(-71.5deg)}57.0%{transform:rotateY(-93.0deg)}64.2%{transform:rotateY(-114.5deg)}71.3%{transform:rotateY(-134.5deg)}78.5%{transform:rotateY(-151.7deg)}85.7%{transform:rotateY(-164.9deg)}92.8%{transform:rotateY(-173.2deg)}100.0%{transform:rotateY(-176.0deg)}}
-.pj-hand{right:auto;left:calc(100% - var(--bw)*.27);top:39%;width:calc(var(--bw)*.54);aspect-ratio:100/70;transform-origin:50% 50%;z-index:3;
- animation:pjHandIn .55s cubic-bezier(.25,.9,.35,1) .25s both,pjHandF .95s linear .9s both,pjHandOut .34s cubic-bezier(.3,0,.6,1) 1.74s forwards;filter:drop-shadow(0 5px 5px rgba(20,40,60,.22))}
-.pj-hand .pjv{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
-/* vistas según el ángulo de la tapa (mismas marcas de tiempo que pjOpen2): (a) < 58°, (b) 58°–120°, (c) > 120° */
-.pj-hand .pjv-a{animation:pjVa .95s linear .9s both}.pj-hand .pjv-b{opacity:0;animation:pjVb .95s linear .9s both}.pj-hand .pjv-c{opacity:0;animation:pjVc .95s linear .9s both}
-@keyframes pjVa{0%,45%{opacity:1}45.1%,100%{opacity:0}}
-@keyframes pjVb{0%,45%{opacity:0}45.1%,65.9%{opacity:1}66%,100%{opacity:0}}
-@keyframes pjVc{0%,65.9%{opacity:0}66%,100%{opacity:1}}
-/* el pulgar llega levantado y aprieta al tomar la tapa; al final los dedos se levantan de la hoja */
-.pj-hand .pjh-th{transform-box:fill-box;transform-origin:100% 50%;transform:rotate(-16deg) translateY(-3px);transition:transform .14s cubic-bezier(.3,1.4,.5,1)}
-.pj-hand.grip .pjh-th{transform:none}
-.pj-hand .pjh-fg{transform-box:fill-box;transform-origin:0 50%;transition:transform .2s ease-out}
-.pj-hand.rel .pjh-fg{transform:rotate(-14deg) translate(-6%,-8%)}
-@keyframes pjHandIn{from{transform:translate(110%,30%) rotate(12deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
-/* la mano sigue la orilla de la tapa de principio a fin (la orilla queda en medio de la caja de la mano) */
-@keyframes pjHandF{0%{translate:0 0;scale:1}14%{translate:calc(var(--bw)*-.02) -3px;scale:1}21.2%{translate:calc(var(--bw)*-0.025) -5.2px;scale:1.040}28.3%{translate:calc(var(--bw)*-0.067) -6.6px;scale:1.065}35.5%{translate:calc(var(--bw)*-0.174) -8.6px;scale:1.101}42.7%{translate:calc(var(--bw)*-0.377) -10.8px;scale:1.141}49.8%{translate:calc(var(--bw)*-0.683) -12.5px;scale:1.171}57.0%{translate:calc(var(--bw)*-1.052) -13.0px;scale:1.180}64.2%{translate:calc(var(--bw)*-1.414) -12.1px;scale:1.164}71.3%{translate:calc(var(--bw)*-1.701) -10.1px;scale:1.128}78.5%{translate:calc(var(--bw)*-1.880) -7.7px;scale:1.085}85.7%{translate:calc(var(--bw)*-1.965) -5.6px;scale:1.047}92.8%{translate:calc(var(--bw)*-1.993) -4.2px;scale:1.021}100.0%{translate:calc(var(--bw)*-1.998) -3.7px;scale:1.013}}
-@keyframes pjHandOut{0%{transform:none;opacity:1}100%{opacity:0;transform:translate(-55%,-35%) rotate(-12deg)}}
-.pj-fr{animation:pjOff 0s linear 1.43s forwards}.pj-in{animation:pjOn 0s linear 1.43s forwards}
-.pj.out .pj-fr{animation:none}
+.pj-fr,.pj-hf .rbh{animation:pjOff 0s linear 1.43s forwards}.pj-in{animation:pjOn 0s linear 1.43s forwards}
+.pj-hb{animation:pjOn 0s linear 1.43s forwards,pjHout .45s cubic-bezier(.4,0,.7,.4) 1.95s forwards}
+.pj.out .pj-fr,.pj.out .pj-hf .rbh{animation:none}
 
 /* v135: el mapa se funde con el mar en sus orillas (en pantallas anchas la tierra se cortaba en línea recta al terminar el dibujo) */
 .ob-s[data-k=e] .lw-svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}

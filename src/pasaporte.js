@@ -180,22 +180,36 @@ var PAS=(function(){
     guante que se cambian según el ángulo. (a) de frente: el pulgar pellizca la tapa por fuera y los dedos van detrás;
     (b) a media vuelta la orilla apunta hacia ti y se ve el puño rodeándola; (c) con la tapa abierta se ven los dedos sobre
     el lado de adentro y el pulgar queda atrás. La mano sigue la orilla hasta el final, abre los dedos y se va. */
- var PJG='<svg class="pjv pjv-a" viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="36" cy="34" rx="16" ry="2.8" fill="#0B1E33" opacity=".22"/><rect x="81" y="20" width="17" height="32" rx="5" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 21V51" stroke="#DCE2EC" stroke-width="1.6"/><path d="M50 15C60 9 76 10 84 17V53C76 59 60 59 52 55C46.5 51 45.5 20 50 15Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 50C62 53 74 53 82 48V53C76 58 61 58 53 54Z" fill="#DCE2EC"/><path d="M62 27H76M62 35H77M62 43H76" stroke="#8C96AA" stroke-width="1.3" stroke-linecap="round"/><g class="pjh-th"><path d="M55 20C45 14.5 29 14.5 22 20.5C17.5 24.5 19.5 31 25.5 32C34 33.2 46 32.2 55 31Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M31 23.5Q28 26 30.5 29" stroke="#4B2A13" stroke-width="1.1" fill="none" stroke-linecap="round"/></g></svg><svg class="pjv pjv-b" viewBox="0 0 100 70" aria-hidden="true"><rect x="82" y="19" width="16" height="33" rx="5" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M87 20V51" stroke="#DCE2EC" stroke-width="1.6"/><path d="M54 14C66 10 78 12 84 18V52C78 58 66 59 55 56Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M64 26H78M64 34H79M64 42H78" stroke="#8C96AA" stroke-width="1.3" stroke-linecap="round"/><path d="M57 15H45A5 5 0 0 0 45 25H57Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 25.5H45A5 5 0 0 0 45 35.5H57Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 36H45A5 5 0 0 0 45 46H57Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 46.5H45A5 5 0 0 0 45 56.5H57Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 12V60" stroke="#173F70" stroke-width="3.2" stroke-linecap="round" opacity=".0"/></svg><svg class="pjv pjv-c" viewBox="0 0 100 70" aria-hidden="true"><g class="pjh-fg"><ellipse cx="66" cy="52" rx="20" ry="2.6" fill="#0B1E33" opacity=".16"/><path d="M44 17H68A5 5 0 0 1 68 27H44Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M63.2 19.5V24.5" stroke="#DCE2EC" stroke-width="1.4" stroke-linecap="round"/><path d="M44 28H74A5 5 0 0 1 74 38H44Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M65.0 30.5V35.5" stroke="#DCE2EC" stroke-width="1.4" stroke-linecap="round"/><path d="M44 39H70A5 5 0 0 1 70 49H44Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M63.8 41.5V46.5" stroke="#DCE2EC" stroke-width="1.4" stroke-linecap="round"/></g><rect x="2" y="20" width="17" height="32" rx="5" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 21V51" stroke="#DCE2EC" stroke-width="1.6"/><path d="M50 15C40 9 24 10 16 17V53C24 59 40 59 48 55C53.5 51 54.5 20 50 15Z" fill="#FFFDF8" stroke="#4B2A13" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 50C38 53 26 53 18 48V53C24 58 39 58 47 54Z" fill="#DCE2EC"/><path d="M24 27H38M23 35H38M24 43H38" stroke="#8C96AA" stroke-width="1.3" stroke-linecap="round"/></svg>';
- function introHTML(){var H=PJG,
+ /* v144: la mano es el guante de Rumbo (RUMBO.hand, con dedos que se mueven), metido DENTRO de la tapa para girar con ella en 3D:
+    por fuera el dorso agarra la orilla (.pj-hf); pasando los 90° se ve la palma con el pulgar del lado de adentro (.pj-hb).
+    Antes era un guante dibujado aparte que se deslizaba plano junto a la tapa y no parecía una mano abriendo nada. */
+ var PJF={c:[.42,.55,.6,.66],s:.94,t:-30,v:-1},PJB=PJF,PJR={c:[.05,.06,.08,.12],s:1.2,t:-30,v:-1};
+ function introHTML(){var R=typeof RUMBO!=="undefined"&&RUMBO.hand,
    ph=typeof RUMBO!=="undefined"&&RUMBO.svg?'<span class="rb ob-phrb" data-mood="joy">'+RUMBO.svg("U",null,null,S.skin||null)+'</span>':'';
-  function ln(l,v){return '<span class="pj-f"><small>'+l+'</small><b>'+esc(v||"—")+'</b></span>'}
+  function ln(l,v,c){return '<span class="pj-f'+(c?' '+c:'')+'"><small>'+l+'</small><b'+(v?'':' class="is-empty"')+'>'+esc(v||"—")+'</b></span>'}
   return '<div class="pj" id="pvIntro" aria-hidden="true"><div class="pj-book">'+
    '<div class="pj-pg"><div class="pj-hd">'+vlogo("pj-v",1)+'<b>Pasaporte de explorador</b></div>'+
-    '<div class="pj-bd"><span class="pj-ph">'+ph+'</span><span class="pj-fs">'+ln("Nombre",nk())+ln("Grado",gradoTxt())+ln("Estudiar en",goTxt()||edoTxt())+'</span></div>'+
+    '<div class="pj-bd"><div class="pj-who"><span class="pj-ph">'+ph+'</span>'+ln("Nombre",nk(),"pj-nm")+'</div>'+
+    '<div class="pj-fs">'+ln("Grado",gradoTxt())+ln("Edad",edadTxt())+ln("Estudiar en",goTxt())+ln("Trabajar en",goTxt("job"))+'</div></div>'+
     '<pre class="pj-mrz">'+esc(mrz())+'</pre>'+(ready()?'<i class="pj-seal">'+zarparSeal()+'</i>':'')+'</div>'+
-   '<div class="pj-cv"><div class="pj-fr">'+vlogo("pj-emb",1)+'<b>Pasaporte</b><small>de explorador · Vocatlas</small>'+(nk()?'<em>'+esc(nk())+'</em>':'')+'</div><div class="pj-in">'+vlogo("pj-wm",1)+'</div>'+
-    '</div><i class="pj-hand">'+H+'</i></div></div>'}
- function intro(fin){var el=$p("#pvIntro");if(!el){fin();return}var ok=false,T=[],hv=el.querySelector(".pj-hand");
-  function end(){if(ok)return;ok=true;T.forEach(clearTimeout);fin();el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},650)}
-  function pose(p){if(hv)hv.classList.toggle("grip",p==="agarre")}
-  T.push(setTimeout(function(){pose("agarre",180);sf("tap")},820),setTimeout(function(){sf("book")},900),
-   setTimeout(function(){pose("abierta",240);if(hv)hv.classList.add("rel")},1720),setTimeout(function(){if(el.querySelector(".pj-seal")){sf("stamp");FX.buzz([20,30,20])}},1800));
-  el.onclick=end;T.push(setTimeout(end,2900))}
+   '<div class="pj-cv"><div class="pj-fr">'+vlogo("pj-emb",1)+'<b>Pasaporte</b><small>de explorador · Vocatlas</small>'+(nk()?'<em>'+esc(nk())+'</em>':'')+'</div>'+
+    '<div class="pj-in">'+vlogo("pj-wm",1)+'<b>Vocatlas</b></div>'+
+    (R?'<i class="pj-hf">'+RUMBO.hand("relajada")+'</i><i class="pj-hb">'+RUMBO.hand("agarre")+'</i>':'')+
+    '</div></div></div>'}
+ function intro(fin){var el=$p("#pvIntro");if(!el){fin();return}var ok=false,T=[],
+   hf=el.querySelector(".pj-hf .rbh"),hb=el.querySelector(".pj-hb .rbh"),H=typeof RUMBO!=="undefined"&&RUMBO.handTo;
+  function end(){if(ok)return;ok=true;T.forEach(clearTimeout);fin();
+   /* la hoja abierta vuela a donde quedó la hoja final y toma su tamaño: se lee como una sola hoja, no dos encimadas */
+   var bk=el.querySelector(".pj-book"),pg=el.querySelector(".pj-pg"),cd=$p("#pvData");
+   if(bk&&pg&&cd){var A=pg.getBoundingClientRect(),B=cd.getBoundingClientRect();if(A.width&&B.width){
+    bk.style.setProperty("--fx",((B.left+B.width/2)-(A.left+A.width/2)).toFixed(1)+"px");bk.style.setProperty("--fy",((B.top+B.height/2)-(A.top+A.height/2)).toFixed(1)+"px");
+    bk.style.setProperty("--fk",Math.min(B.width/A.width,B.height/A.height).toFixed(3))}}
+   el.classList.add("out");setTimeout(function(){if(el.isConnected)el.remove()},480)}
+  if(H){RUMBO.handTo(hf,"relajada",0);RUMBO.handTo(hb,PJB,0)}
+  /* llega relajada, cierra los dedos sobre la orilla, jala (la tapa se levanta) y al final abre la mano y la suelta */
+  T.push(setTimeout(function(){if(H)RUMBO.handTo(hf,PJF,160);sf("tap")},780),setTimeout(function(){sf("book")},900),
+   setTimeout(function(){if(H)RUMBO.handTo(hb,PJR,220)},1880),setTimeout(function(){if(el.querySelector(".pj-seal")){sf("stamp");FX.buzz([20,30,20])}},1900));
+  el.onclick=end;T.push(setTimeout(end,3000))}
 
  /* ================= piezas comunes ================= */
  function head(q,hint){return '<h2 class="ob-q pv-focus" id="pvQ" tabindex="-1">'+q+'</h2>'+(hint?'<p class="ob-hint">'+hint+'</p>':'')}
