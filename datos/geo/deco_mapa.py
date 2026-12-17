@@ -21,15 +21,11 @@ def area(r):
     s = 0
     for i in range(len(r) - 1): s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]
     return abs(s) / 2
-mex = next(q for q in SRC['features'] if q['properties']['ADM0_A3'] == 'MEX')
-pts = []
-for poly in polys(mex['geometry']):
-    ring = [lcc(*c) for c in poly[0]]
-    if area(ring) >= 150e6: pts += ring
-x0 = min(p[0] for p in pts); x1 = max(p[0] for p in pts); y1 = max(p[1] for p in pts)
-k = 1000 / (x1 - x0)
+# v142: el mismo ajuste que vecinos.json (contorno contra contorno, lo calcula vecinos_svg.py y lo guarda en «aj»);
+# antes cada script sacaba el suyo de la caja y los dibujitos quedaban corridos respecto a los estados.
+AJ = json.load(open(os.path.join(HERE, 'vecinos.json')))['aj']
 def P(lon, lat):
-    x, y = lcc(lon, lat); return ((x - x0) * k, (y1 - y) * k)
+    x, y = lcc(lon, lat); return (x * AJ[0] + AJ[1], -y * AJ[0] + AJ[2])
 # tierra (para no poner árboles en el mar ni olas en la tierra)
 LAND = []
 for q in SRC['features']:
@@ -75,7 +71,7 @@ along('m', [(-101.3, 28.6), (-100.3, 25.8), (-99.6, 23.2), (-98.8, 20.9)], 40, 1
 along('m', [(-102.5, 18.7), (-100, 17.7), (-98, 17), (-96.5, 16.6)], 38, 8)
 along('m', [(-92.5, 16.3), (-90.5, 15), (-88.5, 14.4), (-86.3, 13.3)], 40, 8)
 along('m', [(-73.5, 9), (-75.5, 5), (-77.6, 0.5), (-78, -4), (-76.5, -9), (-74, -13), (-70.5, -16.5), (-68.2, -21), (-68.6, -25.5), (-69.8, -30), (-70.2, -34.5), (-71, -39), (-71.8, -43.5), (-72.6, -48), (-73, -51)], 60, 16, 2)
-for v in [(-98.62, 19.02), (-97.27, 19.03), (-99.76, 19.11), (-103.62, 19.51), (-98.65, 19.18)]: spot('v', *v, pri=4)
+for v in [(-98.62, 19.02), (-97.27, 19.03), (-99.76, 19.11), (-103.62, 19.51)]: spot('v', *v, pri=4)
 # desiertos: cactus
 for c in [(-112, 30.3), (-111, 28.6), (-110.4, 31.2), (-106.2, 29.4), (-104.6, 28.2), (-103.2, 27.1), (-114.2, 29.6), (-112.7, 26.6), (-112.1, 33.2), (-110.1, 32.4), (-102, 27.7), (-101.2, 29.3), (-115.6, 35.6), (-108.6, 33.6), (-102.9, 25.3), (-69.6, -23.8), (-110.3, 25.2)]: spot('c', *c, pri=2)
 # palmeras en las costas tropicales

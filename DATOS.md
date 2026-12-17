@@ -251,7 +251,10 @@ mapshaper ne_10m_admin_1_states_provinces.shp \
   -simplify 9% keep-shapes \
   -o mx-9%.json format=geojson precision=100
 python3 datos/geo/estados_svg.py mx-9%.json
+python3 datos/geo/centros.py
 ```
+
+**El punto de cada estado** (`c`: su nombre, su pin y adonde va la cámara) lo pone `centros.py` (v142): es el punto de adentro más lejos de la orilla. Antes era el centro de la caja y en Puebla, Veracruz y Baja California Sur caía fuera del estado.
 
 **Las claves** son las mismas de `EDOS` en la app (por ejemplo `JAL`, `MOR`, `CMX`). En la fuente, la Ciudad de México viene como `MX-DIF` y aquí se renombra a `CMX`.
 
@@ -262,7 +265,7 @@ python3 datos/geo/estados_svg.py mx-9%.json
 **Países vecinos** (`datos/geo/vecinos.json`, el mapa gigante del pasaporte): Estados Unidos, Centroamérica y el Caribe alrededor de México.
 
 - **Fuente:** Natural Earth, *Admin 0 – Countries*, escala 1:50m, versión 5.1.1 (`ne_50m_admin_0_countries.geojson`, del repositorio `nvkelso/natural-earth-vector`). Dominio público.
-- **Cómo se generó:** `python3 datos/geo/vecinos_svg.py ne_50m_admin_0_countries.geojson`. El script proyecta con la misma cónica de Lambert que los estados y ajusta la escala a la caja de `mexico-estados.json`, así que países y estados embonan sin hueco. Recorta a una ventana alrededor de México, simplifica (Douglas-Peucker, 1.1 unidades) y quita islas diminutas. Pesa 17 KB; `build.py` lo copia a `CAT.mxv`.
+- **Cómo se generó:** `python3 datos/geo/vecinos_svg.py ne_50m_admin_0_countries.geojson`. El script proyecta con la misma cónica de Lambert que los estados y los ajusta contorno contra contorno (v142): la caja da el punto de partida y luego la orilla de México 1:50m se pega a la de los estados (ICP: escala y traslado; distancia mediana 1.3 unidades). Antes solo se ajustaba a la caja, la escala salía 5 % chica y entre Tamaulipas y Texas se veía mar. Además, los puntos de Estados Unidos, Guatemala y Belice a menos de 9 unidades de la frontera se pegan a ella (2.5 unidades adentro de México; los estados se dibujan encima), se quitan los picos muy agudos y las islas como hilos (isla del Padre). El ajuste queda guardado en `aj` y `deco_mapa.py` (los dibujitos) usa el mismo. Recorta a una ventana alrededor de México, simplifica (Douglas-Peucker, 1.1 unidades) y quita islas diminutas. Pesa 17 KB; `build.py` lo copia a `CAT.mxv`.
 - **Solo dibuja:** tocar otro país no guarda nada; para vivir fuera de México está el botón «Vivo fuera de México».
 
 ## Sonidos (v102)
