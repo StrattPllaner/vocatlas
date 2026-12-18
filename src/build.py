@@ -33,7 +33,7 @@ for f in sorted(glob.glob(D+'carreras/*.json')):
     cat['car'][c['id']]=c
 # mapa de México para el pasaporte (Natural Earth, dominio público; ver DATOS.md)
 # (solo lo usa «Tus lugares»: se descarga al abrir el pasaporte, no al abrir la app; aquí queda solo el nombre de cada país)
-_geo={'m':json.load(open(D+'geo/mexico-estados.json')),'v':json.load(open(D+'geo/vecinos.json')),'d':json.load(open(D+'geo/deco.json'))}
+_geo={'m':json.load(open(D+'geo/mexico-estados.json')),'v':json.load(open(D+'geo/vecinos.json'))}  # v145: sin dibujitos (deco.json ya no se usa)
 _gb=json.dumps(_geo,ensure_ascii=False,separators=(',',':')).encode()
 open(D+'geo/mapa.json','wb').write(_gb)
 cat['geosrc']='datos/geo/mapa.json?v='+hashlib.sha1(_gb).hexdigest()[:10]

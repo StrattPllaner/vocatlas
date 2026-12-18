@@ -779,6 +779,9 @@ var RUMBO=(function(){
    for(var i=0;i<list.length;i++){var svg=list[i],st=ST.get(svg)||init(svg);if(!VIS.get(svg))continue;if(window.__shown&&!window.__shown(svg))continue;any=true;
     /* el mapa se está moviendo: el Rumbo del mapa se queda en su pose (no se recalcula ni se repinta), salvo si camina */
     if(window.__mapMv){if(st.inMap==null)st.inMap=!!(svg.closest&&svg.closest("#mapbox"));if(st.inMap&&!svg.parentNode.classList.contains("walk"))continue}
+    /* v145: igual con el mapa de «Tus lugares» del pasaporte: mientras lo arrastras, Rumbo se queda quieto (antes se recalculaba
+       en cada cuadro y era lo que trababa el mapa) */
+    if(window.__pvMv){if(st.inPv==null)st.inPv=!!(svg.closest&&svg.closest(".pv-rumbo"));if(st.inPv)continue}
     /* el Rumbo de la avioneta en 3D no copia el dibujo plano: no hace falta moverlo */
     if(st.p3==null){var pr=svg.parentNode;st.p3=!!(pr&&pr.closest&&pr.closest('.tw-pilot'))}if(st.p3&&svg.parentNode.classList.contains('is-3d'))continue;
     /* v135: si un Rumbo falla en un cuadro, los demás siguen y el ciclo no se rompe (antes un error paraba la animación

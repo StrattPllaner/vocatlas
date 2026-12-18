@@ -4622,28 +4622,13 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 .pj-in b{font:800 calc(var(--bw)*.042)/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;opacity:.4}
 @keyframes pjOff{to{visibility:hidden}}
 @keyframes pjOn{to{visibility:visible}}
-/* la mano: el guante de Rumbo (RUMBO.hand) va DENTRO de la tapa y gira con ella en 3D, como una mano que de verdad abre un libro.
-   Dos caras: por fuera se ve el dorso agarrando la orilla (dedos sobre la tapa, puño afuera); al pasar de 90° se ve la palma
-   con el pulgar sobre el lado de adentro. Cada cara está centrada en la orilla; el script cambia la pose de los dedos. */
-.pj-hf,.pj-hb{position:absolute;top:50%;left:100%;width:64%;aspect-ratio:1;margin:-32% 0 0 -32%;pointer-events:none}
-.pj-hf .rbh,.pj-hb .rbh{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 3px rgba(10,30,50,.28))}
-.pj-hf .rbh{transform:rotate(-90deg) translateY(-20%)}
-/* el pulgar queda del otro lado de la tapa: no se ve. Al pasar de 90° la mano ya acompaña la tapa por dentro (dedos sobre el
-   lado de adentro), como cuando terminas de pasar una tapa y la asientas */
-.pj-hf .hk-t1,.pj-hb .hk-t1{display:none}
-.pj-hf{animation:pjHin .55s cubic-bezier(.2,.9,.3,1) .3s both}
-@keyframes pjHin{from{opacity:0;transform:translate(130%,25%) rotate(14deg)}40%{opacity:1}to{transform:none}}
-.pj-hb{transform:rotateY(180deg);visibility:hidden;animation:pjOn 0s linear 1.32s forwards,pjHout .45s cubic-bezier(.4,0,.7,.4) 1.9s forwards}
-.pj-hb .rbh{transform:scaleX(-1) rotate(-90deg) translateY(-20%)}
-/* suelta la tapa: abre los dedos y se aleja hacia afuera (dentro de esta cara volteada, -x es hacia la orilla) */
-@keyframes pjHout{to{opacity:0;transform:rotateY(180deg) translate(-75%,35%) rotate(-14deg)}}
 /* entrar: la cámara se acerca un poco y todo se funde con la hoja final (ya no hay acercamiento grande con dos hojas encimadas) */
 .pj{transition:opacity .3s cubic-bezier(.4,0,.9,.6)}
 .pj.out{opacity:0;pointer-events:none}
 /* la hoja vuela al lugar exacto de la hoja final (--fx/--fy/--fk los mide el script) mientras se funde */
 .pj.out .pj-book{animation:none;transform:translate(calc(var(--bw)*.5 + var(--fx,0px)),var(--fy,0px)) scale(var(--fk,1.08));transition:transform .42s cubic-bezier(.3,0,.2,1)}
 .pj.out .pj-cv{animation:none;transform:rotateY(-176deg)}
-.pj.out .pj-fr,.pj.out .pj-hf,.pj.out .pj-hb{visibility:hidden;animation:none}.pj.out .pj-in{visibility:visible}.pj.out .pj-seal{animation:none;opacity:.92;scale:1}
+.pj.out .pj-fr{visibility:hidden;animation:none}.pj.out .pj-in{visibility:visible}.pj.out .pj-seal{animation:none;opacity:.92;scale:1}
 @media (prefers-color-scheme:dark){.pj-pg{background:linear-gradient(90deg,rgba(20,50,63,.10),rgba(20,50,63,0) 7%),#F3EEE2}}
 @media (prefers-reduced-motion:reduce){.pj{display:none}}
 
@@ -4888,9 +4873,6 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
 /* v135: el guante que abre el pasaporte sigue la orilla de la tapa (mismas marcas de tiempo que el giro) */
 .pj-cv{animation:pjOpen2 .95s linear .9s both}
 @keyframes pjOpen2{0%{transform:rotateY(0)}14%{transform:rotateY(-10deg)}21.2%{transform:rotateY(-12.8deg)}28.3%{transform:rotateY(-21.1deg)}35.5%{transform:rotateY(-34.3deg)}42.7%{transform:rotateY(-51.5deg)}49.8%{transform:rotateY(-71.5deg)}57.0%{transform:rotateY(-93.0deg)}64.2%{transform:rotateY(-114.5deg)}71.3%{transform:rotateY(-134.5deg)}78.5%{transform:rotateY(-151.7deg)}85.7%{transform:rotateY(-164.9deg)}92.8%{transform:rotateY(-173.2deg)}100.0%{transform:rotateY(-176.0deg)}}
-.pj-fr,.pj-hf .rbh{animation:pjOff 0s linear 1.43s forwards}.pj-in{animation:pjOn 0s linear 1.43s forwards}
-.pj-hb{animation:pjOn 0s linear 1.43s forwards,pjHout .45s cubic-bezier(.4,0,.7,.4) 1.95s forwards}
-.pj.out .pj-fr,.pj.out .pj-hf .rbh{animation:none}
 
 /* v135: el mapa se funde con el mar en sus orillas (en pantallas anchas la tierra se cortaba en línea recta al terminar el dibujo) */
 .ob-s[data-k=e] .lw-svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
@@ -5020,6 +5002,60 @@ body.lp-open .ui-toast,body.lp-open #toast{top:calc(env(safe-area-inset-top,0px)
  .lw-clr.is-undo{color:#C9BBFF;background:color-mix(in srgb,#7B5CE0 26%,transparent)}
  .lw4[data-m=job] ~ .lw-sheet .lw-clr.is-undo{color:#FFB3A8;background:color-mix(in srgb,#E04B3A 24%,transparent)}
 }
+
+/* ================= v145: la tapa se abre sola, como un libro de verdad (sin mano) =================
+   Se despega un poco de la orilla, duda, gira sobre el lomo con aceleración y se asienta con un rebote mínimo. La luz viene
+   de arriba a la derecha: al girar, la cara de afuera se oscurece; la de adentro empieza en sombra y se aclara al quedar
+   plana; la tapa proyecta su sombra sobre la hoja mientras está levantada. La hoja tiene canto (las páginas de abajo). */
+.pj-cv{animation:pjOpen3 1.05s linear .9s both}
+.pj-fr{animation:pjOff 0s linear 1.469s forwards}.pj-in{animation:pjOn 0s linear 1.469s forwards}
+.pj.out .pj-fr{animation:none}
+.pj-fr::after,.pj-in::after,.pj-pg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.pj-fr::after{background:linear-gradient(90deg,rgba(2,12,28,.25),rgba(2,12,28,.85));opacity:0;animation:pjShF 1.05s linear .9s both}
+.pj-in::after{background:linear-gradient(270deg,rgba(20,30,40,.2),rgba(20,30,40,.7));opacity:.45;animation:pjShI 1.05s linear .9s both}
+.pj-pg::after{z-index:3;background:linear-gradient(90deg,rgba(10,25,40,.42),rgba(10,25,40,.12) 45%,rgba(10,25,40,0) 80%);opacity:0;animation:pjShP 1.05s linear .9s both}
+.pj.out .pj-fr::after,.pj.out .pj-in::after,.pj.out .pj-pg::after{animation:none;opacity:0}
+/* brillo del dorado que cruza la tapa antes de abrir */
+.pj-fr::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,244,210,.9) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:130% 0;animation:pjGl .75s cubic-bezier(.4,0,.3,1) .32s forwards}
+@keyframes pjGl{to{background-position:-30% 0}}
+/* el canto de las páginas (abajo y a la derecha) y una sombra de contacto más pegada */
+.pj-pg{box-shadow:1px 1.5px 0 #F1EADA,2px 3px 0 #E4DAC4,3px 4.5px 0 #F1EADA,4px 6px 0 #DCD1B9,4.5px 7px 0 rgba(20,50,63,.18),0 2px 3px rgba(20,50,63,.12),0 26px 40px -18px rgba(20,50,63,.5)}
+.pj-fr{box-shadow:inset -3px 0 0 rgba(0,0,0,.16),inset 0 -2px 0 rgba(0,0,0,.12),0 26px 40px -20px rgba(20,50,63,.6)}
+@keyframes pjOpen3{0%{transform:rotateY(0.0deg)}2%{transform:rotateY(-3.0deg)}4%{transform:rotateY(-5.2deg)}6%{transform:rotateY(-6.8deg)}8%{transform:rotateY(-7.9deg)}10%{transform:rotateY(-8.5deg)}12%{transform:rotateY(-8.9deg)}14%{transform:rotateY(-9.0deg)}16%{transform:rotateY(-9.0deg)}18%{transform:rotateY(-9.5deg)}20%{transform:rotateY(-10.0deg)}22%{transform:rotateY(-10.5deg)}24%{transform:rotateY(-11.0deg)}26%{transform:rotateY(-11.0deg)}28%{transform:rotateY(-11.2deg)}30%{transform:rotateY(-11.6deg)}32%{transform:rotateY(-12.5deg)}34%{transform:rotateY(-13.9deg)}36%{transform:rotateY(-16.0deg)}38%{transform:rotateY(-18.9deg)}40%{transform:rotateY(-22.8deg)}42%{transform:rotateY(-27.7deg)}44%{transform:rotateY(-34.0deg)}46%{transform:rotateY(-41.6deg)}48%{transform:rotateY(-50.7deg)}50%{transform:rotateY(-61.4deg)}52%{transform:rotateY(-74.0deg)}54%{transform:rotateY(-88.5deg)}56%{transform:rotateY(-104.5deg)}58%{transform:rotateY(-119.0deg)}60%{transform:rotateY(-131.6deg)}62%{transform:rotateY(-142.3deg)}64%{transform:rotateY(-151.4deg)}66%{transform:rotateY(-159.0deg)}68%{transform:rotateY(-165.3deg)}70%{transform:rotateY(-170.2deg)}72%{transform:rotateY(-174.1deg)}74%{transform:rotateY(-177.0deg)}76%{transform:rotateY(-179.1deg)}78%{transform:rotateY(-180.5deg)}80%{transform:rotateY(-181.4deg)}82%{transform:rotateY(-181.8deg)}84%{transform:rotateY(-182.0deg)}86%{transform:rotateY(-182.0deg)}88%{transform:rotateY(-180.9deg)}90%{transform:rotateY(-180.1deg)}92%{transform:rotateY(-179.6deg)}94%{transform:rotateY(-179.2deg)}96%{transform:rotateY(-179.1deg)}98%{transform:rotateY(-179.0deg)}100%{transform:rotateY(-179.0deg)}}
+@keyframes pjShF{0%{opacity:0}2%{opacity:0.017}4%{opacity:0.029}6%{opacity:0.038}8%{opacity:0.044}10%{opacity:0.047}12%{opacity:0.049}14%{opacity:0.05}16%{opacity:0.05}18%{opacity:0.053}20%{opacity:0.056}22%{opacity:0.058}24%{opacity:0.061}26%{opacity:0.061}28%{opacity:0.062}30%{opacity:0.065}32%{opacity:0.069}34%{opacity:0.077}36%{opacity:0.089}38%{opacity:0.105}40%{opacity:0.126}42%{opacity:0.154}44%{opacity:0.189}46%{opacity:0.231}48%{opacity:0.282}50%{opacity:0.341}52%{opacity:0.411}54%{opacity:0.492}56%{opacity:0.5}58%{opacity:0.5}60%{opacity:0.5}62%{opacity:0.5}64%{opacity:0.5}66%{opacity:0.5}68%{opacity:0.5}70%{opacity:0.5}72%{opacity:0.5}74%{opacity:0.5}76%{opacity:0.5}78%{opacity:0.5}80%{opacity:0.5}82%{opacity:0.5}84%{opacity:0.5}86%{opacity:0.5}88%{opacity:0.5}90%{opacity:0.5}92%{opacity:0.5}94%{opacity:0.5}96%{opacity:0.5}98%{opacity:0.5}100%{opacity:0.5}}
+@keyframes pjShI{0%{opacity:0.45}2%{opacity:0.45}4%{opacity:0.45}6%{opacity:0.45}8%{opacity:0.45}10%{opacity:0.45}12%{opacity:0.45}14%{opacity:0.45}16%{opacity:0.45}18%{opacity:0.45}20%{opacity:0.45}22%{opacity:0.45}24%{opacity:0.45}26%{opacity:0.45}28%{opacity:0.45}30%{opacity:0.45}32%{opacity:0.45}34%{opacity:0.45}36%{opacity:0.45}38%{opacity:0.45}40%{opacity:0.45}42%{opacity:0.45}44%{opacity:0.45}46%{opacity:0.45}48%{opacity:0.45}50%{opacity:0.45}52%{opacity:0.45}54%{opacity:0.45}56%{opacity:0.377}58%{opacity:0.305}60%{opacity:0.242}62%{opacity:0.188}64%{opacity:0.143}66%{opacity:0.105}68%{opacity:0.074}70%{opacity:0.049}72%{opacity:0.029}74%{opacity:0.015}76%{opacity:0.004}78%{opacity:0}80%{opacity:0}82%{opacity:0}84%{opacity:0}86%{opacity:0}88%{opacity:0}90%{opacity:0}92%{opacity:0.002}94%{opacity:0.004}96%{opacity:0.005}98%{opacity:0.005}100%{opacity:0.005}}
+@keyframes pjShP{0%{opacity:0}2%{opacity:0.029}4%{opacity:0.05}6%{opacity:0.065}8%{opacity:0.075}10%{opacity:0.082}12%{opacity:0.085}14%{opacity:0.086}16%{opacity:0.086}18%{opacity:0.091}20%{opacity:0.096}22%{opacity:0.1}24%{opacity:0.105}26%{opacity:0.105}28%{opacity:0.107}30%{opacity:0.111}32%{opacity:0.119}34%{opacity:0.132}36%{opacity:0.151}38%{opacity:0.178}40%{opacity:0.213}42%{opacity:0.256}44%{opacity:0.307}46%{opacity:0.365}48%{opacity:0.425}50%{opacity:0.483}52%{opacity:0.529}54%{opacity:0.55}56%{opacity:0.968}58%{opacity:0.875}60%{opacity:0.748}62%{opacity:0.611}64%{opacity:0.478}66%{opacity:0.358}68%{opacity:0.254}70%{opacity:0.169}72%{opacity:0.102}74%{opacity:0.052}76%{opacity:0.015}78%{opacity:0}80%{opacity:0}82%{opacity:0}84%{opacity:0}86%{opacity:0}88%{opacity:0}90%{opacity:0}92%{opacity:0.008}94%{opacity:0.013}96%{opacity:0.016}98%{opacity:0.017}100%{opacity:0.017}}
+
+/* ================= v145: el mapa de «Tus lugares», limpio =================
+   Mar liso, costa fina, países color papel y estados de México en verde suave con bordes blancos (sin anillos de agua,
+   acantilado, nubes ni dibujitos). Lo marcado sigue en morado (estudiar) y coral (trabajar). */
+.ob-s[data-k=e] .lw3.lw4{--sea:#AFDBF1;--m-coast:#93C6E4;--m-cty:#F3F0E8;--m-cty-l:#D7D1C3;--m-st:#D2E8BD;--m-st-l:#FFFFFF;--m-hov:#BCDDA0;--m-other:#E4DFF2;
+ --m-txt:#33493A;--m-halo:rgba(255,255,255,.92);--m-cty-t:#9A9484;--m-sea-t:#4A84AC;background:var(--sea)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ob-s[data-k=e] .lw3.lw4{--sea:#163447;--m-coast:#21506D;--m-cty:#2B373C;--m-cty-l:#3F4F56;--m-st:#3B5642;--m-st-l:#6F8E76;
+ --m-hov:#527758;--m-other:#474B5C;--m-txt:#E8EFE9;--m-halo:rgba(12,24,30,.82);--m-cty-t:#93A3A8;--m-sea-t:#86B3D3;background:var(--sea)}}
+:root[data-theme=dark] .ob-s[data-k=e] .lw3.lw4{--sea:#163447;--m-coast:#21506D;--m-cty:#2B373C;--m-cty-l:#3F4F56;--m-st:#3B5642;--m-st-l:#6F8E76;
+ --m-hov:#527758;--m-other:#474B5C;--m-txt:#E8EFE9;--m-halo:rgba(12,24,30,.82);--m-cty-t:#93A3A8;--m-sea-t:#86B3D3;background:var(--sea)}
+
+/* ================= v145: Rumbo y su globo, un poco más chicos (tapaban mucho) ================= */
+.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek,.pv[data-k=a] .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .pv-rumbo{--d:78px}
+.pv .pv-rumbo{gap:15px;max-width:min(400px,calc(100% - 28px))}
+.pv .pv-say{font-size:13.5px;line-height:1.3;padding:7px 12px 8px;border-radius:15px;max-width:250px}
+.pv[data-k=e] .pv-rumbo,.pv[data-k=e] .hb-rb.pv-av.pv-peek{--d:66px}
+.pv[data-k=e] .pv-say{font-size:13px;max-width:220px}
+@media (max-height:700px){.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek{--d:66px}}
+@media (min-width:900px){.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek{--d:84px}.pv .pv-say{font-size:14.5px;max-width:300px}}
+/* v145: mientras el mapa se mueve, Rumbo se queda quieto (sus animaciones repintaban en cada cuadro y trababan el mapa) */
+.pv.mv .pv-rumbo *{animation-play-state:paused!important}
+/* v145: más perspectiva para que el giro de la tapa se lea en 3D (con 1500px se veía como una tapa que solo se angosta) */
+.pj{perspective:820px}
+/* v145: la entrada del libro ya no anima la opacidad: una animación de opacidad en .pj-book aplanaba el 3D de la tapa
+   (Chrome agrupa la capa y el giro se veía como un rectángulo que solo se angosta) */
+@keyframes pjUp{from{transform:translateY(46vh) rotate(-8deg) scale(.86)}}
+/* la pregunta sube lo que Rumbo dejó libre */
+.ob-s{top:calc(var(--pv-top) + 186px)}
+@media (max-height:700px){.ob-s{top:calc(var(--pv-top) + 150px)}}
+.ob-s[data-k=e]{top:0}
 /* explicación animada, globo de Rumbo y video */
 .ex{background:#FFF8EA;border:2px solid #3A3026;border-radius:20px;padding:12px;box-shadow:0 4px 0 #3A3026;max-width:520px;color:#14323F}
 .ex-say{position:relative;min-height:64px;margin-top:10px}
@@ -6491,6 +6527,6 @@ img.sy-sp.sy-off{animation-play-state:paused}
 <div id="iris" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
-<script src="app/vocatlas.bec662267f.js"></script>
+<script src="app/vocatlas.3eacb6c0d5.js"></script>
 </body>
 </html>
