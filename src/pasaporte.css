@@ -1064,3 +1064,18 @@
 .ob-s{top:calc(var(--pv-top) + 186px)}
 @media (max-height:700px){.ob-s{top:calc(var(--pv-top) + 150px)}}
 .ob-s[data-k=e]{top:0}
+
+/* ================= v146: Rumbo y su globo, otro poco más chicos ================= */
+.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek,.pv[data-k=a] .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .pv-rumbo{--d:68px}
+.pv .pv-rumbo{gap:13px}
+.pv .pv-say{font-size:12.5px;line-height:1.28;padding:6px 11px 7px;border-radius:14px;max-width:230px}
+.pv[data-k=e] .pv-rumbo,.pv[data-k=e] .hb-rb.pv-av.pv-peek{--d:56px}
+.pv[data-k=e] .pv-say{font-size:12.5px;padding:6px 10px 7px;max-width:200px}
+@media (max-height:700px){.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek{--d:58px}.ob-s{top:calc(var(--pv-top) + 140px)}}
+@media (min-width:900px){.pv .hb-rb.pv-av.pv-peek,.pv[data-mode=q] .hb-rb.pv-av.pv-peek{--d:78px}.pv .pv-say{font-size:14px;max-width:280px}}
+.ob-s{top:calc(var(--pv-top) + 178px)}
+.ob-s[data-k=e]{top:0}
+/* v146: el mapa, más bonito: la tierra lleva un leve relieve (una sombra azul abajo de la costa) y la costa es más fina */
+.ob-s[data-k=e] .lw3.lw4{--m-coast:#A3CFE8;--m-shade:rgba(46,120,165,.30);--m-cty-t:#A39D8C}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ob-s[data-k=e] .lw3.lw4{--m-coast:#1D4862;--m-shade:rgba(0,0,0,.4)}}
+:root[data-theme=dark] .ob-s[data-k=e] .lw3.lw4{--m-coast:#1D4862;--m-shade:rgba(0,0,0,.4)}

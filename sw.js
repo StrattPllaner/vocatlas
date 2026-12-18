@@ -2,8 +2,8 @@
    La página se pide primero a la red (así siempre llega la versión nueva) y, si no hay red, sale de la copia guardada.
    Íconos y fuentes salen de la copia y se actualizan por detrás. */
 /* V y APP los escribe src/build.py en cada build: la caché cambia de nombre con cada versión publicada */
-var V = "vocatlas-7b100e06e0";
-var APP = ["app/vocatlas.3eacb6c0d5.js"];
+var V = "vocatlas-cb5d935ffa";
+var APP = ["app/vocatlas.0552e6dd95.js"];
 var SHELL = APP.concat(["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/favicon-32.png"].concat(["tap","tab","toggle","tick","pop","coin","ok","win","shine","up","swipe","whoosh","no","err","stamp","book"].map(function (k) { return "media/sfx/" + k + ".m4a" })));
 
 self.addEventListener("install", function (e) {

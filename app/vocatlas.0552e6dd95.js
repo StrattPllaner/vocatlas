@@ -11548,7 +11548,7 @@ var PAS=(function(){
   return MP.P={all:all,st:st,ct:ct,hx:hc.getContext("2d"),mar:(GEO.v&&GEO.v.mar)||[]}}
  /* colores: salen del CSS (#pvMap), así el modo oscuro los cambia sin tocar el JS */
  function cols(){var w=$p("#pvMap");if(!w)return MP.col;var cs=getComputedStyle(w),g=function(n,d){return (cs.getPropertyValue(n)||"").trim()||d};
-  return MP.col={coast:g("--m-coast","#8EC3E2"),cty:g("--m-cty","#D9E6C6"),ctyL:g("--m-cty-l","#AFC497"),
+  return MP.col={coast:g("--m-coast","#8EC3E2"),shade:g("--m-shade","rgba(40,110,150,.22)"),cty:g("--m-cty","#D9E6C6"),ctyL:g("--m-cty-l","#AFC497"),
    st:g("--m-st","#A6D189"),stL:g("--m-st-l","#7FAF63"),hov:g("--m-hov","#C4E6A9"),go:g("--m-go","#C8BEF7"),goL:g("--m-go-l","#6E55D6"),job:g("--m-job","#F6C2B6"),jobL:g("--m-job-l","#D9473A"),
    other:g("--m-other","#CFDCB9"),txt:g("--m-txt","#2E4A33"),halo:g("--m-halo","rgba(255,255,255,.85)"),cty_t:g("--m-cty-t","#6F8461"),sea_t:g("--m-sea-t","#2F6E9B"),cloud:g("--m-cloud","#FFFFFF"),wave:g("--m-wave","rgba(255,255,255,.6)")}}
  function selCol(id){var c=MP.col,g=L("go").indexOf(id)>-1,j=L("job").indexOf(id)>-1;
@@ -11574,12 +11574,13 @@ var PAS=(function(){
  function ground(c){var P=paths(),col=MP.col,s=VW.s;
   c.setTransform(MP.dpr*s,0,0,MP.dpr*s,MP.dpr*(VW.tx-WIN[0]*s),MP.dpr*(VW.ty-WIN[1]*s));
   c.lineJoin="round";c.lineCap="round";
-  c.strokeStyle=col.coast;c.lineWidth=3/s;c.stroke(P.all);c.fillStyle=col.cty;c.fill(P.all);
+  c.save();c.translate(0,1.6/s);c.fillStyle=col.shade;c.fill(P.all);c.restore();
+  c.strokeStyle=col.coast;c.lineWidth=2.2/s;c.stroke(P.all);c.fillStyle=col.cty;c.fill(P.all);
   var vx0=WIN[0]-VW.tx/s,vy0=WIN[1]-VW.ty/s,vx1=vx0+VW.W/s,vy1=vy0+VW.H/s,vis=function(b){return b[2]>vx0&&b[0]<vx1&&b[3]>vy0&&b[1]<vy1};
   c.lineWidth=1/s;c.strokeStyle=col.ctyL;
-  P.ct.forEach(function(k){if(!vis(k.b))return;var sc=selCol(k.id),hv=k.id===MP.hover||k.id===MP.press;if(sc||hv){c.fillStyle=sc?sc[0]:col.hov;c.fill(k.p)}c.stroke(k.p)});
+  P.ct.forEach(function(k){if(!vis(k.b))return;var sc=selCol(k.id);if(sc){c.fillStyle=sc[0];c.fill(k.p)}c.stroke(k.p)});
   c.lineWidth=1.3/s;c.strokeStyle=col.stL;
-  P.st.forEach(function(k){if(!vis(k.b))return;var sc=selCol(k.id);c.fillStyle=sc?sc[0]:k.id===MP.hover||k.id===MP.press?col.hov:col.st;c.fill(k.p);c.stroke(k.p)});
+  P.st.forEach(function(k){if(!vis(k.b))return;var sc=selCol(k.id);c.fillStyle=sc?sc[0]:col.st;c.fill(k.p);c.stroke(k.p)});
   /* el borde de los marcados, encima (para que no lo tape el vecino) */
   c.lineWidth=2/s;P.st.concat(P.ct).forEach(function(k){var sc=selCol(k.id);if(sc&&sc[1]&&vis(k.b)){c.strokeStyle=sc[1];c.stroke(k.p)}});
   c.setTransform(MP.dpr,0,0,MP.dpr,0,0);labels(c,reserve(c))()}
@@ -11599,13 +11600,15 @@ var PAS=(function(){
   /* los estados marcados con pin no llevan nombre (lo lleva la ficha) */
   P.st.forEach(function(k){var w=Math.min(k.b[2]-k.b[0],(k.b[3]-k.b[1])*1.6)*s;if(w<52)return;var sc0=selCol(k.id);if(sc0&&sc0[1])return;var q=scr(k.c),f=cl(w/9,10.5,15),fo="800 "+f+"px "+ff;c.font=fo;var tw=c.measureText(k.n).width;
    if(room(q[0],q[1],tw,f))todo.push(function(){c.font=fo;c.lineWidth=3.4;c.strokeStyle=col.halo;c.strokeText(k.n,q[0],q[1]);c.fillStyle=col.txt;c.fillText(k.n,q[0],q[1])})});
-  P.ct.forEach(function(k){var w=(k.b[2]-k.b[0])*s,h=(k.b[3]-k.b[1])*s;if(Math.min(w,h*1.5)<46)return;var q=scr(k.c),f=cl(Math.min(w,h*1.4)/11,10,16),t=k.n.toUpperCase(),ls="letterSpacing" in c;
-   c.font="700 "+f+"px "+ff;if(ls)c.letterSpacing=(f*.14).toFixed(1)+"px";var tw=c.measureText(t).width;if(tw>w*1.05&&f>10){f=Math.max(10,f*w/tw);c.font="800 "+f+"px "+ff;tw=c.measureText(t).width}if(ls)c.letterSpacing="0px";
-   var fo="700 "+f+"px "+ff,lsp=(f*.14).toFixed(1)+"px";if(room(q[0],q[1],tw,f))todo.push(function(){c.font=fo;if(ls)c.letterSpacing=lsp;c.fillStyle=col.cty_t;c.globalAlpha=.8;c.fillText(t,q[0],q[1]);c.globalAlpha=1;if(ls)c.letterSpacing="0px"})});
+  P.ct.forEach(function(k){var w=(k.b[2]-k.b[0])*s,h=(k.b[3]-k.b[1])*s;if(Math.min(w,h*1.5)<46)return;var q=scr(k.c),f=cl(Math.min(w,h*1.4)/12,9.5,13),t=k.n.toUpperCase(),ls="letterSpacing" in c;
+   c.font="700 "+f+"px "+ff;if(ls)c.letterSpacing=(f*.1).toFixed(1)+"px";var tw=c.measureText(t).width;if(tw>w*1.05&&f>10){f=Math.max(10,f*w/tw);c.font="800 "+f+"px "+ff;tw=c.measureText(t).width}if(ls)c.letterSpacing="0px";
+   var fo="600 "+f+"px "+ff,lsp=(f*.1).toFixed(1)+"px";if(room(q[0],q[1],tw,f))todo.push(function(){c.font=fo;if(ls)c.letterSpacing=lsp;c.fillStyle=col.cty_t;c.globalAlpha=.62;c.fillText(t,q[0],q[1]);c.globalAlpha=1;if(ls)c.letterSpacing="0px"})});
   P.mar.forEach(function(m){var q=scr([m[1],m[2]]),f=cl(15*Math.sqrt(s/VW.fs),12,22),fo="italic 700 "+f+"px "+ff;c.font=fo;var tw=c.measureText(m[0]).width;if(room(q[0],q[1],tw,f))todo.push(function(){c.font=fo;c.globalAlpha=.6;c.fillStyle=col.sea_t;c.fillText(m[0],q[0],q[1]);c.globalAlpha=1})});
   return function(){c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";todo.forEach(function(f){f()})}}
  /* lo que se mueve encima: ruta punteada, pines, onda del toque, nubes */
  function overlay(c,now){var col=MP.col,R=rm(),fr=L(MM),o=MM==="job"?"go":"job",live=false;c.setTransform(MP.dpr,0,0,MP.dpr,0,0);
+  var hv=MP.press||MP.hover;if(hv){var P0=paths(),hk=null;P0.st.concat(P0.ct).forEach(function(q){if(q.id===hv)hk=q});if(hk){var s0=VW.s;c.save();c.setTransform(MP.dpr*s0,0,0,MP.dpr*s0,MP.dpr*(VW.tx-WIN[0]*s0),MP.dpr*(VW.ty-WIN[1]*s0));
+   c.globalAlpha=.5;c.fillStyle=col.hov;c.fill(hk.p);c.globalAlpha=1;c.lineWidth=2/s0;c.strokeStyle=col.stL;c.stroke(hk.p);c.restore()}}
   /* el estado recién marcado brinca */
   Object.keys(MP.pops).forEach(function(id){var u=(now-MP.pops[id])/480;if(u>=1||R){delete MP.pops[id];return}live=true;var P=paths(),k=null;P.st.concat(P.ct).forEach(function(q){if(q.id===id)k=q});if(!k)return;
    var sc=selCol(id)||[col.hov,col.stL],z=1+Math.sin(u*Math.PI)*.09*(1-u*.4),cx=k.c[0],cy=k.c[1],s=VW.s;
@@ -11642,7 +11645,7 @@ var PAS=(function(){
  /* v145: el suelo se dibuja en una foto más grande que la pantalla (con orilla de sobra); mientras arrastras, pellizcas o la
     cámara vuela, solo se mueve y se escala esa foto (rapidísimo, como los mapas de verdad). Al soltar se vuelve a dibujar
     nítida. Solo se rehace a medio gesto si te sales de la orilla de sobra o el acercamiento cambió mucho. */
- function styleKey(){return [VW.W,VW.H,MP.dpr,MM,L("go").join(),L("job").join(),MP.hover,MP.press].join("|")}
+ function styleKey(){return [VW.W,VW.H,MP.dpr,MM,L("go").join(),L("job").join()].join("|")}
  function snapMake(){var M=Math.round(Math.max(VW.W,VW.H)*.3),S=MP.sn||(MP.sn={cv:document.createElement("canvas")}),cv=S.cv,W=VW.W+2*M,H=VW.H+2*M;
   cv.width=Math.round(W*MP.dpr);cv.height=Math.round(H*MP.dpr);var k=cv.getContext("2d"),o={tx:VW.tx,ty:VW.ty,W:VW.W,H:VW.H};
   VW.tx+=M;VW.ty+=M;VW.W=W;VW.H=H;MP.off=M;try{k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,cv.width,cv.height);ground(k)}finally{VW.tx=o.tx;VW.ty=o.ty;VW.W=o.W;VW.H=o.H;MP.off=0}
@@ -12436,7 +12439,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="7b100e06e0",last=0;if(base.charAt(0)==="_")base=null;
+ var base="cb5d935ffa",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
