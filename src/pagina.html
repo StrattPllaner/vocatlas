@@ -14,9 +14,14 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>try{var r=localStorage.getItem("vocatlas_v1");if(r){var o=JSON.parse(r);if((o.interests&&o.interests.length)||o.nick||o.flow)document.documentElement.className+=" ret"}}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500..800&family=Nunito:wght@400..1000&display=swap" rel="stylesheet">
+<!-- v147: las letras viven dentro de la app (antes venían de Google Fonts: esa hoja frenaba la pantalla hasta que llegaba
+     y nunca se guardaba para usarse sin red; con datos móviles lentos la app se quedaba en blanco) -->
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/nunito.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/outfit.woff2) format('woff2')}
+</style>
 <!--@css-->
 <script>
 /* tema elegido en el perfil (auto, light, dark): las reglas @media (prefers-color-scheme) se reescriben para obedecerlo */
