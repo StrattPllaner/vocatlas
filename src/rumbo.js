@@ -635,10 +635,6 @@ var RUMBO=(function(){
  /* gorro de aviador del modelo U: casquete redondo con panel central y costuras, borde de borrego esponjoso,
     gafas grandes con su correa, orejeras con forro de borrego y una correa con hebilla, botón y flecha arriba */
  function hatU(id){var CAP="#9A5B33",CAPS=rbShade(CAP,.24),CAPL="#B27245",FUR="#F6E8CF",FURS="#E3CDA8",STR="#4E2E19",o=sl;
-  /* v148: la parte de atrás del gorro (va detrás de la brújula): el cuero envuelve la cabeza y baja hasta las orejeras,
-     como en las referencias. Antes el gorro terminaba en el borde de borrego y el aro se veía pelón detrás. */
-  hatU.hood='<path d="M28.4 65.2C23.2 59.6 21.8 51.6 23.2 44.6C25.4 31 36.4 21.6 50 21.6C63.6 21.6 74.6 31 76.8 44.6C78.2 51.6 76.8 59.6 71.6 65.2Z" fill="'+CAPS+'"'+o()+'/>'+
-   '<path d="M25.6 50.6C25.4 55.4 26.4 59.4 28.6 62.6M74.4 50.6C74.6 55.4 73.6 59.4 71.4 62.6" stroke="'+rbShade(CAP,.42)+'" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/>';
   var DOME="M26.8 45.6C25.6 31.4 36.2 22.6 50 22.6C63.8 22.6 74.4 31.4 73.2 45.6Q50 36 26.8 45.6Z";
   var arrow='<path d="M49.3 25.8L49.3 10.6L50.7 10.6L50.7 25.8Z" fill="'+SGOLD+'"'+o(1.1)+'/><path d="M50 3.6L54.6 10.4Q55 11.4 54 11.2L50 10.2L46 11.2Q45 11.4 45.4 10.4Z" fill="'+SGOLD+'"'+o(1.2)+'/>';
   var flap=function(m){var X=function(x){return (m<0?x:100-x).toFixed(2)};return '<path d="M'+X(27.6)+' 41.6L'+X(28.4)+' 42.8C'+X(24.2)+' 47.8 '+X(23)+' 54.6 '+X(24)+' 60.4C'+X(24.8)+' 64.8 '+X(29.6)+' 65.6 '+X(31.2)+' 61.8C'+X(32.4)+' 57.4 '+X(33.6)+' 50 '+X(34)+' 46.4L'+X(34)+' 41.6Z" fill="'+(m<0?CAP:CAPS)+'"'+o()+'/>'+
@@ -718,7 +714,7 @@ var RUMBO=(function(){
    grp("rk-root",50,97,
     '<g class="rk-shadow"><ellipse class="rk-sh" cx="55" cy="97.6" rx="25" ry="3" fill="var(--rb-sh,#1D2C55)" opacity=".13"/><ellipse cx="38.6" cy="97.1" rx="9" ry="1.2" fill="#13213F" opacity=".22"/><ellipse cx="61.4" cy="97.1" rx="9" ry="1.2" fill="#13213F" opacity=".22"/></g>'+
     bL+bR+
-    grp("rk-body",50,82,(nh&&!SK&&hatU.hood?grp("rk-hatb",50,42,hatU.hood):'')+body+(SK&&SK.bib?SK.bib(id):'')+'<g class="rk-face" data-px="50" data-py="62">'+face+'</g>'+hat+(fk==="ref"?'<g class="rk-brows" data-px="50" data-py="62">'+faceBrows(SO)+'</g>':''))+
+    grp("rk-body",50,82,body+(SK&&SK.bib?SK.bib(id):'')+'<g class="rk-face" data-px="50" data-py="62">'+face+'</g>'+hat+(fk==="ref"?'<g class="rk-brows" data-px="50" data-py="62">'+faceBrows(SO)+'</g>':''))+
     (nh?grp("rk-handL",15,70,(SK&&SK.prop?'<g class="rk-prop" transform="translate(15 66.6)">'+SK.prop()+'</g>':'')+handAt(id+"hL",15,70,-1))+grp("rk-handR",86,60,handAt(id+"hR",86,60,1)):grp("rk-handL",16,70,gloveS(16,70,-1))+grp("rk-handR",85,58,gloveS(85,58,1))))+'</svg>')}
 
  var MOT=(function(){
