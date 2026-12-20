@@ -38,6 +38,65 @@ const PU='#8E5BB5',TE='#2FA39A',OR='#F08A2E',PK='#F3A3B5',GL='#AEE0F2';const GY=
 
 const circ=(cx,cy,r,n,a0,a1)=>{a0=a0==null?0:a0;a1=a1==null?Math.PI*2:a1;const o=[];for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/(n-(Math.abs(a1-a0-Math.PI*2)<1e-6?0:1));o.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return o};
 export const MODELS={
+  // v150: las seis carreras que salían con su inicial en vez de símbolo
+  // Psicología: cerebro rosa con sus dos hemisferios, surcos, cerebelo y tallo
+  'psicologia.a'(K){
+    const P='#F4A7B5',PD='#E07E93',SD='#C9657C';
+    const H=[[-12.5,4],[12.5,4]];
+    H.forEach(([cx,cy])=>K.sph(24,P,{p:[cx,cy,0],s:[1,0.86,0.9]}));
+    K.sph(11,PD,{p:[13,-17,-5],s:[1.1,0.75,0.9]});K.cyl(5,3.6,16,PD,{p:[4,-22,-6],r:[0,0,-18]});
+    // surcos ondulados sobre la cara de enfrente de cada hemisferio (puntos calculados sobre la superficie)
+    const surf=(cx,cy,x,y)=>{const u=(x-cx)/24,v=(y-cy)/(24*0.86),q=1-u*u-v*v;return q>0?24*0.9*Math.sqrt(q)+0.4:null};
+    H.forEach(([cx,cy],h)=>{const sg=h?1:-1;
+      [[-12,0.9],[0,1.1],[12,0.8]].forEach(([dy,a],j)=>{const pts=[];for(let i=0;i<=10;i++){const x=cx+sg*(-17+i*3.2)*0.95,y=cy+dy+Math.sin(i*1.3+j)*2.6*a;const z=surf(cx,cy,x,y);if(z!=null)pts.push([x,y,z])}
+        if(pts.length>3)K.tube(pts,1.05,SD,{})});});
+    K.tube([[0,24,10],[0.6,14,17],[-0.4,2,19],[0.4,-10,15]],1.2,SD,{});
+  },
+  // Psicología (segundo): dos piezas de rompecabezas que embonan (la mente que se arma)
+  'psicologia.b'(K){
+    const pc='M -16 -16 L -4 -16 C -4 -22 4 -22 4 -16 L 16 -16 L 16 -4 C 22 -4 22 4 16 4 L 16 16 L 4 16 C 4 10 -4 10 -4 16 L -16 16 L -16 4 C -10 4 -10 -4 -16 -4 Z';
+    K.ext(pc,8,'#2FA39A',{bevel:2,p:[-15,4,0],r:[0,0,-8]});K.ext(pc,8,'#8E5BB5',{bevel:2,p:[17,-6,2],r:[0,0,14]});
+  },
+  // Odontología: muela blanca con raíces, encía de brillo y un destello
+  'odontologia.a'(K){
+    K.ext('M -28.8 -18.0 C -30.6 -30.6 -21.6 -37.8 -12.6 -36.0 C -7.2 -35.1 -3.6 -31.5 0.0 -31.5 C 3.6 -31.5 7.2 -35.1 12.6 -36.0 C 21.6 -37.8 30.6 -30.6 28.8 -18.0 C 27.9 -9.0 23.4 -3.6 21.6 1.8 C 20.7 10.8 19.8 19.8 16.2 30.6 C 14.4 36.0 9.0 37.8 7.2 32.4 C 5.4 25.2 4.5 16.2 0.0 12.6 C -4.5 16.2 -5.4 25.2 -7.2 32.4 C -9.0 37.8 -14.4 36.0 -16.2 30.6 C -19.8 19.8 -20.7 10.8 -21.6 1.8 C -23.4 -3.6 -27.9 -9.0 -28.8 -18.0 Z',16,'#FAF7F0',{bevel:5,r:[8,-14,0]});
+    K.sph(3,'#FFFFFF',{p:[-14,22,11],s:[1.6,0.7,0.3],r:[0,0,25]});
+    [[37,31],[43,23]].forEach(([x,y],i)=>K.box(i?2.4:2,i?10:7,1.2,'#7CC4E6',{p:[x,y,10],r:[0,0,i?-35:30],rad:0.5}));
+  },
+  // Fisioterapia: brazo flexionado con el bíceps marcado y una cinta de kinesiología azul
+  'fisioterapia.a'(K){
+    const SKN='#E7A97C',SKD='#D08A5E';
+    K.cap(9,30,SKN,{r:[0,0,90],p:[-10,-14,0]});
+    K.sph(13,SKN,{p:[-8,-6,1],s:[1.25,0.95,0.85]});
+    K.cap(8,24,SKN,{p:[20,6,0],r:[0,0,-12]});
+    K.sph(10.5,SKN,{p:[23,28,0],s:[1,1.05,0.95]});
+    [[-3,1],[1,0],[5,-1]].forEach(([dx,r],i)=>K.cap(2.6,3,SKD,{p:[17+i*4.2,30.5,7.4],r:[90,0,0]}));
+    K.tube([[-22,-5,10],[-12,1,12],[0,1,11.4],[8,-4,9]],1.6,'#3F82C4',{});
+    K.tube([[-20,-11,10.8],[-10,-6,12.2],[2,-6,11.6]],1.6,'#3F82C4',{});
+  },
+  // Biomédica: corazón rojo con la línea del pulso en blanco por delante
+  'biomedica.a'(K){
+    K.ext('M 0.0 30.4 C 0.0 30.4 -30.4 11.2 -30.4 -9.6 C -30.4 -20.8 -22.4 -28.8 -12.8 -28.8 C -6.4 -28.8 -2.4 -24.8 0.0 -20.0 C 2.4 -24.8 6.4 -28.8 12.8 -28.8 C 22.4 -28.8 30.4 -20.8 30.4 -9.6 C 30.4 11.2 0.0 30.4 0.0 30.4 Z',14,'#DE4A3C',{bevel:4,p:[0,0,0],r:[6,-10,0]});
+    K.tube([[-20,4,15],[-10,4,15.6],[-6,13,15.8],[-1,-9,15.8],[4,15,15.6],[8,4,15.2],[20,4,14.6]],1.6,'#FFFFFF',{tension:0});
+  },
+  // Trabajo social: mano abierta que sostiene un corazón
+  'trabajosocial.a'(K){
+    const SKN='#E7A97C',SKD='#D49066';
+    // palma abierta vista un poco desde arriba: la palma es una losa inclinada, los cuatro dedos salen hacia atrás y arriba,
+    // el pulgar abierto a la izquierda; el corazón descansa sobre la palma
+    const G=K.group({r:[28,0,0],p:[0,-14,0]});
+    K.box(36,8,30,SKN,{parent:G,rad:4});
+    [[-13.5,-6],[-4.5,-2],[4.5,-2],[13.5,-6]].forEach(([x,dz])=>K.cap(3.8,15,SKN,{parent:G,p:[x,1.5,-22+dz],r:[90,0,0]}));
+    K.cap(4,11,SKN,{parent:G,p:[-23,0.5,4],r:[90,0,-60]});
+    K.box(30,1,1,SKD,{parent:G,p:[0,4.2,2],rad:0.4});
+    K.ext('M 0.0 30.4 C 0.0 30.4 -30.4 11.2 -30.4 -9.6 C -30.4 -20.8 -22.4 -28.8 -12.8 -28.8 C -6.4 -28.8 -2.4 -24.8 0.0 -20.0 C 2.4 -24.8 6.4 -28.8 12.8 -28.8 C 22.4 -28.8 30.4 -20.8 30.4 -9.6 C 30.4 11.2 0.0 30.4 0.0 30.4 Z',10,'#DE4A3C',{bevel:3,p:[0,8,8],s:[0.6,0.6,0.6]});
+  },
+  // Animación: pelota que rebota, con su estela de rebotes y su sombra aplastada
+  'animacion.a'(K){
+    K.sph(15,'#DE4A3C',{p:[18,10,0]});K.tor(15.1,1.6,'#FFFFFF',{p:[18,10,0],r:[70,0,-20]});
+    [[-30,-18,4],[-24,-2,4.6],[-16,8,5.2],[-6,12,5.8]].forEach(([x,y,r],i)=>K.sph(r,'#F4B4A8',{p:[x,y,-2],s:[1,1,0.6]}));
+    K.sph(14,'#3A4048',{p:[18,-26,-6],s:[1,0.16,0.6]});
+  },
   // Rumbo en 3D: brújula de bolsillo con grosor (aro de latón, carátula con su cara y reverso con marcas),
   // gorro de aviador con borrego, gafas, orejeras y flecha; guantes, piernas y botas. Mira hacia +z.
   'rumbo'(K){rumbo3d(K,{})},
