@@ -39,7 +39,7 @@ for (const size of (process.env.ONLY ? process.env.ONLY.split(',') : Object.keys
   await tab('atlas'); await p.click('#atPass'); await p.waitForTimeout(700); ok(!!(await p.$('.at-sub')), 'abre el pasaporte de sellos');
   await p.click('.at-sub .at-x'); await p.waitForTimeout(600); ok(!(await p.$('.at-sub')), 'regresar lo cierra');
   // 9. el test de intereses: atrás del navegador lo cierra sin salir
-  await tab('atlas'); await p.waitForTimeout(800); await p.getByText('Hacer el test').first().click(); await p.waitForTimeout(1200);
+  await tab('atlas'); await p.waitForTimeout(800); await p.click('#pbIP'); await p.waitForTimeout(1200);
   const inTest = await p.evaluate(() => !!document.querySelector('.ipsf,.ip-run,.at-sub'));
   ok(inTest, 'abre el test'); await back(); ok(!(await p.evaluate(() => !!document.querySelector('.ipsf,.ip-run'))) && await vt('curView') === 'atlas', 'atrás cierra el test');
   if (await p.$('.at-sub')) { await back() }

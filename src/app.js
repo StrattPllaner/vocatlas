@@ -2804,8 +2804,9 @@ function sfxSet(v){SFX.on=!!v;try{localStorage.setItem("vocatlas_sfx",v?"1":"0")
    y se tocan con WebAudio: volumen propio por sonido y tono variable (p) para que una calificación más alta o una racha más
    larga suene más aguda. Si un sonido aún no llega, simplemente no suena. */
 /* v129: sonidos ligeros (Interface Sounds de Kenney, tools/sonidos-ligeros.py); book, whoosh y shine son los de antes */
-var SFXV={tap:.3,tab:.3,toggle:.42,tick:.2,pop:.36,coin:.4,ok:.36,win:.44,shine:.28,up:.38,swipe:.26,whoosh:.32,no:.36,err:.46,stamp:.5,book:.5,note:.4,drag:.22};
-/* v150: cada sonido tiene varias versiones (tap, tap-1, tap-2…) y suena una al azar, nunca la misma dos veces seguidas */
+var SFXV={tap:.3,tab:.3,go:.36,back:.32,sel:.34,open:.32,off:.38,toggle:.42,tick:.2,pop:.36,coin:.4,ok:.36,win:.44,shine:.28,up:.38,swipe:.26,whoosh:.32,no:.36,err:.46,stamp:.5,book:.5,note:.4,drag:.22};
+/* v154: un sonido fijo por tipo de control (tools/sonidos-instrumentos.py: marimba, xilófono y vibráfono grabados). SFXN queda
+   por si algún día un sonido vuelve a tener versiones (k-1, k-2…) */
 var SFXN={/*@sfxn*/};
 function sfxCtx(){var C=SFX.ctx;if(!C){var AC=window.AudioContext||window.webkitAudioContext;try{C=SFX.ctx=new AC({latencyHint:"interactive"})}catch(e){C=SFX.ctx=new AC()}var m=C.createGain();m.gain.value=.9;m.connect(C.destination);SFX.bus=m;SFX.buf={};SFX.load()}
  if(C.state==="suspended")try{C.resume()}catch(e){}return C}
@@ -2834,12 +2835,23 @@ document.addEventListener("input",function(e){var t=e.target;if(!t||t.type!=="ra
 /* cada botón suena al tocarlo (un clic suave). Si el botón ya hace su propio sonido en ese mismo toque, el clic se calla */
 /* v130: antes el clic esperaba un setTimeout, que corre DESPUÉS de que la app dibuja la pantalla nueva (a veces 100–300 ms):
    por eso se oía tarde. Ahora se decide al terminar el mismo clic (escucha en fase de burbuja de window, que va después de los onclick). */
+/* v154: cada tipo de botón suena siempre igual y distinto de los demás: pestañas, avanzar, cerrar/volver, elegir una opción,
+   abrir una carta, prender/apagar y el botón común */
+function sfxKind(b){
+ if(b.closest("#nav"))return "tab";
+ if(b.matches(".ui-seg button,.ui-switch,[aria-pressed],[role=switch]")){var on=b.getAttribute("aria-pressed")||b.getAttribute("aria-checked");return on==="false"?"off":"toggle"}
+ var lb=(b.getAttribute("aria-label")||b.textContent||"").trim().toLowerCase();
+ if(b.matches(".at-x,.su-x,.rk-x,.i3-close,.back,[class*=-back],[data-close]")||/^(cerrar|volver|atrás|regresar|cancelar|ahora no|saltar)/.test(lb))return "back";
+ if(b.matches(".ui-chip,[role=radio],[role=option],[role=tab],.ui-seg button"))return "sel";
+ if(b.matches(".nx2-go,.pb-go,.pb2-hero,.pb-c,[class$=-go],[class*='-go '],.ui-btn:not(.is-sec):not(.is-ghost)")||/^(empezar|continuar|siguiente|probar|listo|comenzar|hacer|seguir|¡)/.test(lb))return "go";
+ if(b.matches(".at-cc,.at-tile,.ui-card,[class*=-card],[class*=-tile],.cb-obj,.cb-rk,.cb-gear,.lg-car"))return "open";
+ return "tap"}
 (function(){var t0=0,B=null;
  document.addEventListener("click",function(e){B=e.target&&e.target.closest&&e.target.closest("button,[role=button],a.ui-btn,summary,.ui-chip");t0=performance.now();
   if(B&&(B.disabled||B.hasAttribute("data-nosfx")))B=null},true);
- window.addEventListener("click",function(){var b=B;B=null;if(!b||SFX.said>=t0)return;sfx(b.closest("#nav")?"tab":b.matches(".ui-seg button,.ui-switch,[aria-pressed]")?"toggle":"tap")});
+ window.addEventListener("click",function(){var b=B;B=null;if(!b||SFX.said>=t0)return;sfx(sfxKind(b))});
  /* si algún onclick corta la burbuja, se toca igual en cuanto se libere el hilo */
- document.addEventListener("click",function(){var b=B,t=t0;if(b)setTimeout(function(){if(B===b&&SFX.said<t){B=null;sfx(b.closest("#nav")?"tab":"tap")}},0)},true)})();
+ document.addEventListener("click",function(){var b=B,t=t0;if(b)setTimeout(function(){if(B===b&&SFX.said<t){B=null;sfx(sfxKind(b))}},0)},true)})();
 
 /* capas reutilizables: modal, hoja, aviso y retroalimentación. El foco automático solo si se usa teclado */
 var KBD=false;
