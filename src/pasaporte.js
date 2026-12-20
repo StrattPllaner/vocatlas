@@ -143,7 +143,6 @@ var PAS=(function(){
   if(rm()){var f2=F(0);["R","L"].forEach(function(s){var h=f2[s],el=E[s];if(!el)return;poSet(el,h);RUMBO.handTo(el.querySelector(".rbh"),h.p,0)});return}
   if(!PO.raf)PO.raf=requestAnimationFrame(poFrame)}
  function poFrame(now){PO.raf=0;var E=poEls();if(!E||!E.rb){PO.H=null;return}
-  if(window.__pvMv){PO.last=now;PO.raf=requestAnimationFrame(poFrame);return}
   var t=Math.max(0,(now-PO.t0)/1000),tk=E.rb.classList.contains("talking"),P=poseOf(PO.k);
   /* empieza a hablar: un gesto que acompaña lo que dice (si no está ya en uno); quieto un rato: una pista */
   if(tk&&!PO.tk&&!PO.g&&t>.8)gesture(t,P.say);if(tk)PO.act=t;PO.tk=tk;

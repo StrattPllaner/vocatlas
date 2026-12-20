@@ -2799,7 +2799,7 @@ function sfxSet(v){SFX.on=!!v;try{localStorage.setItem("vocatlas_sfx",v?"1":"0")
    y se tocan con WebAudio: volumen propio por sonido y tono variable (p) para que una calificación más alta o una racha más
    larga suene más aguda. Si un sonido aún no llega, simplemente no suena. */
 /* v129: sonidos ligeros (Interface Sounds de Kenney, tools/sonidos-ligeros.py); book, whoosh y shine son los de antes */
-var SFXV={tap:.3,tab:.3,toggle:.32,tick:.2,pop:.36,coin:.4,ok:.36,win:.44,shine:.28,up:.38,swipe:.26,whoosh:.32,no:.3,err:.36,stamp:.5,book:.5,note:.4,drag:.22};
+var SFXV={tap:.3,tab:.3,toggle:.42,tick:.2,pop:.36,coin:.4,ok:.36,win:.44,shine:.28,up:.38,swipe:.26,whoosh:.32,no:.36,err:.46,stamp:.5,book:.5,note:.4,drag:.22};
 function sfxCtx(){var C=SFX.ctx;if(!C){var AC=window.AudioContext||window.webkitAudioContext;try{C=SFX.ctx=new AC({latencyHint:"interactive"})}catch(e){C=SFX.ctx=new AC()}var m=C.createGain();m.gain.value=.9;m.connect(C.destination);SFX.bus=m;SFX.buf={};SFX.load()}
  if(C.state==="suspended")try{C.resume()}catch(e){}return C}
 SFX.load=function(){if(SFX.loading)return;SFX.loading=1;Object.keys(SFXV).forEach(function(k){

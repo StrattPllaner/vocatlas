@@ -575,7 +575,7 @@ var RUMBO=(function(){
   s+=eye("rk-feL",P.big,79,id+"fe")+eye("rk-feR",P.er,159,null);
   s+=grp("rk-fn",112,112,F(P.nose));
   s+='<g class="rk-fbl" opacity="0"><ellipse cx="62" cy="116" rx="14" ry="7.4" fill="#F08A84" opacity=".5"/><ellipse cx="168" cy="112" rx="12" ry="7" fill="#F08A84" opacity=".5"/></g>';
-  s+='<g class="rk-ff">'+P.fl.map(function(d){return F(d)}).join("")+P.fr.map(function(d){return F(d)}).join("")+'</g>';
+  var FL=P.fl.map(function(d){return F(d)}).join("");s+='<g class="rk-ff">'+FL+'<g transform="matrix(-1 0 0 1 238 0)">'+FL+'</g></g>';
   /* LA boca: una sola, que el motor dibuja en cada cuadro a partir de ancho, curva de comisuras, apertura, lado y ondas.
      Abierta muestra dientes arriba y lengua abajo (recortados a su forma, como en las hojas de referencia); cerrada es una línea.
      Al hablar se abre y se cierra esta misma boca. Hoyuelos en las comisuras cuando sonríe cerrada; lengua de fuera para «travieso». */
@@ -635,6 +635,10 @@ var RUMBO=(function(){
  /* gorro de aviador del modelo U: casquete redondo con panel central y costuras, borde de borrego esponjoso,
     gafas grandes con su correa, orejeras con forro de borrego y una correa con hebilla, botón y flecha arriba */
  function hatU(id){var CAP="#9A5B33",CAPS=rbShade(CAP,.24),CAPL="#B27245",FUR="#F6E8CF",FURS="#E3CDA8",STR="#4E2E19",o=sl;
+  /* v148: la parte de atrás del gorro (va detrás de la brújula): el cuero envuelve la cabeza y baja hasta las orejeras,
+     como en las referencias. Antes el gorro terminaba en el borde de borrego y el aro se veía pelón detrás. */
+  hatU.hood='<path d="M28.4 65.2C23.2 59.6 21.8 51.6 23.2 44.6C25.4 31 36.4 21.6 50 21.6C63.6 21.6 74.6 31 76.8 44.6C78.2 51.6 76.8 59.6 71.6 65.2Z" fill="'+CAPS+'"'+o()+'/>'+
+   '<path d="M25.6 50.6C25.4 55.4 26.4 59.4 28.6 62.6M74.4 50.6C74.6 55.4 73.6 59.4 71.4 62.6" stroke="'+rbShade(CAP,.42)+'" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/>';
   var DOME="M26.8 45.6C25.6 31.4 36.2 22.6 50 22.6C63.8 22.6 74.4 31.4 73.2 45.6Q50 36 26.8 45.6Z";
   var arrow='<path d="M49.3 25.8L49.3 10.6L50.7 10.6L50.7 25.8Z" fill="'+SGOLD+'"'+o(1.1)+'/><path d="M50 3.6L54.6 10.4Q55 11.4 54 11.2L50 10.2L46 11.2Q45 11.4 45.4 10.4Z" fill="'+SGOLD+'"'+o(1.2)+'/>';
   var flap=function(m){var X=function(x){return (m<0?x:100-x).toFixed(2)};return '<path d="M'+X(27.6)+' 41.6L'+X(28.4)+' 42.8C'+X(24.2)+' 47.8 '+X(23)+' 54.6 '+X(24)+' 60.4C'+X(24.8)+' 64.8 '+X(29.6)+' 65.6 '+X(31.2)+' 61.8C'+X(32.4)+' 57.4 '+X(33.6)+' 50 '+X(34)+' 46.4L'+X(34)+' 41.6Z" fill="'+(m<0?CAP:CAPS)+'"'+o()+'/>'+
@@ -714,7 +718,7 @@ var RUMBO=(function(){
    grp("rk-root",50,97,
     '<g class="rk-shadow"><ellipse class="rk-sh" cx="55" cy="97.6" rx="25" ry="3" fill="var(--rb-sh,#1D2C55)" opacity=".13"/><ellipse cx="38.6" cy="97.1" rx="9" ry="1.2" fill="#13213F" opacity=".22"/><ellipse cx="61.4" cy="97.1" rx="9" ry="1.2" fill="#13213F" opacity=".22"/></g>'+
     bL+bR+
-    grp("rk-body",50,82,body+(SK&&SK.bib?SK.bib(id):'')+'<g class="rk-face" data-px="50" data-py="62">'+face+'</g>'+hat+(fk==="ref"?'<g class="rk-brows" data-px="50" data-py="62">'+faceBrows(SO)+'</g>':''))+
+    grp("rk-body",50,82,(nh&&!SK&&hatU.hood?grp("rk-hatb",50,42,hatU.hood):'')+body+(SK&&SK.bib?SK.bib(id):'')+'<g class="rk-face" data-px="50" data-py="62">'+face+'</g>'+hat+(fk==="ref"?'<g class="rk-brows" data-px="50" data-py="62">'+faceBrows(SO)+'</g>':''))+
     (nh?grp("rk-handL",15,70,(SK&&SK.prop?'<g class="rk-prop" transform="translate(15 66.6)">'+SK.prop()+'</g>':'')+handAt(id+"hL",15,70,-1))+grp("rk-handR",86,60,handAt(id+"hR",86,60,1)):grp("rk-handL",16,70,gloveS(16,70,-1))+grp("rk-handR",85,58,gloveS(85,58,1))))+'</svg>')}
 
  var MOT=(function(){
@@ -777,11 +781,8 @@ var RUMBO=(function(){
    if(document.hidden)return;
    var any=false,rm=RMq();
    for(var i=0;i<list.length;i++){var svg=list[i],st=ST.get(svg)||init(svg);if(!VIS.get(svg))continue;if(window.__shown&&!window.__shown(svg))continue;any=true;
-    /* el mapa se está moviendo: el Rumbo del mapa se queda en su pose (no se recalcula ni se repinta), salvo si camina */
-    if(window.__mapMv){if(st.inMap==null)st.inMap=!!(svg.closest&&svg.closest("#mapbox"));if(st.inMap&&!svg.parentNode.classList.contains("walk"))continue}
-    /* v145: igual con el mapa de «Tus lugares» del pasaporte: mientras lo arrastras, Rumbo se queda quieto (antes se recalculaba
-       en cada cuadro y era lo que trababa el mapa) */
-    if(window.__pvMv){if(st.inPv==null)st.inPv=!!(svg.closest&&svg.closest(".pv-rumbo"));if(st.inPv)continue}
+    /* v148: Rumbo ya no se congela mientras mueves o acercas un mapa (antes se quedaba en su pose y se veía trabado);
+       medido con el procesador 4 veces más lento, seguir animándolo no hace más lentos los cuadros del mapa */
     /* el Rumbo de la avioneta en 3D no copia el dibujo plano: no hace falta moverlo */
     if(st.p3==null){var pr=svg.parentNode;st.p3=!!(pr&&pr.closest&&pr.closest('.tw-pilot'))}if(st.p3&&svg.parentNode.classList.contains('is-3d'))continue;
     /* v135: si un Rumbo falla en un cuadro, los demás siguen y el ciclo no se rompe (antes un error paraba la animación
@@ -1044,7 +1045,7 @@ var RUMBO=(function(){
    /* brújula: dos vueltas que frenan, se pasa un poco del norte y regresa */
    if(A&&A.k==="compass"&&!rm){var cp=cl((A.t-.2)/1.3,0,1);spin=720*(1-Math.pow(1-cp,3))+14*Math.sin(cl((A.t-1.2)/.55,0,1)*Math.PI*2)*(1-cl((A.t-1.2)/.55,0,1))}
    var nd=rm?0:st.nod;var pp=g.face&&g.face.hasAttribute("data-py")?st.pop:0;T(g.face,{x:fx-6*SD,y:fy+nd-pp*6,sx:(1-.2*SD)*(1-pp*.55),sy:1+pp});T(g.brows,{x:fx-6*SD,y:fy+nd,sx:1-.2*SD});
-   var hw=.8+.2*Math.abs(st.tc),hsx=st.tc===1?1:hw/st.bw;T(g.hat,{x:-2.2*SD,y:hy,r:hatr+st.asH,sx:hsx});if(g.hatb)T(g.hatb,{x:-2.2*SD,y:hy,r:hatr+st.asH});T(g.arrow,{r:ar+st.asA+spin+(+wr.getAttribute("data-spin")||0)});/* orejeras: a los lados del domo, giran con él (la de atrás queda tapada por el gorro) */var fdx=st.tc===1?0:(1-st.tc)/hw;T(g.flapL,{x:-1.5*SD+20*fdx,r:fl});T(g.flapR,{x:-21*fdx,r:fr+st.asF,sx:1-.9*SD});if(g.rim&&g.flapL&&g.flapR){var hh=24*hw-2,fL=-st.ts>=0?1:cl((Math.abs(20*st.tc)-hh)/5,0,1),fR=st.ts>=0?1:cl((Math.abs(21*st.tc)-hh)/5,0,1),fk=f(fL)+"|"+f(fR);if(st.fO!==fk){st.fO=fk;g.flapL.style.opacity=fL<1?f(fL):"";g.flapR.style.opacity=fR<1?f(fR):""}}T(g.gog,{x:-5*SD-(st.tc===1?0:17*st.ts/hw),y:gy,sx:(1-.22*SD)*(st.tc===1?1:Math.max(.05,Math.abs(st.tc)))});if(g.rim){var go2=f(cl(st.tc*5,0,1));if(st.gogO!==go2){st.gogO=go2;g.gog.style.opacity=go2<1?go2:""}}
+   var hw=.8+.2*Math.abs(st.tc),hsx=st.tc===1?1:hw/st.bw;T(g.hat,{x:-2.2*SD,y:hy,r:hatr+st.asH,sx:hsx*(1-.13*SD)});if(g.hatb)T(g.hatb,{x:(g.rim?-.4:-2.2)*SD,y:hy,r:hatr+st.asH,sx:g.rim?hsx*(1-.1*SD):1});T(g.arrow,{r:ar+st.asA+spin+(+wr.getAttribute("data-spin")||0)});/* orejeras: a los lados del domo, giran con él (la de atrás queda tapada por el gorro) */var fdx=st.tc===1?0:(1-st.tc)/hw;T(g.flapL,{x:-1.5*SD+20*fdx,r:fl});T(g.flapR,{x:-21*fdx,r:fr+st.asF,sx:1-.9*SD});if(g.rim&&g.flapL&&g.flapR){var hh=24*hw-2,fL=-st.ts>=0?1:cl((Math.abs(20*st.tc)-hh)/5,0,1),fR=(st.ts>=0?1:cl((Math.abs(21*st.tc)-hh)/5,0,1))*(1-cl(SD*1.6,0,1)),fk=f(fL)+"|"+f(fR);if(st.fO!==fk){st.fO=fk;g.flapL.style.opacity=fL<1?f(fL):"";g.flapR.style.opacity=fR<1?f(fR):""}}T(g.gog,{x:-5*SD-(st.tc===1?0:17*st.ts/hw),y:gy,sx:(1-.22*SD)*(st.tc===1?1:Math.max(.05,Math.abs(st.tc)))});if(g.rim){var go2=f(cl(st.tc*5,0,1));if(st.gogO!==go2){st.gogO=go2;g.gog.style.opacity=go2<1?go2:""}}
    /* ---------- parpadeo: baja rápido (40 %) y sube más lento (60 %); a veces doble ---------- */
    if(cls.contains("blink")||cls.contains("a-blink")){cls.remove("blink");cls.remove("a-blink");blink(st)}
    var bl=0;if(mood!=="sleep"&&!rm){st.blinkIn-=dt;if(st.blinkIn<=0)blink(st);
