@@ -1988,7 +1988,9 @@ function renderProbar(into){
  var h='<div class="vwrap pb2">';
  /* 1. encabezado con un medidor claro: cuántas carreras de tu mapa ya probaste y cuál es tu siguiente meta */
  var gl=list.length?[1,3,5,10,15,20,30,40,52].filter(function(x){return x>done&&x<=list.length})[0]||list.length:0;
- h+='<header class="pb-head st"><div class="pb-ht"><h2>'+(emb?'Pruébate':'Probar')+'</h2>'+(done===list.length&&done?'<p>¡Probaste todas las carreras de tu mapa!</p>':'')+'</div>'+
+ if(emb){h+='<header class="pb-hc"><h2>Pruébate</h2>'+(list.length?'<span class="pb-hc-n"><b class="num">'+done+'</b> de '+list.length+' probadas'+(done<list.length?' · meta <b class="num">'+gl+'</b>':'')+'</span>':'')+'</header>'+
+  (list.length?'<div class="pb-hc-bar" role="img" aria-label="'+done+' de '+list.length+' carreras probadas"><i style="--v:'+(done/list.length).toFixed(3)+'"></i>'+(gl>done&&gl<list.length?'<em style="--g:'+(gl/list.length).toFixed(3)+'"></em>':'')+'</div>':'')}
+ else h+='<header class="pb-head st"><div class="pb-ht"><h2>Probar</h2>'+(done===list.length&&done?'<p>¡Probaste todas las carreras de tu mapa!</p>':'')+'</div>'+
   (list.length?'<div class="pb-meter" role="img" aria-label="'+done+' de '+list.length+' carreras probadas"><span class="pb-m-n"><b class="num">'+done+'</b><small>de '+list.length+'<br>probadas</small></span>'+
    '<span class="pb-m-r"><span class="pb-m-bar"><i style="--v:'+(done/list.length).toFixed(3)+'"></i>'+(gl>done&&gl<list.length?'<em style="--g:'+(gl/list.length).toFixed(3)+'" title="Meta"></em>':'')+'</span>'+
    '<small>'+(done===list.length?'¡Mapa completo!':'Siguiente meta: <b>'+gl+'</b> ('+(gl-done===1?'te falta 1':'te faltan '+(gl-done))+')')+'</small></span></div>':'')+'</header>';
@@ -9204,7 +9206,7 @@ function ipsfRun(){var Q=ipsfItems(),i=0,ans={},el=document.createElement("div")
 /* ---------- Probar: el test al frente y, con tu resultado, carreras que van contigo ---------- */
 function ipLastSF(){var h=(S.ip||[]).filter(function(e){return e.v==="sf"});return h[h.length-1]||null}
 probarTop=function(){var e=ipLastSF();
- if(!e)return '<button type="button" class="pb2-hero" id="pbIP"><span class="pb2-k">Empieza aquí</span><b>Test de intereses</b><span>60 actividades · 5 minutos. Descubre tus 3 tipos de interés y qué carreras van contigo.</span><i class="pb2-go">Hacer el test</i></button>';
+ if(!e)return '<button type="button" class="pb2-hero" id="pbIP"><span class="pb2-hi" aria-hidden="true">'+ico("compass")+'</span><span class="pb2-ht"><b>Test de intereses</b><span>5 min · qué carreras van contigo</span></span><i class="pb2-go">Hacer el test</i></button>';
  var top=IPA.slice().sort(function(a,b){return e.s[b]-e.s[a]}).filter(function(a){return e.s[a]>0}).slice(0,3),M=ipMatch(e.s,10).filter(function(m){return byId[m.id]&&!(typeof carSoon==="function"&&carSoon(m.id))}).slice(0,6);
  return '<section class="pb2-res"><div class="pb2-rh"><span class="pb2-k">Tu perfil</span><button type="button" class="pb2-re" id="pbIP">Repetir test</button></div>'+
   '<div class="pb2-tags">'+top.map(function(a,i){return '<span class="pb2-tag" style="--o:'+(1-i*.25)+'">'+IPSF_N[a][0]+'</span>'}).join("")+'</div>'+
@@ -12445,7 +12447,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="f69549b4db",last=0;if(base.charAt(0)==="_")base=null;
+ var base="ba7bf7559a",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}

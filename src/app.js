@@ -1987,7 +1987,9 @@ function renderProbar(into){
  var h='<div class="vwrap pb2">';
  /* 1. encabezado con un medidor claro: cuántas carreras de tu mapa ya probaste y cuál es tu siguiente meta */
  var gl=list.length?[1,3,5,10,15,20,30,40,52].filter(function(x){return x>done&&x<=list.length})[0]||list.length:0;
- h+='<header class="pb-head st"><div class="pb-ht"><h2>'+(emb?'Pruébate':'Probar')+'</h2>'+(done===list.length&&done?'<p>¡Probaste todas las carreras de tu mapa!</p>':'')+'</div>'+
+ if(emb){h+='<header class="pb-hc"><h2>Pruébate</h2>'+(list.length?'<span class="pb-hc-n"><b class="num">'+done+'</b> de '+list.length+' probadas'+(done<list.length?' · meta <b class="num">'+gl+'</b>':'')+'</span>':'')+'</header>'+
+  (list.length?'<div class="pb-hc-bar" role="img" aria-label="'+done+' de '+list.length+' carreras probadas"><i style="--v:'+(done/list.length).toFixed(3)+'"></i>'+(gl>done&&gl<list.length?'<em style="--g:'+(gl/list.length).toFixed(3)+'"></em>':'')+'</div>':'')}
+ else h+='<header class="pb-head st"><div class="pb-ht"><h2>Probar</h2>'+(done===list.length&&done?'<p>¡Probaste todas las carreras de tu mapa!</p>':'')+'</div>'+
   (list.length?'<div class="pb-meter" role="img" aria-label="'+done+' de '+list.length+' carreras probadas"><span class="pb-m-n"><b class="num">'+done+'</b><small>de '+list.length+'<br>probadas</small></span>'+
    '<span class="pb-m-r"><span class="pb-m-bar"><i style="--v:'+(done/list.length).toFixed(3)+'"></i>'+(gl>done&&gl<list.length?'<em style="--g:'+(gl/list.length).toFixed(3)+'" title="Meta"></em>':'')+'</span>'+
    '<small>'+(done===list.length?'¡Mapa completo!':'Siguiente meta: <b>'+gl+'</b> ('+(gl-done===1?'te falta 1':'te faltan '+(gl-done))+')')+'</small></span></div>':'')+'</header>';

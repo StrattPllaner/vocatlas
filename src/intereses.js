@@ -162,7 +162,7 @@ function ipsfRun(){var Q=ipsfItems(),i=0,ans={},el=document.createElement("div")
 /* ---------- Probar: el test al frente y, con tu resultado, carreras que van contigo ---------- */
 function ipLastSF(){var h=(S.ip||[]).filter(function(e){return e.v==="sf"});return h[h.length-1]||null}
 probarTop=function(){var e=ipLastSF();
- if(!e)return '<button type="button" class="pb2-hero" id="pbIP"><span class="pb2-k">Empieza aquí</span><b>Test de intereses</b><span>60 actividades · 5 minutos. Descubre tus 3 tipos de interés y qué carreras van contigo.</span><i class="pb2-go">Hacer el test</i></button>';
+ if(!e)return '<button type="button" class="pb2-hero" id="pbIP"><span class="pb2-hi" aria-hidden="true">'+ico("compass")+'</span><span class="pb2-ht"><b>Test de intereses</b><span>5 min · qué carreras van contigo</span></span><i class="pb2-go">Hacer el test</i></button>';
  var top=IPA.slice().sort(function(a,b){return e.s[b]-e.s[a]}).filter(function(a){return e.s[a]>0}).slice(0,3),M=ipMatch(e.s,10).filter(function(m){return byId[m.id]&&!(typeof carSoon==="function"&&carSoon(m.id))}).slice(0,6);
  return '<section class="pb2-res"><div class="pb2-rh"><span class="pb2-k">Tu perfil</span><button type="button" class="pb2-re" id="pbIP">Repetir test</button></div>'+
   '<div class="pb2-tags">'+top.map(function(a,i){return '<span class="pb2-tag" style="--o:'+(1-i*.25)+'">'+IPSF_N[a][0]+'</span>'}).join("")+'</div>'+

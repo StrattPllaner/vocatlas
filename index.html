@@ -5350,6 +5350,34 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 .at-pb .pb2{padding:0;max-width:none}
 .at-pb .pb-ht h2{font:800 22px/1.15 var(--ff);letter-spacing:-.01em}
 .at-pb .pb-head{margin-bottom:10px}
+/* v153: «Pruébate» compacto: título y contador en una línea; el test, una fila */
+.at-pb .pb-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+.at-pb .pb-ht{flex:none}
+.at-pb .pb-meter{flex:1 1 220px;margin:0;padding:0;background:none;box-shadow:none;gap:12px}
+.at-pb .pb-m-n{gap:5px}
+.at-pb .pb-m-n b{font-size:22px}
+.at-pb .pb-m-n small{font-size:12.5px;white-space:nowrap}.at-pb .pb-m-n small br{display:none}
+.at-pb .pb-m-r{gap:4px}
+.at-pb .pb-m-bar{height:8px}.at-pb .pb-m-bar i{width:max(8px,calc(var(--v) * 100%));box-shadow:none}
+.at-pb .pb-m-bar em{top:-3px;bottom:-3px;width:3px}
+.at-pb .pb-m-r>small{font-size:11.5px}
+.pb2-hero{flex-direction:row;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:20px;margin:0 0 18px;text-align:left}
+.pb2-hi{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(246,239,226,.12);color:#F2C14E}
+.pb2-hi .ui-ico{width:24px;height:24px}
+.pb2-ht{flex:1;min-width:0;display:grid;gap:2px}
+.pb2-hero .pb2-ht b{font-size:17px;line-height:1.2}
+.pb2-hero .pb2-ht span{font-size:13px;line-height:1.3;opacity:.8}
+.pb2-hero .pb2-go{flex:none;margin:0;padding:9px 14px;font-size:14px}
+@media (max-width:380px){.pb2-hero .pb2-go{display:none}}
+.pb-hc{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}
+.pb-hc h2{margin:0;font:800 22px/1.15 var(--ff);letter-spacing:-.01em;color:var(--c-ink)}
+.pb-hc-n{font:600 13px/1.2 var(--ff);color:var(--c-ink-2);white-space:nowrap}
+.pb-hc-n b{font-weight:900;color:var(--c-ink)}.pb-hc-n b:first-child{color:#2F80ED;font-size:15px}
+.pb-hc-bar{position:relative;height:6px;margin:0 0 14px;border-radius:99px;background:var(--c-sunken)}
+.pb-hc-bar i{position:absolute;inset:0 auto 0 0;width:max(6px,calc(var(--v) * 100%));border-radius:99px;background:linear-gradient(90deg,#F6B53D,#2F80ED)}
+.pb-hc-bar em{position:absolute;top:-3px;bottom:-3px;left:calc(var(--g) * 100%);width:3px;margin-left:-1.5px;border-radius:3px;background:var(--c-ink);opacity:.3}
+@media (max-width:420px){.pb2-hi{width:38px;height:38px}.pb2-hero{gap:12px}.pb2-hero .pb2-go{padding:8px 12px}}
+
 /* ================= v98 (dic 2026): armario de Rumbos, medallas, rangos explicados, misión viva y ajustes en fichas ================= */
 /* rango: ahora es un botón que explica cómo subir */
 button.pf-rk{border:9px solid transparent;margin:-9px 0 -9px -9px;background-clip:padding-box;box-shadow:none;filter:drop-shadow(0 5px 8px rgba(20,50,63,.35));cursor:pointer;font-family:var(--ff);-webkit-tap-highlight-color:transparent;transition:transform .15s}
@@ -6417,6 +6445,22 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .cb-rb .rb.sit .rk-legR{translate:2% -5%}
 .cb-rb.pf-stage,.cb-rb.pf-stage *{pointer-events:none!important}
 @media (prefers-reduced-motion:reduce){.cb-rb .rb.sit svg{translate:none}}
+/* v153: en pantalla ancha la carta de «sigue donde te quedaste» es una franja: dibujo | texto y bolitas | botón */
+@media (min-width:700px){
+ .at-nx2{grid-template-columns:104px minmax(0,1fr) auto;grid-template-areas:"a t b" "a p b";gap:2px 22px;padding:18px 22px}
+ .nx2-art.at-nx-art{width:104px;height:96px}
+ .at-nx2 h3{font-size:26px}
+ .nx2-path{margin:10px 0 0;flex-wrap:nowrap}
+ .nx2-path .num{margin-left:6px}
+ .nx2-go{margin:0;min-height:52px;padding:0 26px;align-self:center}
+}
+@media (max-width:699px){
+ .at-nx2{padding:18px 18px 16px;grid-template-columns:minmax(0,1fr) 92px;margin-bottom:22px}
+ .nx2-art.at-nx-art{width:92px;height:86px}
+ .at-nx2 h3{font-size:26px}
+ .nx2-path{margin:10px 0 2px}
+ .nx2-go{min-height:50px;margin-top:8px}
+}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -6549,6 +6593,6 @@ img.sy-sp.sy-off{animation-play-state:paused}
 <div id="iris" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
-<script src="app/vocatlas.67f33a0297.js"></script>
+<script src="app/vocatlas.85edfc70e6.js"></script>
 </body>
 </html>

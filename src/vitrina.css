@@ -1065,3 +1065,19 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .cb-rb .rb.sit .rk-legR{translate:2% -5%}
 .cb-rb.pf-stage,.cb-rb.pf-stage *{pointer-events:none!important}
 @media (prefers-reduced-motion:reduce){.cb-rb .rb.sit svg{translate:none}}
+/* v153: en pantalla ancha la carta de «sigue donde te quedaste» es una franja: dibujo | texto y bolitas | botón */
+@media (min-width:700px){
+ .at-nx2{grid-template-columns:104px minmax(0,1fr) auto;grid-template-areas:"a t b" "a p b";gap:2px 22px;padding:18px 22px}
+ .nx2-art.at-nx-art{width:104px;height:96px}
+ .at-nx2 h3{font-size:26px}
+ .nx2-path{margin:10px 0 0;flex-wrap:nowrap}
+ .nx2-path .num{margin-left:6px}
+ .nx2-go{margin:0;min-height:52px;padding:0 26px;align-self:center}
+}
+@media (max-width:699px){
+ .at-nx2{padding:18px 18px 16px;grid-template-columns:minmax(0,1fr) 92px;margin-bottom:22px}
+ .nx2-art.at-nx-art{width:92px;height:86px}
+ .at-nx2 h3{font-size:26px}
+ .nx2-path{margin:10px 0 2px}
+ .nx2-go{min-height:50px;margin-top:8px}
+}
