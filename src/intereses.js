@@ -60,9 +60,9 @@ function ipRun(ver){
   each(box.querySelectorAll(".ip-opts button"),function(b){b.onclick=function(){if(el._busy)return;el._busy=true;each(box.querySelectorAll(".ip-opts button"),function(x){x.setAttribute("aria-checked",x===b?"true":"false")});
    if(d.a.length<=i)d.a+=b.getAttribute("data-v");else setA(i,b.getAttribute("data-v"));S.ipd=d;save();if(typeof sfx==="function")sfx("tap");
    setTimeout(function(){el._busy=false;if(i<n-1){i++;draw()}else if(d.a.length>=n)end()},RM()?0:180)}})}
- function end(){var e={t:Date.now(),v:ver,a:d.a,s:ipScore(ver,d.a)};S.ip=(S.ip||[]).concat([e]).slice(-10);S.ipd=null;save();out();ipResult(e,false);if(typeof quizPreview==="function"&&$("#quiz").classList.contains("on"))try{quizPreview()}catch(x){}if(curView==="probar")renderProbar()}
+ function end(){var e={t:Date.now(),v:ver,a:d.a,s:ipScore(ver,d.a)};S.ip=(S.ip||[]).concat([e]).slice(-10);S.ipd=null;save();out();ipResult(e,false);if(typeof quizPreview==="function"&&$("#quiz").classList.contains("on"))try{quizPreview()}catch(x){}if(curView==="atlas")renderAtlas()}
  function out(){NAV.drop(nv);el.classList.remove("on");setTimeout(function(){el.remove()},RM()?0:260)}
- function quit(){out();if(curView==="probar")renderProbar()}
+ function quit(){out();if(curView==="atlas")renderAtlas()}
  var nv=NAV.push("test",quit,el);
  el.querySelector("#ipX").onclick=quit;
  el.querySelector("#ipB").onclick=function(){if(i>0){i--;draw()}};
@@ -168,4 +168,4 @@ probarTop=function(){var e=ipLastSF();
   '<div class="pb2-tags">'+top.map(function(a,i){return '<span class="pb2-tag" style="--o:'+(1-i*.25)+'">'+IPSF_N[a][0]+'</span>'}).join("")+'</div>'+
   '<p class="pb2-t">Carreras que van con eso</p><div class="pb2-car">'+M.map(function(m){var c=byId[m.id],on=picked(m.id);return '<div class="pb2-c" style="--c:'+c.color+'">'+(typeof SIMB!=="undefined"&&SIMB.has(c.id)?SIMB.icon(c.id,"a",52):'')+'<b>'+esc(c.short||c.name)+'</b><small>'+Math.round(m.m*100)+'% afín</small>'+(on?'<em>En tu mapa</em>':'<button type="button" class="pb2-add" data-add="'+c.id+'">Agregar</button>')+'</div>'}).join("")+'</div></section>'};
 probarBind=function(v){var a=v.querySelector("#pbIP");if(a)a.onclick=function(){ipsfRun()};
- each(v.querySelectorAll("[data-add]"),function(b){b.onclick=function(){addToMap(b.getAttribute("data-add"));toast("Agregada a tu mapa");renderProbar()}})};
+ each(v.querySelectorAll("[data-add]"),function(b){b.onclick=function(){addToMap(b.getAttribute("data-add"));toast("Agregada a tu mapa");if(curView==="atlas")renderAtlas()}})};

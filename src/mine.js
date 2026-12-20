@@ -176,7 +176,7 @@ function pkApply(add,rem){
  S.pick=C.filter(function(c){return sel.indexOf(c.id)>-1}).map(function(c){return c.id});S.pk=1;save();
  if(first){making(function(){var el=$("#pick");el.classList.remove("on");el.innerHTML="";enterApp(false,true)});return}
  closePicker();
- if(curView==="yo")renderYo();if(curView==="probar")renderProbar();if(curView==="atlas")renderAtlas();if(curView==="comparar")renderComparar();
+ if(curView==="yo")renderYo();if(curView==="atlas")renderAtlas();if(curView==="comparar")renderComparar();
  if(add.length||rem.length)mapChange(add,rem);
 }
 /* Rumbo avisa que está armando el mapa: vuela en su avioneta sobre el mar, pasa sobre una isla por cada área que
@@ -337,6 +337,8 @@ function renderAtlas(){
   h+='<section class="ui-card at-next at-in" style="--i:1"><div class="at-nx-top"><span class="at-nx-rb">'+rumboEl("cheer")+'</span><div class="at-nx-t"><div class="at-eb">Mapa completo</div><h3>Exploraste todas tus carreras</h3><p>'+(S.pick.length<C.length?"Agrega otra para seguir comparando.":"Revisa tu brújula y tu informe.")+'</p></div></div>'+
    (S.pick.length<C.length?'<button type="button" class="ui-btn is-block" id="atAddMain">Agregar carrera'+ico("plus")+'</button>':'')+'</section>';
  }
+ /* v152: lo que era la pestaña Probar (test de intereses, retos de cada carrera y cuántas llevas) */
+ h+='<section class="at-pb at-in" id="atPb" style="--i:2"></section>';
  h+='<div id="clRate"></div></div>';
  /* 3. columna derecha: las gráficas de lo que te late y tu brújula */
  h+='<div class="at-c2"><div id="clCharts"></div>';
@@ -365,6 +367,7 @@ function renderAtlas(){
  var es=earnedStamps().length;
  h+='<div class="at-more at-in" style="--i:6"><button type="button" class="at-tile" id="atPass">'+ico("flag")+'<b>Pasaporte</b><span>'+es+(es===1?" sello":" sellos")+'</span></button><button type="button" class="at-tile" id="atRep">'+ico("book")+'<b>Informe</b><span>Para guardar o enseñar</span></button></div>';
  v.innerHTML=h+'</div>';
+ var pbx=$("#atPb");if(pbx)try{renderProbar(pbx)}catch(e){}
  var er=v.querySelector(".at-empty .rb");if(er)wireRumbo(er);
  /* el anillo y las barras se llenan al abrir */
  var arc=$("#atArc"),pct=$("#atPct");

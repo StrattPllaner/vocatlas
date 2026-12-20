@@ -1882,7 +1882,7 @@ function afterTest(id){
  updateHud(true);
  if(plazaId===id){plazaReact(id);toast(S.res[id]==="yes"?"¡Anotado! Se colorea al volver al mapa":"Listo, se colorea al volver al mapa");return}
  if(curView==="map"){setTimeout(function(){refreshMap(id)},T.fast)}
- else{refreshMap();pendingWave=id;if(curView==="probar")renderProbar();if(curView==="atlas")renderAtlas()}
+ else{refreshMap();pendingWave=id;if(curView==="atlas")renderAtlas()}
  toast(S.res[id]==="yes"?"¡Anotado! "+c.name+" se colorea en tu mapa":"Listo, "+c.name+" se colorea en tu mapa");
 }
 var toastT;
@@ -1911,7 +1911,7 @@ function updateHud(animate){
 
 $("#clar").onclick=function(){showView("atlas")};
 /* ---------- vistas ---------- */
-var ORDER=["map","probar","comparar","atlas","yo"],curView="map",outT;
+var ORDER=["map","comparar","atlas","yo"],curView="map",outT;
 var VSIG=null;
 /* las pestañas se arman de antemano, una por turno y en ratos libres (con el mapa quieto): la primera visita ya no se traba */
 function prewarm(){
@@ -1925,12 +1925,14 @@ function prewarm(){
   VSIG=VSIG||{};if(VSIG[v]!==sig||!document.querySelector("#v-"+v+">*")){VSIG[v]=sig;try{({probar:renderProbar,atlas:renderAtlas,comparar:renderComparar,yo:renderYo})[v]()}catch(e){VSIG[v]=null}}
   setTimeout(step,400)},{timeout:4000})}
  /* se vuelve a pedir cada vez que se regresa al mapa (al salir de una carrera o de una pestaña): el avance cambia S y las pestañas quedan viejas */
- prewarm.kick=function(wait){q=["atlas","probar","yo","comparar"];if(!run){run=true;setTimeout(step,wait||900)}};
+ prewarm.kick=function(wait){q=["atlas","yo","comparar"];if(!run){run=true;setTimeout(step,wait||900)}};
  /* los datos regionales (toLocaleString "es-MX", que usan Comparar, sueldos y lecciones) se cargan la primera vez: ~40 ms con CPU lenta. Se hace en un rato libre */
  ric(function(){try{(1234.5).toLocaleString("es-MX")}catch(e){}},{timeout:3000});
  prewarm.kick(3500);
 }
 function showView(v,instant){showView.at=performance.now();
+ /* v152: «Probar» ya no es pestaña: vive en Atlas («Pruébate»). Lo que mandaba a Probar ahora lleva ahí */
+ if(v==="probar"){showView("atlas",instant);setTimeout(function(){var e=$("#atPb");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"})},RM()?0:420);return}
  if(v!=="map"&&RB.plan){var tg=RB.target;stopWalk();RB.at=tg;S.at=tg;save();var nn=NODES[tg];RB.x=nn[0];RB.y=nn[1];selTerr(null)}
  var prev=curView,from=ORDER.indexOf(prev),to=ORDER.indexOf(v),changed=prev!==v;
  /* cada pestaña solo se vuelve a armar si algo cambió desde la última vez (armarla siempre trababa el cambio) */
@@ -1971,27 +1973,28 @@ function showView(v,instant){showView.at=performance.now();
 each(document.querySelectorAll("nav button"),function(b){b.onclick=function(){showView(b.getAttribute("data-v"))}});
 function stag(i){return ' style="animation-delay:'+Math.min(420,60+i*35)+'ms"'}
 
-function renderProbar(){
+function renderProbar(into){
  /* solo las carreras de tu mapa; primero lo que conviene seguir: sin probar, con más avance y más afines */
  var list=MC().sort(function(a,b){
   var da=S.res[a.id]?1:0,db=S.res[b.id]?1:0;
   if(da!==db)return da-db;
   return progOf(b.id).p-progOf(a.id).p||AFF[b.id].score-AFF[a.id].score;
  });
- var v=$("#v-probar"),done=list.filter(function(c){return S.res[c.id]}).length,next=list.filter(function(c){return !S.res[c.id]})[0];
+ var emb=!!into,v=into||$("#v-probar"),done=list.filter(function(c){return S.res[c.id]}).length,next=list.filter(function(c){return !S.res[c.id]})[0];
  /* ilustración de la carrera (media/sym); si no hay, su inicial */
  function art(c,cls){var has=typeof CAT!=="undefined"&&CAT.sym&&CAT.sym.indexOf(c.id+".a")>-1;
   return '<span class="pb-art '+(cls||"")+'" aria-hidden="true">'+(has?'<img src="media/sym/'+c.id+'.a.webp" alt="" loading="lazy" decoding="async">':'<b>'+esc(c.name.charAt(0))+'</b>')+'</span>'}
  var h='<div class="vwrap pb2">';
  /* 1. encabezado con un medidor claro: cuántas carreras de tu mapa ya probaste y cuál es tu siguiente meta */
  var gl=list.length?[1,3,5,10,15,20,30,40,52].filter(function(x){return x>done&&x<=list.length})[0]||list.length:0;
- h+='<header class="pb-head st"><div class="pb-ht"><h2>Probar</h2>'+(done===list.length&&done?'<p>¡Probaste todas las carreras de tu mapa!</p>':'')+'</div>'+
+ h+='<header class="pb-head st"><div class="pb-ht"><h2>'+(emb?'Pruébate':'Probar')+'</h2>'+(done===list.length&&done?'<p>¡Probaste todas las carreras de tu mapa!</p>':'')+'</div>'+
   (list.length?'<div class="pb-meter" role="img" aria-label="'+done+' de '+list.length+' carreras probadas"><span class="pb-m-n"><b class="num">'+done+'</b><small>de '+list.length+'<br>probadas</small></span>'+
    '<span class="pb-m-r"><span class="pb-m-bar"><i style="--v:'+(done/list.length).toFixed(3)+'"></i>'+(gl>done&&gl<list.length?'<em style="--g:'+(gl/list.length).toFixed(3)+'" title="Meta"></em>':'')+'</span>'+
    '<small>'+(done===list.length?'¡Mapa completo!':'Siguiente meta: <b>'+gl+'</b> ('+(gl-done===1?'te falta 1':'te faltan '+(gl-done))+')')+'</small></span></div>':'')+'</header>';
  h+=probarTop();
- /* 2. el siguiente reto: carta grande del color de la carrera */
- if(next){
+ /* 2. el siguiente reto: carta grande del color de la carrera (dentro de Atlas no: arriba ya está «Empieza por aquí»; su reto
+    va primero en la tira) */
+ if(next&&!emb){
   var m=AFF[next.id].matches;
   h+='<section class="pb-next st" style="--c:'+next.color+';animation-delay:80ms"><div class="pb-nx-art">'+art(next,"big")+'</div>'+
    '<div class="pb-nx-t"><span class="pb-eb">'+ico("bolt")+'Tu siguiente reto</span><h3>'+esc(next.name)+'</h3><p>'+esc(next.desc)+'</p>'+
@@ -1999,13 +2002,13 @@ function renderProbar(){
    '<button type="button" class="pb-go" data-id="'+next.id+'">¡Probar ahora!'+ico("next")+'</button></div></section>';
  }
  /* 3. la baraja: una tira que se desliza de lado, no una lista larga; las demás en «Ver todas» */
- var rest=list.filter(function(c){return c!==next}),SH=8;
+ var rest=emb?list.slice():list.filter(function(c){return c!==next}),SH=8;
  function card(c,i){var d=S.res[c.id],n=AFF[c.id].score;
   return '<button type="button" class="pb-c'+(d?" is-done":"")+'" data-id="'+c.id+'" style="--c:'+c.color+';--i:'+Math.min(i,8)+'" aria-label="'+esc(c.name)+(d?", ya la probaste: "+R[d]+". Repetir":", probar")+'">'+art(c)+
    '<b>'+esc(c.short||c.name)+'</b>'+(d?badge(d):'<small>'+(n?n+(n===1?" tema tuyo":" temas tuyos"):"Descúbrela")+'</small>')+
    '<span class="pb-c-go">'+(d?ico("refresh")+"Repetir":ico("play")+"Probar")+'</span></button>'}
  if(rest.length||S.pick.length<C.length){
-  h+='<section class="pb-deck-s st"'+stag(2)+'><div class="pb-sh-r"><h3 class="pb-sh">'+(next?"Más retos":"Las carreras de tu mapa")+'</h3>'+(rest.length>SH?'<button type="button" class="at-link" id="prAll">Ver todas ('+rest.length+')</button>':'')+'</div><div class="pb-deck pb-rail">'+rest.slice(0,SH).map(card).join("")+
+  h+='<section class="pb-deck-s st"'+stag(2)+'><div class="pb-sh-r"><h3 class="pb-sh">'+(emb?"Retos de tus carreras":next?"Más retos":"Las carreras de tu mapa")+'</h3>'+(rest.length>SH?'<button type="button" class="at-link" id="prAll">Ver todas ('+rest.length+')</button>':'')+'</div><div class="pb-deck pb-rail">'+rest.slice(0,SH).map(card).join("")+
    (rest.length>SH?'<button type="button" class="pb-c pb-more" id="prAll2"><b class="num">+'+(rest.length-SH)+'</b><small>Ver todas</small></button>':'')+
    (S.pick.length<C.length?'<button type="button" class="pb-c pb-add" id="prAdd">'+ico("plus")+'<b>Agregar carrera</b><small>a tu mapa</small></button>':'')+'</div></section>';
  }
