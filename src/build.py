@@ -64,7 +64,13 @@ s=put(s,'/*@iso-js*/','/*@iso-js-fin*/',js)
 import gzip
 H=lambda b:hashlib.sha1(b).hexdigest()[:10]
 pag=open(src+'pagina.html',encoding='utf-8').read()
-APPV=H((pag+css+s).encode())
+# sonidos: cuántas versiones tiene cada uno (media/sfx/variantes.json, lo escribe tools/sonidos-variedad.py) y una huella de
+# los archivos, para que la versión cambie (y el celular baje los nuevos) aunque solo cambien los sonidos
+SFXD=ROOT+'media/sfx/';SFXF=sorted(f for f in os.listdir(SFXD) if f.endswith('.m4a'))
+SFXN=json.load(open(SFXD+'variantes.json')) if os.path.exists(SFXD+'variantes.json') else {}
+s=s.replace('{/*@sfxn*/}',json.dumps(SFXN,separators=(',',':')))
+sfxh=H(b''.join(open(SFXD+f,'rb').read() for f in SFXF))
+APPV=H((pag+css+s+sfxh).encode())
 s=s.replace('"__APPV__"','"'+APPV+'"')
 cssb=css.encode();jsb=s.encode()
 jsn='app/vocatlas.'+H(jsb)+'.js'
@@ -81,6 +87,7 @@ open(ROOT+'version.json','w').write(json.dumps({'v':APPV})+'\n')
 sw=open(ROOT+'sw.js',encoding='utf-8').read()
 sw=re.sub(r'var V = "[^"]*";','var V = "vocatlas-'+APPV+'";',sw)
 sw=re.sub(r'var APP = \[[^\]]*\];','var APP = '+json.dumps([jsn])+';',sw)
+sw=re.sub(r'var SFX = \[[^\]]*\];','var SFX = '+json.dumps(['media/sfx/'+f for f in SFXF])+';',sw)
 open(ROOT+'sw.js','w',encoding='utf-8').write(sw)
 
 # ---------- presupuesto de peso (comprimido con gzip, como lo manda GitHub Pages) ----------

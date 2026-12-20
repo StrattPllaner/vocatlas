@@ -12248,15 +12248,19 @@ function sfxSet(v){SFX.on=!!v;try{localStorage.setItem("vocatlas_sfx",v?"1":"0")
    larga suene más aguda. Si un sonido aún no llega, simplemente no suena. */
 /* v129: sonidos ligeros (Interface Sounds de Kenney, tools/sonidos-ligeros.py); book, whoosh y shine son los de antes */
 var SFXV={tap:.3,tab:.3,toggle:.42,tick:.2,pop:.36,coin:.4,ok:.36,win:.44,shine:.28,up:.38,swipe:.26,whoosh:.32,no:.36,err:.46,stamp:.5,book:.5,note:.4,drag:.22};
+/* v150: cada sonido tiene varias versiones (tap, tap-1, tap-2…) y suena una al azar, nunca la misma dos veces seguidas */
+var SFXN={"tap":5,"tab":5,"toggle":5,"tick":3,"drag":3,"pop":7,"coin":4,"ok":7,"win":10,"up":5,"swipe":5,"no":5,"err":4,"stamp":5,"note":1};
 function sfxCtx(){var C=SFX.ctx;if(!C){var AC=window.AudioContext||window.webkitAudioContext;try{C=SFX.ctx=new AC({latencyHint:"interactive"})}catch(e){C=SFX.ctx=new AC()}var m=C.createGain();m.gain.value=.9;m.connect(C.destination);SFX.bus=m;SFX.buf={};SFX.load()}
  if(C.state==="suspended")try{C.resume()}catch(e){}return C}
-SFX.load=function(){if(SFX.loading)return;SFX.loading=1;Object.keys(SFXV).forEach(function(k){
+SFX.load=function(){if(SFX.loading)return;SFX.loading=1;var L=[];Object.keys(SFXV).forEach(function(k){for(var j=0;j<(SFXN[k]||1);j++)L.push(j?k+"-"+j:k)});L.forEach(function(k){
  fetch("media/sfx/"+k+".m4a").then(function(r){return r.ok?r.arrayBuffer():null}).then(function(ab){if(!ab)return;
   /* v130: se mide dónde empieza a sonar de verdad (sin el silencio del principio) para arrancar justo ahí */
   var done=function(b){try{var d=b.getChannelData(0),pk=0,i;for(i=0;i<d.length;i++)if(Math.abs(d[i])>pk)pk=Math.abs(d[i]);for(i=0;i<d.length&&Math.abs(d[i])<pk*.06;i++);SFX.off=SFX.off||{};SFX.off[k]=Math.max(0,i/b.sampleRate-.003)}catch(e){}SFX.buf[k]=b},p=SFX.ctx.decodeAudioData(ab,done,function(){});if(p&&p.then)p.then(done,function(){})}).catch(function(){})})};
 /* con el primer toque se abre el audio y se cargan los sonidos (los navegadores no dejan sonar nada antes) */
 document.addEventListener("pointerdown",function f(){document.removeEventListener("pointerdown",f,true);if(SFX.on)try{sfxCtx()}catch(e){}},true);
-function sfxPlay(k,rate,vol,at){var C=SFX.ctx,b=SFX.buf&&SFX.buf[k];if(!b)return;var s=C.createBufferSource(),g=C.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=(SFXV[k]||.5)*(vol||1);s.connect(g);g.connect(SFX.bus);var o=SFX.off&&SFX.off[k]||0;if(at)s.start(C.currentTime+at,o);else s.start(0,o)}
+function sfxPlay(k0,rate,vol,at){var C=SFX.ctx,k=k0,n=SFXN[k0]||1;
+ if(n>1){SFX.lastV=SFX.lastV||{};var j=Math.floor(Math.random()*(n-1));if(j>=(SFX.lastV[k0]||0))j++;var ok=[];for(var q=0;q<n;q++)if(SFX.buf[q?k0+"-"+q:k0])ok.push(q);if(ok.length){if(ok.indexOf(j)<0)j=ok[Math.floor(Math.random()*ok.length)];SFX.lastV[k0]=j;k=j?k0+"-"+j:k0}}
+ var b=SFX.buf&&SFX.buf[k];if(!b)return;var s=C.createBufferSource(),g=C.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=(SFXV[k0]||.5)*(vol||1);s.connect(g);g.connect(SFX.bus);var o=SFX.off&&SFX.off[k]||0;if(at)s.start(C.currentTime+at,o);else s.start(0,o)}
 function sfx(k,o){
  if(!SFX.on)return;SFX.said=performance.now();o=o||{};
  try{sfxCtx();var p=o.p||1;
@@ -12435,7 +12439,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="4df365ca5c",last=0;if(base.charAt(0)==="_")base=null;
+ var base="0ab2cd197c",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
