@@ -106,7 +106,7 @@ var PUERTAS=(function(){
 
  /* ---------- abrir una puerta: la puerta se abre a pantalla completa y adentro está la información ---------- */
  function open(id,u,from){var c=byId[id],d=D[u];if(!c||!d)return;
-  if(!hasKey(id,u)){if(typeof toast==="function")toast("Esta puerta se abre con la llave del cofre de la unidad "+(u+1)+".");return}
+  if(!hasKey(id,u)){if(typeof sfx==="function")sfx("candado");if(typeof toast==="function")toast("Esta puerta se abre con la llave del cofre de la unidad "+(u+1)+".");return}
   var first=!seen(id,u);S.door=S.door||{};S.door[id+":"+u]=1;save();
   var el=document.createElement("div");el.className="pt-room"+(first?" is-first":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",d.t+" "+c.name);el.style.setProperty("--pc",d.col);el.style.setProperty("--cc",c.color);
   el.innerHTML='<div class="pt-door" aria-hidden="true"><i class="pt-leaf l"></i><i class="pt-leaf r"></i></div>'+
@@ -119,13 +119,13 @@ var PUERTAS=(function(){
   el.querySelector(".pt-x").onclick=close;
   var rb=el.querySelector(".pt-rb .rb");if(rb&&typeof wireRumbo==="function")wireRumbo(rb);
   wire(el,id,u,close);
-  if(typeof sfx==="function")sfx("ok");
+  if(typeof sfx==="function")sfx("puerta");
   setTimeout(function(){var x=el.querySelector(".pt-x");if(x)x.focus({preventScroll:true})},RM()?0:420)}
  function nav(id,u){var o="";for(var i=0;i<D.length;i++){if(i===u)continue;var st=state(id,i);o+='<button type="button" class="pt-nb s-'+st+'" data-u="'+i+'"'+(st==="lock"?' aria-disabled="true"':'')+'><span class="pt-nd" style="background:'+D[i].col+'">'+(st==="lock"?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/></svg>':(i+1))+'</span><span><b>'+esc(D[i].t)+'</b><small>'+(st==="lock"?"Llave en el cofre "+(i+1):D[i].s)+'</small></span></button>'}
   return '<div class="pt-nav" role="navigation" aria-label="Otras puertas"><h4>Otras puertas</h4>'+o+'</div>'}
  function wire(el,id,u,close){
   each(el.querySelectorAll(".pt-edo"),function(b){b.onclick=function(){var box=el.querySelector(".pt-content");box.innerHTML=body(D[u].k,id,byId[id],b.getAttribute("data-edo"));wire(el,id,u,close)}});
-  each(el.querySelectorAll(".pt-nb"),function(b){b.onclick=function(){var i=+b.getAttribute("data-u");if(!hasKey(id,i)){if(typeof toast==="function")toast("Esta puerta se abre con la llave del cofre de la unidad "+(i+1)+".");return}close();setTimeout(function(){open(id,i)},RM()?0:320)}})}
+  each(el.querySelectorAll(".pt-nb"),function(b){b.onclick=function(){var i=+b.getAttribute("data-u");if(!hasKey(id,i)){if(typeof sfx==="function")sfx("candado");if(typeof toast==="function")toast("Esta puerta se abre con la llave del cofre de la unidad "+(i+1)+".");return}close();setTimeout(function(){open(id,i)},RM()?0:320)}})}
  /* actualiza las nubes de la espiral (al abrir un cofre o al cerrar una puerta) */
  function sync(id,anim){each(document.querySelectorAll('.tw-door[data-c="'+id+'"]'),function(b){var u=+b.getAttribute("data-u"),st=state(id,u);if(b.__st===st)return;var was=b.__st;b.__st=st;
   b.className="tw-door s-"+st+(b.classList.contains("is-r")?" is-r":"");b.innerHTML=doorHTML(id,u);b.setAttribute("aria-label",label(id,u));
@@ -159,9 +159,9 @@ var PUERTAS=(function(){
    (o.skin?'<div class="cer-skin"><div class="cer-srb">'+o.skin+'</div><div><b>¡Y ganaste a '+esc(o.skinName||"un Rumbo nuevo")+'!</b><button type="button" class="ui-btn is-sec cer-use">Ponérmelo</button></div></div>':'')+
    '<div class="cer-act"><button type="button" class="ui-btn is-block cer-go">'+(d?'Abrir la puerta':'Seguir')+'</button>'+(d?'<button type="button" class="cer-later">Después</button>':'')+'</div>';
   document.body.appendChild(el);void el.offsetWidth;el.classList.add("on");
-  if(typeof sfx==="function")setTimeout(function(){sfx("ok")},RM()?0:650);
+  if(typeof sfx==="function")setTimeout(function(){sfx("cofre")},RM()?0:650);
   var gone=false;function close(cb){if(gone)return;gone=true;el.classList.add("out");setTimeout(function(){el.remove();cb&&cb()},RM()?0:300)}
-  var use=el.querySelector(".cer-use");if(use)use.onclick=function(){o.onSkin&&o.onSkin();use.textContent="¡Puesto!";use.disabled=true};
+  var use=el.querySelector(".cer-use");if(use)use.onclick=function(){if(typeof sfx==="function")sfx("traje");o.onSkin&&o.onSkin();use.textContent="¡Puesto!";use.disabled=true};
   var later=el.querySelector(".cer-later");if(later)later.onclick=function(){close(function(){o.done&&o.done(false)})};
   function fly(){if(gone)return;var k=el.querySelector(".cer-key"),r=k.getBoundingClientRect(),fk=k.cloneNode(true);
    fk.className="cer-key cer-fly";fk.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
@@ -170,7 +170,7 @@ var PUERTAS=(function(){
    o.focus(u,function(door){if(!door||RM()){fk.remove();o.done&&o.done(true);return}
     var dr=door.getBoundingClientRect(),tx=dr.left+dr.width/2-(r.left+r.width/2),ty=dr.top+dr.height*.42-(r.top+r.height/2);
     var an=fk.animate([{transform:"translate(0,0) rotate(0) scale(1)"},{transform:"translate("+(tx*.5)+"px,"+(ty*.5-90)+"px) rotate(-200deg) scale(.8)",offset:.55},{transform:"translate("+tx+"px,"+ty+"px) rotate(-360deg) scale(.32)"}],{duration:1100,easing:"cubic-bezier(.45,0,.3,1)",fill:"forwards"});
-    an.onfinish=function(){fk.classList.add("in");setTimeout(function(){fk.remove()},260);door.classList.add("unlock");setTimeout(function(){door.classList.remove("unlock");o.done&&o.done(true)},900)}})}
+    an.onfinish=function(){if(typeof sfx==="function")sfx("llave");fk.classList.add("in");setTimeout(function(){fk.remove()},260);door.classList.add("unlock");setTimeout(function(){door.classList.remove("unlock");o.done&&o.done(true)},900)}})}
   el.querySelector(".cer-go").onclick=function(){if(!d){close(function(){o.done&&o.done(false)});return}fly()};
   setTimeout(function(){var b=el.querySelector(".cer-go");if(b)b.focus({preventScroll:true})},RM()?0:1500);
   /* sin traje que mostrar, la llave se va sola a su puerta */

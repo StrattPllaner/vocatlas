@@ -221,7 +221,7 @@ var PATH=(function(){
  /* en la espiral: Rumbo está en la parada actual, al frente; al avanzar, la espiral gira y sube con él */
  function towerRumbo(i,walk){var T=st.tw,it=st.items[i];if(!T||!it)return;
   if(st.twMaster){st.twMaster=false;var gl0=$("#twGlobe");if(gl0)gl0.hidden=true;ulHide(-1);TORRE.place(T,i);
-   setTimeout(function(){TORRE.climbTop(T,i,function(){var s2=T.host.querySelector(".tw-star");if(s2)s2.classList.add("is-on","light");if(PZ.rb)mood(PZ.rb,"happy","jump");if(typeof sfx==="function")sfx("ok")})},500);return}
+   setTimeout(function(){TORRE.climbTop(T,i,function(){var s2=T.host.querySelector(".tw-star");if(s2)s2.classList.add("is-on","light");if(PZ.rb)mood(PZ.rb,"happy","jump");if(typeof sfx==="function")sfx("shine")})},500);return}
   if(walk&&T.cur!=null&&T.cur>=0&&T.cur!==i){var gl=$("#twGlobe");if(gl)gl.hidden=true;ulHide(-1);TORRE.hop(T,T.cur,i,function(){if(PZ.rb)mood(PZ.rb,"happy","jump");towerSelect(i)})}
   else TORRE.place(T,i);
   if(PZ.rb)mood(PZ.rb,it.state==="done"?"happy":"idle")}
@@ -283,7 +283,7 @@ var PATH=(function(){
   var was=it.done,fin=function(){markLesson(id,it.lid);if(!was)complete(it);else refresh(false)};
   if(it.les){var u=st.units[it.u],last=u.items.filter(function(x){return x.lid}).pop()===it;
    carCards(id,function(full){var les=full&&carFind(full,it.lid);
-    if(!les){toast("No se pudo abrir la lección. Revisa tu conexión e intenta otra vez.");return}
+    if(!les){if(typeof sfx==="function")sfx("aviso");toast("No se pudo abrir la lección. Revisa tu conexión e intenta otra vez.");return}
    var v2=isV2(id)?{full:full,order:lessList(id).map(function(x){return x[0]})}:null;
    LEC.open(id,les,{unit:it.u,unitName:u.t,unitEnd:!v2&&last&&unitFull(id,it.u)&&!(S.auto&&S.auto[id]&&S.auto[id][it.u]),resume:!v2,v2:v2},fin,function(){refresh(false)})});return}
   /* carreras sin catálogo todavía: lo que ya existía */
@@ -308,14 +308,14 @@ var PATH=(function(){
   if(P2){P2.ceremony(id,it.chest,{skin:skin?skinRb(id,"cheer"):null,skinName:skin?RUMBO.SKINS[id].n:null,onSkin:function(){setSkin(id)},
     focus:function(u,cb){if(st.tw&&TORRE.doorFocus)TORRE.doorFocus(st.tw,u,cb);else cb(null)},
     done:function(opened){refresh(false);P2.sync(id,!opened);if(opened){var d=st.el&&st.el.querySelector('.tw-door[data-u="'+it.chest+'"]');P2.open(id,it.chest,d)}}});return}
-  setTimeout(function(){var left=progOf(id);
+  setTimeout(function(){var left=progOf(id);if(typeof sfx==="function")sfx("cofre");
    lesson('<div class="lp-chestbig">'+chestSVG(true)+'</div><h2>¡Unidad completa!</h2><p>'+(left.p>=1?'Completaste '+esc(c.name)+'. Su sello te espera en el mapa.':'Te faltan '+(left.total-left.done)+' lecciones para el sello.')+'</p>',"Seguir",function(){refresh(true)})},RM()?0:300);
  }
  function burstAt(b){if(RM())return;var cols=["#F2B544","#FFFFFF","#7FB59A","#8FC9E8"];for(var i=0;i<12;i++){var s=document.createElement("i");s.className="lp-pt";s.style.background=cols[i%4];s.style.setProperty("--a",(i*30)+"deg");b.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),700)}}
  /* al terminar una lección: la parada se llena, chispas, y Rumbo camina a la siguiente */
  function complete(it){if(typeof APUNTES!=="undefined"&&typeof toast==="function")setTimeout(function(){toast("Lo que viste ya está en tus Apuntes")},RM()?0:900);
   var b=document.querySelector('.rt3-n[data-i="'+it.k2+'"]');if(b){b.classList.remove("s-cur");b.classList.add("s-done","fill");burstAt(b)}
-  if(typeof sfx==="function")sfx("ok");
+  if(typeof sfx==="function")sfx("parada");
   setTimeout(function(){refresh(true)},RM()?0:650);
  }
  /* en la torre no se redibuja la escena: solo cambia lo que avanzó (paradas, pisos, encabezado y estrella) */

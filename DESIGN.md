@@ -432,6 +432,22 @@ Todos se presentan en `#kit` en claro y oscuro, con estos estados donde apliquen
 ## 12. Sonido y vibración
 
 - **Dieciséis sonidos grabados**, no sintetizados: madera para los toques, un pestillo para los interruptores, tela para deslizar, papel y tabla para el sello, monedas, cristal y cuerdas en pizzicato para acertar, subir y ganar. Salen de los paquetes CC0 de Kenney (www.kenney.nl) y se arman con `tools/sonidos-kenney.py`. Las campanitas sintetizadas de antes sonaban a computadora; no volver a ellas.
+- **Cada función suena distinta (v156).** Cada grupo tiene su material:
+  - Botones: objetos, sin notas.
+  - Respuestas: campanitas.
+  - Premios: arpa y campanas.
+  - Mapa: agua.
+  - Cofres: metal y madera.
+  - Lecciones: papel.
+  - Yo: tela.
+
+  Ningún sonido se parece a otro; `tools/sonidos-v156/sim.py` lo mide. Leo eligió cada uno; detalles en `tools/sonidos-v156/LEEME.md`. Si cambias uno, iguálalo al volumen del que reemplaza.
+- **Un sonido, un significado (v155).** Los botones usan los de la v154 (`tools/sonidos-instrumentos.py`). `ok` suena solo cuando aciertas. Cada momento tiene el suyo (`tools/sonidos-momentos.py`, grabaciones CC0 de VCSL, en Do mayor):
+  - Mapa: `isla` (aparece una carrera), `hunde` (se quita).
+  - Cofres: `candado` (puerta cerrada), `cofre`, `llave`, `puerta`.
+  - Lecciones: `leccion` (empieza), `parada` (terminada), `aprobado` y `casi` (examen), `carrera` (carrera completa).
+  - Yo: `traje`, `dia`, `noche`, `premium`.
+  - Avisos: `guarda` (se guardó), `aviso` (algo que conviene leer).
 - **Encendidos de forma predeterminada;** quien los apaga los sigue teniendo apagados. El interruptor vive en Ajustes (el engrane de Yo).
 - **Vibración** con `navigator.vibrate` donde exista: 10 ms al tocar, un patrón corto en acierto y uno doble suave en error. La app nunca depende de ella.
 

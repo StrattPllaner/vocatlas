@@ -133,7 +133,7 @@ var LEC=(function(){
   /* resultado del examen: con 7 de 10 apruebas y decides tu veredicto; si no, lo repites */
   resultado:function(t,box){var sc=L.sc||{ok:0,n:0},need=L.les.aprobar||7,pass=sc.ok>=need;L.pass=pass;
    box.innerHTML=rb()+'<p class="lc-big">'+(pass?'¡Aprobaste!':'Esta vez no')+'</p><div class="lc-dato lc-score"><b class="num">'+sc.ok+' de '+sc.n+'</b> <span>correctas</span></div><p class="lc-note">'+(pass?'Ya terminaste la carrera. Falta lo más importante: tu veredicto.':'Necesitas '+need+' para aprobar. Las que fallaste regresan con otras palabras cuando lo intentes de nuevo.')+'</p>';
-   if(typeof sfx==="function")sfx(pass?"ok":"no");
+   if(typeof sfx==="function")sfx(pass?"aprobado":"casi");
    if(pass){if(typeof markLesson==="function")markLesson(L.id,L.les.id);if(L.cards[L.cards.length-1].tipo!=="veredicto"){L.cards.push({tipo:"veredicto"});var sg=L.el.querySelector(".lc-seg");if(sg)sg.appendChild(document.createElement("i"))}L.phase=1;main("Seguir",true)}
    else{L.phase=0;main("Intentar de nuevo",true);L.check=function(){close()}}},
   escena:function(t,box){box.innerHTML=rb()+'<p class="lc-big">'+h(t.texto)+'</p>';done()},
@@ -339,6 +339,7 @@ var LEC=(function(){
   L={id:id,les:les,cards:cards,i:start,el:el,onDone:onDone,onClose:onClose,ctx:ctx,phase:0,ok:0,no:0,cb:0,best:0,was:typeof lessDone==="function"&&lessDone(id,les.id)};L.nav=NAV.push("leccion",close,el);
   el.querySelector("#lcX").onclick=close;
   el.querySelector("#lcGo").onclick=function(){if(!L||this.disabled)return;if(L.phase||!L.check)next();else L.check()};
+  if(typeof sfx==="function")sfx("leccion");
   render();requestAnimationFrame(function(){el.classList.add("on")});
  }
  return {open:open,close:close,isOpen:function(){return !!L},types:Object.keys(R),streak:streak};

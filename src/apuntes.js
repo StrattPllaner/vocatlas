@@ -29,7 +29,7 @@ var APUNTES=(function(){
      o+='<article class="ap-l'+(d?'':' is-lock')+'"><h4>'+h(l.titulo)+'</h4>'+(d?resumen(l):'<p class="ap-mut">Termina esta lección y aquí se escriben tus apuntes.</p>')+'</article>'});
     o+='</section>'});
    box.innerHTML=(n?'':'<div class="ap-empty"><p><b>Tu cuaderno de '+h(c.name)+' está en blanco.</b> Cada lección que termines se anota aquí, resumida.</p></div>')+o})}
- function open(id0){var cs=(typeof MC==="function"?MC():C).filter(function(c){return CAT.car&&CAT.car[c.id]});if(!cs.length){toast("Agrega una carrera a tu mapa para tener su cuaderno.");return}
+ function open(id0){var cs=(typeof MC==="function"?MC():C).filter(function(c){return CAT.car&&CAT.car[c.id]});if(!cs.length){if(typeof sfx==="function")sfx("aviso");toast("Agrega una carrera a tu mapa para tener su cuaderno.");return}
   var id=id0&&cs.some(function(c){return c.id===id0})?id0:(cs.slice().sort(function(a,b){return progOf(b.id).done-progOf(a.id).done})[0].id);
   var el=document.createElement("div");el.className="ap";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Apuntes");
   el.innerHTML='<div class="ap-in"><header class="ap-hd">'+NAV.btn("x",null,"Cerrar","ap-x")+'<div><small>Cuaderno</small><h3>Apuntes</h3></div></header>'+

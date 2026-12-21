@@ -205,6 +205,7 @@ function making(cb){
 /* las islas emergen del mar una por una y la cámara termina con el mapa completo */
 function emergeMap(){
  if(RM()||!ISOW)return;
+ setTimeout(function(){sfx("isla")},900);
  var w=$("#world"),L=$("#mlayer"),n=ISOW.W.islands.length,f=fitAll(),tot=800+n*280+1000;
  w.style.setProperty("--en",n);L.style.setProperty("--en",n);
  w.classList.add("emerge");L.classList.add("emerge");box.classList.add("emerging");
@@ -228,6 +229,7 @@ function mapChange(add,rem){
   if(an){view.tx=sx-an.cx*view.s;view.ty=sy-an.cy*view.s}else{var n0=NODES[RB.at],f0=framing(n0[0],n0[1]-28,view.s);view.tx=f0.tx;view.ty=f0.ty}
   commit();apply();updateHud(true);idleLook();
   if(!add.length||RM()){
+   if(RM())sfx(add.length?"isla":"hunde");
    if(!RM()){var fa=fitAll();RB.follow=false;animView(fa.s,fa.tx,fa.ty,T.long)}
    uiToast(add.length?(add.length===1?"¡"+byId[add[0]].name+" ya está en tu mapa!":"¡Agregué "+add.length+" carreras a tu mapa!"):(rem.length===1?"Listo. Su avance queda guardado.":"Listo. Su avance queda guardado."));
    return;
@@ -245,6 +247,7 @@ function mapChange(add,rem){
    if(r&&r.pin){r.pin.classList.add("is-new");r.pin.style.setProperty("--dl",(950+i*230)+"ms")}
    if(r&&r.g){r.g.classList.add("is-new");r.g.style.setProperty("--dl",(450+i*230)+"ms")}
   });
+  setTimeout(function(){sfx("isla")},650);
   var c0=byId[add[0]],f=framing(c0.cx,c0.cy-30,Math.max(.7,Math.min(1.05,view.s)));
   RB.follow=false;animView(f.s,f.tx,f.ty,T.long);
   setTimeout(function(){
@@ -260,6 +263,7 @@ function mapChange(add,rem){
   var c=byId[rem[0]],f=framing(c.cx,c.cy-30,Math.max(.7,Math.min(1.05,view.s)));
   RB.follow=false;box.classList.add("emerging");
   animView(f.s,f.tx,f.ty,T.med,function(){
+   sfx("hunde");
    rem.forEach(function(id){var g=document.getElementById("poi-"+id),r=refs[id];if(g)g.classList.add("is-sink");if(r&&r.pin)r.pin.classList.add("is-out");if(r&&r.g)r.g.classList.add("is-out")});
    ISOW.W.islands.forEach(function(L){if(L.nodes.every(function(n){return rem.indexOf(n.id)>-1}))each(w.querySelectorAll('[data-a="'+L.id+'"]'),function(e){e.classList.add("is-sink")})});
    if(rem.indexOf(RB.at)>-1&&RB.el)RB.el.classList.add("hide");
@@ -282,9 +286,9 @@ function celebrate(id){
  el.innerHTML='<div class="cel-top">'+(sk?skinRb(sk,"cheer"):rumboEl("cheer"))+'<div class="stp-cell is-new" style="--k:0">'+stampHTML(c,true)+'</div></div><h3 id="celT">¡'+esc(c.name)+' completa!</h3><p>Terminaste todas sus lecciones y ya se ve a todo color. Ganaste su sello'+(sk?' y a '+esc(RUMBO.SKINS[sk].n):'')+'.</p><div class="acts">'+
   (sk?'<button type="button" class="ui-btn is-block is-ok" data-a="use">Usar a '+esc(RUMBO.SKINS[sk].n)+'</button><button type="button" class="ui-btn is-block is-ghost" data-a="x">Después</button>':'<button type="button" class="ui-btn is-block is-ok" data-a="x">¡Vamos!</button>')+'</div>';
  var rb=el.querySelector(".rb");wireRumbo(rb);rb.setAttribute("data-mood","happy");
- S.stp[id]=1;save();sfx("ok");
+ S.stp[id]=1;save();sfx("carrera");
  var close=uiLayer(el,true);
- [].forEach.call(el.querySelectorAll("[data-a]"),function(b){b.onclick=function(){close();if(b.getAttribute("data-a")==="use"){setSkin(sk);uiToast("Listo: ahora eres "+RUMBO.SKINS[sk].n)}}});
+ [].forEach.call(el.querySelectorAll("[data-a]"),function(b){b.onclick=function(){close();if(b.getAttribute("data-a")==="use"){sfx("traje");setSkin(sk);uiToast("Listo: ahora eres "+RUMBO.SKINS[sk].n)}}});
  setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60);
 }
 /* abrir el camino de lecciones de una carrera desde cualquier pestaña */
@@ -377,7 +381,7 @@ function renderAtlas(){
  var prev=null;try{prev=localStorage.getItem("vocatlas_clv");localStorage.setItem("vocatlas_clv",String(cl))}catch(e){}
  var up=prev!=null&&!quiet&&cl>+prev?cl-(+prev):0;
  function gain(){if(!up)return;var hd=v.querySelector(".bru-t");if(!hd)return;var g=document.createElement("span");g.className="at-gain";g.textContent="+"+up+" % desde tu última visita";hd.appendChild(g);
-  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".bru-cl"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("ok")}
+  if(typeof FX!=="undefined"){FX.burst(v.querySelector(".bru-cl"),["#2E9E62","#F6B53D","#FFFFFF"],18,.9);FX.buzz(12)}if(typeof sfx==="function")sfx("up")}
  if(RM()||quiet){if(quiet)arc.style.transition="none";fill();pct.innerHTML=cl+"<i>%</i>";if(!quiet)gain()}
  else{setTimeout(fill,260);setTimeout(function(){tween(900,function(t){pct.innerHTML=Math.round(cl*(1-Math.pow(1-t,3)))+"<i>%</i>"})},260);setTimeout(gain,1250)}
  var go=$("#atGo");if(go)go.onclick=function(){openCareer(go.getAttribute("data-id"))};
@@ -403,7 +407,7 @@ function openPassport(){
   return '<div class="stp-cell'+(nw?' is-new':'')+'" style="--k:'+(nw?k++:0)+'">'+stampHTML(c,on)+'<b>'+esc(shortName(c))+'</b><small>'+(on?"Ganado":pg.done+" de "+pg.total+" lecciones")+'</small></div>';
  }).join("")+'</div>';
  atSub("Pasaporte de sellos",h);
- if(fresh.length){fresh.forEach(function(id){S.stp[id]=1});save();if(!RM())setTimeout(function(){sfx("ok")},500)}
+ if(fresh.length){fresh.forEach(function(id){S.stp[id]=1});save();if(!RM())setTimeout(function(){sfx("stamp")},500)}
 }
 function openReport(){
  var cs=MC(),top=ranked(),cl=clarity(),done=0,tot=0;cs.forEach(function(c){var p=progOf(c.id);done+=p.done;tot+=p.total});

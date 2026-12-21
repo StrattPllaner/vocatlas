@@ -66,7 +66,7 @@ var CUENTA=(function(){
    [].forEach.call(el.querySelectorAll("[data-a]"),function(b){b.onclick=function(){var a=b.getAttribute("data-a");b.disabled=true;
     if(a==="x")return close();
     if(a==="ver")return verificar().then(function(){paint("Te lo mandamos. Ábrelo y luego toca «Ya lo verifiqué».")},function(e){paint(msg(e))});
-    if(a==="re")return cargaPremium().then(function(){if(premium()){close();uiToast("¡Premium activo!","love")}else paint(A.email&&!A.verif?"Tu correo todavía no está verificado.":"Este correo todavía no tiene Premium.")})}})}
+    if(a==="re")return cargaPremium().then(function(){if(premium()){close();if(typeof sfx==="function")sfx("premium");uiToast("¡Premium activo!","love")}else paint(A.email&&!A.verif?"Tu correo todavía no está verificado.":"Este correo todavía no tiene Premium.")})}})}
   paint()}
 
  /* ---- respaldo del avance ---- */

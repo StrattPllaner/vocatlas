@@ -63,7 +63,7 @@ function openSkin(k){
  var close=uiLayer(el,true),rb=el.querySelector(".rb");if(rb)wireRumbo(rb);
  [].forEach.call(el.querySelectorAll("[data-a]"),function(b){b.onclick=function(){
   var a=b.getAttribute("data-a");close();
-  if(a==="use"){setSkin(k);sfx("ok");skRefresh();uiToast("Listo: ahora eres "+skinName(k))}
+  if(a==="use"){setSkin(k);sfx("traje");skRefresh();uiToast("Listo: ahora eres "+skinName(k))}
   else if(a==="go"){if(PFSUB&&PFSUB._close)PFSUB._close();setTimeout(function(){openCareer(k)},RM()?0:320)}
   else if(a==="add"){if(PFSUB&&PFSUB._close)PFSUB._close();setTimeout(function(){openPicker("edit",c.area)},RM()?0:320)}
  }});
@@ -447,13 +447,13 @@ function ajBind(){var el=AJSUB;if(!el)return;var q=function(s){return el.querySe
  if(q("#ctOut"))q("#ctOut").onclick=CUENTA.confirmOut;
  if(q("#ctPrem"))q("#ctPrem").onclick=function(){CUENTA.paywall("Activa Premium")};
  q("#pfSnd").onclick=function(){sfxSet(!SFX.on);if(SFX.on)sfx("ok");ajRefresh()};
- each(el.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark())themeChanged();ajRefresh();if(curView==="yo")renderYo(true)}});
+ each(el.querySelectorAll("#yTema button"),function(b){b.onclick=function(){var was=TEMA.dark();TEMA.set(b.getAttribute("data-t"));if(was!==TEMA.dark()){sfx(was?"dia":"noche");themeChanged()}ajRefresh();if(curView==="yo")renderYo(true)}});
 }
 /* tus estados: el globo con dónde vives y dónde quieres estudiar, en una hoja */
 /* v135: «Mis lugares» abre el pasaporte directo en el mapa de pantalla completa (antes era una hoja con dos botones) */
 function openEdos(){if(typeof FL!=="undefined"&&typeof showFlow==="function"){FL.pasAt=1;showFlow("perfil",1,"edit");return}var el=document.createElement("div");el.className="ui-sheet pf-edsh";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","yEdoLab");
  el.innerHTML='<div class="grab"></div><h3 id="yEdoLab">Mis estados</h3>'+edoWidget("y","yEdoLab")+'<div class="acts"><button type="button" class="ui-btn is-block" data-a="x">Listo</button></div>';
  var close=uiLayer(el,true,function(){ajRefresh()});el.querySelector("[data-a]").onclick=close;
- bindEdo("y",function(id,go){toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
+ bindEdo("y",function(id,go){sfx(go||edoOk(id)?"guarda":"aviso");toast(go?"Guardado":(edoOk(id)?"Guardado: "+edoById(id).n:"Por ahora tenemos escuelas de Morelos y CDMX"))});
  setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 

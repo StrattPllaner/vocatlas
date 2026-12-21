@@ -35,7 +35,7 @@ var NAV=(function(){
   if(back()){armed=0;setGuard();return}
   /* en el mapa sin nada abierto: el primer atrás avisa; el segundo (antes de 2.5 s) sí sale */
   if(armed&&Date.now()-armed<2500){armed=0;history.back();return}
-  armed=Date.now();if(typeof uiToast==="function")uiToast("Toca atrás otra vez para salir","wave");setGuard();
+  armed=Date.now();if(typeof sfx==="function")sfx("aviso");if(typeof uiToast==="function")uiToast("Toca atrás otra vez para salir","wave");setGuard();
  });
  /* la guardia se pone con el primer toque: Chrome se salta las entradas que una página agrega sin que la toquen */
  function arm(){setGuard();window.removeEventListener("pointerdown",arm,true);window.removeEventListener("keydown",arm,true)}
