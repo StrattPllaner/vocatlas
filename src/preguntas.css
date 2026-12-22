@@ -199,3 +199,16 @@
 .rq-rb .rb.dangle .rk-handL{transform-box:view-box;translate:-1% 9%}
 .rq-rb .rb.dangle .rk-handL{translate:9% 5%}
 .rq-rb .rb.dangle .rk-legL,.rq-rb .rb.dangle .rk-legR{scale:.72}
+/* v165: extremidades propias de la pose sentada; las de pie se esconden */
+.rq-rb .rb.dangle .rk-legL,.rq-rb .rb.dangle .rk-legR,.rq-rb .rb.dangle .rk-handL,.rq-rb .rb.dangle .rk-handR,.rq-rb .rb.dangle .rk-shadow{display:none}
+.rq-limbs g{transform-box:view-box}
+.rq-legA{transform-origin:44px 76px;animation:rqKick 2.4s ease-in-out infinite;--kr:9deg}
+.rq-legB{transform-origin:56px 76px;animation:rqKick 2.4s ease-in-out -1.2s infinite;--kr:-9deg}
+.rq-armR{transform-origin:70px 64px;animation:rqExp 3.6s ease-in-out infinite}
+.rq-armL{transform-origin:30px 68px;animation:rqRest 4.4s ease-in-out infinite}
+.rb.rq-talk .rq-armR{animation:rqTalk .9s ease-in-out infinite}
+@keyframes rqExp{0%,100%{rotate:0deg}50%{rotate:-6deg}}
+@keyframes rqTalk{0%,100%{rotate:4deg}50%{rotate:-14deg}}
+@keyframes rqRest{0%,100%{rotate:0deg}50%{rotate:3deg}}
+.rq-rb .rb.dangle svg{translate:0 -2%;animation:rqSway 5.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rq-legA,.rq-legB,.rq-armR,.rq-armL,.rb.rq-talk .rq-armR{animation:none}}
