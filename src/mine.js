@@ -343,6 +343,8 @@ function renderAtlas(){
  }
  /* v152: lo que era la pestaña Probar (test de intereses, retos de cada carrera y cuántas llevas) */
  h+='<section class="at-pb at-in" id="atPb" style="--i:2"></section>';
+ /* v157: dudas de familia, miedos, dinero… con respuestas escritas (src/preguntas.js) */
+ h+='<button type="button" class="at-pq at-in" id="atPq" style="--i:2"><span class="at-pq-rb" aria-hidden="true">'+rumboEl("idle")+'</span><span class="at-pq-t"><b>Pregúntale a Rumbo</b><small>Tu familia, tus miedos, el examen, el dinero…</small></span>'+ico("next")+'</button>';
  h+='<div id="clRate"></div></div>';
  /* 3. columna derecha: las gráficas de lo que te late y tu brújula */
  h+='<div class="at-c2"><div id="clCharts"></div>';
@@ -372,6 +374,7 @@ function renderAtlas(){
  h+='<div class="at-more at-in" style="--i:6"><button type="button" class="at-tile" id="atPass">'+ico("flag")+'<b>Pasaporte</b><span>'+es+(es===1?" sello":" sellos")+'</span></button><button type="button" class="at-tile" id="atRep">'+ico("book")+'<b>Informe</b><span>Para guardar o enseñar</span></button></div>';
  v.innerHTML=h+'</div>';
  var pbx=$("#atPb");if(pbx)try{renderProbar(pbx)}catch(e){}
+ var pq=$("#atPq");if(pq)pq.onclick=function(){if(typeof openPreguntas==="function")openPreguntas()};
  var er=v.querySelector(".at-empty .rb");if(er)wireRumbo(er);
  /* el anillo y las barras se llenan al abrir */
  var arc=$("#atArc"),pct=$("#atPct");
