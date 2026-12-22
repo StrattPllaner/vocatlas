@@ -6709,6 +6709,23 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .rq-rb .rb.dangle .rk-face,.rq-rb .rb.dangle .rk-brows{translate:-3% .4%}
 .rq-rb .rb.dangle .rk-hat{translate:-1.2% 0}
 @keyframes rqRest{0%,100%{rotate:38deg}50%{rotate:34deg}}
+/* v167: la cara y el gorro siguen el giro de la cabeza; las piernas las mueve el script (sin animación CSS) */
+.rq-rb .rb.dangle .rk-face,.rq-rb .rb.dangle .rk-brows{transform-box:view-box;transform-origin:47px 60px;translate:-3.2% .4%;scale:.88 1}
+.rq-rb .rb.dangle .rk-hat{transform-box:view-box;transform-origin:50px 40px;translate:-1.4% 0;scale:.93 1}
+.rq-rb .rb.dangle .rk-gog{transform-box:view-box;translate:-1.6% 0}
+.rq-rb .rb.dangle .rk-arrow{transform-box:view-box;translate:-1% 0}
+.rq-rb .rb.dangle .rk-flapL{transform-box:view-box;translate:1.6% 0}
+.rq-legA,.rq-legB{animation:none}
+/* solo la última burbuja de Rumbo tiene piquito: sale de él */
+.rq-stage .rq-m.is-r::before{display:none}
+.rq-stage .rq-log>.rq-m.is-r:last-child::before{display:block}
+@media (max-width:600px){
+ /* en celular las burbujas van arriba, a lo ancho, y la última apunta hacia Rumbo, que queda abajo a la izquierda */
+ .rq-rb{--rbw:150px;left:-2px}
+ .rq-stage .rq-log{bottom:122px;padding:50px 10px 14px 10px;--rbw-l:0px}
+ .rq-stage .rq-log>.rq-m.is-r:last-child::before{left:30px;bottom:-11px;width:20px;height:13px;clip-path:polygon(0 0,100% 0,8% 100%)}
+ .rq-stage .rq-m.is-r{border-bottom-left-radius:20px}
+}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -6843,6 +6860,6 @@ img.sy-sp.sy-off{animation-play-state:paused}
 <div id="iris" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
-<script src="app/vocatlas.940423e9cc.js"></script>
+<script src="app/vocatlas.49d8960e3f.js"></script>
 </body>
 </html>
