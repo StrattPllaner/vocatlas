@@ -6732,6 +6732,14 @@ img.sy-sp.sy-off{animation-play-state:paused}
 /* v169: Rumbo de frente (el giro de tres cuartos descuadraba el gorro y la cara) */
 .rq-rb .rb.dangle .rk-face,.rq-rb .rb.dangle .rk-brows,.rq-rb .rb.dangle .rk-hat,.rq-rb .rb.dangle .rk-gog,.rq-rb .rb.dangle .rk-arrow,.rq-rb .rb.dangle .rk-flapL{translate:none;scale:none}
 @media (max-width:600px){.rq-stage .rq-log{bottom:205px}}
+
+/* v174: sentado con sus propios tenis y guantes (los mismos de toda la app), sin tubitos */
+.rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR,.rq-rb .rb.dangle.rq-own .rk-handL,.rq-rb .rb.dangle.rq-own .rk-handR{display:inline;animation:none}
+.rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR{transform-box:view-box;scale:.82;translate:0 7%}
+.rq-rb .rb.dangle.rq-own .rk-legL{transform-origin:44px 80px;translate:-1.5% 3.5%;--kr:9deg;animation:rqKick 2.6s ease-in-out infinite}
+.rq-rb .rb.dangle.rq-own .rk-legR{transform-origin:56px 80px;translate:1.5% 3.5%;--kr:-9deg;animation:rqKick 2.6s ease-in-out -1.3s infinite}
+@media (prefers-reduced-motion:reduce){.rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR{animation:none}}
+.rq-rb .rb.dangle.rq-own .rk-handL,.rq-rb .rb.dangle.rq-own .rk-handR,.rq-rb .rb.dangle.rq-own .rk-handL>g,.rq-rb .rb.dangle.rq-own .rk-handR>g{translate:none;scale:none;transform-origin:0 0}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -6866,6 +6874,6 @@ img.sy-sp.sy-off{animation-play-state:paused}
 <div id="iris" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
-<script src="app/vocatlas.f2d70a1cb5.js"></script>
+<script src="app/vocatlas.71c52219c1.js"></script>
 </body>
 </html>

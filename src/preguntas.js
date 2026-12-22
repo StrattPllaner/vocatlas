@@ -288,6 +288,7 @@ function rqLimbs(rb){if(!rb)return;var svg=rb.querySelector("svg"),B=svg&&svg.qu
  /* piernas cortitas y gorditas que cuelgan por delante del cojín (no llegan al piso) */
  var lg=mk("rq-lg",'<g class="rq-legA">'+tube("","M44 79.4Q42.4 84 41.2 88",3.8)+'<g transform="translate(41.4 90.2) rotate(4) scale(.7)">'+rqShoe(1)+'</g></g>'+
   '<g class="rq-legB">'+tube("","M56.2 79.4Q57.8 84 59 88",3.8)+'<g transform="translate(61.4 90.4) rotate(-3) scale(.7)">'+rqShoe(1)+'</g></g>');
+ var own=true;if(own){var root0=B.parentNode;root0.insertBefore(pb,root0.firstChild);root0.insertBefore(pf,B.nextSibling);["rk-legL","rk-legR"].forEach(function(c){var e=svg.querySelector("."+c);if(e)root0.appendChild(e)});rb.setAttribute("data-idle","nod,sway,compass,wave,nod");rb.classList.add("rq-own");return}
  var ar=mk("rq-ar",tube("rq-pR","",2)+'<g class="rq-gR">'+rqGlove()+'</g>'+tube("rq-pL","",2)+'<g class="rq-gL">'+rqGlove()+'</g>');
  var root=B.parentNode;root.insertBefore(pb,root.firstChild);B.insertBefore(ar,B.firstChild);root.insertBefore(pf,B.nextSibling);root.insertBefore(lg,pf.nextSibling);
  rb.setAttribute("data-idle","nod,sway,compass,nod");
