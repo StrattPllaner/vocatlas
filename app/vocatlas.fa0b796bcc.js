@@ -12119,20 +12119,28 @@ function rqBubble(m){
  return '<div class="rq-m is-r">'+h+'</div>'}
 function renderRumbo(){
  var v=$("#v-rumbo");if(!v)return;var L=rqLoad();if(!L.length){L.push({w:"r",k:"hola"});rqKeep()}
+ /* v162: la plática pasa en el cuarto de Rumbo: él sentado a la izquierda y sus burbujas salen hacia él; las tuyas, a la derecha */
+ var FLC=["#7FB8A4","#5E9FC4","#A9C98B","#E7B65C","#7FB8A4","#5E9FC4","#A9C98B","#E7B65C","#7FB8A4","#5E9FC4","#A9C98B"];
+ var bunt='<svg class="rq-bunt" viewBox="0 0 1200 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-10 4Q600 40 1210 4" fill="none" stroke="rgba(20,50,63,.3)" stroke-width="1.4"/>'+
+  Array.apply(null,Array(30)).map(function(_,i){var x=20+i*40,c=FLC[i%FLC.length],y=4+36*(1-Math.pow((x-600)/610,2))*.92;return '<path class="rq-fl" style="--k:'+i+'" d="M'+(x-12)+' '+(y-1).toFixed(1)+'L'+(x+12)+' '+(y-1).toFixed(1)+'L'+x+' '+(y+20).toFixed(1)+'Z" fill="'+c+'"/>'}).join("")+'</svg>';
  v.innerHTML='<div class="rq">'+
   '<header class="rq-h"><span class="rq-av" aria-hidden="true">'+rumboEl("idle")+'</span><div class="rq-ht"><h2>Rumbo</h2><small>Escrito por personas, sin IA</small></div>'+
    '<button type="button" class="rq-hb" id="rqTemas">'+ico("book")+'<span>Temas</span></button><button type="button" class="rq-hb is-ic" id="rqNew" aria-label="Empezar otra plática">'+ico("refresh")+'</button></header>'+
-  '<div class="rq-log" id="rqLog" aria-live="polite">'+L.map(rqBubble).join("")+'</div>'+
-  '<div class="rq-dock"><div class="rq-sug" id="rqSug"></div>'+
-   '<form class="rq-in" id="rqF" autocomplete="off"><input id="rqQ" type="text" maxlength="300" enterkeyhint="send" aria-label="Escribe tu pregunta" placeholder="Pregúntale algo a Rumbo…"><button type="submit" aria-label="Enviar" id="rqSend" disabled>'+ico("next")+'</button></form>'+
-   '<p class="rq-aviso">Las decisiones importantes platícalas también con tu orientador.</p></div></div>';
+  '<div class="rq-stage">'+
+   '<div class="rq-wall" aria-hidden="true">'+bunt+(S.nick?'<b class="rq-nick">'+esc(S.nick)+'</b>':'')+'<span class="rq-winw"><i></i></span><span class="rq-ward"><i></i><i></i></span><span class="rq-port"><i></i></span><span class="rq-shelf"><i></i><i></i><i></i></span><span class="rq-plant"></span></div>'+
+   '<div class="rq-floor" aria-hidden="true"><i class="rq-rug"></i></div>'+
+   '<div class="rq-scene"><div class="rq-rb" aria-hidden="true"><i class="rq-pouf"></i>'+rumboEl("sit")+'</div>'+
+    '<div class="rq-log" id="rqLog" aria-live="polite">'+L.map(rqBubble).join("")+'</div></div>'+
+   '<div class="rq-dock"><div class="rq-sug" id="rqSug"></div>'+
+    '<form class="rq-in" id="rqF" autocomplete="off"><input id="rqQ" type="text" maxlength="300" enterkeyhint="send" aria-label="Escribe tu pregunta" placeholder="Pregúntale algo a Rumbo…"><button type="submit" aria-label="Enviar" id="rqSend" disabled>'+ico("next")+'</button></form>'+
+    '<p class="rq-aviso">Las decisiones importantes platícalas también con tu orientador.</p></div></div></div>';
  var log=v.querySelector("#rqLog"),Q=v.querySelector("#rqQ"),SB=v.querySelector("#rqSend");
  function sug(){var el=v.querySelector("#rqSug");el.innerHTML=rqSug().map(function(i){return '<button type="button" class="rq-chip" data-i="'+i+'">'+esc(PQ[i].q)+'</button>'}).join("")}
  function down(sm){requestAnimationFrame(function(){log.scrollTo({top:log.scrollHeight,behavior:sm&&!RM()?"smooth":"auto"})})}
  function add(m,keep){if(keep!==false){L.push(m);rqKeep()}log.insertAdjacentHTML("beforeend",rqBubble(m));var e=log.lastElementChild;if(e&&!RM())e.classList.add("is-in");down(true);return e}
  function say(ms,keep){/* Rumbo «escribe» un momento antes de contestar */
   RQ.busy=true;var t=document.createElement("div");t.className="rq-m is-r rq-typing";t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);down(true);
-  var rb=v.querySelector(".rq-av .rb");if(rb)mood(rb,"think");
+  var rb=v.querySelector(".rq-rb .rb");if(rb)mood(rb,"think");
   setTimeout(function(){t.remove();ms.forEach(function(m){add(m,keep)});RQ.busy=false;sfx("note");if(rb)mood(rb,ms[0].k==="crisis"?"idle":"happy","jump");sug()},RM()?0:520+Math.random()*300)}
  function ask(i){if(RQ.busy)return;add({w:"u",t:PQ[i].q});say([{w:"r",i:i}])}
  function send(t){t=t.trim();if(!t||RQ.busy)return;var nt=pqN(t);Q.value="";SB.disabled=true;
@@ -12154,7 +12162,7 @@ function renderRumbo(){
   else if(b.hasAttribute("data-cat")){if(RQ.busy)return;var c=b.getAttribute("data-cat"),cn=PQ_CATS.filter(function(x){return x[0]===c})[0];add({w:"u",t:cn[1]});say([{w:"r",k:"tema",c:c}])}
   else if(b.hasAttribute("data-g")){var g=PQ_GO[b.getAttribute("data-g")];if(g)g[1]()}
   else if(b.hasAttribute("data-car"))openTest(b.getAttribute("data-car"));
-  else if(b.hasAttribute("data-egg")){if(S.skin!=="clasico"&&typeof setSkin==="function"){setSkin("clasico");sfx("traje");uiToast("Listo: ahora eres Rumbo Clásico");b.innerHTML="Ver mi armario"+ico("next");var rb=v.querySelector(".rq-av .rb");if(rb)mood(rb,"joy","jump")}else if(typeof openSkins==="function")openSkins()}
+  else if(b.hasAttribute("data-egg")){if(S.skin!=="clasico"&&typeof setSkin==="function"){setSkin("clasico");sfx("traje");uiToast("Listo: ahora eres Rumbo Clásico");b.innerHTML="Ver mi armario"+ico("next");var rb=v.querySelector(".rq-rb .rb");if(rb)mood(rb,"joy","jump")}else if(typeof openSkins==="function")openSkins()}
   else if(b.hasAttribute("data-save")){var m=null;for(var k=L.length-1;k>=0;k--)if(L[k].k==="nada"&&!L[k].done){m=L[k];break}if(!m)return;
    var yes=b.getAttribute("data-save")==="1";m.done=yes?1:2;if(yes){S.dudas=(S.dudas||[]).concat([{t:Date.now(),q:m.q}]).slice(-30);save();sfx("guarda")}
    delete m.q;rqKeep();var box=b.closest(".rq-m");if(box)box.outerHTML=rqBubble(m)}});
@@ -12165,7 +12173,7 @@ function renderRumbo(){
  v.querySelector("#rqTemas").onclick=function(){
   var el=atSub("Todas las dudas",PQ_CATS.map(function(c){return '<section class="rq-all"><h3>'+ico(PQ_ICO[c[0]]||"info")+esc(c[1])+'</h3>'+PQ.map(function(p,i){return p.c===c[0]?'<button type="button" class="rq-opt" data-i="'+i+'">'+esc(p.q)+'</button>':''}).join("")+'</section>'}).join(""),"rq-sub");
   el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;var x=el.querySelector(".at-x");if(x)x.click();var i=+b.getAttribute("data-i");setTimeout(function(){ask(i)},RM()?0:320)})};
- var rb=v.querySelector(".rq-av .rb");if(rb)wireRumbo(rb);
+ var rb=v.querySelector(".rq-rb .rb");if(rb)wireRumbo(rb);
  sug();down(false);
 }
 /* lo de antes abría una subpantalla; ahora todo lleva a la pestaña */
@@ -12714,7 +12722,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="51c6c95d72",last=0;if(base.charAt(0)==="_")base=null;
+ var base="bf5e568f54",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
