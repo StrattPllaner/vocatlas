@@ -3859,7 +3859,7 @@ var RUMBO=(function(){
       del lado que corresponde), la cara pintada se va con el disco y a media vuelta se ve la tapa de atrás; el gorro es
       un domo y se angosta menos, con las gafas corriéndose por su frente; manos y botas giran alrededor del cuerpo y la
       que queda atrás se esconde detrás de él. */
-   var TA=rm?null:st.turnA,tc=1,ts=0,bw=1;if(TA!=null&&g.rim){tc=Math.cos(TA);ts=Math.sin(TA);bw=.2+.8*Math.abs(tc);B.sx*=bw}st.tc=tc;st.ts=ts;st.bw=bw;
+   var yw=wr&&wr.getAttribute("data-yaw"),TA=rm?(yw?+yw:null):st.turnA!=null?st.turnA:yw?+yw:null,tc=1,ts=0,bw=1;if(TA!=null&&g.rim){tc=Math.cos(TA);ts=Math.sin(TA);bw=.2+.8*Math.abs(tc);B.sx*=bw}st.tc=tc;st.ts=ts;st.bw=bw;
    if(g.rim){var rx=f(7*ts/bw);if(st.rimX!==rx){st.rimX=rx;T(g.rim,{x:+rx})}var fo=f(cl(tc*5,0,1));if(st.faceO!==fo){st.faceO=fo;if(g.face)g.face.style.opacity=fo;if(g.brows&&!st.browAuto)g.brows.style.opacity=fo;if(g.back)g.back.style.opacity=f(cl(-tc*5,0,1))}}
    /* brazos con resorte (pequeño rebote al llegar) */
    /* brazos (modelos con brazo): en reposo un poco abiertos y con el codo suelto; respiran con el cuerpo, cada uno a su ritmo */
@@ -12200,18 +12200,23 @@ function rqShoe(side){/* tenis de tres cuartos con la punta hacia afuera; side -
   '<path d="M-2.6 -3.2L1.6 -.4M1.6 -3.6L-2.2 -1M.8 -4.6L4.4 -2M3.8 -5L1 -2.6" stroke="#fff" stroke-width="1.05" stroke-linecap="round"/>'+
   '<ellipse cx="-6.2" cy="-.4" rx="1.8" ry=".9" fill="#fff" opacity=".35"/></g>'}
 function rqLimbs(rb){if(!rb)return;var svg=rb.querySelector("svg"),B=svg&&svg.querySelector(".rk-body");if(!B||svg.querySelector(".rq-limbs"))return;
- var tube=function(d,w){return '<path d="'+d+'" stroke="'+RQ_INK+'" stroke-width="'+(w+1.6)+'" fill="none" stroke-linecap="round"/><path d="'+d+'" stroke="#6B4429" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'};
- var NS="http://www.w3.org/2000/svg",back=document.createElementNS(NS,"g"),front=document.createElementNS(NS,"g");
- back.setAttribute("class","rq-limbs");front.setAttribute("class","rq-limbs rq-front");
- /* detrás del cuerpo: los brazos salen del canto y las piernas de abajo */
- back.innerHTML='<g class="rq-legA">'+tube("M44.5 74C43 82 40.6 86.6 37.6 90.4",3.6)+'<g transform="translate(36 91.6) rotate(-6) scale(.84)">'+rqShoe(-1)+'</g></g>'+
-  '<g class="rq-legB">'+tube("M55.5 74C57 82 59.4 86.6 62.4 90.4",3.6)+'<g transform="translate(64 91.6) rotate(6) scale(.84)">'+rqShoe(1)+'</g></g>'+
-  '<g class="rq-armL">'+tube("M30 68Q24 73 21.4 79.4",2.6)+'</g><g class="rq-armR">'+tube("M70 64Q77 62 82 55.6",2.6)+'</g>';
- /* delante: los guantes (la izquierda apoyada en el puf, la derecha abierta explicando) */
- front.innerHTML='<g class="rq-armL"><g transform="translate(20.6 81.6) rotate(-128) scale(.78)">'+rqGlove()+'</g></g>'+
-  '<g class="rq-armR"><g transform="translate(83.4 52.6) rotate(28) scale(.8)">'+rqGlove()+'</g></g>';
- B.insertBefore(back,B.firstChild);B.appendChild(front);
- rb.setAttribute("data-idle","look,nod,look,compass")}
+ var I=RQ_INK,tube=function(d,w){return '<path d="'+d+'" stroke="'+I+'" stroke-width="'+(w+1.4)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" stroke="#6B4429" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'};
+ /* brazo con articulaciones, dibujado hacia abajo desde el hombro (0,0): brazo, codo, antebrazo, muñeca y el guante pegado a ella */
+ var arm=function(cls,x,y,a1,a2,a3){return '<g transform="translate('+x+' '+y+')"><g class="'+cls+'-s" style="rotate:'+a1+'deg">'+tube("M0 0L0 6.2",1.9)+
+  '<g class="'+cls+'-e" style="rotate:'+a2+'deg">'+tube("M0 6.2L0 12",1.9)+'<g transform="translate(0 12) rotate('+(180+a3)+') scale(.5) translate(0 -6.4)">'+rqGlove()+'</g></g></g></g>'};
+ var NS="http://www.w3.org/2000/svg",mk=function(c,h){var g=document.createElementNS(NS,"g");g.setAttribute("class","rq-limbs "+c);g.innerHTML=h;return g};
+ var S='stroke="'+I+'" stroke-width="1.1" stroke-linejoin="round"';
+ /* el puf, dentro del dibujo: atrás la parte de arriba; adelante el cojín que se le sube alrededor (por eso se ve hundido) */
+ var pb=mk("rq-pb",'<ellipse cx="50" cy="94.6" rx="38" ry="3.6" fill="#14323F" opacity=".13"/><path d="M15 80V87Q50 98 85 87V80Z" fill="#D5B887" '+S+'/><ellipse cx="50" cy="80" rx="35" ry="7.6" fill="#EBD5AE" '+S+'/>');
+ var pf=mk("rq-pf",'<path d="M15 80C25 75.6 37 79.4 50 79.8C63 79.4 75 75.6 85 80V87Q50 98 15 87Z" fill="#EBD5AE"/><path d="M15 80Q50 95.2 85 80V87Q50 98 15 87Z" fill="#D5B887" '+S+'/>'+
+  '<path d="M15 80C25 75.6 37 79.4 50 79.8C63 79.4 75 75.6 85 80" fill="none" '+S+'/><path d="M22 88.6Q50 96.4 78 88.6" fill="none" stroke="#C4A574" stroke-width="1" stroke-dasharray="2 1.6"/>');
+ /* piernas: salen de debajo del cuerpo, pasan sobre el borde del cojín y los tenis apuntan hacia donde mira */
+ var lg=mk("rq-lg",'<g class="rq-legA">'+tube("M44.6 78Q42.4 83 41.8 86L40.8 91.4",2.8)+'<g transform="translate(42.4 93.2) rotate(4) scale(.7)">'+rqShoe(1)+'</g></g>'+
+  '<g class="rq-legB">'+tube("M56 78Q58.4 82.6 59.4 85.4L60.6 90.6",2.8)+'<g transform="translate(62.4 92.4) rotate(-4) scale(.7)">'+rqShoe(1)+'</g></g>');
+ /* brazos detrás del cuerpo: el izquierdo baja y apoya la mano en el puf; el derecho dobla el codo y sube la mano abierta */
+ var ar=mk("rq-ar",arm("rq-aR",71.2,63.6,-62,-96,-8)),al=mk("rq-al",arm("rq-aL",28.8,69.4,38,-8,-10));
+ var root=B.parentNode;root.insertBefore(pb,root.firstChild);B.insertBefore(ar,B.firstChild);root.insertBefore(pf,B.nextSibling);root.insertBefore(lg,pf.nextSibling);root.insertBefore(al,lg.nextSibling);
+ rb.setAttribute("data-idle","look,nod,look,compass");rb.setAttribute("data-yaw","-.5")}
 function renderRumbo(){
  var v=$("#v-rumbo");if(!v)return;var L=rqLoad();if(!L.length){L.push({w:"r",k:"hola"});rqKeep()}
  /* v163: la plática pasa en el cuarto de Rumbo (dibujado completo en rqRoom) y él sentado en su puf, con las piernas colgando */
@@ -12220,7 +12225,7 @@ function renderRumbo(){
    '<button type="button" class="rq-hb" id="rqTemas">'+ico("book")+'<span>Temas</span></button><button type="button" class="rq-hb is-ic" id="rqNew" aria-label="Empezar otra plática">'+ico("refresh")+'</button></header>'+
   '<div class="rq-stage">'+
    rqRoom(S.nick)+
-   '<div class="rq-scene"><div class="rq-rb" aria-hidden="true">'+RQ_POUF+rumboEl("dangle")+'</div>'+
+   '<div class="rq-scene"><div class="rq-rb" aria-hidden="true">'+rumboEl("dangle")+'</div>'+
     '<div class="rq-log" id="rqLog" aria-live="polite">'+L.map(rqBubble).join("")+'</div></div>'+
    '<div class="rq-dock"><div class="rq-sug" id="rqSug"></div>'+
     '<form class="rq-in" id="rqF" autocomplete="off"><input id="rqQ" type="text" maxlength="300" enterkeyhint="send" aria-label="Escribe tu pregunta" placeholder="Pregúntale algo a Rumbo…"><button type="submit" aria-label="Enviar" id="rqSend" disabled>'+ico("next")+'</button></form>'+
@@ -12813,7 +12818,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="e46d278b11",last=0;if(base.charAt(0)==="_")base=null;
+ var base="2a0bbfe487",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}

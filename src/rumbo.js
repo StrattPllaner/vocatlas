@@ -918,7 +918,7 @@ var RUMBO=(function(){
       del lado que corresponde), la cara pintada se va con el disco y a media vuelta se ve la tapa de atrás; el gorro es
       un domo y se angosta menos, con las gafas corriéndose por su frente; manos y botas giran alrededor del cuerpo y la
       que queda atrás se esconde detrás de él. */
-   var TA=rm?null:st.turnA,tc=1,ts=0,bw=1;if(TA!=null&&g.rim){tc=Math.cos(TA);ts=Math.sin(TA);bw=.2+.8*Math.abs(tc);B.sx*=bw}st.tc=tc;st.ts=ts;st.bw=bw;
+   var yw=wr&&wr.getAttribute("data-yaw"),TA=rm?(yw?+yw:null):st.turnA!=null?st.turnA:yw?+yw:null,tc=1,ts=0,bw=1;if(TA!=null&&g.rim){tc=Math.cos(TA);ts=Math.sin(TA);bw=.2+.8*Math.abs(tc);B.sx*=bw}st.tc=tc;st.ts=ts;st.bw=bw;
    if(g.rim){var rx=f(7*ts/bw);if(st.rimX!==rx){st.rimX=rx;T(g.rim,{x:+rx})}var fo=f(cl(tc*5,0,1));if(st.faceO!==fo){st.faceO=fo;if(g.face)g.face.style.opacity=fo;if(g.brows&&!st.browAuto)g.brows.style.opacity=fo;if(g.back)g.back.style.opacity=f(cl(-tc*5,0,1))}}
    /* brazos con resorte (pequeño rebote al llegar) */
    /* brazos (modelos con brazo): en reposo un poco abiertos y con el codo suelto; respiran con el cuerpo, cada uno a su ritmo */

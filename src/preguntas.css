@@ -212,3 +212,26 @@
 @keyframes rqRest{0%,100%{rotate:0deg}50%{rotate:3deg}}
 .rq-rb .rb.dangle svg{translate:0 -2%;animation:rqSway 5.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.rq-legA,.rq-legB,.rq-armR,.rq-armL,.rb.rq-talk .rq-armR{animation:none}}
+/* v166: tres cuartos (la cara se corre hacia donde mira), hundido en su puf, brazos cortos con codo */
+.rq-pouf{display:none}
+.rq-rb{--rbw:clamp(160px,34%,440px)}
+.rq-rb .rb.dangle svg{translate:0 -6%}
+.rq-rb .rb.dangle .rk-face,.rq-rb .rb.dangle .rk-brows{translate:3.4% .4%}
+.rq-rb .rb.dangle .rk-hat{translate:1.4% 0}
+.rq-limbs g{transform-box:view-box}
+.rq-legA{transform-origin:44.6px 77px;animation:rqKick 2.4s ease-in-out infinite;--kr:7deg}
+.rq-legB{transform-origin:56px 77px;animation:rqKick 2.4s ease-in-out -1.2s infinite;--kr:-7deg}
+.rq-armR,.rq-armL{animation:none}
+.rq-aR-e{transform-origin:0 6.2px;animation:rqElb 3.4s ease-in-out infinite}
+.rq-aL-s{transform-origin:0 0;animation:rqRest 4.6s ease-in-out infinite}
+.rb.rq-talk .rq-aR-e{animation:rqElbT .8s ease-in-out infinite}
+.rb.rq-talk .rq-aR-s{transform-origin:0 0;animation:rqShT 1.6s ease-in-out infinite}
+@keyframes rqElb{0%,100%{rotate:-96deg}50%{rotate:-86deg}}
+@keyframes rqElbT{0%,100%{rotate:-104deg}50%{rotate:-78deg}}
+@keyframes rqShT{0%,100%{rotate:-62deg}50%{rotate:-54deg}}
+@keyframes rqRest{0%,100%{rotate:52deg}50%{rotate:48deg}}
+@media (prefers-reduced-motion:reduce){.rq-aR-e,.rq-aL-s,.rb.rq-talk .rq-aR-e,.rb.rq-talk .rq-aR-s{animation:none}}
+.rq-rb .rb.dangle svg{translate:0 -3%}
+.rq-rb .rb.dangle .rk-face,.rq-rb .rb.dangle .rk-brows{translate:-3% .4%}
+.rq-rb .rb.dangle .rk-hat{translate:-1.2% 0}
+@keyframes rqRest{0%,100%{rotate:38deg}50%{rotate:34deg}}
