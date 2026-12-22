@@ -239,12 +239,24 @@ function rqRoom(nick){
   plant(60,760,2.6)+'<path d="M18 750H104L94 846H28Z" fill="#C77D4F"/><rect x="12" y="742" width="98" height="16" rx="5" fill="#B36C40"/>'+
   '</svg>'}
 var RQ_POUF='<svg class="rq-pouf" viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="100" rx="96" ry="10" fill="#14323F" opacity=".14"/><path d="M14 40C14 22 186 22 186 40V78C186 104 14 104 14 78Z" fill="#D8BC8E"/><path d="M14 56C40 70 160 70 186 56" stroke="#C4A574" stroke-width="3" fill="none"/><ellipse cx="100" cy="38" rx="86" ry="18" fill="#EBD5AE"/><circle cx="100" cy="38" r="4" fill="#C4A574"/><path d="M40 34Q70 46 100 38Q130 30 160 42" stroke="#D9BF92" stroke-width="2.4" fill="none"/></svg>';
-/* piernas que cuelgan del puf hacia el frente (solo en la plática): dos tubos cafés del cuerpo a cada tenis */
-function rqLegs(rb){if(!rb)return;var svg=rb.querySelector("svg"),L=svg&&svg.querySelector(".rk-legL");if(!L||svg.querySelector(".rq-leg"))return;
- var NS="http://www.w3.org/2000/svg",g=document.createElementNS(NS,"g");g.setAttribute("class","rq-leg");
- g.innerHTML='<path d="M42 77C40.5 83 38.5 87 37.4 92" stroke="#4A2C1A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 77C40.5 83 38.5 87 37.4 92" stroke="#6B4429" stroke-width="3.2" fill="none" stroke-linecap="round"/>'+
-  '<path d="M58 77C59.5 83 61.5 87 62.6 92" stroke="#4A2C1A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M58 77C59.5 83 61.5 87 62.6 92" stroke="#6B4429" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
- L.parentNode.insertBefore(g,L);rb.setAttribute("data-pose-r","explica")}
+/* v164: Rumbo sentado en la plática: piernitas cortas que se balancean colgando del puf y brazos delgados que salen
+   del canto de la brújula hasta cada guante. Los guantes los mueve el motor de Rumbo; los brazos los siguen en cada cuadro
+   (leen dónde quedó la muñeca y trazan una curva con codo desde el hombro). */
+function rqLegs(rb){if(!rb)return;var svg=rb.querySelector("svg"),L=svg&&svg.querySelector(".rk-legL"),B=svg&&svg.querySelector(".rk-body");if(!L||!B||svg.querySelector(".rq-leg"))return;
+ var NS="http://www.w3.org/2000/svg",mk=function(c,h){var g=document.createElementNS(NS,"g");g.setAttribute("class",c);g.innerHTML=h;return g};
+ var tube=function(cl,d,w){return '<path class="'+cl+'" d="'+d+'" stroke="#3E2414" stroke-width="'+(w+1.6)+'" fill="none" stroke-linecap="round"/><path class="'+cl+'" d="'+d+'" stroke="#6B4429" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'};
+ L.insertBefore(mk("rq-leg",tube("","M43.6 66C43.2 74 42.2 80.6 41.6 86",3.6)),L.firstChild);
+ var R=svg.querySelector(".rk-legR");if(R)R.insertBefore(mk("rq-leg",tube("","M56.4 66C56.8 74 57.8 80.6 58.4 86",3.6)),R.firstChild);
+ var A=mk("rq-arms",tube("rq-aL","M30 66Q22 70 15 70",2.2)+tube("rq-aR","M70 66Q78 64 86 60",2.2));B.parentNode.insertBefore(A,B);
+ rb.setAttribute("data-pose-r","explica");
+ var hs=[["rk-handL",30,66,-1],["rk-handR",70,66,1]].map(function(h){var g=svg.querySelector("."+h[0]);return g&&{g:g,px:+g.getAttribute("data-px"),py:+g.getAttribute("data-py"),sx:h[1],sy:h[2],sd:h[3],p:A.querySelectorAll(h[3]<0?".rq-aL":".rq-aR")}}).filter(Boolean);
+ (function tick(){if(!rb.isConnected)return;
+  var M=svg.getScreenCTM();if(M&&svg.getBoundingClientRect().width){M=M.inverse();hs.forEach(function(h){
+   /* dónde quedó el guante en pantalla, pasado a coordenadas del dibujo; el brazo termina en su centro (el guante lo tapa) */
+   var r=h.g.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.62,x=M.a*cx+M.c*cy+M.e,y=M.b*cx+M.d*cy+M.f;
+   var mx=(h.sx+x)/2+h.sd*2.6,my=(h.sy+y)/2+3.6,d="M"+h.sx+" "+h.sy+"Q"+mx.toFixed(2)+" "+my.toFixed(2)+" "+x.toFixed(2)+" "+y.toFixed(2);
+   for(var i=0;i<h.p.length;i++)h.p[i].setAttribute("d",d)})}
+  requestAnimationFrame(tick)})()}
 function renderRumbo(){
  var v=$("#v-rumbo");if(!v)return;var L=rqLoad();if(!L.length){L.push({w:"r",k:"hola"});rqKeep()}
  /* v163: la plática pasa en el cuarto de Rumbo (dibujado completo en rqRoom) y él sentado en su puf, con las piernas colgando */
@@ -265,7 +277,7 @@ function renderRumbo(){
  function say(ms,keep){/* Rumbo «escribe» un momento antes de contestar */
   RQ.busy=true;var t=document.createElement("div");t.className="rq-m is-r rq-typing";t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);down(true);
   var rb=v.querySelector(".rq-rb .rb");if(rb)mood(rb,"think");
-  setTimeout(function(){t.remove();ms.forEach(function(m){add(m,keep)});RQ.busy=false;sfx("note");if(rb)mood(rb,ms[0].k==="crisis"?"idle":"happy","jump");sug()},RM()?0:520+Math.random()*300)}
+  setTimeout(function(){t.remove();ms.forEach(function(m){add(m,keep)});RQ.busy=false;sfx("note");if(rb)mood(rb,ms[0].k==="crisis"?"idle":"talk",ms[0].k==="crisis"?null:"tilt");if(rb&&ms[0].k!=="crisis")setTimeout(function(){if(rb.isConnected)mood(rb,"happy")},2600);sug()},RM()?0:520+Math.random()*300)}
  function ask(i){if(RQ.busy)return;add({w:"u",t:PQ[i].q});say([{w:"r",i:i}])}
  function send(t){t=t.trim();if(!t||RQ.busy)return;var nt=pqN(t);Q.value="";SB.disabled=true;
   if(PQ_CRISIS.test(nt)){add({w:"u",t:t},false);say([{w:"r",k:"crisis"}],false);return}

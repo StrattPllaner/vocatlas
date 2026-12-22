@@ -184,3 +184,18 @@
 @media (prefers-color-scheme:dark){.rq-room{filter:brightness(.5) saturate(.75)}.rq-stage{background:#2a2a2a}}
 .rq-rb .rb.dangle .rk-legL{translate:-4.5% 3%}
 .rq-rb .rb.dangle .rk-legR{translate:4.5% 3%}
+/* v164: piernas cortas con tenis chicos que se balancean; guantes un poco más chicos; un vaivén suave del cuerpo */
+.rq-rb .rb.dangle .rk-legL,.rq-rb .rb.dangle .rk-legR{transform-box:view-box;translate:0 0;scale:.74;animation:rqKick 2.6s ease-in-out infinite}
+.rq-rb .rb.dangle .rk-legL{transform-origin:43px 75px;--kr:7deg}
+.rq-rb .rb.dangle .rk-legR{transform-origin:57px 75px;--kr:-7deg;animation-delay:-1.3s}
+@keyframes rqKick{0%,100%{rotate:0deg}50%{rotate:var(--kr)}}
+.rq-rb .rb.dangle .rk-handL>g,.rq-rb .rb.dangle .rk-handR>g{transform-box:view-box;scale:.8}
+.rq-rb .rb.dangle .rk-handL>g{transform-origin:15px 70px}.rq-rb .rb.dangle .rk-handR>g{transform-origin:86px 60px}
+.rq-rb .rb.dangle svg{translate:0 -1%;transform-origin:50% 92%;animation:rqSway 5.2s ease-in-out infinite}
+@keyframes rqSway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+@media (prefers-reduced-motion:reduce){.rq-rb .rb.dangle .rk-legL,.rq-rb .rb.dangle .rk-legR,.rq-rb .rb.dangle svg{animation:none}}
+.rq-rb .rb.dangle .rk-legL,.rq-rb .rb.dangle .rk-legR{translate:0 6%;scale:.76}
+.rq-rb .rb.dangle .rk-handR{transform-box:view-box;translate:-3% -12%}
+.rq-rb .rb.dangle .rk-handL{transform-box:view-box;translate:-1% 9%}
+.rq-rb .rb.dangle .rk-handL{translate:9% 5%}
+.rq-rb .rb.dangle .rk-legL,.rq-rb .rb.dangle .rk-legR{scale:.72}
