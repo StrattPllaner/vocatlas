@@ -1912,7 +1912,7 @@ function updateHud(animate){
 
 $("#clar").onclick=function(){showView("atlas")};
 /* ---------- vistas ---------- */
-var ORDER=["map","comparar","atlas","rumbo","yo"],curView="map",outT;
+var ORDER=["comparar","atlas","map","rumbo","yo"],curView="map",outT;
 var VSIG=null;
 /* las pestañas se arman de antemano, una por turno y en ratos libres (con el mapa quieto): la primera visita ya no se traba */
 function prewarm(){
@@ -12692,7 +12692,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="e35e19d5d0",last=0;if(base.charAt(0)==="_")base=null;
+ var base="97499073f6",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}

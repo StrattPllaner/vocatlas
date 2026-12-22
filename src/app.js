@@ -1911,7 +1911,7 @@ function updateHud(animate){
 
 $("#clar").onclick=function(){showView("atlas")};
 /* ---------- vistas ---------- */
-var ORDER=["map","comparar","atlas","rumbo","yo"],curView="map",outT;
+var ORDER=["comparar","atlas","map","rumbo","yo"],curView="map",outT;
 var VSIG=null;
 /* las pestañas se arman de antemano, una por turno y en ratos libres (con el mapa quieto): la primera visita ya no se traba */
 function prewarm(){

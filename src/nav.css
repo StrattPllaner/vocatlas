@@ -53,3 +53,19 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 }
 @keyframes navInB{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 @media (max-width:1023px) and (orientation:portrait) and (prefers-color-scheme:dark){#nav{background:color-mix(in srgb,#14323F 96%,transparent)}}
+/* v159: el Mapa va al centro de la barra y destaca: un disco azul más grande, elevado sobre la barra. Al estar en el mapa
+   el disco ya marca dónde estás, así que la pastilla gris no se muestra */
+#nav button[data-v=map]{gap:4px}
+#nav button[data-v=map] svg{box-sizing:border-box;width:50px;height:50px;padding:13px;border-radius:50%;background:linear-gradient(160deg,#5BA4F5,#2F80ED 55%,#1F66C9);
+ stroke:#fff;fill:none!important;stroke-width:2.1;box-shadow:0 0 0 4px var(--surface,#FFFBF2),0 10px 20px -8px rgba(31,102,201,.7);transition:transform .25s var(--spring,cubic-bezier(.3,1.4,.5,1)),box-shadow .25s ease}
+#nav button[data-v=map].on svg{transform:scale(1.06);box-shadow:0 0 0 4px var(--surface,#FFFBF2),0 0 0 7px rgba(47,128,237,.22),0 12px 22px -8px rgba(31,102,201,.8)}
+#nav button[data-v=map]:active svg{transform:scale(.9)}
+#nav button[data-v=map].on{color:#2F80ED;font-weight:800}
+#nav:has(button[data-v=map].on) .ind{opacity:0}
+#nav .ind{transition:transform .26s var(--glide,cubic-bezier(.22,.8,.2,1)),opacity .2s ease}
+@media (max-width:1023px) and (orientation:portrait){
+ #nav button[data-v=map]{justify-content:flex-end;padding-bottom:6px}
+ #nav button[data-v=map] svg{width:58px;height:58px;padding:15px;margin-top:-26px}
+}
+@media (min-width:1024px),(max-height:480px) and (orientation:landscape){#nav button[data-v=map] svg{width:48px;height:48px;padding:12px}}
+@media (prefers-color-scheme:dark){#nav button[data-v=map] svg{box-shadow:0 0 0 4px #14323F,0 10px 20px -8px rgba(0,0,0,.6)}#nav button[data-v=map].on svg{box-shadow:0 0 0 4px #14323F,0 0 0 7px rgba(91,164,245,.3)}#nav button[data-v=map].on{color:#8FC0F7}}
