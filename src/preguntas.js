@@ -149,8 +149,8 @@ function pqCrisis(){return '<div class="pq-crisis" role="alert"><b>Gracias por c
    crisis no se guarda nunca, ni la pregunta ni la respuesta. */
 var PQ_ICO={dudas:"compass",miedos:"heart",familia:"user",genero:"scale",dinero:"chart",futuro:"rocket",entrar:"book",uni:"clock",otras:"wrench",app:"star"};
 var RQ={log:null,busy:false};
-function rqLoad(){if(RQ.log)return RQ.log;try{RQ.log=JSON.parse(localStorage.getItem("vocatlas_rumbo")||"[]")||[]}catch(e){RQ.log=[]}return RQ.log}
-function rqKeep(){try{localStorage.setItem("vocatlas_rumbo",JSON.stringify(RQ.log.slice(-60)))}catch(e){}}
+function rqLoad(){if(RQ.log)return RQ.log;try{RQ.log=JSON.parse(localStorage.getItem("vocatlas_rumbo_chat")||"[]")||[]}catch(e){RQ.log=[]}return RQ.log}
+function rqKeep(){try{localStorage.setItem("vocatlas_rumbo_chat",JSON.stringify(RQ.log.slice(-60)))}catch(e){}}
 function rqAsked(){var o={};rqLoad().forEach(function(m){if(m.i!=null)o[m.i]=1});return o}
 function rqCarIn(t){var n=" "+pqN(t)+" ";for(var k=0;k<C.length;k++){var c=C[k],a=[c.name,c.short].filter(Boolean).map(pqN);for(var j=0;j<a.length;j++)if(a[j].length>3&&n.indexOf(" "+a[j]+" ")>-1)return c}return null}
 function rqSug(){var asked=rqAsked(),L=rqLoad(),last=null;for(var k=L.length-1;k>=0;k--)if(L[k].i!=null){last=PQ[L[k].i];break}

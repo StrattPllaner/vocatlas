@@ -4241,7 +4241,10 @@ var RUMBO=(function(){
  var NAMES={U:"U · Manos con articulaciones",T:"T · Cara de la referencia",S:"S · Libro simplificado",P:"P · Original con brújula",O:"O · Original mejorado",R:"R · Boceto",v1:"Actual (v1)",A:"A · Globo",B:"B · Brújula",C:"C · Híbrido"};
  var cur=null;try{cur=localStorage.getItem("vocatlas_rumbo");
   /* noviembre: Rumbo final (modelo U) en toda la app; se reinicia una vez la elección guardada antes */
-  if(!localStorage.getItem("vocatlas_rumbo_m2")){cur=null;localStorage.removeItem("vocatlas_rumbo");localStorage.setItem("vocatlas_rumbo_m2","1")}}catch(e){}
+  if(!localStorage.getItem("vocatlas_rumbo_m2")){cur=null;localStorage.removeItem("vocatlas_rumbo");localStorage.setItem("vocatlas_rumbo_m2","1")}
+  /* v160: la v158 guardó la plática de la pestaña Rumbo en esta misma llave y Rumbo se dibujaba con un modelo viejo.
+     La plática se pasa a su llave (vocatlas_rumbo_chat) y aquí solo vale un nombre de modelo */
+  if(cur&&!/^(v1|[A-Z])$/.test(cur)){if(cur.charAt(0)==="["&&!localStorage.getItem("vocatlas_rumbo_chat"))localStorage.setItem("vocatlas_rumbo_chat",cur);localStorage.removeItem("vocatlas_rumbo");cur=null}}catch(e){cur=null}
  function pick(m){if(m){cur=m;try{localStorage.setItem("vocatlas_rumbo",m)}catch(e){}}return cur||"U"}
  function svg(m,ek,fx,sk){m=m||pick();return m==="v1"?rumboSVG():build(m,ek,fx,sk)}
  function skin(k){if(k!==undefined)skinCur=SKINS[k]?k:null;return skinCur}
@@ -12077,8 +12080,8 @@ function pqCrisis(){return '<div class="pq-crisis" role="alert"><b>Gracias por c
    crisis no se guarda nunca, ni la pregunta ni la respuesta. */
 var PQ_ICO={dudas:"compass",miedos:"heart",familia:"user",genero:"scale",dinero:"chart",futuro:"rocket",entrar:"book",uni:"clock",otras:"wrench",app:"star"};
 var RQ={log:null,busy:false};
-function rqLoad(){if(RQ.log)return RQ.log;try{RQ.log=JSON.parse(localStorage.getItem("vocatlas_rumbo")||"[]")||[]}catch(e){RQ.log=[]}return RQ.log}
-function rqKeep(){try{localStorage.setItem("vocatlas_rumbo",JSON.stringify(RQ.log.slice(-60)))}catch(e){}}
+function rqLoad(){if(RQ.log)return RQ.log;try{RQ.log=JSON.parse(localStorage.getItem("vocatlas_rumbo_chat")||"[]")||[]}catch(e){RQ.log=[]}return RQ.log}
+function rqKeep(){try{localStorage.setItem("vocatlas_rumbo_chat",JSON.stringify(RQ.log.slice(-60)))}catch(e){}}
 function rqAsked(){var o={};rqLoad().forEach(function(m){if(m.i!=null)o[m.i]=1});return o}
 function rqCarIn(t){var n=" "+pqN(t)+" ";for(var k=0;k<C.length;k++){var c=C[k],a=[c.name,c.short].filter(Boolean).map(pqN);for(var j=0;j<a.length;j++)if(a[j].length>3&&n.indexOf(" "+a[j]+" ")>-1)return c}return null}
 function rqSug(){var asked=rqAsked(),L=rqLoad(),last=null;for(var k=L.length-1;k>=0;k--)if(L[k].i!=null){last=PQ[L[k].i];break}
@@ -12692,7 +12695,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="97499073f6",last=0;if(base.charAt(0)==="_")base=null;
+ var base="6c0e2d9b3c",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}

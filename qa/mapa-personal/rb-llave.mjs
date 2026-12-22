@@ -1,0 +1,10 @@
+import { launch, page, state } from './lib.mjs';
+const b=await launch();const out='/private/tmp/claude-501/s/715991289968/scratchpad/';
+const p=await page(b,'m390',false,state(['medicina']));
+await p.addInitScript(()=>{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x','1');localStorage.setItem('vocatlas_rumbo_m2','1');localStorage.setItem('vocatlas_rumbo','[{"w":"r","k":"hola"},{"w":"u","t":"hola rumbo"}]')}});
+await p.reload();await p.waitForTimeout(7000);
+await p.click('#nav button[data-v=yo]');await p.waitForTimeout(2500);
+await p.evaluate(()=>document.querySelector('#v-yo').scrollTo(0,0));await p.waitForTimeout(500);await p.screenshot({path:out+'rb-llave.png'});
+await p.click('#nav button[data-v=rumbo]');await p.waitForTimeout(1500);
+console.log('modelo guardado:',await p.evaluate(()=>localStorage.getItem('vocatlas_rumbo')),'| plática movida:',await p.evaluate(()=>document.querySelectorAll('.rq-m.is-u').length),'mensaje(s) del alumno | errores',p.errs);
+await b.close();

@@ -14,6 +14,6 @@ const save=await p.$('.rq-go[data-save="1"]');if(save){await save.click();await 
 await p.fill('#rqQ','ya no quiero vivir');await p.press('#rqQ','Enter');await p.waitForTimeout(1400);
 await p.screenshot({path:out+`rq-${sz}-3.png`});
 console.log(sz,'nav:',await p.evaluate(()=>[...document.querySelectorAll('#nav button')].map(b=>b.textContent.trim()).join(' ')),
- '| dudas',await p.evaluate(()=>__vt('JSON.stringify(S.dudas||[])')),'| log guardado sin crisis:',await p.evaluate(()=>!/vivir/.test(localStorage.getItem('vocatlas_rumbo'))),'| errores',p.errs.length,p.errs.slice(0,2));
+ '| dudas',await p.evaluate(()=>__vt('JSON.stringify(S.dudas||[])')),'| log guardado sin crisis:',await p.evaluate(()=>!/vivir/.test(localStorage.getItem('vocatlas_rumbo_chat'))),'| errores',p.errs.length,p.errs.slice(0,2));
 await p.close()}
 await b.close();

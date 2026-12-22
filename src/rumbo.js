@@ -1303,7 +1303,10 @@ var RUMBO=(function(){
  var NAMES={U:"U · Manos con articulaciones",T:"T · Cara de la referencia",S:"S · Libro simplificado",P:"P · Original con brújula",O:"O · Original mejorado",R:"R · Boceto",v1:"Actual (v1)",A:"A · Globo",B:"B · Brújula",C:"C · Híbrido"};
  var cur=null;try{cur=localStorage.getItem("vocatlas_rumbo");
   /* noviembre: Rumbo final (modelo U) en toda la app; se reinicia una vez la elección guardada antes */
-  if(!localStorage.getItem("vocatlas_rumbo_m2")){cur=null;localStorage.removeItem("vocatlas_rumbo");localStorage.setItem("vocatlas_rumbo_m2","1")}}catch(e){}
+  if(!localStorage.getItem("vocatlas_rumbo_m2")){cur=null;localStorage.removeItem("vocatlas_rumbo");localStorage.setItem("vocatlas_rumbo_m2","1")}
+  /* v160: la v158 guardó la plática de la pestaña Rumbo en esta misma llave y Rumbo se dibujaba con un modelo viejo.
+     La plática se pasa a su llave (vocatlas_rumbo_chat) y aquí solo vale un nombre de modelo */
+  if(cur&&!/^(v1|[A-Z])$/.test(cur)){if(cur.charAt(0)==="["&&!localStorage.getItem("vocatlas_rumbo_chat"))localStorage.setItem("vocatlas_rumbo_chat",cur);localStorage.removeItem("vocatlas_rumbo");cur=null}}catch(e){cur=null}
  function pick(m){if(m){cur=m;try{localStorage.setItem("vocatlas_rumbo",m)}catch(e){}}return cur||"U"}
  function svg(m,ek,fx,sk){m=m||pick();return m==="v1"?rumboSVG():build(m,ek,fx,sk)}
  function skin(k){if(k!==undefined)skinCur=SKINS[k]?k:null;return skinCur}
