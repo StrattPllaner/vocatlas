@@ -12117,24 +12117,93 @@ function rqBubble(m){
  else if(m.k==="fuera")h='<p>Con eso no te puedo ayudar, pero con todo lo de carreras y universidades sí. ¿Qué te gustaría saber?</p>';
  else if(m.k==="crisis")return '<div class="rq-m is-r is-crisis">'+pqCrisis()+'</div>';
  return '<div class="rq-m is-r">'+h+'</div>'}
+/* v163: el cuarto de Rumbo para la plática, dibujado como ilustración: pared cálida con banderines, ventana con cortinas,
+   ropero, ojo de buey con un barquito, repisa con libros, notas en la pared, escritorio con pasaporte y silla, duela y tapete.
+   preserveAspectRatio xMinYMax: en celular siempre se ve el lado de Rumbo (ventana y ropero); en pantalla ancha, todo. */
+function rqRoom(nick){
+ var bf=[],C=["#7FB8A4","#5E9FC4","#A9C98B","#E7B65C"];for(var i=0;i<26;i++){var x=14+i*62,y=34+92*(1-Math.pow((x-800)/820,2));bf.push('<path class="rq-fl" style="--k:'+i+'" d="M'+(x-20)+' '+(y-2).toFixed(1)+'L'+(x+20)+' '+(y-2).toFixed(1)+'L'+x+' '+(y+34).toFixed(1)+'Z" fill="'+C[i%4]+'"/>')}
+ var pl=[];for(var k=-12;k<=12;k++)pl.push('<path d="M'+(800+k*16)+' 724L'+(800+k*150)+' 1000"/>');
+ var leaf=function(cx,cy,s,r,c){return '<path d="M0 0C'+(8*s)+' '+(-14*s)+' '+(26*s)+' '+(-18*s)+' '+(34*s)+' '+(-30*s)+'C'+(20*s)+' '+(-30*s)+' '+(4*s)+' '+(-20*s)+' 0 0Z" fill="'+c+'" transform="translate('+cx+' '+cy+') rotate('+r+')"/>'};
+ var plant=function(x,y,s){var o='';[[-70,"#5E9C6C"],[-110,"#6FAF7E"],[-30,"#6FAF7E"],[-150,"#5E9C6C"],[-90,"#7DBB8B"],[-50,"#5E9C6C"],[-130,"#7DBB8B"]].forEach(function(a){o+=leaf(x,y,s,a[0],a[1])});return o};
+ var books=function(x,y,list){var o='',cx=x;list.forEach(function(b){o+='<rect x="'+cx+'" y="'+(y-b[1])+'" width="'+b[0]+'" height="'+b[1]+'" rx="2" fill="'+b[2]+'"/><rect x="'+cx+'" y="'+(y-b[1]+8)+'" width="'+b[0]+'" height="3" fill="rgba(255,255,255,.35)"/>';cx+=b[0]+2});return o};
+ return '<svg class="rq-room" viewBox="0 0 1600 1000" preserveAspectRatio="xMinYMax slice" aria-hidden="true">'+
+  '<defs><linearGradient id="rqWallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EBD8"/><stop offset="1" stop-color="#EEDCC0"/></linearGradient>'+
+  '<linearGradient id="rqFloorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6CFA6"/><stop offset="1" stop-color="#D7B888"/></linearGradient>'+
+  '<linearGradient id="rqSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F6"/><stop offset="1" stop-color="#EEF8FC"/></linearGradient>'+
+  '<radialGradient id="rqGoldG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#F6DE97"/><stop offset=".7" stop-color="#C99B45"/><stop offset="1" stop-color="#A97C30"/></radialGradient>'+
+  '<linearGradient id="rqBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6DD" stop-opacity=".55"/><stop offset="1" stop-color="#FFF6DD" stop-opacity="0"/></linearGradient>'+
+  '<clipPath id="rqFc"><rect x="0" y="724" width="1600" height="276"/></clipPath></defs>'+
+  /* pared, con lambrín abajo */
+  '<rect width="1600" height="730" fill="url(#rqWallG)"/><rect y="0" width="1600" height="16" fill="#E8D5B5"/>'+
+  '<rect y="500" width="1600" height="224" fill="#E9D6B6" opacity=".55"/><rect y="494" width="1600" height="10" rx="3" fill="#DCC5A0"/>'+
+  '<g stroke="#D9C29C" stroke-width="3" opacity=".7">'+(function(){var o='';for(var x=40;x<1600;x+=120)o+='<path d="M'+x+' 516V710"/>';return o})()+'</g>'+
+  /* ventana con cortinas */
+  '<rect x="54" y="138" width="300" height="400" rx="10" fill="#FFF9EE"/><rect x="72" y="156" width="264" height="364" rx="4" fill="url(#rqSky)"/>'+
+  '<g fill="#fff" opacity=".95"><ellipse cx="140" cy="230" rx="34" ry="14"/><ellipse cx="166" cy="220" rx="26" ry="16"/><ellipse cx="270" cy="300" rx="30" ry="11"/></g>'+
+  '<g fill="#9CC9A0"><ellipse cx="110" cy="520" rx="70" ry="54"/><ellipse cx="230" cy="526" rx="80" ry="48"/><ellipse cx="320" cy="516" rx="50" ry="56"/></g><g fill="#86B98C"><ellipse cx="170" cy="530" rx="50" ry="30"/></g>'+
+  '<rect x="200" y="156" width="10" height="364" fill="#FFF9EE"/><rect x="72" y="334" width="264" height="10" fill="#FFF9EE"/>'+
+  '<rect x="40" y="532" width="328" height="20" rx="5" fill="#F3E7D2"/><rect x="40" y="548" width="328" height="6" rx="3" fill="#D8C3A0"/>'+
+  '<rect x="20" y="112" width="372" height="10" rx="5" fill="#8B6038"/><circle cx="22" cy="117" r="10" fill="#8B6038"/><circle cx="390" cy="117" r="10" fill="#8B6038"/>'+
+  '<path d="M30 120H118C112 220 120 330 104 420C98 480 110 540 100 590H30Z" fill="#EAC98F"/><path d="M54 124C58 260 50 420 60 588M84 124C80 260 90 420 80 588" stroke="#D6AF6E" stroke-width="5" fill="none"/>'+
+  '<path d="M382 120H296C302 220 292 330 308 420C314 480 302 540 312 590H382Z" fill="#EAC98F"/><path d="M356 124C352 260 362 420 350 588M326 124C330 260 320 420 334 588" stroke="#D6AF6E" stroke-width="5" fill="none"/>'+
+  '<path d="M104 400Q140 410 176 398M300 400Q270 410 236 398" stroke="#C99B5A" stroke-width="7" fill="none" stroke-linecap="round" opacity="0"/>'+
+  /* banderines */
+  '<path d="M-10 32Q800 220 1610 32" fill="none" stroke="#9AA9AE" stroke-width="3"/>'+bf.join("")+
+  /* nombre en la pared */
+  (nick?'<text x="820" y="196" text-anchor="middle" font-family="var(--ff),system-ui,sans-serif" font-weight="900" font-size="76" fill="#2F5D73" opacity=".82" transform="rotate(-3 820 170)">'+esc(nick).slice(0,14)+'</text>':'')+
+  /* ropero, con una caja y una planta arriba */
+  '<rect x="420" y="246" width="40" height="14" fill="#D9B27A"/><rect x="430" y="196" width="120" height="58" rx="3" fill="#D9B27A"/><rect x="430" y="196" width="120" height="14" fill="#C99E64"/><rect x="478" y="210" width="24" height="44" fill="#E8C690" opacity=".6"/>'+
+  '<rect x="580" y="212" width="40" height="42" rx="5" fill="#C77D4F"/>'+plant(600,214,1.1)+
+  '<rect x="404" y="254" width="262" height="22" rx="5" fill="#2E6487"/><rect x="414" y="272" width="242" height="500" rx="4" fill="#4381A8"/><rect x="636" y="272" width="20" height="500" fill="#36709A"/>'+
+  '<rect x="430" y="292" width="98" height="440" rx="6" fill="none" stroke="#33698D" stroke-width="5"/><rect x="540" y="292" width="88" height="440" rx="6" fill="none" stroke="#33698D" stroke-width="5"/>'+
+  '<rect x="510" y="470" width="9" height="56" rx="4.5" fill="#F0CE7A"/><rect x="550" y="470" width="9" height="56" rx="4.5" fill="#F0CE7A"/>'+
+  '<rect x="424" y="770" width="20" height="18" fill="#2E6487"/><rect x="626" y="770" width="20" height="18" fill="#2E6487"/>'+
+  /* ojo de buey */
+  '<circle cx="830" cy="350" r="92" fill="url(#rqGoldG)"/><circle cx="830" cy="350" r="68" fill="#A9DCF4"/><path d="M762 360H898A68 68 0 0 1 762 360Z" fill="#3C86B6"/><path d="M765 370H895" stroke="#5FA3CF" stroke-width="6"/>'+
+  '<path d="M822 300V352M824 304L852 348H824ZM818 312L796 348H818Z" fill="#fff" stroke="#E9EEF2" stroke-width="2"/><path d="M800 352H858L850 364H808Z" fill="#B5643C"/>'+
+  '<g fill="#B48433">'+[0,45,90,135,180,225,270,315].map(function(a){return '<circle cx="'+(830+80*Math.cos(a*Math.PI/180)).toFixed(1)+'" cy="'+(350+80*Math.sin(a*Math.PI/180)).toFixed(1)+'" r="5"/>'}).join("")+'</g>'+
+  /* repisa con libros, planta y frasco */
+  '<rect x="1180" y="330" width="340" height="16" rx="4" fill="#8B6038"/><path d="M1210 346L1230 380H1222L1206 346ZM1480 346L1460 380H1468L1484 346Z" fill="#6E4A2B"/>'+
+  books(1196,330,[[26,92,"#E07A5F"],[22,104,"#3D5A80"],[30,84,"#81B29A"],[20,98,"#F2CC8F"],[26,78,"#5E9FC4"]])+'<rect x="1350" y="292" width="44" height="38" rx="6" fill="#CFE6EE" opacity=".9"/><rect x="1410" y="300" width="38" height="30" rx="5" fill="#C77D4F"/>'+plant(1429,302,1)+
+  /* notas en la pared */
+  '<g><rect x="1260" y="410" width="58" height="58" rx="3" fill="#FFF3C4" transform="rotate(-6 1289 439)"/><rect x="1334" y="420" width="66" height="54" rx="3" fill="#fff" transform="rotate(4 1367 447)"/><rect x="1342" y="428" width="50" height="32" fill="#9ED3F0" transform="rotate(4 1367 447)"/><rect x="1420" y="408" width="54" height="54" rx="3" fill="#FFD7C4" transform="rotate(-3 1447 435)"/>'+
+  '<circle cx="1288" cy="414" r="5" fill="#E07A5F"/><circle cx="1368" cy="424" r="5" fill="#3D5A80"/><circle cx="1447" cy="412" r="5" fill="#81B29A"/></g>'+
+  /* zoclo y piso de duela */
+  '<rect y="712" width="1600" height="16" fill="#D9C19A"/><rect y="724" width="1600" height="276" fill="url(#rqFloorG)"/>'+
+  '<g clip-path="url(#rqFc)" stroke="#C9A877" stroke-width="2.4" opacity=".55">'+pl.join("")+'<path d="M0 790H1600M0 880H1600" stroke-width="1.6"/></g>'+
+  /* luz de la ventana */
+  '<path d="M72 552L336 552L760 1000L180 1000Z" fill="url(#rqBeam)" opacity=".6"/>'+
+  /* escritorio con pasaporte, lapicero y cuadernos; silla amarilla */
+  '<rect x="1170" y="612" width="400" height="20" rx="5" fill="#C69466"/><rect x="1180" y="632" width="380" height="12" fill="#A97A50"/><rect x="1190" y="644" width="18" height="236" fill="#A97A50"/><rect x="1532" y="644" width="18" height="236" fill="#A97A50"/><rect x="1400" y="644" width="150" height="110" rx="4" fill="#B98858"/><rect x="1462" y="690" width="26" height="7" rx="3.5" fill="#F0CE7A"/>'+
+  '<rect x="1390" y="532" width="62" height="80" rx="5" fill="#26406B" transform="rotate(-8 1421 572)"/><path d="M1410 556L1421 578L1432 556" stroke="#E7C25E" stroke-width="4" fill="none" transform="rotate(-8 1421 572)"/>'+
+  '<rect x="1480" y="560" width="36" height="52" rx="6" fill="#C77D4F"/><path d="M1488 560L1480 520M1498 560L1500 512M1508 560L1520 524" stroke-width="6" stroke-linecap="round" stroke="#3D5A80"/><path d="M1498 560L1500 512" stroke="#E07A5F" stroke-width="6" stroke-linecap="round"/>'+
+  '<rect x="1250" y="592" width="110" height="20" rx="3" fill="#81B29A"/><rect x="1258" y="576" width="96" height="18" rx="3" fill="#F2CC8F"/>'+
+  '<path d="M1120 560Q1124 540 1144 540H1212Q1232 540 1234 560L1228 690H1126Z" fill="#E9B949"/><rect x="1100" y="684" width="150" height="26" rx="12" fill="#F2C75A"/><path d="M1114 710L1104 880M1236 710L1246 880M1130 710L1138 850M1220 710L1212 850" stroke="#8B6038" stroke-width="9" stroke-linecap="round"/>'+
+  /* tapete redondo donde está el puf, y una planta grande en la esquina */
+  '<ellipse cx="300" cy="910" rx="330" ry="84" fill="#A6CDB6"/><ellipse cx="300" cy="910" rx="262" ry="62" fill="none" stroke="#8DBCA1" stroke-width="12"/><ellipse cx="300" cy="910" rx="190" ry="42" fill="none" stroke="#B9D9C6" stroke-width="8"/>'+
+  plant(60,760,2.6)+'<path d="M18 750H104L94 846H28Z" fill="#C77D4F"/><rect x="12" y="742" width="98" height="16" rx="5" fill="#B36C40"/>'+
+  '</svg>'}
+var RQ_POUF='<svg class="rq-pouf" viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="100" rx="96" ry="10" fill="#14323F" opacity=".14"/><path d="M14 40C14 22 186 22 186 40V78C186 104 14 104 14 78Z" fill="#D8BC8E"/><path d="M14 56C40 70 160 70 186 56" stroke="#C4A574" stroke-width="3" fill="none"/><ellipse cx="100" cy="38" rx="86" ry="18" fill="#EBD5AE"/><circle cx="100" cy="38" r="4" fill="#C4A574"/><path d="M40 34Q70 46 100 38Q130 30 160 42" stroke="#D9BF92" stroke-width="2.4" fill="none"/></svg>';
+/* piernas que cuelgan del puf hacia el frente (solo en la plática): dos tubos cafés del cuerpo a cada tenis */
+function rqLegs(rb){if(!rb)return;var svg=rb.querySelector("svg"),L=svg&&svg.querySelector(".rk-legL");if(!L||svg.querySelector(".rq-leg"))return;
+ var NS="http://www.w3.org/2000/svg",g=document.createElementNS(NS,"g");g.setAttribute("class","rq-leg");
+ g.innerHTML='<path d="M42 77C40.5 83 38.5 87 37.4 92" stroke="#4A2C1A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 77C40.5 83 38.5 87 37.4 92" stroke="#6B4429" stroke-width="3.2" fill="none" stroke-linecap="round"/>'+
+  '<path d="M58 77C59.5 83 61.5 87 62.6 92" stroke="#4A2C1A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M58 77C59.5 83 61.5 87 62.6 92" stroke="#6B4429" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+ L.parentNode.insertBefore(g,L);rb.setAttribute("data-pose-r","explica")}
 function renderRumbo(){
  var v=$("#v-rumbo");if(!v)return;var L=rqLoad();if(!L.length){L.push({w:"r",k:"hola"});rqKeep()}
- /* v162: la plática pasa en el cuarto de Rumbo: él sentado a la izquierda y sus burbujas salen hacia él; las tuyas, a la derecha */
- var FLC=["#7FB8A4","#5E9FC4","#A9C98B","#E7B65C","#7FB8A4","#5E9FC4","#A9C98B","#E7B65C","#7FB8A4","#5E9FC4","#A9C98B"];
- var bunt='<svg class="rq-bunt" viewBox="0 0 1200 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-10 4Q600 40 1210 4" fill="none" stroke="rgba(20,50,63,.3)" stroke-width="1.4"/>'+
-  Array.apply(null,Array(30)).map(function(_,i){var x=20+i*40,c=FLC[i%FLC.length],y=4+36*(1-Math.pow((x-600)/610,2))*.92;return '<path class="rq-fl" style="--k:'+i+'" d="M'+(x-12)+' '+(y-1).toFixed(1)+'L'+(x+12)+' '+(y-1).toFixed(1)+'L'+x+' '+(y+20).toFixed(1)+'Z" fill="'+c+'"/>'}).join("")+'</svg>';
+ /* v163: la plática pasa en el cuarto de Rumbo (dibujado completo en rqRoom) y él sentado en su puf, con las piernas colgando */
  v.innerHTML='<div class="rq">'+
   '<header class="rq-h"><span class="rq-av" aria-hidden="true">'+rumboEl("idle")+'</span><div class="rq-ht"><h2>Rumbo</h2><small>Escrito por personas, sin IA</small></div>'+
    '<button type="button" class="rq-hb" id="rqTemas">'+ico("book")+'<span>Temas</span></button><button type="button" class="rq-hb is-ic" id="rqNew" aria-label="Empezar otra plática">'+ico("refresh")+'</button></header>'+
   '<div class="rq-stage">'+
-   '<div class="rq-wall" aria-hidden="true">'+bunt+(S.nick?'<b class="rq-nick">'+esc(S.nick)+'</b>':'')+'<span class="rq-winw"><i></i></span><span class="rq-ward"><i></i><i></i></span><span class="rq-port"><i></i></span><span class="rq-shelf"><i></i><i></i><i></i></span><span class="rq-plant"></span></div>'+
-   '<div class="rq-floor" aria-hidden="true"><i class="rq-rug"></i></div>'+
-   '<div class="rq-scene"><div class="rq-rb" aria-hidden="true"><i class="rq-pouf"></i>'+rumboEl("sit")+'</div>'+
+   rqRoom(S.nick)+
+   '<div class="rq-scene"><div class="rq-rb" aria-hidden="true">'+RQ_POUF+rumboEl("dangle")+'</div>'+
     '<div class="rq-log" id="rqLog" aria-live="polite">'+L.map(rqBubble).join("")+'</div></div>'+
    '<div class="rq-dock"><div class="rq-sug" id="rqSug"></div>'+
     '<form class="rq-in" id="rqF" autocomplete="off"><input id="rqQ" type="text" maxlength="300" enterkeyhint="send" aria-label="Escribe tu pregunta" placeholder="Pregúntale algo a Rumbo…"><button type="submit" aria-label="Enviar" id="rqSend" disabled>'+ico("next")+'</button></form>'+
     '<p class="rq-aviso">Las decisiones importantes platícalas también con tu orientador.</p></div></div></div>';
- var log=v.querySelector("#rqLog"),Q=v.querySelector("#rqQ"),SB=v.querySelector("#rqSend");
+ rqLegs(v.querySelector(".rq-rb .rb"));var log=v.querySelector("#rqLog"),Q=v.querySelector("#rqQ"),SB=v.querySelector("#rqSend");
  function sug(){var el=v.querySelector("#rqSug");el.innerHTML=rqSug().map(function(i){return '<button type="button" class="rq-chip" data-i="'+i+'">'+esc(PQ[i].q)+'</button>'}).join("")}
  function down(sm){requestAnimationFrame(function(){log.scrollTo({top:log.scrollHeight,behavior:sm&&!RM()?"smooth":"auto"})})}
  function add(m,keep){if(keep!==false){L.push(m);rqKeep()}log.insertAdjacentHTML("beforeend",rqBubble(m));var e=log.lastElementChild;if(e&&!RM())e.classList.add("is-in");down(true);return e}
@@ -12722,7 +12791,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="bf5e568f54",last=0;if(base.charAt(0)==="_")base=null;
+ var base="d27960179c",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
