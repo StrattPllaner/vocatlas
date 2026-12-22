@@ -2,8 +2,12 @@
    Cada carrera completa regala a su Rumbo: la mascota con el gorro y las botas de esa carrera (src/skins.js).
    El que elijas se guarda en S.skin y lo usa Rumbo en toda la app. */
 /* el Rumbo de una carrera se gana al terminar su unidad 2 (Pruébala); en las carreras que aún no tienen esa unidad completa, al terminar lo que hay */
-function skinOn(k){return !k||unitDone(k,1)||progOf(k).p>=1}
-function skinName(k){return k&&RUMBO.SKINS[k]?RUMBO.SKINS[k].n:"Rumbo Aviador"}
+/* v161: «clasico» es un traje secreto y gratis: el Rumbo de antes. Se encuentra tocando a Rumbo 7 veces en tu cuarto o
+   preguntándole en la plática cómo se veía antes. Hasta entonces no aparece en el armario */
+function eggOn(){return !!(S.eggs&&S.eggs.clasico)}
+function eggFind(){if(eggOn())return false;S.eggs=S.eggs||{};S.eggs.clasico=Date.now();save();return true}
+function skinOn(k){if(k==="clasico")return eggOn();return !k||unitDone(k,1)||progOf(k).p>=1}
+function skinName(k){return k==="clasico"?"Rumbo Clásico":k&&RUMBO.SKINS[k]?RUMBO.SKINS[k].n:"Rumbo Aviador"}
 function skinShort(k){return skinName(k).replace(/^Rumbo /,"")}
 function skinStatic(k,off){var s=RUMBO.svg("U",null,null,k||null).replace('class="rbx ','class="rbx-static ');return off?ISO.greyAll(s):s}
 /* el mismo traje, ya dibujado como imagen: el armario y la colección mueven fotos, no cientos de trazos vivos
@@ -20,18 +24,18 @@ function skinsWon(){return C.filter(function(c){return RUMBO.SKINS[c.id]&&skinOn
 function skinOrder(){
  var ks=C.filter(function(c){return RUMBO.SKINS[c.id]}).map(function(c,i){var p=progOf(c.id).p;return {k:c.id,w:p>=1?3:picked(c.id)?1+p:0,i:i}});
  ks.sort(function(a,b){return b.w-a.w||a.i-b.i});
- return [""].concat(ks.map(function(o){return o.k}));
+ return [""].concat(eggOn()?["clasico"]:[],ks.map(function(o){return o.k}));
 }
 function setSkin(k){
  S.skin=k&&skinOn(k)?k:null;save();RUMBO.skin(S.skin);
  /* todos los Rumbos que ya están en pantalla se cambian de ropa en su lugar */
  [].forEach.call(document.querySelectorAll(".rb"),function(el){var sv=el.querySelector("svg.rbx");if(sv&&!el.hasAttribute("data-skinfix"))sv.outerHTML=RUMBO.svg()});
 }
-RUMBO.skin(S.skin&&RUMBO.SKINS[S.skin]&&skinOn(S.skin)?S.skin:null);
+RUMBO.skin(S.skin&&(RUMBO.SKINS[S.skin]||S.skin==="clasico")&&skinOn(S.skin)?S.skin:null);
 
 function skTile(k,i){
- var c=k?byId[k]:null,on=skinOn(k),use=(S.skin||"")===k,pg=k?progOf(k):null;
- var sub=use?"En uso":on?(k?esc(shortName(c)):"El original"):picked(k)?pg.done+" de "+pg.total:"Sin agregar";
+ var egg=k==="clasico",c=k&&!egg?byId[k]:null,on=skinOn(k),use=(S.skin||"")===k,pg=c?progOf(k):null;
+ var sub=use?"En uso":egg?"Secreto":on?(k?esc(shortName(c)):"El original"):picked(k)?pg.done+" de "+pg.total:"Sin agregar";
  return '<button type="button" class="pf-sk'+(use?" is-use":"")+(on?"":" is-off")+' at-in" style="--i:'+Math.min(i,8)+'" data-k="'+k+'" aria-label="'+esc(skinName(k))+', '+(use?"en uso":on?"ganado":"por ganar")+'">'+
   '<span class="pf-sk-rb">'+skinImg(k,!on)+'</span>'+
   (use?'<span class="pf-bdg is-use">'+ico("check")+'</span>':'')+
@@ -45,9 +49,9 @@ function skRefresh(){
  if(PFSUB&&PFSUB.isConnected){var g=PFSUB.querySelector(".pf-grid");if(g){g.outerHTML=skGrid(skinOrder());skBind(PFSUB)}}
 }
 function openSkin(k){
- var c=k?byId[k]:null,on=skinOn(k),use=(S.skin||"")===k,pg=k?progOf(k):null,left=pg?pg.total-pg.done:0,inMap=k?picked(k):true;
+ var egg=k==="clasico",c=k&&!egg?byId[k]:null,on=skinOn(k),use=(S.skin||"")===k,pg=c?progOf(k):null,left=pg?pg.total-pg.done:0,inMap=c?picked(k):true;
  var el=document.createElement("div");el.className="ui-sheet pf-sheet";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","pfSkT");
- var txt=!k?"Es Rumbo como lo conociste: gorro de aviador, gafas y botas azules.":
+ var txt=egg?"El Rumbo de antes, de cuando apenas se estaba armando. Lo encontraste: es tuyo, gratis.":!k?"Es Rumbo como lo conociste: gorro de aviador, gafas y tenis azules.":
   on?"Lo ganaste al completar "+esc(c.name)+".":
   inMap?(pg.done?"Te falta"+(left===1?"":"n")+" "+left+" "+(left===1?"lección":"lecciones")+" de "+esc(c.name)+" para ganarlo.":"Completa las "+pg.total+" lecciones de "+esc(c.name)+" para ganarlo."):
   "Agrega "+esc(c.name)+" a tu mapa y completa sus lecciones para ganarlo.";
@@ -70,7 +74,7 @@ function openSkin(k){
  setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60);
 }
 function openSkins(){
- var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1;
+ var won=skinsWon().length+1+(eggOn()?1:0),tot=Object.keys(RUMBO.SKINS).length+1+(eggOn()?1:0);
  PFSUB=atSub("Tus Rumbos",'<p class="at-lead">Cada carrera tiene su Rumbo. Lo ganas cuando completas todas sus lecciones. Llevas '+won+' de '+tot+'.</p>'+skGrid(skinOrder()),"pf-sub");
  PFSUB._close=function(){var b=PFSUB.querySelector(".at-x");if(b)b.click()};
  skBind(PFSUB);
@@ -341,7 +345,7 @@ function openRanks(){var n=pfLessons(),r=pfRank(n);if(typeof sfx==="function")sf
  var close=uiLayer(el,true);el.querySelector("[data-a]").onclick=close;setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 function renderYo(keep){
  var v=$("#v-yo"),sc=keep?v.scrollTop:0,NP=S.pick.length,Y=yoMeta(),en=edoName(),nt=S.interests.length+S.custom.length;
- var won=skinsWon().length+1,tot=Object.keys(RUMBO.SKINS).length+1,stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN),DAYS=typeof LEC!=="undefined"&&LEC.streak?LEC.streak():0;
+ var won=skinsWon().length+1+(eggOn()?1:0),tot=Object.keys(RUMBO.SKINS).length+1+(eggOn()?1:0),stamps=earnedStamps().length,cl=clarity(),LN=pfLessons(),RK=pfRank(LN),DAYS=typeof LEC!=="undefined"&&LEC.streak?LEC.streak():0;
  var row=function(id,ic,t,sub){return '<button type="button" class="pf-row" id="'+id+'"><span class="pf-row-ic">'+ico(ic)+'</span><span class="pf-row-t"><b>'+t+'</b><span>'+sub+'</span></span>'+ico("next","pf-chev")+'</button>'};
  var h='<div class="vwrap pf at'+(keep?" is-still":"")+'">';
  /* 1. el camarote de Rumbo: una escena viva en vez de secciones. Cada objeto se toca:
@@ -374,7 +378,7 @@ function renderYo(keep){
   h+=pfLog(DAYS);
   h+='</div>';
  v.innerHTML=h;if(keep)v.scrollTop=sc;
- wireRumbo(v.querySelector(".pf-stage .rb"));roomLife(v);
+ wireRumbo(v.querySelector(".pf-stage .rb"));roomLife(v);eggTaps(v);
  if(!keep){pfCount(v);requestAnimationFrame(function(){requestAnimationFrame(function(){var x=v.querySelector(".cb-st .py-xp i");if(x)x.style.setProperty("--v",x.getAttribute("data-v"))})})}
  skBind(v);escBind(v);
  /* cada objeto del camarote se mueve al tocarlo y luego abre lo suyo */
@@ -392,6 +396,13 @@ function renderYo(keep){
    En vez de pensar en algo una y otra vez, hace cosas: camina a otro lado del cuarto, se voltea a ver el armario o la mesa,
    te saluda, se sienta un rato en el tapete o da un brinquito. Nunca repite lo mismo dos veces seguidas.
    Con movimiento reducido se queda en su lugar. */
+/* el secreto del cuarto: 7 toques seguidos a Rumbo (sin dejar pasar más de 1.2 s entre uno y otro) */
+function eggTaps(v){var stg=v.querySelector(".cb-rb");if(!stg)return;var n=0,t=0;
+ stg.addEventListener("click",function(){var now=Date.now();n=now-t<1200?n+1:1;t=now;var rb=stg.querySelector(".rb");
+  if(n<7){if(rb&&n>=3)mood(rb,n>=5?"wow":"happy",n%2?"tilt":"jump");return}
+  n=0;if(!eggFind()){if(rb)mood(rb,"happy","jump");uiToast("Ya encontraste mi secreto: está en tu armario","wave");return}
+  if(rb)mood(rb,"joy","jump");if(typeof FX!=="undefined"){FX.burst(stg,["#F6B53D","#2F80ED","#FFFFFF"],26,1);FX.buzz(20)}sfx("premium");
+  setTimeout(function(){uiToast("¡Encontraste un secreto! Rumbo Clásico ya está en tu armario","love");skRefresh()},RM()?0:700)})}
 function roomLife(v){var stg=v.querySelector(".cb-rb"),rb=stg&&stg.querySelector(".rb");clearTimeout(roomLife.T);if(!stg||!rb||RM())return;
  var x=0,last="";
  function alive(){return rb.isConnected&&curView==="yo"}

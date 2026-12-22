@@ -55,10 +55,10 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 @media (max-width:1023px) and (orientation:portrait) and (prefers-color-scheme:dark){#nav{background:color-mix(in srgb,#14323F 96%,transparent)}}
 /* v159b: el Mapa va al centro y destaca sin salirse de la barra: su ícono es más grande y va en una pastilla azul suave,
    que se llena de azul cuando estás en el mapa (ahí la pastilla gris no se muestra: la azul ya marca dónde estás) */
-#nav button[data-v=map] svg{box-sizing:border-box;width:58px;height:34px;padding:5px 15px;border-radius:999px;background:rgba(47,128,237,.13);stroke:#2F80ED;fill:none!important;stroke-width:2.1;transition:background .2s ease,stroke .2s ease,transform .25s var(--spring,ease)}
-#nav button[data-v=map]{color:#2F80ED;font-weight:800}
+#nav button[data-v=map] svg{box-sizing:border-box;width:58px;height:34px;padding:5px 15px;border-radius:999px;background:rgba(47,128,237,.1);stroke:currentColor;fill:none!important;stroke-width:2.1;transition:background .2s ease,stroke .2s ease,transform .25s var(--spring,ease)}
+#nav button[data-v=map].on{color:#2F80ED;font-weight:800}
 #nav button[data-v=map].on svg{background:#2F80ED;stroke:#fff}
 #nav button[data-v=map]:active svg{transform:scale(.92)}
 #nav:has(button[data-v=map].on) .ind{opacity:0}
 #nav .ind{transition:transform .26s var(--glide,cubic-bezier(.22,.8,.2,1)),opacity .2s ease}
-@media (prefers-color-scheme:dark){#nav button[data-v=map]{color:#8FC0F7}#nav button[data-v=map] svg{background:rgba(143,192,247,.16);stroke:#8FC0F7}#nav button[data-v=map].on svg{background:#5BA4F5;stroke:#0E2430}}
+@media (prefers-color-scheme:dark){#nav button[data-v=map].on{color:#8FC0F7}#nav button[data-v=map] svg{background:rgba(143,192,247,.12)}#nav button[data-v=map].on svg{background:#5BA4F5;stroke:#0E2430}}

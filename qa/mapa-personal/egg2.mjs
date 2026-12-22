@@ -1,0 +1,10 @@
+import { launch, page, state } from './lib.mjs';
+const b=await launch();
+const st=state(['medicina']);st.eggs={clasico:123};st.skin='clasico';st.dudas=[{t:1,q:'¿puedo estudiar repostería?'}];
+let p=await page(b,'m390',false,st);await p.waitForTimeout(6500);
+console.log('al cargar → eggs:',await p.evaluate(()=>__vt('JSON.stringify(S.eggs)')),'| skin:',await p.evaluate(()=>__vt('S.skin+"/"+RUMBO.skin()')),'| dudas:',await p.evaluate(()=>__vt('JSON.stringify(S.dudas)')));
+await p.close();
+p=await page(b,'m390',false,state(['medicina']));await p.waitForTimeout(6500);
+await p.click('#nav button[data-v=yo]');await p.waitForTimeout(2500);
+console.log(await p.evaluate(()=>{const s=document.querySelector('.cb-rb');const r=s.getBoundingClientRect();const e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height),e&&e.className&&String(e.className.baseVal??e.className).slice(0,40),getComputedStyle(s).pointerEvents]}));
+await b.close();

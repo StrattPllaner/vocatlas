@@ -5225,13 +5225,13 @@ body.nv-on #nav{transition:opacity .22s var(--glide,ease),visibility 0s}
 @media (max-width:1023px) and (orientation:portrait) and (prefers-color-scheme:dark){#nav{background:color-mix(in srgb,#14323F 96%,transparent)}}
 /* v159b: el Mapa va al centro y destaca sin salirse de la barra: su ícono es más grande y va en una pastilla azul suave,
    que se llena de azul cuando estás en el mapa (ahí la pastilla gris no se muestra: la azul ya marca dónde estás) */
-#nav button[data-v=map] svg{box-sizing:border-box;width:58px;height:34px;padding:5px 15px;border-radius:999px;background:rgba(47,128,237,.13);stroke:#2F80ED;fill:none!important;stroke-width:2.1;transition:background .2s ease,stroke .2s ease,transform .25s var(--spring,ease)}
-#nav button[data-v=map]{color:#2F80ED;font-weight:800}
+#nav button[data-v=map] svg{box-sizing:border-box;width:58px;height:34px;padding:5px 15px;border-radius:999px;background:rgba(47,128,237,.1);stroke:currentColor;fill:none!important;stroke-width:2.1;transition:background .2s ease,stroke .2s ease,transform .25s var(--spring,ease)}
+#nav button[data-v=map].on{color:#2F80ED;font-weight:800}
 #nav button[data-v=map].on svg{background:#2F80ED;stroke:#fff}
 #nav button[data-v=map]:active svg{transform:scale(.92)}
 #nav:has(button[data-v=map].on) .ind{opacity:0}
 #nav .ind{transition:transform .26s var(--glide,cubic-bezier(.22,.8,.2,1)),opacity .2s ease}
-@media (prefers-color-scheme:dark){#nav button[data-v=map]{color:#8FC0F7}#nav button[data-v=map] svg{background:rgba(143,192,247,.16);stroke:#8FC0F7}#nav button[data-v=map].on svg{background:#5BA4F5;stroke:#0E2430}}
+@media (prefers-color-scheme:dark){#nav button[data-v=map].on{color:#8FC0F7}#nav button[data-v=map] svg{background:rgba(143,192,247,.12)}#nav button[data-v=map].on svg{background:#5BA4F5;stroke:#0E2430}}
 /* ================= la compuerta de nubes (src/nubes.js) =================
    Dos cortinas de niebla con la orilla de nubes del mundo (las tiras de #cwall), en dos profundidades. Solo transform y opacity. */
 .cgate{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;contain:strict;--fog:#E6EFF6}
@@ -6453,6 +6453,8 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .cb-rb .rb.sit .rk-legL{translate:-2% -5%}
 .cb-rb .rb.sit .rk-legR{translate:2% -5%}
 .cb-rb.pf-stage,.cb-rb.pf-stage *{pointer-events:none!important}
+/* v161: menos Rumbo mismo, que se puede tocar (7 toques: un secreto) */
+.cb-rb.pf-stage>.rb{pointer-events:auto!important;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.cb-rb .rb.sit svg{translate:none}}
 /* v153: en pantalla ancha la carta de «sigue donde te quedaste» es una franja: dibujo | texto y bolitas | botón */
 @media (min-width:700px){
@@ -6572,6 +6574,7 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .rq-all h3 .ui-ico{width:20px;height:20px;color:#2F80ED}.rq-all .rq-opt{margin-bottom:6px;background:var(--c-surface);box-shadow:0 1px 0 var(--c-line)}
 @media (min-width:1024px){#v-rumbo.on,#v-rumbo.out{padding-bottom:calc(24px + var(--sab))}.rq-temas{grid-template-columns:repeat(3,1fr)}.rq-m.is-r:has(.rq-temas){max-width:100%}}
 @media (prefers-reduced-motion:reduce){.rq-m.is-in,.rq-typing i{animation:none}}
+.rq-egg{display:block;width:120px;height:120px;margin:10px auto 0}.rq-egg img{width:100%;height:100%;object-fit:contain}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -6706,6 +6709,6 @@ img.sy-sp.sy-off{animation-play-state:paused}
 <div id="iris" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
-<script src="app/vocatlas.53ecaa8eea.js"></script>
+<script src="app/vocatlas.9529c8e64b.js"></script>
 </body>
 </html>

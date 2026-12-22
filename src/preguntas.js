@@ -167,6 +167,8 @@ function rqBubble(m){
  else if(m.k==="car"){var c=byId[m.id];if(!c)return '';h='<p>¿Quieres ver cómo es <b>'+esc(c.name)+'</b> por dentro? Su reto toma unos minutos.</p><button type="button" class="rq-go" data-car="'+c.id+'">Probar '+esc(c.short||c.name)+ico("next")+'</button>'}
  else if(m.k==="quiza")h='<p>¿Te refieres a alguna de estas?</p><div class="rq-opts">'+m.o.map(function(i){return '<button type="button" class="rq-opt" data-i="'+i+'">'+esc(PQ[i].q)+'</button>'}).join("")+'</div>';
  else if(m.k==="nada")h='<p>'+(m.alt?'¿No es ninguna de esas? Puedo guardar tu pregunta.':'Esa todavía no la tengo. ¿Quieres que la guarde?')+' Así la agregamos si más gente la pregunta. No guardo tu nombre.</p>'+(m.done?'<p class="rq-ok">'+(m.done===1?'¡Guardada! Gracias.':'Va, no la guardo.')+'</p>':'<div class="rq-yn"><button type="button" class="rq-go" data-save="1">Sí, guárdala</button><button type="button" class="rq-no" data-save="0">No</button></div>');
+ else if(m.k==="egg")h='<p>'+(m.nw?'¡Me descubriste! Así me veía antes de que me terminaran de dibujar. Te lo regalo: ya está en tu armario.':'Así me veía antes. Ya lo tienes en tu armario.')+'</p>'+
+   (typeof skinImg==="function"?'<span class="rq-egg">'+skinImg("clasico")+'</span>':'')+'<button type="button" class="rq-go" data-egg="1">'+(S.skin==="clasico"?'Ver mi armario':'Ponérmelo')+ico("next")+'</button>';
  else if(m.k==="fuera")h='<p>Con eso no te puedo ayudar, pero con todo lo de carreras y universidades sí. ¿Qué te gustaría saber?</p>';
  else if(m.k==="crisis")return '<div class="rq-m is-r is-crisis">'+pqCrisis()+'</div>';
  return '<div class="rq-m is-r">'+h+'</div>'}
@@ -191,6 +193,8 @@ function renderRumbo(){
  function send(t){t=t.trim();if(!t||RQ.busy)return;var nt=pqN(t);Q.value="";SB.disabled=true;
   if(PQ_CRISIS.test(nt)){add({w:"u",t:t},false);say([{w:"r",k:"crisis"}],false);return}
   add({w:"u",t:t});
+  /* el secreto de la plática: preguntarle cómo se veía antes */
+  if(/(como|cuando) (eras|te veias|estabas)|antes te veias|te veias antes|rumbo (viejo|clasico|original|de antes)|tu (version|modelo|forma) (anterior|vieja|de antes|original)|como (eras|te veias) antes/.test(nt)){var nw=typeof eggFind==="function"&&eggFind();say([{w:"r",k:"egg",nw:nw?1:0}]);if(nw)setTimeout(function(){sfx("premium")},RM()?0:900);return}
   if(PQ_FUERA.test(nt)){say([{w:"r",k:"fuera"}]);return}
   var w=nt.split(" ").filter(function(x){return x.length>2&&PQ_STOP.indexOf(" "+x+" ")<0});
   var sc=PQ.map(function(p,i){var hay=" "+pqN(p.q+" "+p.k)+" ",s=0;w.forEach(function(x){var st=x.length>4?x.replace(/(es|s)$/,""):x;if(hay.indexOf(" "+st)>-1)s+=x.length>4?2:1});return [s,i]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]});
@@ -205,6 +209,7 @@ function renderRumbo(){
   else if(b.hasAttribute("data-cat")){if(RQ.busy)return;var c=b.getAttribute("data-cat"),cn=PQ_CATS.filter(function(x){return x[0]===c})[0];add({w:"u",t:cn[1]});say([{w:"r",k:"tema",c:c}])}
   else if(b.hasAttribute("data-g")){var g=PQ_GO[b.getAttribute("data-g")];if(g)g[1]()}
   else if(b.hasAttribute("data-car"))openTest(b.getAttribute("data-car"));
+  else if(b.hasAttribute("data-egg")){if(S.skin!=="clasico"&&typeof setSkin==="function"){setSkin("clasico");sfx("traje");uiToast("Listo: ahora eres Rumbo Clásico");b.innerHTML="Ver mi armario"+ico("next");var rb=v.querySelector(".rq-av .rb");if(rb)mood(rb,"joy","jump")}else if(typeof openSkins==="function")openSkins()}
   else if(b.hasAttribute("data-save")){var m=null;for(var k=L.length-1;k>=0;k--)if(L[k].k==="nada"&&!L[k].done){m=L[k];break}if(!m)return;
    var yes=b.getAttribute("data-save")==="1";m.done=yes?1:2;if(yes){S.dudas=(S.dudas||[]).concat([{t:Date.now(),q:m.q}]).slice(-30);save();sfx("guarda")}
    delete m.q;rqKeep();var box=b.closest(".rq-m");if(box)box.outerHTML=rqBubble(m)}});
