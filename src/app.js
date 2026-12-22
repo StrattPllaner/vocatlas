@@ -1911,7 +1911,7 @@ function updateHud(animate){
 
 $("#clar").onclick=function(){showView("atlas")};
 /* ---------- vistas ---------- */
-var ORDER=["map","comparar","atlas","yo"],curView="map",outT;
+var ORDER=["map","comparar","atlas","rumbo","yo"],curView="map",outT;
 var VSIG=null;
 /* las pestañas se arman de antemano, una por turno y en ratos libres (con el mapa quieto): la primera visita ya no se traba */
 function prewarm(){
@@ -1940,6 +1940,7 @@ function showView(v,instant){showView.at=performance.now();
  VSIG=VSIG||{};var fresh=VSIG[v]!==sig||!document.querySelector("#v-"+v+">*");VSIG[v]=sig;
  if(fresh){if(v==="probar")renderProbar();
  if(v==="atlas")renderAtlas();
+ if(v==="rumbo"&&!document.querySelector("#v-rumbo .rq"))renderRumbo();
  if(v==="comparar")renderComparar();
  if(v==="yo")renderYo();}
  clearTimeout(outT);

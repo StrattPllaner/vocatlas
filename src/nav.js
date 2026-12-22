@@ -53,7 +53,7 @@ var NAV=(function(){
    if(ok)back()},true);
   document.addEventListener("pointercancel",function(){if(tgt){tgt.style.transform="";tgt.style.transition=""}on=null},true)}
  /* ---------- la barra de secciones: siempre a la mano, menos en lo que pide atención completa ---------- */
- var nav=null,TABS={map:"Mapa",probar:"Probar",comparar:"Comparar",atlas:"Atlas",yo:"Yo"};
+ var nav=null,TABS={map:"Mapa",probar:"Probar",comparar:"Comparar",atlas:"Atlas",rumbo:"Rumbo",yo:"Yo"};
  function sync(){
   if(!nav)return;var app=document.getElementById("app"),cv=typeof curView!=="undefined"?curView:"map";
   var off=!app||!app.classList.contains("on")||["flow","quiz","pick","test"].some(function(k){var e=document.getElementById(k);return e&&e.classList.contains("on")})||

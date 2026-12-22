@@ -1912,7 +1912,7 @@ function updateHud(animate){
 
 $("#clar").onclick=function(){showView("atlas")};
 /* ---------- vistas ---------- */
-var ORDER=["map","comparar","atlas","yo"],curView="map",outT;
+var ORDER=["map","comparar","atlas","rumbo","yo"],curView="map",outT;
 var VSIG=null;
 /* las pestañas se arman de antemano, una por turno y en ratos libres (con el mapa quieto): la primera visita ya no se traba */
 function prewarm(){
@@ -1941,6 +1941,7 @@ function showView(v,instant){showView.at=performance.now();
  VSIG=VSIG||{};var fresh=VSIG[v]!==sig||!document.querySelector("#v-"+v+">*");VSIG[v]=sig;
  if(fresh){if(v==="probar")renderProbar();
  if(v==="atlas")renderAtlas();
+ if(v==="rumbo"&&!document.querySelector("#v-rumbo .rq"))renderRumbo();
  if(v==="comparar")renderComparar();
  if(v==="yo")renderYo();}
  clearTimeout(outT);
@@ -4311,7 +4312,7 @@ var NAV=(function(){
    if(ok)back()},true);
   document.addEventListener("pointercancel",function(){if(tgt){tgt.style.transform="";tgt.style.transition=""}on=null},true)}
  /* ---------- la barra de secciones: siempre a la mano, menos en lo que pide atención completa ---------- */
- var nav=null,TABS={map:"Mapa",probar:"Probar",comparar:"Comparar",atlas:"Atlas",yo:"Yo"};
+ var nav=null,TABS={map:"Mapa",probar:"Probar",comparar:"Comparar",atlas:"Atlas",rumbo:"Rumbo",yo:"Yo"};
  function sync(){
   if(!nav)return;var app=document.getElementById("app"),cv=typeof curView!=="undefined"?curView:"map";
   var off=!app||!app.classList.contains("on")||["flow","quiz","pick","test"].some(function(k){var e=document.getElementById(k);return e&&e.classList.contains("on")})||
@@ -9937,8 +9938,6 @@ function renderAtlas(){
  }
  /* v152: lo que era la pestaña Probar (test de intereses, retos de cada carrera y cuántas llevas) */
  h+='<section class="at-pb at-in" id="atPb" style="--i:2"></section>';
- /* v157: dudas de familia, miedos, dinero… con respuestas escritas (src/preguntas.js) */
- h+='<button type="button" class="at-pq at-in" id="atPq" style="--i:2"><span class="at-pq-rb" aria-hidden="true">'+rumboEl("idle")+'</span><span class="at-pq-t"><b>Pregúntale a Rumbo</b><small>Tu familia, tus miedos, el examen, el dinero…</small></span>'+ico("next")+'</button>';
  h+='<div id="clRate"></div></div>';
  /* 3. columna derecha: las gráficas de lo que te late y tu brújula */
  h+='<div class="at-c2"><div id="clCharts"></div>';
@@ -9968,7 +9967,6 @@ function renderAtlas(){
  h+='<div class="at-more at-in" style="--i:6"><button type="button" class="at-tile" id="atPass">'+ico("flag")+'<b>Pasaporte</b><span>'+es+(es===1?" sello":" sellos")+'</span></button><button type="button" class="at-tile" id="atRep">'+ico("book")+'<b>Informe</b><span>Para guardar o enseñar</span></button></div>';
  v.innerHTML=h+'</div>';
  var pbx=$("#atPb");if(pbx)try{renderProbar(pbx)}catch(e){}
- var pq=$("#atPq");if(pq)pq.onclick=function(){if(typeof openPreguntas==="function")openPreguntas()};
  var er=v.querySelector(".at-empty .rb");if(er)wireRumbo(er);
  /* el anillo y las barras se llenan al abrir */
  var arc=$("#atArc"),pct=$("#atPct");
@@ -12039,7 +12037,22 @@ var PQ=[
  {c:"app",q:"No me convence mi brújula",k:"brujula no me convence no estoy de acuerdo",
   r:"Está bien: la brújula solo refleja lo que has probado y calificado. Si algo no te cuadra, haz más retos y califica con honestidad; también puedes agregar a tu mapa carreras que no te salieron. Y si sientes que no te describe, confía más en ti que en la app.",a:"atlas"},
  {c:"app",q:"¿Qué pruebo después?",k:"que pruebo despues siguiente ahora que",
-  r:"Sigue con la carrera de «Empieza por aquí» en Atlas, o haz el reto de una que todavía no hayas probado. Probar dos o tres carreras distintas te dice más que profundizar en una sola.",a:"atlas"}
+  r:"Sigue con la carrera de «Empieza por aquí» en Atlas, o haz el reto de una que todavía no hayas probado. Probar dos o tres carreras distintas te dice más que profundizar en una sola.",a:"atlas"},
+ /* v158: más dudas */
+ {c:"dudas",q:"Estoy muy estresado por decidir",k:"estres estresado ansiedad presion nervios agobiado decidir",
+  r:"Tiene sentido: es una decisión grande y todos te preguntan. Respira: no tienes que decidir hoy ni de una vez para siempre. Divide el problema en pasos chicos, como probar una carrera esta semana o platicar con alguien que la estudie. Y si el estrés no te deja dormir o comer, platícalo con un adulto de confianza o tu orientador."},
+ {c:"entrar",q:"¿Puedo estudiar dos carreras al mismo tiempo?",k:"dos carreras al mismo tiempo a la vez doble simultanea",
+  r:"Algunas universidades lo permiten, pero es muy pesado y casi siempre piden buen promedio. Lo más común es terminar una y luego hacer la otra, o elegir una carrera y complementarla con cursos, una especialidad o una maestría en lo otro que te gusta."},
+ {c:"uni",q:"¿Cuánto dura una carrera?",k:"cuanto dura anos semestres duracion tiempo",
+  r:"La mayoría de las licenciaturas e ingenierías duran entre cuatro y cinco años. Medicina dura más porque suma el internado y el servicio social. Un TSU dura unos dos años. En cada universidad el plan de estudios dice cuántos semestres son."},
+ {c:"uni",q:"¿Qué es el servicio social?",k:"servicio social horas practicas profesionales",
+  r:"Es un requisito para titularte en México: trabajas cierto número de horas (normalmente unas 480) en algo útil para la sociedad, casi siempre a la mitad o al final de la carrera. Las prácticas profesionales son otra cosa: trabajar en una empresa o institución de tu área para ganar experiencia."},
+ {c:"uni",q:"¿Qué es titularse?",k:"titularse titulo cedula titulacion tesis",
+  r:"Es el paso final para recibir tu título y tu cédula profesional, que necesitas para ejercer algunas carreras. Hay varias formas según la universidad: tesis, examen, por promedio o con un posgrado, entre otras. Pregunta las opciones desde que entres."},
+ {c:"otras",q:"¿Cuál es la diferencia entre licenciatura e ingeniería?",k:"diferencia licenciatura ingenieria",
+  r:"Las dos son carreras universitarias del mismo nivel. «Ingeniería» se usa para carreras que diseñan y construyen soluciones técnicas con mucha mate y ciencia; «licenciatura» para el resto. Lo que importa es qué hace cada carrera, no cómo se llama."},
+ {c:"familia",q:"Mis papás no me apoyan para estudiar",k:"no me apoyan papas no quieren que estudie trabajar",
+  r:"Es difícil, pero no estás sin opciones. Busca becas de manutención, universidades públicas o sistemas abiertos que te dejen trabajar y estudiar. Platica con tu orientador: conoce los apoyos de tu zona. Y si en casa hay algo más grave que solo no estar de acuerdo, cuéntaselo a un adulto de confianza."}
 ];
 /* se compara sin acentos ni ñ («daño» → «dano»). Mejor de más que de menos: ante la duda, sale el texto de ayuda */
 var PQ_CRISIS=new RegExp(["suicid","matarme","me mato","me voy a matar","morirme","me quiero morir","quiero morir","quisiera morir","ojala me muriera",
@@ -12051,50 +12064,90 @@ var PQ_FUERA=/hazme|haz mi|haz la|resuelveme|resuelve (mi|este|esta|el|la)|escri
 function pqN(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim()}
 var PQ_STOP=" de la el los las un una y o a en que me mi es se lo por con para mis yo tu si no soy como hay mas muy esta este eso ";
 function pqFind(t){var w=pqN(t).split(" ").filter(function(x){return x.length>2&&PQ_STOP.indexOf(" "+x+" ")<0});if(!w.length)return [];
- return PQ.map(function(p,i){var hay=" "+pqN(p.q+" "+p.k)+" ",s=0;w.forEach(function(x){if(hay.indexOf(" "+x)>-1)s+=x.length>4?2:1});return [s,i]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).filter(function(x,k,A){return x[0]*3>=A[0][0]}).slice(0,5).map(function(x){return x[1]})}
+ return PQ.map(function(p,i){var hay=" "+pqN(p.q+" "+p.k)+" ",s=0;w.forEach(function(x){var st=x.length>4?x.replace(/(es|s)$/,""):x;if(hay.indexOf(" "+st)>-1)s+=x.length>4?2:1});return [s,i]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).filter(function(x,k,A){return x[0]*3>=A[0][0]}).slice(0,5).map(function(x){return x[1]})}
 var PQ_GO={comparar:["Ir a Comparar",function(){showView("comparar")}],test:["Hacer el test de intereses",function(){if(typeof ipsfRun==="function")ipsfRun()}],
  atlas:["Ir a Atlas",function(){showView("atlas")}],mapa:["Ver mi mapa",function(){showView("map")}]};
 function pqCrisis(){return '<div class="pq-crisis" role="alert"><b>Gracias por contármelo.</b><p>Lo que sientes importa, y no tienes que cargarlo solo. Ahorita lo más importante eres tú, no la carrera.</p>'+
  '<p>Habla hoy con un adulto de confianza: alguien de tu familia, un maestro o tu orientador.</p>'+
  '<p>Y si necesitas hablar ya con alguien, llama o manda mensaje a la <b>Línea de la Vida: <a href="tel:8009112000">800 911 2000</a></b>. Es gratis, confidencial y atiende las 24 horas.</p>'+
  '<p>Si estás en peligro ahora mismo, llama al <a href="tel:911">911</a>.</p></div>'}
-function openPreguntas(){
- var cat=null,openI=-1;
- var el=atSub("Pregúntale a Rumbo",'<div class="pq">'+
-  '<div class="pq-hi"><span class="pq-rb">'+(typeof rumboEl==="function"?rumboEl("cheer"):"")+'</span><p class="pq-say">¿Qué te ronda la cabeza? Busca tu duda o escoge un tema.</p></div>'+
-  '<label class="pq-s">'+ico("search")+'<input id="pqQ" type="search" aria-label="Busca tu duda" maxlength="200" autocomplete="off" placeholder="Escribe tu duda… «mis papás», «mate», «becas»"></label>'+
-  '<div class="pq-cats" role="tablist">'+PQ_CATS.map(function(c){return '<button type="button" class="ui-chip" role="tab" data-c="'+c[0]+'" aria-selected="false">'+esc(c[1])+'</button>'}).join("")+'</div>'+
-  '<div id="pqL" class="pq-l" aria-live="polite"></div>'+
-  '<section class="pq-no"><h3>¿No encontraste tu pregunta?</h3><p>Escríbela y la usamos para agregar las que más se repiten. No pongas tu nombre ni datos personales.</p>'+
-  '<textarea id="pqT" maxlength="1000" rows="3" placeholder="Mi duda es…"></textarea><div class="pq-nob"><small id="pqC">0 / 1000</small><button type="button" class="ui-btn" id="pqSend" disabled>Enviar</button></div><div id="pqR"></div></section>'+
-  '<p class="pq-aviso">Rumbo te orienta, pero las decisiones importantes platícalas con tu orientador o un adulto de confianza.</p></div>',"pq-sub");
- var L=el.querySelector("#pqL"),Q=el.querySelector("#pqQ"),T=el.querySelector("#pqT"),SB=el.querySelector("#pqSend"),R=el.querySelector("#pqR");
- function item(i){var p=PQ[i],on=i===openI,g=p.a&&PQ_GO[p.a];
-  return '<div class="pq-i'+(on?" is-on":"")+'"><button type="button" class="pq-q" data-i="'+i+'" aria-expanded="'+on+'">'+esc(p.q)+ico("next")+'</button>'+
-   (on?'<div class="pq-a"><p>'+esc(p.r)+'</p>'+(g?'<button type="button" class="pq-go" data-g="'+p.a+'">'+esc(g[0])+ico("next")+'</button>':'')+'</div>':'')+'</div>'}
- function draw(){var t=Q.value.trim(),nt=pqN(t),h;
-  if(t&&PQ_CRISIS.test(nt))h=pqCrisis();
-  else if(t&&PQ_FUERA.test(nt))h='<p class="pq-fuera">Con eso no te puedo ayudar, pero con todo lo de carreras y universidades sí. ¿Qué te gustaría saber?</p>';
-  else if(t){var f=pqFind(t);h=f.length?f.map(item).join(""):'<p class="pq-nada">No tengo esa todavía. Escríbela abajo y la agregamos.</p>'}
-  else{var list=PQ.map(function(p,i){return i}).filter(function(i){return !cat||PQ[i].c===cat});if(!cat)list=list.filter(function(i,k){return [0,2,6,12,16,19,23,27,30,40].indexOf(i)>-1});
-   h=(cat?'':'<p class="pq-sh">Las que más se preguntan</p>')+list.map(item).join("")}
-  L.innerHTML=h;
-  each(L.querySelectorAll(".pq-q"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");openI=openI===i?-1:i;draw();sfx(openI===i?"open":"back");var n=L.querySelector(".pq-i.is-on");if(n&&n.scrollIntoView)n.scrollIntoView({block:"nearest",behavior:RM()?"auto":"smooth"})};b.setAttribute("data-nosfx","")});
-  each(L.querySelectorAll(".pq-go"),function(b){b.onclick=function(){var g=PQ_GO[b.getAttribute("data-g")],x=el.querySelector(".at-x");if(x)x.click();setTimeout(g[1],RM()?0:300)}})}
- each(el.querySelectorAll(".pq-cats .ui-chip"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");cat=cat===c?null:c;openI=-1;Q.value="";
-  each(el.querySelectorAll(".pq-cats .ui-chip"),function(x){x.setAttribute("aria-selected",x.getAttribute("data-c")===cat?"true":"false")});draw()}});
- var qt;Q.oninput=function(){clearTimeout(qt);qt=setTimeout(function(){openI=-1;if(Q.value.trim()){cat=null;each(el.querySelectorAll(".pq-cats .ui-chip"),function(x){x.setAttribute("aria-selected","false")})}draw()},160)};
- T.oninput=function(){var v=T.value.trim();el.querySelector("#pqC").textContent=T.value.length+" / 1000";SB.disabled=v.length<4;
-  if(PQ_CRISIS.test(pqN(v)))R.innerHTML=pqCrisis();else if(R.querySelector(".pq-crisis"))R.innerHTML=""};
- SB.onclick=function(){var v=T.value.trim(),nv=pqN(v);if(v.length<4)return;
-  /* crisis: respuesta fija y no se guarda nada de lo que escribió */
-  if(PQ_CRISIS.test(nv)){R.innerHTML=pqCrisis();return}
-  S.dudas=(S.dudas||[]).concat([{t:Date.now(),q:v.slice(0,1000)}]).slice(-30);save();
-  T.value="";SB.disabled=true;el.querySelector("#pqC").textContent="0 / 1000";sfx("guarda");
-  R.innerHTML='<p class="pq-ok">¡Gracias! La guardé. Mientras, busca arriba si alguna se parece.</p>'};
- draw();
- setTimeout(function(){var rb=el.querySelector(".pq-rb .rb");if(rb){wireRumbo(rb);mood(rb,"happy","jump")}},RM()?0:350);
+/* ---------- v158: la pestaña Rumbo, como una plática ----------
+   Tú preguntas (botón o texto) y Rumbo contesta con burbujas; después sugiere preguntas del mismo tema que no has hecho.
+   La plática se guarda solo en este dispositivo (localStorage), NO en S: no viaja a la nube. Lo que activa el protocolo de
+   crisis no se guarda nunca, ni la pregunta ni la respuesta. */
+var PQ_ICO={dudas:"compass",miedos:"heart",familia:"user",genero:"scale",dinero:"chart",futuro:"rocket",entrar:"book",uni:"clock",otras:"wrench",app:"star"};
+var RQ={log:null,busy:false};
+function rqLoad(){if(RQ.log)return RQ.log;try{RQ.log=JSON.parse(localStorage.getItem("vocatlas_rumbo")||"[]")||[]}catch(e){RQ.log=[]}return RQ.log}
+function rqKeep(){try{localStorage.setItem("vocatlas_rumbo",JSON.stringify(RQ.log.slice(-60)))}catch(e){}}
+function rqAsked(){var o={};rqLoad().forEach(function(m){if(m.i!=null)o[m.i]=1});return o}
+function rqCarIn(t){var n=" "+pqN(t)+" ";for(var k=0;k<C.length;k++){var c=C[k],a=[c.name,c.short].filter(Boolean).map(pqN);for(var j=0;j<a.length;j++)if(a[j].length>3&&n.indexOf(" "+a[j]+" ")>-1)return c}return null}
+function rqSug(){var asked=rqAsked(),L=rqLoad(),last=null;for(var k=L.length-1;k>=0;k--)if(L[k].i!=null){last=PQ[L[k].i];break}
+ var pool=PQ.map(function(p,i){return i}).filter(function(i){return !asked[i]});
+ var same=last?pool.filter(function(i){return PQ[i].c===last.c}):[],feat=[0,2,6,12,16,19,23,27,30,40].filter(function(i){return !asked[i]});
+ return same.slice(0,2).concat(feat.filter(function(i){return same.indexOf(i)<0})).slice(0,4)}
+function rqBubble(m){
+ if(m.w==="u")return '<div class="rq-m is-u"><p>'+esc(m.t)+'</p></div>';
+ var h='';
+ if(m.k==="hola")h='<p>¡Hola'+(S.nick?', '+esc(S.nick):'')+'! Soy Rumbo. Pregúntame lo que te preocupe de escoger carrera: tu familia, los miedos, el examen, el dinero… Las respuestas las escribieron personas, no una IA.</p>'+
+   '<div class="rq-temas">'+PQ_CATS.map(function(c){var n=PQ.filter(function(p){return p.c===c[0]}).length;return '<button type="button" class="rq-tema" data-cat="'+c[0]+'">'+ico(PQ_ICO[c[0]]||"info")+'<b>'+esc(c[1])+'</b><small>'+n+' dudas</small></button>'}).join("")+'</div>';
+ else if(m.k==="tema"){var cn=PQ_CATS.filter(function(c){return c[0]===m.c})[0];h='<p>Esto es lo que más se pregunta de <b>'+esc(cn?cn[1].toLowerCase():"")+'</b>:</p><div class="rq-opts">'+PQ.map(function(p,i){return p.c===m.c?'<button type="button" class="rq-opt" data-i="'+i+'">'+esc(p.q)+'</button>':''}).join("")+'</div>'}
+ else if(m.i!=null){var p=PQ[m.i];if(!p)return '';var g=p.a&&PQ_GO[p.a];h='<p>'+esc(p.r)+'</p>'+(g?'<button type="button" class="rq-go" data-g="'+p.a+'">'+esc(g[0])+ico("next")+'</button>':'')}
+ else if(m.k==="car"){var c=byId[m.id];if(!c)return '';h='<p>¿Quieres ver cómo es <b>'+esc(c.name)+'</b> por dentro? Su reto toma unos minutos.</p><button type="button" class="rq-go" data-car="'+c.id+'">Probar '+esc(c.short||c.name)+ico("next")+'</button>'}
+ else if(m.k==="quiza")h='<p>¿Te refieres a alguna de estas?</p><div class="rq-opts">'+m.o.map(function(i){return '<button type="button" class="rq-opt" data-i="'+i+'">'+esc(PQ[i].q)+'</button>'}).join("")+'</div>';
+ else if(m.k==="nada")h='<p>'+(m.alt?'¿No es ninguna de esas? Puedo guardar tu pregunta.':'Esa todavía no la tengo. ¿Quieres que la guarde?')+' Así la agregamos si más gente la pregunta. No guardo tu nombre.</p>'+(m.done?'<p class="rq-ok">'+(m.done===1?'¡Guardada! Gracias.':'Va, no la guardo.')+'</p>':'<div class="rq-yn"><button type="button" class="rq-go" data-save="1">Sí, guárdala</button><button type="button" class="rq-no" data-save="0">No</button></div>');
+ else if(m.k==="fuera")h='<p>Con eso no te puedo ayudar, pero con todo lo de carreras y universidades sí. ¿Qué te gustaría saber?</p>';
+ else if(m.k==="crisis")return '<div class="rq-m is-r is-crisis">'+pqCrisis()+'</div>';
+ return '<div class="rq-m is-r">'+h+'</div>'}
+function renderRumbo(){
+ var v=$("#v-rumbo");if(!v)return;var L=rqLoad();if(!L.length){L.push({w:"r",k:"hola"});rqKeep()}
+ v.innerHTML='<div class="rq">'+
+  '<header class="rq-h"><span class="rq-av" aria-hidden="true">'+rumboEl("idle")+'</span><div class="rq-ht"><h2>Rumbo</h2><small>Escrito por personas, sin IA</small></div>'+
+   '<button type="button" class="rq-hb" id="rqTemas">'+ico("book")+'<span>Temas</span></button><button type="button" class="rq-hb is-ic" id="rqNew" aria-label="Empezar otra plática">'+ico("refresh")+'</button></header>'+
+  '<div class="rq-log" id="rqLog" aria-live="polite">'+L.map(rqBubble).join("")+'</div>'+
+  '<div class="rq-dock"><div class="rq-sug" id="rqSug"></div>'+
+   '<form class="rq-in" id="rqF" autocomplete="off"><input id="rqQ" type="text" maxlength="300" enterkeyhint="send" aria-label="Escribe tu pregunta" placeholder="Pregúntale algo a Rumbo…"><button type="submit" aria-label="Enviar" id="rqSend" disabled>'+ico("next")+'</button></form>'+
+   '<p class="rq-aviso">Las decisiones importantes platícalas también con tu orientador.</p></div></div>';
+ var log=v.querySelector("#rqLog"),Q=v.querySelector("#rqQ"),SB=v.querySelector("#rqSend");
+ function sug(){var el=v.querySelector("#rqSug");el.innerHTML=rqSug().map(function(i){return '<button type="button" class="rq-chip" data-i="'+i+'">'+esc(PQ[i].q)+'</button>'}).join("")}
+ function down(sm){requestAnimationFrame(function(){log.scrollTo({top:log.scrollHeight,behavior:sm&&!RM()?"smooth":"auto"})})}
+ function add(m,keep){if(keep!==false){L.push(m);rqKeep()}log.insertAdjacentHTML("beforeend",rqBubble(m));var e=log.lastElementChild;if(e&&!RM())e.classList.add("is-in");down(true);return e}
+ function say(ms,keep){/* Rumbo «escribe» un momento antes de contestar */
+  RQ.busy=true;var t=document.createElement("div");t.className="rq-m is-r rq-typing";t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);down(true);
+  var rb=v.querySelector(".rq-av .rb");if(rb)mood(rb,"think");
+  setTimeout(function(){t.remove();ms.forEach(function(m){add(m,keep)});RQ.busy=false;sfx("note");if(rb)mood(rb,ms[0].k==="crisis"?"idle":"happy","jump");sug()},RM()?0:520+Math.random()*300)}
+ function ask(i){if(RQ.busy)return;add({w:"u",t:PQ[i].q});say([{w:"r",i:i}])}
+ function send(t){t=t.trim();if(!t||RQ.busy)return;var nt=pqN(t);Q.value="";SB.disabled=true;
+  if(PQ_CRISIS.test(nt)){add({w:"u",t:t},false);say([{w:"r",k:"crisis"}],false);return}
+  add({w:"u",t:t});
+  if(PQ_FUERA.test(nt)){say([{w:"r",k:"fuera"}]);return}
+  var w=nt.split(" ").filter(function(x){return x.length>2&&PQ_STOP.indexOf(" "+x+" ")<0});
+  var sc=PQ.map(function(p,i){var hay=" "+pqN(p.q+" "+p.k)+" ",s=0;w.forEach(function(x){var st=x.length>4?x.replace(/(es|s)$/,""):x;if(hay.indexOf(" "+st)>-1)s+=x.length>4?2:1});return [s,i]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]});
+  var car=rqCarIn(t),out=[];
+  if(sc.length&&(sc.length===1||sc[0][0]>=sc[1][0]+2||sc[0][0]>=4&&sc[0][0]>sc[1][0])){out.push({w:"r",i:sc[0][1]});var more=sc.slice(1,4).filter(function(x){return x[0]*2>=sc[0][0]}).map(function(x){return x[1]});if(more.length)out.push({w:"r",k:"quiza",o:more})}
+  else if(sc.length){out.push({w:"r",k:"quiza",o:sc.slice(0,4).map(function(x){return x[1]})});if(sc[0][0]<=3&&!car)out.push({w:"r",k:"nada",alt:1,q:t.slice(0,300)})}
+  else if(!car)out.push({w:"r",k:"nada",q:t.slice(0,300)});
+  if(car)out.push({w:"r",k:"car",id:car.id});
+  say(out)}
+ log.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-i"))ask(+b.getAttribute("data-i"));
+  else if(b.hasAttribute("data-cat")){if(RQ.busy)return;var c=b.getAttribute("data-cat"),cn=PQ_CATS.filter(function(x){return x[0]===c})[0];add({w:"u",t:cn[1]});say([{w:"r",k:"tema",c:c}])}
+  else if(b.hasAttribute("data-g")){var g=PQ_GO[b.getAttribute("data-g")];if(g)g[1]()}
+  else if(b.hasAttribute("data-car"))openTest(b.getAttribute("data-car"));
+  else if(b.hasAttribute("data-save")){var m=null;for(var k=L.length-1;k>=0;k--)if(L[k].k==="nada"&&!L[k].done){m=L[k];break}if(!m)return;
+   var yes=b.getAttribute("data-save")==="1";m.done=yes?1:2;if(yes){S.dudas=(S.dudas||[]).concat([{t:Date.now(),q:m.q}]).slice(-30);save();sfx("guarda")}
+   delete m.q;rqKeep();var box=b.closest(".rq-m");if(box)box.outerHTML=rqBubble(m)}});
+ v.querySelector("#rqSug").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)ask(+b.getAttribute("data-i"))});
+ Q.oninput=function(){SB.disabled=!Q.value.trim()};
+ v.querySelector("#rqF").onsubmit=function(e){e.preventDefault();send(Q.value)};
+ v.querySelector("#rqNew").onclick=function(){RQ.log=[{w:"r",k:"hola"}];rqKeep();renderRumbo()};
+ v.querySelector("#rqTemas").onclick=function(){
+  var el=atSub("Todas las dudas",PQ_CATS.map(function(c){return '<section class="rq-all"><h3>'+ico(PQ_ICO[c[0]]||"info")+esc(c[1])+'</h3>'+PQ.map(function(p,i){return p.c===c[0]?'<button type="button" class="rq-opt" data-i="'+i+'">'+esc(p.q)+'</button>':''}).join("")+'</section>'}).join(""),"rq-sub");
+  el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;var x=el.querySelector(".at-x");if(x)x.click();var i=+b.getAttribute("data-i");setTimeout(function(){ask(i)},RM()?0:320)})};
+ var rb=v.querySelector(".rq-av .rb");if(rb)wireRumbo(rb);
+ sug();down(false);
 }
+/* lo de antes abría una subpantalla; ahora todo lleva a la pestaña */
+function openPreguntas(){showView("rumbo")}
 
 /* ================= Cuenta: inicio de sesión, Premium por correo y avance en la nube =================
    - Se entra con correo y contraseña (REST de Identity Toolkit) o con Google (SDK de Firebase, se descarga solo al tocarlo).
@@ -12639,7 +12692,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="530fca85de",last=0;if(base.charAt(0)==="_")base=null;
+ var base="e35e19d5d0",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
