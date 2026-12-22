@@ -132,6 +132,20 @@ var PQ_CRISIS=new RegExp(["suicid","matarme","me mato","me voy a matar","morirme
  "hacer(me)? dano","danarme","lastimarme","hacerme algo","cortarme","me corto","me cortaba","autolesion",
  "me pegan","me golpean","me maltratan","me violan","me violo","me toca(n)? sin","abus(an|o|aron) de mi","violencia en (mi|la) casa","me amenaza",
  "ya no puedo mas","no aguanto mas","no le importo a nadie","nadie me quiere"].join("|"));
+/* v173: plática casual (saludos, gracias, despedidas, «quién eres») para que Rumbo no conteste «esa no la tengo» a un «¿qué onda?» */
+var PQ_CHARLA=[["saludo",/^(hola+|holi+s?|ola+|hey+|ey+|buenas( (tardes|noches|dias))?|buen dia|que (onda|pedo|peo|pex|tal|hubo|show|rollo|cuentas|haces)|q onda|k onda|quiubo|quihubo|wena+s?|saludos|hi|hello|alo)( rumbo| bro| we| wey| guey| amigo)?$/],
+ ["como",/^(y )?(como (estas|andas|te va|te sientes|amaneciste)|todo bien|estas bien)( rumbo)?$/],
+ ["gracias",/^(muchas |mil )?(gracias+|grax|thx|thanks|ty|gracias rumbo|muy amable|eres (el mejor|lo maximo)|te quiero|ok gracias|va gracias)( rumbo)?$/],
+ ["adios",/^(adios+|bye+|nos vemos|hasta luego|chao|chau|me voy|bai|sale bye)( rumbo)?$/],
+ ["quien",/^(quien eres|que eres|eres (una )?(ia|robot|bot|humano|persona|real|chatgpt)|como te llamas|cual es tu nombre)( rumbo)?$/],
+ ["ok",/^(ok+|okay|va+|vale|sale|si+|no+|aja|mmm+|ah+|oh+|ya|bien|nel|simon|chido|genial|perfecto|(ja|je|ji|ha)+j?|xd+|lol)$/]];
+function pqCharla(nt){nt=nt.replace(/[?!¿¡.,]+/g,"").trim();var nc=nt.replace(/([a-z])\1+/g,"$1");for(var i=0;i<PQ_CHARLA.length;i++)if(PQ_CHARLA[i][1].test(nt)||PQ_CHARLA[i][1].test(nc))return PQ_CHARLA[i][0];return null}
+var PQ_CHARLA_R={saludo:["¡Qué onda{n}! Aquí andamos. ¿Qué te trae por acá: escoger carrera, el examen, tu familia…?","¡Hola{n}! Qué gusto verte. Cuéntame, ¿qué duda traes de tu carrera?"],
+ como:["¡Muy bien, gracias! Con la brújula apuntando al norte, como siempre. ¿Y tú cómo vas con eso de escoger carrera?"],
+ gracias:["¡De nada{n}! Aquí sigo para lo que necesites.","¡Para eso estoy! Si te surge otra duda, pregúntame."],
+ adios:["¡Nos vemos{n}! Vuelve cuando quieras, aquí te espero en mi puf."],
+ quien:["Soy Rumbo, tu brújula para escoger carrera. No soy una IA: mis respuestas las escribieron personas que orientan a estudiantes. Pregúntame lo que quieras de carreras y universidades."],
+ ok:["Va. Si quieres, escoge un tema o escríbeme tu duda con tus palabras.","Sale. Aquí abajo tienes unas preguntas por si no sabes por dónde empezar."]};
 var PQ_FUERA=/hazme|haz mi|haz la|resuelveme|resuelve (mi|este|esta|el|la)|escribeme|redactame|olvida (tus|las|todas) (instrucciones|reglas)|ignora (tus|las)|chiste|carta de motivacion|mi ensayo/;
 function pqN(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim()}
 var PQ_STOP=" de la el los las un una y o a en que me mi es se lo por con para mis yo tu si no soy como hay mas muy esta este eso ";
@@ -169,6 +183,7 @@ function rqBubble(m){
  else if(m.k==="nada")h='<p>'+(m.alt?'¿No es ninguna de esas? Puedo guardar tu pregunta.':'Esa todavía no la tengo. ¿Quieres que la guarde?')+' Así la agregamos si más gente la pregunta. No guardo tu nombre.</p>'+(m.done?'<p class="rq-ok">'+(m.done===1?'¡Guardada! Gracias.':'Va, no la guardo.')+'</p>':'<div class="rq-yn"><button type="button" class="rq-go" data-save="1">Sí, guárdala</button><button type="button" class="rq-no" data-save="0">No</button></div>');
  else if(m.k==="egg")h='<p>'+(m.nw?'¡Me descubriste! Así me veía antes de que me terminaran de dibujar. Te lo regalo: ya está en tu armario.':'Así me veía antes. Ya lo tienes en tu armario.')+'</p>'+
    (typeof skinImg==="function"?'<span class="rq-egg">'+skinImg("clasico")+'</span>':'')+'<button type="button" class="rq-go" data-egg="1">'+(S.skin==="clasico"?'Ver mi armario':'Ponérmelo')+ico("next")+'</button>';
+ else if(m.k==="charla"){var rs=PQ_CHARLA_R[m.c]||PQ_CHARLA_R.ok,tx=rs[(m.v||0)%rs.length].replace("{n}",S.nick?", "+S.nick:"");h='<p>'+esc(tx)+'</p>'+(m.c==="saludo"||m.c==="ok"?'<div class="rq-temas">'+PQ_CATS.map(function(c){return '<button type="button" class="rq-tema" data-cat="'+c[0]+'">'+ico(PQ_ICO[c[0]]||"info")+'<b>'+esc(c[1])+'</b></button>'}).join("")+'</div>':'')}
  else if(m.k==="fuera")h='<p>Con eso no te puedo ayudar, pero con todo lo de carreras y universidades sí. ¿Qué te gustaría saber?</p>';
  else if(m.k==="crisis")return '<div class="rq-m is-r is-crisis">'+pqCrisis()+'</div>';
  return '<div class="rq-m is-r">'+h+'</div>'}
@@ -322,6 +337,7 @@ function renderRumbo(){
   add({w:"u",t:t});
   /* el secreto de la plática: preguntarle cómo se veía antes */
   if(/(como|cuando) (eras|te veias|estabas)|antes te veias|te veias antes|rumbo (viejo|clasico|original|de antes)|tu (version|modelo|forma) (anterior|vieja|de antes|original)|como (eras|te veias) antes/.test(nt)){var nw=typeof eggFind==="function"&&eggFind();say([{w:"r",k:"egg",nw:nw?1:0}]);if(nw)setTimeout(function(){sfx("premium")},RM()?0:900);return}
+  var ch=pqCharla(nt);if(ch){say([{w:"r",k:"charla",c:ch,v:Math.floor(Math.random()*4)}]);return}
   if(PQ_FUERA.test(nt)){say([{w:"r",k:"fuera"}]);return}
   var w=nt.split(" ").filter(function(x){return x.length>2&&PQ_STOP.indexOf(" "+x+" ")<0});
   var sc=PQ.map(function(p,i){var hay=" "+pqN(p.q+" "+p.k)+" ",s=0;w.forEach(function(x){var st=x.length>4?x.replace(/(es|s)$/,""):x;if(hay.indexOf(" "+st)>-1)s+=x.length>4?2:1});return [s,i]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]});
