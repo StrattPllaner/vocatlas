@@ -275,7 +275,7 @@ function rqLimbs(rb){if(!rb)return;var svg=rb.querySelector("svg"),B=svg&&svg.qu
   '<g class="rq-legB">'+tube("","M56.2 79.4Q57.8 84 59 88",3.8)+'<g transform="translate(61.4 90.4) rotate(-3) scale(.7)">'+rqShoe(1)+'</g></g>');
  var ar=mk("rq-ar",tube("rq-pR","",2)+'<g class="rq-gR">'+rqGlove()+'</g>'+tube("rq-pL","",2)+'<g class="rq-gL">'+rqGlove()+'</g>');
  var root=B.parentNode;root.insertBefore(pb,root.firstChild);B.insertBefore(ar,B.firstChild);root.insertBefore(pf,B.nextSibling);root.insertBefore(lg,pf.nextSibling);
- rb.setAttribute("data-idle","look,nod,look,compass");
+ rb.setAttribute("data-idle","nod,sway,compass,nod");
  var q=function(c){return ar.querySelectorAll("."+c)},L1=8,L2=6,rad=Math.PI/180;
  var A={R:{sx:70.4,sy:64.4,b1:-84,b2:-92,a1:-84,a2:-92,v1:0,v2:0,g1:0,g2:0,gw:0,w:0,vw:0,next:0,p:q("rq-pR"),g:ar.querySelector(".rq-gR"),s:.5},
         L:{sx:31.4,sy:69,b1:66,b2:28,a1:66,a2:28,v1:0,v2:0,g1:0,g2:0,gw:0,w:0,vw:0,next:1e9,p:q("rq-pL"),g:ar.querySelector(".rq-gL"),s:.48}};
