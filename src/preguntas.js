@@ -260,23 +260,25 @@ function rqShoe(side){/* tenis de tres cuartos: puntera blanca redonda, suela gr
 function rqLimbs(rb){if(!rb)return;var svg=rb.querySelector("svg"),B=svg&&svg.querySelector(".rk-body");if(!B||svg.querySelector(".rq-limbs"))return;
  var I=RQ_INK,NS="http://www.w3.org/2000/svg",mk=function(c,h){var g=document.createElementNS(NS,"g");g.setAttribute("class","rq-limbs "+c);g.innerHTML=h;return g};
  var tube=function(c,d,w){return '<path class="'+c+'" d="'+d+'" stroke="'+I+'" stroke-width="'+(w+1.4)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="'+c+'" d="'+d+'" stroke="#6B4429" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'};
- /* el puf sin contorno oscuro, con los tonos del piso, para que sea parte del cuarto */
- var PS='stroke="#C9AA78" stroke-width=".8" stroke-linejoin="round"';
+ /* v169: puf de terciopelo verde azulado, opaco y con volumen, que se distingue de la pared beige */
+ var PS='stroke="#2F6662" stroke-width=".9" stroke-linejoin="round"';
  var TOP="M20 79C28 74.4 38 78.2 50 78.6C62 78.2 72 74.4 80 79",SIDE="A30 7 0 0 0 80 79C83.4 86 82.6 94.4 74 97.4Q50 102.6 26 97.4C17.4 94.4 16.6 86 20 79Z";
- var pb=mk("rq-pb",'<ellipse cx="50" cy="100.4" rx="36" ry="3.4" fill="#7A5A33" opacity=".16"/>'+
-  '<path d="M20 79C16.6 86 17.4 94.4 26 97.4Q50 102.6 74 97.4C82.6 94.4 83.4 86 80 79Z" fill="#DCC193" '+PS+'/><ellipse cx="50" cy="79" rx="30" ry="7" fill="#ECD8B2" '+PS+'/>');
- var pf=mk("rq-pf",'<path d="'+TOP+'A30 7 0 0 1 20 79Z" fill="#ECD8B2"/><path d="M20 79'+SIDE+'" fill="#DCC193" '+PS+'/><path d="'+TOP+'" fill="none" '+PS+'/>'+
-  '<path d="M24 84.6Q50 93 76 84.6" fill="none" stroke="#fff" stroke-width="1.4" opacity=".3" stroke-linecap="round"/><path d="M22.6 92Q50 100 77.4 92" fill="none" stroke="#C9AA78" stroke-width=".8" stroke-dasharray="1.8 1.6"/>'+
-  '<circle cx="36" cy="90.6" r=".9" fill="#C9AA78"/><circle cx="50" cy="92.4" r=".9" fill="#C9AA78"/><circle cx="64" cy="90.6" r=".9" fill="#C9AA78"/>');
- /* piernas: las rodillas pasan sobre el borde del cojín y los tenis quedan en el piso, al pie del puf */
- var lg=mk("rq-lg",'<g class="rq-legA">'+tube("","M44.4 78.6Q41.6 83.4 40 86.8L38.8 97.2",3.2)+'<g transform="translate(40.6 99.4) rotate(2) scale(.7)">'+rqShoe(1)+'</g></g>'+
-  '<g class="rq-legB">'+tube("","M55.8 78.6Q59 83 60.6 86.4L61.8 96.6",3.2)+'<g transform="translate(63.6 98.8) rotate(-2) scale(.7)">'+rqShoe(1)+'</g></g>');
+ var pb=mk("rq-pb",'<ellipse cx="50" cy="100.6" rx="37" ry="3.6" fill="#5A3F22" opacity=".22"/>'+
+  '<path d="M20 79C16.6 86 17.4 94.4 26 97.4Q50 102.6 74 97.4C82.6 94.4 83.4 86 80 79Z" fill="#4F9690" '+PS+'/><ellipse cx="50" cy="79" rx="30" ry="7" fill="#7CC0B8" '+PS+'/><ellipse cx="44" cy="77.4" rx="14" ry="2.4" fill="#fff" opacity=".22"/>');
+ var pf=mk("rq-pf",'<path d="'+TOP+'A30 7 0 0 1 20 79Z" fill="#7CC0B8"/><path d="M20 79'+SIDE+'" fill="#4F9690" '+PS+'/><path d="'+TOP+'" fill="none" '+PS+'/>'+
+  '<path d="M24 83.6Q50 91.6 76 83.6" fill="none" stroke="#9AD3CB" stroke-width="2" opacity=".55" stroke-linecap="round"/>'+
+  '<path d="M75.6 84Q78 90 73 95.6" fill="none" stroke="#2F6662" stroke-width="2.2" opacity=".35" stroke-linecap="round"/>'+
+  '<path d="M22.6 92Q50 100 77.4 92" fill="none" stroke="#2F6662" stroke-width=".8" stroke-dasharray="1.8 1.6" opacity=".7"/>'+
+  '<circle cx="36" cy="90.6" r="1" fill="#2F6662"/><circle cx="64" cy="90.6" r="1" fill="#2F6662"/>');
+ /* piernas cortitas y gorditas que cuelgan por delante del cojín (no llegan al piso) */
+ var lg=mk("rq-lg",'<g class="rq-legA">'+tube("","M44 79.4Q42.4 84 41.2 88",3.8)+'<g transform="translate(41.4 90.2) rotate(4) scale(.7)">'+rqShoe(1)+'</g></g>'+
+  '<g class="rq-legB">'+tube("","M56.2 79.4Q57.8 84 59 88",3.8)+'<g transform="translate(61.4 90.4) rotate(-3) scale(.7)">'+rqShoe(1)+'</g></g>');
  var ar=mk("rq-ar",tube("rq-pR","",2)+'<g class="rq-gR">'+rqGlove()+'</g>'+tube("rq-pL","",2)+'<g class="rq-gL">'+rqGlove()+'</g>');
  var root=B.parentNode;root.insertBefore(pb,root.firstChild);B.insertBefore(ar,B.firstChild);root.insertBefore(pf,B.nextSibling);root.insertBefore(lg,pf.nextSibling);
- rb.setAttribute("data-idle","look,nod,look,compass");rb.setAttribute("data-yaw","-.5");
+ rb.setAttribute("data-idle","look,nod,look,compass");
  var q=function(c){return ar.querySelectorAll("."+c)},L1=8,L2=6,rad=Math.PI/180;
  var A={R:{sx:70.4,sy:64.4,b1:-84,b2:-92,a1:-84,a2:-92,v1:0,v2:0,g1:0,g2:0,gw:0,w:0,vw:0,next:0,p:q("rq-pR"),g:ar.querySelector(".rq-gR"),s:.5},
-        L:{sx:31.4,sy:69,b1:50,b2:22,a1:50,a2:22,v1:0,v2:0,g1:0,g2:0,gw:0,w:0,vw:0,next:1e9,p:q("rq-pL"),g:ar.querySelector(".rq-gL"),s:.48}};
+        L:{sx:31.4,sy:69,b1:66,b2:28,a1:66,a2:28,v1:0,v2:0,g1:0,g2:0,gw:0,w:0,vw:0,next:1e9,p:q("rq-pL"),g:ar.querySelector(".rq-gL"),s:.48}};
  var lA=lg.querySelector(".rq-legA"),lB=lg.querySelector(".rq-legB"),view=document.getElementById("v-rumbo"),t0=performance.now(),last=t0;
  var spr=function(o,k,x,tg,dt){var K=70,D=11;o["v"+k]+=((tg-o[x])*K-o["v"+k]*D)*dt;o[x]+=o["v"+k]*dt};
  (function tick(now){if(!rb.isConnected)return;requestAnimationFrame(tick);if(view&&!view.classList.contains("on"))return;
@@ -291,7 +293,7 @@ function rqLimbs(rb){if(!rb)return;var svg=rb.querySelector("svg"),B=svg&&svg.qu
    var d="M"+o.sx+" "+o.sy+"L"+ex.toFixed(2)+" "+ey.toFixed(2)+"L"+wx.toFixed(2)+" "+wy.toFixed(2);for(var i=0;i<o.p.length;i++)o.p[i].setAttribute("d",d);
    var phi=Math.atan2(wx-ex,-(wy-ey))/rad+o.w;o.g.setAttribute("transform","translate("+wx.toFixed(2)+" "+wy.toFixed(2)+") rotate("+phi.toFixed(1)+") scale("+o.s+") translate(0 -6)")});
   /* piernas: se columpian a destiempo y con una amplitud que va y viene */
-  if(!rm){var m=.6+.4*Math.sin(t*.37),m2=.6+.4*Math.sin(t*.29+1.7);lA.setAttribute("transform","rotate("+(1.6*m*Math.sin(t*2.1)).toFixed(2)+" 44.4 79)");lB.setAttribute("transform","rotate("+(-1.6*m2*Math.sin(t*1.9+2.2)).toFixed(2)+" 55.8 79)")}
+  if(!rm){var m=.6+.4*Math.sin(t*.37),m2=.6+.4*Math.sin(t*.29+1.7);lA.setAttribute("transform","rotate("+(3*m*Math.sin(t*2.1)).toFixed(2)+" 44 79.4)");lB.setAttribute("transform","rotate("+(-3*m2*Math.sin(t*1.9+2.2)).toFixed(2)+" 56.2 79.4)")}
  })()}
 function renderRumbo(){
  var v=$("#v-rumbo");if(!v)return;var L=rqLoad();if(!L.length){L.push({w:"r",k:"hola"});rqKeep()}
