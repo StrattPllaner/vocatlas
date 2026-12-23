@@ -6748,6 +6748,21 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR{display:none}
 .rq-mL,.rq-mR,.rq-rb .rb.dangle.rq-ang .rk-handL,.rq-rb .rb.dangle.rq-ang .rk-handR{transition:opacity .14s linear}
 .rq-manos .off,.rq-rb .rb.dangle.rq-ang .rq-off{opacity:0!important}
+
+/* v178: en celular los mensajes se acomodan al alto de la pantalla: Rumbo y el espacio del chat se miden contra el alto
+   del cuarto (no con píxeles fijos), los temas del saludo son más compactos y arriba el chat se desvanece en vez de cortarse */
+@media (max-width:600px){
+ .rq-stage{container-type:size}
+ .rq-rb,.rq-rb.is-std{--rbw:min(178px,26cqh)}
+ .rq-stage .rq-log{bottom:calc(min(178px,26cqh)*1.12);padding-top:22px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px);mask-image:linear-gradient(to bottom,transparent 0,#000 26px)}
+ .rq-stage .rq-temas{gap:6px;margin-top:8px}
+ .rq-stage .rq-tema{padding:7px 9px;border-radius:12px;column-gap:7px}
+ .rq-stage .rq-tema small{display:none}
+ .rq-stage .rq-tema .ui-ico{grid-row:auto;width:18px;height:18px}
+ .rq-stage .rq-tema b{font-size:12.5px}
+ .rq-stage .rq-m{max-width:100%}
+}
+@media (max-width:600px) and (max-height:700px){.rq-stage .rq-m p{font-size:14px;line-height:1.4}}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -6882,6 +6897,6 @@ img.sy-sp.sy-off{animation-play-state:paused}
 <div id="iris" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
-<script src="app/vocatlas.1eb6a65856.js"></script>
+<script src="app/vocatlas.01d4628321.js"></script>
 </body>
 </html>

@@ -12316,12 +12316,14 @@ function renderRumbo(){
     '<p class="rq-aviso">Las decisiones importantes platícalas también con tu orientador.</p></div></div></div>';
  rqLimbs(v.querySelector(".rq-rb .rb"));var log=v.querySelector("#rqLog"),Q=v.querySelector("#rqQ"),SB=v.querySelector("#rqSend");
  function sug(){var el=v.querySelector("#rqSug");el.innerHTML=rqSug().map(function(i){return '<button type="button" class="rq-chip" data-i="'+i+'">'+esc(PQ[i].q)+'</button>'}).join("")}
- function down(sm){requestAnimationFrame(function(){log.scrollTo({top:log.scrollHeight,behavior:sm&&!RM()?"smooth":"auto"})})}
- function add(m,keep){if(keep!==false){L.push(m);rqKeep()}log.insertAdjacentHTML("beforeend",rqBubble(m));var e=log.lastElementChild;if(e&&!RM())e.classList.add("is-in");down(true);return e}
+ function down(sm){requestAnimationFrame(function(){/* v178: si la respuesta no cabe, se muestra desde su principio (no se corta arriba); si cabe, al fondo */
+  var last=log.__from&&log.__from.isConnected?log.__from:log.lastElementChild,top=log.scrollHeight;if(last&&log.scrollHeight-last.offsetTop>log.clientHeight-10){var pt=parseFloat(getComputedStyle(log).paddingTop)||0;top=Math.max(0,last.offsetTop-pt+4)}
+  log.scrollTo({top:top,behavior:sm&&!RM()?"smooth":"auto"})})}
+ function add(m,keep){if(keep!==false){L.push(m);rqKeep()}log.insertAdjacentHTML("beforeend",rqBubble(m));var e=log.lastElementChild;if(!log.__batch)log.__from=null;else if(!log.__from)log.__from=e;if(e&&!RM())e.classList.add("is-in");down(true);return e}
  function say(ms,keep){/* Rumbo «escribe» un momento antes de contestar */
   RQ.busy=true;var t=document.createElement("div");t.className="rq-m is-r rq-typing";t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);down(true);
   var rb=v.querySelector(".rq-rb .rb");if(rb)mood(rb,"think");
-  setTimeout(function(){t.remove();var said=[];ms.forEach(function(m){var e=add(m,keep);var pp=e&&e.querySelector("p");if(pp)said.push(pp.textContent)});RQ.busy=false;sfx("note");
+  setTimeout(function(){t.remove();var said=[];log.__from=null;log.__batch=true;ms.forEach(function(m){var e=add(m,keep);var pp=e&&e.querySelector("p");if(pp)said.push(pp.textContent)});log.__batch=false;down(true);RQ.busy=false;sfx("note");
    /* v176: mueve la boca al ritmo de lo que contesta, como en el resto de la app (RUMBO.talk); en crisis no gesticula */
    if(rb&&ms[0].k==="crisis")mood(rb,"idle");
    else if(rb){var tx=said.join(" ").slice(0,44),dur=typeof RUMBO!=="undefined"&&RUMBO.talk&&!RM()?RUMBO.talk(rb,tx,{cps:6}):0;/* v177: más despacio (6 letras por segundo) y unos 7 s como mucho */mood(rb,dur?"happy":"talk","nod");rb.classList.add("rq-talk");clearTimeout(rb.__tk);rb.__tk=setTimeout(function(){rb.classList.remove("rq-talk");if(rb.isConnected)mood(rb,"happy")},Math.max(2800,dur*1000))}sug()},RM()?0:520+Math.random()*300)}
@@ -12906,7 +12908,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="490bb398f1",last=0;if(base.charAt(0)==="_")base=null;
+ var base="4817761174",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
