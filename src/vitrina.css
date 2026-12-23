@@ -1098,3 +1098,18 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .cb-pouf{position:absolute;left:70%;width:27%;top:72%;z-index:3;pointer-events:none;filter:saturate(.95)}
 .cb-sea{background:linear-gradient(180deg,#A9DCF4 0 55%,#3C86B6 55%)}
 @media (prefers-color-scheme:dark){.cb{--wall:#3A3329;--wall2:#30291F}.cb-room::before{background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.18) 58px 61px),rgba(0,0,0,.12);border-top-color:#2a241c}.cb-floor svg,.cb-pouf,.cb-rug{filter:brightness(.55) saturate(.8)}.cb-beam{opacity:.15}}
+/* v182: guirnalda en HTML (banderines que cuelgan del cordón sin cortarse) y ojo de buey quieto */
+.cb-bunt{height:64px;overflow:visible}
+.cb-bunt svg{position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible}
+.cb-fl{position:absolute;display:block;width:24px;height:30px;margin:-1px 0 0 -12px;transform-origin:50% 0;rotate:var(--r);
+ background:linear-gradient(90deg,rgba(255,255,255,.16) 0 50%,rgba(0,0,0,.08) 50%),var(--c);clip-path:polygon(0 0,100% 0,100% 6%,50% 100%,0 6%);
+ animation:cbFl2 3.6s ease-in-out calc(var(--k)*-.45s) infinite}
+.cb-fl::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(0,0,0,.18)}
+@keyframes cbFl2{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (prefers-color-scheme:dark){.cb-fl{filter:brightness(.8) saturate(.85)}}
+.cb-wv,.cb-wv2,.cb-boat,.cb-cl{animation:none!important}
+.cb-wv{left:-4%;width:108%}
+.cb-boat{left:56%;top:41%}
+.cb-cl{left:16%}
+.cb-sea::after{content:"";position:absolute;left:16%;top:10%;width:26%;height:44%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);transform:rotate(28deg);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cb-fl{animation:none}}

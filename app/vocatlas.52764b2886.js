@@ -11087,8 +11087,12 @@ function renderYo(keep){
  var GR=PF_GEAR;
  var ps=[!!S.nick,!!S.edo||(S.edoGo||[]).length>0,!!S.grado,S.edad!=null&&S.edad!=="",(S.edoJob||[]).length>0||(S.edoGo||[]).length>0],pd=ps.filter(Boolean).length;
  /* banderitas: una por carrera de tu mapa (máximo 9), cada una de su color */
- var FL=MS.slice(0,9),bunt='<svg class="cb-bunt" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 4Q200 34 410 4" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
-  FL.map(function(c,i){var t=(i+.5)/FL.length,x=-10+420*t,y=4+30*4*t*(1-t)*.98;return '<path class="cb-fl" style="--k:'+i+';transform-origin:'+x.toFixed(1)+'px '+y.toFixed(1)+'px" d="M'+(x-9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+(x+9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+x.toFixed(1)+' '+(y+17).toFixed(1)+'Z" fill="'+c.color+'"/>'}).join("")+'</svg>';
+ /* v182: cuelgan justo del cordón (misma curva), siguen su inclinación y ya no se cortan ni se estiran en pantallas anchas.
+    Con pocas carreras se repiten sus colores para que la guirnalda no se vea pelona. */
+ var FC=MS.slice(0,9).map(function(c){return c.color});if(!FC.length)FC=["#2E9E62","#2F80ED","#F2B544","#E8603C"];
+ var FN=12,bunt='<div class="cb-bunt" aria-hidden="true"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M-6 6Q200 40 406 6" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'+
+  Array.apply(null,Array(FN)).map(function(_,i){var t=(i+.5)/FN;if(t>.36&&t<.64)return "";var x=-6+412*t,y=6+68*t*(1-t),a=Math.atan(68*(1-2*t)/412)*180/Math.PI;
+   return '<i class="cb-fl" style="--k:'+i+';--c:'+FC[i%FC.length]+';--r:'+a.toFixed(1)+'deg;left:'+(x/4).toFixed(2)+'%;top:'+y.toFixed(1)+'px"></i>'}).join("")+'</div>';
  /* el armario: tres trajes colgados (el que traes puesto primero) */
  var hk=[S.skin||""].concat(skinOrder().filter(function(k){return k!==(S.skin||"")})).slice(0,3);
  var ward='<button type="button" class="cb-obj cb-ward" id="pfAll" aria-label="Tu armario: '+won+' de '+tot+' trajes"><span class="cb-ward-in"><i class="cb-rod"></i>'+
@@ -12933,7 +12937,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="1c89324fd4",last=0;if(base.charAt(0)==="_")base=null;
+ var base="050e54da0c",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
