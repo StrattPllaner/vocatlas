@@ -6735,11 +6735,19 @@ img.sy-sp.sy-off{animation-play-state:paused}
 
 /* v174: sentado con sus propios tenis y guantes (los mismos de toda la app), sin tubitos */
 .rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR,.rq-rb .rb.dangle.rq-own .rk-handL,.rq-rb .rb.dangle.rq-own .rk-handR{display:inline;animation:none}
-.rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR{transform-box:view-box;scale:.82;translate:0 7%}
-.rq-rb .rb.dangle.rq-own .rk-legL{transform-origin:44px 80px;translate:-1.5% 3.5%;--kr:9deg;animation:rqKick 2.6s ease-in-out infinite}
-.rq-rb .rb.dangle.rq-own .rk-legR{transform-origin:56px 80px;translate:1.5% 3.5%;--kr:-9deg;animation:rqKick 2.6s ease-in-out -1.3s infinite}
-@media (prefers-reduced-motion:reduce){.rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR{animation:none}}
 .rq-rb .rb.dangle.rq-own .rk-handL,.rq-rb .rb.dangle.rq-own .rk-handR,.rq-rb .rb.dangle.rq-own .rk-handL>g,.rq-rb .rb.dangle.rq-own .rk-handR>g{translate:none;scale:none;transform-origin:0 0}
+
+/* v175: de vuelta en ángulo, mirando hacia la plática. El giro lo hace el motor (data-side en rumbo.js), que mueve juntos cara,
+   gorro, gafas y orejeras. El transform-origin de v167 se sumaba al pivote que ya trae el dibujo y corría el gorro abajo y a la
+   izquierda (tapaba los ojos): estas piezas no deben llevar transform-origin en CSS. */
+.rq-rb .rb.dangle .rk-face,.rq-rb .rb.dangle .rk-brows,.rq-rb .rb.dangle .rk-hat,.rq-rb .rb.dangle .rk-gog,.rq-rb .rb.dangle .rk-arrow,.rq-rb .rb.dangle .rk-flapL{transform-origin:0 0}
+/* al mirar a la derecha todo el dibujo va en espejo: las letras («?», «z») se voltean de regreso para que se lean bien */
+.rb.left .rk-x[data-x="q"] text,.rb.left .rk-zz text{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(-1)}
+/* v176: manos y tenis en ángulo; las articuladas solo salen cuando gesticula */
+/* v180: sentado no se le ven piernas */
+.rq-rb .rb.dangle.rq-own .rk-legL,.rq-rb .rb.dangle.rq-own .rk-legR{display:none}
+.rq-mL,.rq-mR,.rq-rb .rb.dangle.rq-ang .rk-handL,.rq-rb .rb.dangle.rq-ang .rk-handR{transition:opacity .14s linear}
+.rq-manos .off,.rq-rb .rb.dangle.rq-ang .rq-off{opacity:0!important}
 /*@iso-css-fin*/
 </style>
 <script>
@@ -6874,6 +6882,6 @@ img.sy-sp.sy-off{animation-play-state:paused}
 <div id="iris" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
-<script src="app/vocatlas.71c52219c1.js"></script>
+<script src="app/vocatlas.b7f895f022.js"></script>
 </body>
 </html>

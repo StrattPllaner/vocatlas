@@ -656,6 +656,35 @@ var RUMBO=(function(){
   [[41.2,32.6],[58.8,32.6]].forEach(function(c){gog+='<circle cx="'+(c[0]+.5)+'" cy="'+(c[1]+.6)+'" r="6" fill="#B07A2A"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="6" fill="'+SGOLD+'"'+o(1.2)+'/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="4.2" fill="'+SLENS+'"'+o(1)+'/>'+
    '<path d="M'+(c[0]-2.6)+' '+(c[1]+.2)+'Q'+(c[0]-2.2)+' '+(c[1]-2.6)+' '+(c[0]+.4)+' '+(c[1]-2.9)+'" stroke="#FFFFFF" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".9"/>'});
   return grp("rk-hat",50,42,grp("rk-arrow",50,24.4,arrow)+grp("rk-flapL",30.6,45,flap(-1))+grp("rk-flapR",69.4,45,flap(1))+cap+fo+ff+fs+grp("rk-gog",50,32.6,gog))}
+/* v183: el MISMO gorro de hatU, girado a tres cuartos (para cuando está sentado en ángulo). Lleva exactamente las mismas piezas y
+    colores: flecha, botón, gajo claro con dos costuras punteadas, correa, brillo, una banda de borrego, gafas y dos orejeras con
+    su forro abajo y una hebilla. Lo único propio es la perspectiva y un degradado suave. Si cambia hatU, cambiar también aquí.
+    Dibujado mirando a la izquierda (el espejo lo voltea); ya trae el giro: el motor no lo corre ni lo aprieta. */
+ function hat34(id){var CAP="#9A5B33",CAPS=rbShade(CAP,.24),CAPL="#B27245",FUR="#F6E8CF",FURS="#E3CDA8",STR="#4E2E19",
+   L=function(c,w){return ' stroke="'+c+'" stroke-width="'+(w||1.5)+'" stroke-linejoin="round" stroke-linecap="round"'},K="#5A444A",KF="#7F8291",KG="#75644C",KL="#4F6C93";
+  var DOME="M26 47.6C24.6 32.6 34.4 22.4 50.6 22.4C68.4 22.4 80.4 33.4 80 51.6C64 40.4 40 34.6 26 47.6Z";
+  var defs='<defs><radialGradient id="'+id+'c" gradientUnits="userSpaceOnUse" cx="40" cy="30" r="46"><stop offset="0" stop-color="#A9683D"/><stop offset=".45" stop-color="'+CAP+'"/><stop offset="1" stop-color="'+CAPS+'"/></radialGradient><clipPath id="'+id+'u"><path d="'+DOME+'"/></clipPath></defs>';
+  var arrow='<path d="M49.3 25.8L49.3 10.6L50.7 10.6L50.7 25.8Z" fill="'+SGOLD+'"'+L(KG,1.1)+'/><path d="M50 3.6L54.6 10.4Q55 11.4 54 11.2L50 10.2L46 11.2Q45 11.4 45.4 10.4Z" fill="'+SGOLD+'"'+L(KG,1.2)+'/>';
+  var lejos='<path d="M26 45C23.4 50 23 55 24 59.4C25 62.6 28.2 62.2 29 59C29.8 55 30.6 50.4 31 45Z" fill="'+CAPS+'"'+L(K)+'/><path d="M25.2 57.4C25.6 60.2 27.4 60.4 28 58" stroke="'+FUR+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  var cerca='<path d="M61.6 42C61.8 50 62.6 57.6 64.2 62.4C66 67.4 72.4 67.6 74.2 62.6C75.8 57.4 76 51.6 74.6 45Z" fill="'+CAP+'"'+L(K)+'/>'+
+   '<path d="M66 60.8C67.2 64.8 71.2 65 72.6 61" stroke="'+FUR+'" stroke-width="1.9" fill="none" stroke-linecap="round"/>'+
+   '<path d="M67.4 62.6L67.8 70.4" stroke="'+STR+'" stroke-width="1.7" stroke-linecap="round"/><rect x="66.2" y="68.6" width="3.2" height="2.9" rx=".6" fill="none" stroke="'+SGOLD+'" stroke-width="1"/>';
+  var cap='<path class="rk-capj" d="'+DOME+'" fill="url(#'+id+'c)"/><g clip-path="url(#'+id+'u)">'+
+   '<path d="M46.6 21.6Q37.6 30 35.8 43L50 43Q52.4 31 54.4 21.6Z" fill="'+CAPL+'" opacity=".55"/>'+
+   '<path d="M46.8 22.8Q38 30 36.2 42M54.2 22.8Q52.6 31 50.4 41" stroke="'+CAPS+'" stroke-width=".9" fill="none" stroke-dasharray="1.3 1.1" stroke-linecap="round"/>'+
+   '<path d="M23 39.6Q42 27.6 60 31.4Q73 34.4 84 44.4" stroke="'+STR+'" stroke-width="2.6" fill="none"/></g>'+
+   '<path d="M28.6 37.4Q29.6 31.4 34.4 27.4" stroke="#C48A5C" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>'+
+   '<path d="'+DOME+'" fill="none"'+L(K)+'/><ellipse cx="50" cy="22.8" rx="2.3" ry="1.4" fill="'+CAPS+'"'+L(K,1)+'/>';
+  /* la misma banda de borrego, que da la vuelta hasta el borde de atrás */
+  var fo="",ff="",P=[[26.2,48.2],[36,36],[60,37],[79.8,52.4]];for(var i=0;i<=16;i++){var t=i/16,u=1-t,b=[u*u*u,3*u*u*t,3*u*t*t,t*t*t],x=0,y=0;P.forEach(function(q,k){x+=b[k]*q[0];y+=b[k]*q[1]});var r=(i%2?2.2:2.5)*(.9+.14*t),e='<circle class="rk-capj" cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="';
+   fo+=e+(r+.75).toFixed(2)+'" fill="'+KF+'"/>';ff+=e.replace(' class="rk-capj"',"")+r.toFixed(2)+'" fill="'+FUR+'"/>'}
+  var fs='<path d="M28 49.2C37.4 38.6 59.6 39.4 77.8 53.2" stroke="'+FURS+'" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".9"/>';
+  var gog='<path d="M41 31.2L46.4 30.6L46.4 33.2L41.2 33.8Z" fill="'+SGOLD+'"'+L(KG,1)+'/>';
+  [[36.8,32.8,.8],[50.6,31.7,.95]].forEach(function(c){var X=c[0],Y=c[1],k=c[2],e=function(x,y,r,f,o){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*k).toFixed(2)+'" ry="'+r+'" fill="'+f+'"'+(o||"")+'/>'};
+   gog+=e(X+1.1,Y+.7,6,"#B07A2A",L(KG,1.2))+e(X,Y,6,SGOLD,L(KG,1.2))+e(X,Y,4.2,SLENS,L(KL,1))+
+    '<path d="M'+(X-2.6*k).toFixed(2)+' '+(Y+.2)+'Q'+(X-2.2*k).toFixed(2)+' '+(Y-2.6)+' '+(X+.4)+' '+(Y-2.9)+'" stroke="#FFFFFF" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".9"/>'});
+  /* v179: más chico y pegado a la cabeza */
+  return grp("rk-hat",50,42,defs+'<g transform="translate(46 46) scale(.93 .9) translate(-46 -46)">'+grp("rk-arrow",50,24.4,arrow)+grp("rk-flapL",28,46,lejos)+grp("rk-flapR",68.4,46,cerca)+cap+fo+ff+fs+grp("rk-gog",45,32,gog)+'</g>')}
 /*@skins*/
  function buildS(fk,nh,sk){
   var id="rbm"+(++N),C=[50,57.6],R=24.4,SK=sk&&SKINS[sk]||null,b0=SBOOT,b1=SBOOTS;
@@ -910,6 +939,7 @@ var RUMBO=(function(){
    /* inclinación con resorte: al detenerse se pasa un poco y se asienta */
    if(TK&&!rm){B.r+=tk*(1.1*Math.sin(t*2.1)+.45*Math.sin(t*3.7+1));st.nod+=tk*.85*(st.mv?st.mv[1]:0);B.y+=-.25*tk*Math.sin(t*4.3)}
    B.r+=rm?0:spring(st.sp.lean,lean,dt,70,7,8);
+   if(cls.contains("dangle")){B.y=cl((B.y+lift)*.3,-2.4,2);lift=0}/* v185: sentado: los brincos movían el dibujo entero (sofá, manos y tenis); ahora esos se quedan quietos y solo el cuerpo rebota poquito, sin despegarse del cojín */
    /* aplastar y estirar conservando el volumen */
    B.sx=1/B.sy;
    /* de lado (tres cuartos, mirando a la izquierda): el cuerpo se angosta, cara, gafas y gorro se corren al frente y la orejera de atrás se esconde */
@@ -919,7 +949,7 @@ var RUMBO=(function(){
       un domo y se angosta menos, con las gafas corriéndose por su frente; manos y botas giran alrededor del cuerpo y la
       que queda atrás se esconde detrás de él. */
    var yw=wr&&wr.getAttribute("data-yaw"),TA=rm?(yw?+yw:null):st.turnA!=null?st.turnA:yw?+yw:null,tc=1,ts=0,bw=1;if(TA!=null&&g.rim){tc=Math.cos(TA);ts=Math.sin(TA);bw=.2+.8*Math.abs(tc);B.sx*=bw}st.tc=tc;st.ts=ts;st.bw=bw;
-   if(g.rim){var rx=f(7*ts/bw);if(st.rimX!==rx){st.rimX=rx;T(g.rim,{x:+rx})}var fo=f(cl(tc*5,0,1));if(st.faceO!==fo){st.faceO=fo;if(g.face)g.face.style.opacity=fo;if(g.brows&&!st.browAuto)g.brows.style.opacity=fo;if(g.back)g.back.style.opacity=f(cl(-tc*5,0,1))}}
+   if(g.rim){var rx=f(7*ts/bw+(cls.contains("dangle")?4*SD:0));/* sentado en ángulo: se asoma el canto de atrás */if(st.rimX!==rx){st.rimX=rx;T(g.rim,{x:+rx})}var fo=f(cl(tc*5,0,1));if(st.faceO!==fo){st.faceO=fo;if(g.face)g.face.style.opacity=fo;if(g.brows&&!st.browAuto)g.brows.style.opacity=fo;if(g.back)g.back.style.opacity=f(cl(-tc*5,0,1))}}
    /* brazos con resorte (pequeño rebote al llegar) */
    /* brazos (modelos con brazo): en reposo un poco abiertos y con el codo suelto; respiran con el cuerpo, cada uno a su ritmo */
    if(!g.handR||g.armL){var bp2=t*2*Math.PI/3.4;aL+=W.idle*(13+2.6*(.5-.5*Math.cos(bp2-.6)));aR-=W.idle*(11+2*(.5-.5*Math.cos(bp2-1.8)))}
@@ -973,7 +1003,7 @@ var RUMBO=(function(){
     if(st.hk){if(up>.5)PL=PR="celebrando";if(A&&A.k==="yes"){PL="celebrando";PR="pulgar"}if(wv>.3)PR="saludo";if(pt>.3)PR="señalar";if(mood==="think")PL="pensando";if(mood==="scared")PL=PR="mejillas";if(A&&A.k==="oops")PL=PR="sosteniendo";if(stz>.3)PL=PR="puño";
      /* explicando: la derecha abierta, palma hacia arriba y un poco hacia ti */
      if(PR==="relajada"&&(mood==="talk"||(TK&&TK.n>34))&&!cls.contains("drive"))PR="explica";
-     var xl=wr.getAttribute("data-pose-l")||svg.getAttribute("data-pose-l"),xr=wr.getAttribute("data-pose-r");if(xl)PL=xl;if(xr)PR=xr;st.PL=PL;st.PR=PR;svg.__PL=PL;svg.__PR=PR;
+     var xl=wr.getAttribute("data-pose-l")||svg.getAttribute("data-pose-l"),xr=wr.getAttribute("data-pose-r");if(xl)PL=xl;if(xr)PR=xr;st.PL=PL;st.PR=PR;svg.__PL=PL;svg.__PR=PR;if(svg.__rqH){var okA=!A||/^(nod|sway|compass|tilt|look|peek|bounce|turn|tap)$/.test(A.k);svg.__rqH(PL==="relajada"&&(okA||A.k==="wave")&&up<.05,PR==="relajada"&&okA&&up<.05&&wv<.02&&pt<.02)}
      if(PL==="aplaudiendo"||PR==="aplaudiendo"){var cl3=Math.abs(Math.sin(t*2*Math.PI/.7));hl.x+=29-cl3*2.4;hl.y+=7;hl.r+=70;hr.x-=31-cl3*2.4;hr.y+=17;hr.r-=70}
      if(PL==="pensando"){hl.x+=29;hl.y+=6;hl.r-=24}
      /* explicando: la mano a media altura, junto al cuerpo, con los dedos hacia afuera (no junto a la cabeza) */
@@ -1041,7 +1071,7 @@ var RUMBO=(function(){
    /* brújula: dos vueltas que frenan, se pasa un poco del norte y regresa */
    if(A&&A.k==="compass"&&!rm){var cp=cl((A.t-.2)/1.3,0,1);spin=720*(1-Math.pow(1-cp,3))+14*Math.sin(cl((A.t-1.2)/.55,0,1)*Math.PI*2)*(1-cl((A.t-1.2)/.55,0,1))}
    var nd=rm?0:st.nod;var pp=g.face&&g.face.hasAttribute("data-py")?st.pop:0;T(g.face,{x:fx-6*SD,y:fy+nd-pp*6,sx:(1-.2*SD)*(1-pp*.55),sy:1+pp});T(g.brows,{x:fx-6*SD,y:fy+nd,sx:1-.2*SD});
-   var hw=.8+.2*Math.abs(st.tc),hsx=st.tc===1?1:hw/st.bw;T(g.hat,{x:-2.2*SD,y:hy,r:hatr+st.asH,sx:hsx*(1-.13*SD)});if(g.hatb)T(g.hatb,{x:(g.rim?-.4:-2.2)*SD,y:hy,r:hatr+st.asH,sx:g.rim?hsx*(1-.1*SD):1});T(g.arrow,{r:ar+st.asA+spin+(+wr.getAttribute("data-spin")||0)});/* orejeras: a los lados del domo, giran con él (la de atrás queda tapada por el gorro) */var fdx=st.tc===1?0:(1-st.tc)/hw;T(g.flapL,{x:-1.5*SD+20*fdx,r:fl});T(g.flapR,{x:-21*fdx,r:fr+st.asF,sx:1-.9*SD});if(g.rim&&g.flapL&&g.flapR){var hh=24*hw-2,fL=-st.ts>=0?1:cl((Math.abs(20*st.tc)-hh)/5,0,1),fR=(st.ts>=0?1:cl((Math.abs(21*st.tc)-hh)/5,0,1))*(1-cl(SD*1.6,0,1)),fk=f(fL)+"|"+f(fR);if(st.fO!==fk){st.fO=fk;g.flapL.style.opacity=fL<1?f(fL):"";g.flapR.style.opacity=fR<1?f(fR):""}}T(g.gog,{x:-5*SD-(st.tc===1?0:17*st.ts/hw),y:gy,sx:(1-.22*SD)*(st.tc===1?1:Math.max(.05,Math.abs(st.tc)))});if(g.rim){var go2=f(cl(st.tc*5,0,1));if(st.gogO!==go2){st.gogO=go2;g.gog.style.opacity=go2<1?go2:""}}
+   var hw=.8+.2*Math.abs(st.tc),hsx=st.tc===1?1:hw/st.bw;/* sentado en ángulo: hN = gorro dibujado ya de tres cuartos; hS = traje, cuyo gorro se corre hacia atrás para tapar el canto */var dgl=cls.contains("dangle"),hN=dgl&&svg.hasAttribute("data-h34"),hS=dgl&&!hN,SH=hN?0:SD;T(g.hat,{x:hS?1.6*SD:-2.2*SH,y:hy,r:hatr+(hN?0:st.asH),sx:hsx*(hS?1:1-.13*SH)});if(g.hatb)T(g.hatb,{x:(g.rim?-.4:-2.2)*SD,y:hy,r:hatr+st.asH,sx:g.rim?hsx*(1-.1*SD):1});T(g.arrow,{r:ar+st.asA+spin+(+wr.getAttribute("data-spin")||0)});/* orejeras: a los lados del domo, giran con él (la de atrás queda tapada por el gorro) */var fdx=st.tc===1?0:(1-st.tc)/hw;T(g.flapL,{x:-1.5*SH+20*fdx,r:hN?fl*.4:fl});T(g.flapR,{x:-21*fdx,r:fr+(hN?0:st.asF),sx:dgl?1:1-.9*SD});if(g.rim&&g.flapL&&g.flapR){var hh=24*hw-2,fL=(-st.ts>=0?1:cl((Math.abs(20*st.tc)-hh)/5,0,1))*(hS?1-cl(SD*1.6,0,1):1),fR=(st.ts>=0?1:cl((Math.abs(21*st.tc)-hh)/5,0,1))*(dgl?1:1-cl(SD*1.6,0,1)),fk=f(fL)+"|"+f(fR);if(st.fO!==fk){st.fO=fk;g.flapL.style.opacity=fL<1?f(fL):"";g.flapR.style.opacity=fR<1?f(fR):""}}T(g.gog,{x:-5*SH-(st.tc===1?0:17*st.ts/hw),y:gy,sx:(1-.22*SH)*(st.tc===1?1:Math.max(.05,Math.abs(st.tc)))});if(g.rim){var go2=f(cl(st.tc*5,0,1));if(st.gogO!==go2){st.gogO=go2;g.gog.style.opacity=go2<1?go2:""}}
    /* ---------- parpadeo: baja rápido (40 %) y sube más lento (60 %); a veces doble ---------- */
    if(cls.contains("blink")||cls.contains("a-blink")){cls.remove("blink");cls.remove("a-blink");blink(st)}
    var bl=0;if(mood!=="sleep"&&!rm){st.blinkIn-=dt;if(st.blinkIn<=0)blink(st);
@@ -1310,7 +1340,7 @@ var RUMBO=(function(){
  function pick(m){if(m){cur=m;try{localStorage.setItem("vocatlas_rumbo",m)}catch(e){}}return cur||"U"}
  function svg(m,ek,fx,sk){m=m||pick();return m==="v1"?rumboSVG():build(m,ek,fx,sk)}
  function skin(k){if(k!==undefined)skinCur=SKINS[k]||k==="clasico"?k:null;return skinCur}
- return {hand:hand,handTo:handTo,HPS:HPS,palmTf:palmTf,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
+ return {hand:hand,handTo:handTo,HPS:HPS,palmTf:palmTf,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,hat34:hat34,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
 /* para revisar poses desde la consola (y las pruebas): window.__RUMBO */
 if(typeof window!=="undefined")window.__RUMBO=RUMBO;
