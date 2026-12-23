@@ -91,9 +91,12 @@ function pfIsle(){
   '<g>'+f(6,"var(--pf-c2)",1)+f(0,"var(--pf-c1)",1)+'<ellipse cx="104" cy="30" rx="30" ry="12" fill="#FFFFFF" opacity=".55"/></g></svg>';
 }
 /* rangos de explorador: suben con las lecciones que terminas (no inventan puntos) */
-/* insignia del rango: escudito azul con un galón dorado por cada rango alcanzado */
-function pfBadge(i,sz){var g="";for(var j=0;j<=i;j++){var y=24-j*5.2;g+='<path d="M10 '+y+'L18 '+(y-4.2)+'L26 '+y+'" fill="none" stroke="#F6C453" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'}
- return '<svg class="pf-bdg" width="'+sz+'" height="'+sz+'" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.5L31 7V17C31 25 25 31 18 33.5C11 31 5 25 5 17V7Z" fill="#1F4E79" stroke="#F6C453" stroke-width="1.8"/>'+g+'</svg>'}
+/* v185: insignia del rango: un foco (la claridad) sobre una medalla del color de tu rango; cada rango le suma rayos de luz */
+var PF_RC=["#8E9AAF","#4FA3D9","#2E9E62","#E9A21E","#E8603C","#8B5CF6","#C9971A"];
+function pfBadge(i,sz){var c=PF_RC[i]||PF_RC[0],nr=[0,3,5,7,9,11,13][i]||0,g="";
+ for(var j=0;j<nr;j++){var a=Math.PI*(1.1+.8*(nr>1?j/(nr-1):.5)),x1=18+Math.cos(a)*9.6,y1=15.5+Math.sin(a)*9.6,x2=18+Math.cos(a)*13,y2=15.5+Math.sin(a)*13;g+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>'}
+ return '<svg class="pf-bdg" width="'+sz+'" height="'+sz+'" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.6" fill="'+c+'" stroke="'+(i>=5?'#F6C453':'#FFFFFF')+'" stroke-width="1.8"/><circle cx="18" cy="18" r="13.4" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>'+
+  '<g stroke="#FFE7A0" stroke-width="1.9" stroke-linecap="round">'+g+'</g><path d="M18 9.4a6.3 6.3 0 0 0-3.7 11.4c.7.5 1.1 1.3 1.1 2.1h5.2c0-.8.4-1.6 1.1-2.1A6.3 6.3 0 0 0 18 9.4Z" fill="#FFE27A" stroke="#B9861A" stroke-width=".8"/><path d="M15.8 13.2a3 3 0 0 1 2.2-1.4" fill="none" stroke="#FFF8DC" stroke-width="1.3" stroke-linecap="round"/><rect x="15.3" y="23.6" width="5.4" height="2" rx=".6" fill="#F4F1EA"/><rect x="15.8" y="26.2" width="4.4" height="1.7" rx=".6" fill="#DCD6CA"/></svg>'}
 /* fondo de la portada: un mapa topográfico (curvas de nivel), una ruta punteada y una rosa de los vientos */
 var PF_TOPO=null;
 function pfTopo(){if(PF_TOPO)return PF_TOPO;var r=(function(q){return function(){q=(q*16807)%2147483647;return (q-1)/2147483646}})(97),f=function(n){return n.toFixed(1)},g="";
@@ -104,7 +107,8 @@ function pfTopo(){if(PF_TOPO)return PF_TOPO;var r=(function(q){return function()
   '<path class="pf-tp-rt" d="M-10 220C80 180 120 120 210 130S330 210 420 150 520 40 610 60"/>'+
   
   '<g class="pf-tp-cr" transform="translate(548 200)"><circle r="20"/><path d="M0 -28L4 -4L0 0L-4 -4ZM0 28L-4 4L0 0L4 4ZM-28 0L-4 4L0 0L-4 -4ZM28 0L4 -4L0 0L4 4Z"/></g></svg>'}
-var PF_RANKS=[[0,"Grumete"],[3,"Marinero"],[10,"Navegante"],[25,"Capitán"],[50,"Almirante"]];
+/* v185: rangos de saber (antes eran de barco): suben con las lecciones que terminas */
+var PF_RANKS=[[0,"Curioso"],[3,"Aprendiz"],[8,"Conocedor"],[15,"Entendido"],[25,"Experto"],[40,"Sabio"],[60,"Maestro"]];
 /* ---------- bitácora (v121): lo de abajo de Yo ----------
    Tu semana (qué días hiciste al menos una lección, de lunes a domingo) y las carreras de tu mapa con su avance
    y la siguiente lección: tocarla te lleva a su plaza. Nada de cajas: filas sobre el fondo, como en Atlas. */
@@ -338,7 +342,7 @@ function openMedal(id,closeAll){var c=byId[id];if(!c)return;var p=progOf(id),t=p
  el.querySelector('[data-a="go"]').onclick=function(){close();if(closeAll)closeAll();setTimeout(function(){openCareer(id)},RM()?0:320)};
  setTimeout(function(){uiFocus(el.querySelector(".ui-btn"))},60)}
 /* ---------- rangos: qué son y cómo se sube ---------- */
-var PF_RK_TXT=["Apenas subes al barco: estás conociendo las carreras.","Ya sabes moverte en cubierta: conoces lo básico de varias carreras.","Lees el mapa: sabes de qué tratan tus carreras y en qué se parecen.","Llevas el timón: conoces a fondo varias carreras.","Dominas el mar: exploraste muchísimo y sabes lo que buscas."];
+var PF_RK_TXT=["Tienes preguntas y ganas de saber: así empieza todo.","Ya aprendiste lo básico de varias carreras.","Sabes de qué tratan tus carreras y en qué se parecen.","Entiendes lo que se estudia y en qué se trabaja en cada una.","Conoces a fondo varias carreras y comparas con datos.","Lo que sabes te da claridad: sabes qué buscas y por qué.","Lo exploraste casi todo. Ya puedes orientar a otros."];
 function pfLadder(n){var r=pfRank(n);
  return '<ol class="pf-lad">'+PF_RANKS.map(function(x,i){var st=i<r.i?"is-done":i===r.i?"is-cur":"";return '<li class="'+st+'" style="--k:'+i+'"><span class="pf-lad-b">'+(i<=r.i?ico("starF"):'<em>'+x[0]+'</em>')+'</span><div><b>'+x[1]+(i===r.i?' <small>Tú</small>':'')+'</b><span>'+(i?x[0]+' lecciones · ':'Al empezar · ')+PF_RK_TXT[i]+'</span></div></li>'}).join("")+'</ol>'}
 function openRanks(){var n=pfLessons(),r=pfRank(n);if(typeof sfx==="function")sfx("up");
