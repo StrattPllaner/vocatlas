@@ -346,7 +346,10 @@ function renderRumbo(){
  function say(ms,keep){/* Rumbo «escribe» un momento antes de contestar */
   RQ.busy=true;var t=document.createElement("div");t.className="rq-m is-r rq-typing";t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);down(true);
   var rb=v.querySelector(".rq-rb .rb");if(rb)mood(rb,"think");
-  setTimeout(function(){t.remove();ms.forEach(function(m){add(m,keep)});RQ.busy=false;sfx("note");if(rb)mood(rb,ms[0].k==="crisis"?"idle":"talk",ms[0].k==="crisis"?null:"nod");if(rb&&ms[0].k!=="crisis"){rb.classList.add("rq-talk");clearTimeout(rb.__tk);rb.__tk=setTimeout(function(){rb.classList.remove("rq-talk");if(rb.isConnected)mood(rb,"happy")},2800)}sug()},RM()?0:520+Math.random()*300)}
+  setTimeout(function(){t.remove();var said=[];ms.forEach(function(m){var e=add(m,keep);var pp=e&&e.querySelector("p");if(pp)said.push(pp.textContent)});RQ.busy=false;sfx("note");
+   /* v176: mueve la boca al ritmo de lo que contesta, como en el resto de la app (RUMBO.talk); en crisis no gesticula */
+   if(rb&&ms[0].k==="crisis")mood(rb,"idle");
+   else if(rb){var tx=said.join(" ").slice(0,320),dur=typeof RUMBO!=="undefined"&&RUMBO.talk&&!RM()?RUMBO.talk(rb,tx):0;mood(rb,dur?"happy":"talk","nod");rb.classList.add("rq-talk");clearTimeout(rb.__tk);rb.__tk=setTimeout(function(){rb.classList.remove("rq-talk");if(rb.isConnected)mood(rb,"happy")},Math.max(2800,dur*1000))}sug()},RM()?0:520+Math.random()*300)}
  function ask(i){if(RQ.busy)return;add({w:"u",t:PQ[i].q});say([{w:"r",i:i}])}
  function send(t){t=t.trim();if(!t||RQ.busy)return;var nt=pqN(t);Q.value="";SB.disabled=true;
   if(PQ_CRISIS.test(nt)){add({w:"u",t:t},false);say([{w:"r",k:"crisis"}],false);return}
@@ -375,7 +378,7 @@ function renderRumbo(){
  v.querySelector("#rqSug").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)ask(+b.getAttribute("data-i"))});
  Q.oninput=function(){SB.disabled=!Q.value.trim()};
  v.querySelector("#rqF").onsubmit=function(e){e.preventDefault();send(Q.value)};
- v.querySelector("#rqNew").onclick=function(){RQ.log=[{w:"r",k:"hola"}];rqKeep();renderRumbo()};
+ v.querySelector("#rqNew").onclick=function(){var rb0=v.querySelector(".rq-rb .rb");if(rb0&&typeof RUMBO!=="undefined"&&RUMBO.stopTalk)RUMBO.stopTalk(rb0);RQ.log=[{w:"r",k:"hola"}];rqKeep();renderRumbo()};
  v.querySelector("#rqTemas").onclick=function(){
   var el=atSub("Todas las dudas",PQ_CATS.map(function(c){return '<section class="rq-all"><h3>'+ico(PQ_ICO[c[0]]||"info")+esc(c[1])+'</h3>'+PQ.map(function(p,i){return p.c===c[0]?'<button type="button" class="rq-opt" data-i="'+i+'">'+esc(p.q)+'</button>':''}).join("")+'</section>'}).join(""),"rq-sub");
   el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;var x=el.querySelector(".at-x");if(x)x.click();var i=+b.getAttribute("data-i");setTimeout(function(){ask(i)},RM()?0:320)})};
