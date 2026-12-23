@@ -4290,7 +4290,7 @@ if(typeof window!=="undefined")window.__RUMBO=RUMBO;
    cada cuadro) y al caminar volteaba de lado. Para volver a prenderlo basta con R3D_ON=true. */
 var R3D_ON=false;
 (function(){if(!R3D_ON||typeof window==="undefined"||!window.WebGLRenderingContext)return;
- function go(){import("./vendor/3d/rumbo3d.js?v=1eeeec882d").then(function(m){m.auto()}).catch(function(){})}
+ function go(){import("../vendor/3d/rumbo3d.js?v=1eeeec882d").then(function(m){m.auto()}).catch(function(){})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
 
 /* ================= navegación: un solo botón de regresar y un historial propio =================
@@ -7816,7 +7816,7 @@ var SIMB=(function(){
    Con «reducir movimiento» se quedan quietos. Tocar un símbolo le da una vuelta rápida. */
 var SPIN=(function(){
  var mod=null,T=0,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches,BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
- function load(){return mod||(mod=import("./vendor/3d/sym3d.js?v=1eeeec882d").catch(function(){mod=null;return null}))}
+ function load(){return mod||(mod=import("../vendor/3d/sym3d.js?v=1eeeec882d").catch(function(){mod=null;return null}))}
  var NOGL=false;
  /* fuera de la pantalla no giran (no gastan) */
  var IO="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("sy-off",!e.isIntersecting)})}):null;
@@ -8494,7 +8494,7 @@ var TORRE=(function(I){
  /* los seis símbolos 3D de la carrera (media/sym), uno por unidad */
  function symKey(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return q.id+"."+q.v}return ""}
  /* símbolos 3D vivos: el motor se carga solo al abrir una espiral */
- var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){/* en teléfono y tableta quedan las imágenes fijas: el WebGL en vivo trababa la ruta */if(COARSE||!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("./vendor/3d/sym3d.js?v=1eeeec882d"))).then(function(m){m.mount(host)}).catch(function(){})}
+ var SYM3D=null,COARSE=window.matchMedia&&matchMedia("(pointer:coarse)").matches;function live3d(host){/* en teléfono y tableta quedan las imágenes fijas: el WebGL en vivo trababa la ruta */if(COARSE||!window.WebGLRenderingContext)return;(SYM3D||(SYM3D=import("../vendor/3d/sym3d.js?v=1eeeec882d"))).then(function(m){m.mount(host)}).catch(function(){})}
  function symImg(id,k){if(typeof SIMB!=="undefined"&&SIMB.has(id)){var q=SIMB.six(id)[k];if(q)return "media/sym/"+q.id+"."+q.v+".webp"}return ""}
  function has(id){return !!byId[id]&&typeof ISO!=="undefined"}
  /* la cima: medalla de oro con rosa de los vientos (el rumbo), corona de laurel y listón del color de la carrera.
@@ -8631,7 +8631,7 @@ var TORRE=(function(I){
   '<path d="M41 77H59M50 77V86" stroke="#5B4A3A" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="77" r="2.6" fill="#E3A845" stroke="#3A3026" stroke-width="1"/></g>';
  /* Rumbo en 3D en la cabina (se ve bien desde cualquier ángulo); si no hay WebGL, queda el dibujo plano de frente */
  var RB3D=null;function drive3d(host){var pl=host.querySelector(".tw-pilot");if(typeof R3D_ON==="undefined"||!R3D_ON||!pl||!window.WebGLRenderingContext||pl.__r3)return;pl.__r3=1;
-  (RB3D||(RB3D=import("./vendor/3d/rumbo3d.js?v=1eeeec882d"))).then(function(m){var r=m.mount(pl,{px:150});if(r)pl.classList.add("is-3d")}).catch(function(){})}
+  (RB3D||(RB3D=import("../vendor/3d/rumbo3d.js?v=1eeeec882d"))).then(function(m){var r=m.mount(pl,{px:150});if(r)pl.classList.add("is-3d")}).catch(function(){})}
  function drive(host){setTimeout(function(){drive3d(host)},120);var rb=host.querySelector(".tw-pilot .rb");if(!rb)return;rb.classList.add("drive");rb.classList.remove("float");rb.setAttribute("data-pose-l","puño");rb.setAttribute("data-pose-r","puño");
   var root=rb.querySelector(".rk-root"),hd=rb.querySelector(".rk-handL");if(root&&hd&&!root.querySelector(".rk-wheel")){var t=document.createElementNS("http://www.w3.org/2000/svg","g");t.innerHTML=WHEEL;root.insertBefore(t.firstChild,hd)}}
  /* ---------- arma la escena ---------- */
@@ -10736,7 +10736,10 @@ function skinOrder(){
 function setSkin(k){
  S.skin=k&&skinOn(k)?k:null;save();RUMBO.skin(S.skin);
  /* todos los Rumbos que ya están en pantalla se cambian de ropa en su lugar */
- [].forEach.call(document.querySelectorAll(".rb"),function(el){var sv=el.querySelector("svg.rbx");if(sv&&!el.hasAttribute("data-skinfix"))sv.outerHTML=RUMBO.svg()});
+ var chat=false;[].forEach.call(document.querySelectorAll(".rb"),function(el){var sv=el.querySelector("svg.rbx");if(!sv||el.hasAttribute("data-skinfix"))return;
+  /* v180: el Rumbo de la plática lleva puf, tenis y manos agregados a su dibujo: se vuelve a armar completo en vez de cambiarle solo el svg */
+  if(el.closest(".rq-rb")){chat=true;return}sv.outerHTML=RUMBO.svg()});
+ if(chat&&typeof renderRumbo==="function")renderRumbo();
 }
 RUMBO.skin(S.skin&&(RUMBO.SKINS[S.skin]||S.skin==="clasico")&&skinOn(S.skin)?S.skin:null);
 
@@ -12916,7 +12919,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="48d5d1a431",last=0;if(base.charAt(0)==="_")base=null;
+ var base="0201ac93f3",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}

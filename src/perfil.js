@@ -29,7 +29,10 @@ function skinOrder(){
 function setSkin(k){
  S.skin=k&&skinOn(k)?k:null;save();RUMBO.skin(S.skin);
  /* todos los Rumbos que ya están en pantalla se cambian de ropa en su lugar */
- [].forEach.call(document.querySelectorAll(".rb"),function(el){var sv=el.querySelector("svg.rbx");if(sv&&!el.hasAttribute("data-skinfix"))sv.outerHTML=RUMBO.svg()});
+ var chat=false;[].forEach.call(document.querySelectorAll(".rb"),function(el){var sv=el.querySelector("svg.rbx");if(!sv||el.hasAttribute("data-skinfix"))return;
+  /* v180: el Rumbo de la plática lleva puf, tenis y manos agregados a su dibujo: se vuelve a armar completo en vez de cambiarle solo el svg */
+  if(el.closest(".rq-rb")){chat=true;return}sv.outerHTML=RUMBO.svg()});
+ if(chat&&typeof renderRumbo==="function")renderRumbo();
 }
 RUMBO.skin(S.skin&&(RUMBO.SKINS[S.skin]||S.skin==="clasico")&&skinOn(S.skin)?S.skin:null);
 

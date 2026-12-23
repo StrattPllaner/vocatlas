@@ -58,6 +58,8 @@ css=open(src+'base.css',encoding='utf-8').read()+'/*@iso-css*/\n'+css+'/*@iso-cs
 ex=[{k:x[k] for k in ('id','name','area','sub','color','tags','desc','q','o','r')} for x in json.load(open(D+'carreras-extra.json'))]
 s=put(s,'/*@extra*/','/*@extra-fin*/','C=C.concat('+json.dumps(ex,ensure_ascii=False,separators=(',',':'))+');\n')
 js=js.replace('__V3D__',_v3)
+# v180: el código va en app/, así que los módulos 3D (import dinámico, relativo al archivo) se piden un nivel arriba
+js=js.replace('import("./vendor/3d/','import("../vendor/3d/')
 s=put(s,'/*@iso-js*/','/*@iso-js-fin*/',js)
 
 # ---------- archivos publicables con huella en el nombre (se guardan para siempre en el celular) ----------
