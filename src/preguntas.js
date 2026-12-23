@@ -349,7 +349,7 @@ function renderRumbo(){
   setTimeout(function(){t.remove();var said=[];ms.forEach(function(m){var e=add(m,keep);var pp=e&&e.querySelector("p");if(pp)said.push(pp.textContent)});RQ.busy=false;sfx("note");
    /* v176: mueve la boca al ritmo de lo que contesta, como en el resto de la app (RUMBO.talk); en crisis no gesticula */
    if(rb&&ms[0].k==="crisis")mood(rb,"idle");
-   else if(rb){var tx=said.join(" ").slice(0,320),dur=typeof RUMBO!=="undefined"&&RUMBO.talk&&!RM()?RUMBO.talk(rb,tx):0;mood(rb,dur?"happy":"talk","nod");rb.classList.add("rq-talk");clearTimeout(rb.__tk);rb.__tk=setTimeout(function(){rb.classList.remove("rq-talk");if(rb.isConnected)mood(rb,"happy")},Math.max(2800,dur*1000))}sug()},RM()?0:520+Math.random()*300)}
+   else if(rb){var tx=said.join(" ").slice(0,44),dur=typeof RUMBO!=="undefined"&&RUMBO.talk&&!RM()?RUMBO.talk(rb,tx,{cps:6}):0;/* v177: más despacio (6 letras por segundo) y unos 7 s como mucho */mood(rb,dur?"happy":"talk","nod");rb.classList.add("rq-talk");clearTimeout(rb.__tk);rb.__tk=setTimeout(function(){rb.classList.remove("rq-talk");if(rb.isConnected)mood(rb,"happy")},Math.max(2800,dur*1000))}sug()},RM()?0:520+Math.random()*300)}
  function ask(i){if(RQ.busy)return;add({w:"u",t:PQ[i].q});say([{w:"r",i:i}])}
  function send(t){t=t.trim();if(!t||RQ.busy)return;var nt=pqN(t);Q.value="";SB.disabled=true;
   if(PQ_CRISIS.test(nt)){add({w:"u",t:t},false);say([{w:"r",k:"crisis"}],false);return}

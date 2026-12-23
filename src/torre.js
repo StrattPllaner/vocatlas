@@ -265,7 +265,7 @@ var TORRE=(function(I){
   /* el camino es una banda de nubes (lienzos) con destellos que viajan por el centro (svg) */
   var rot=S.rot,sc0=S.sc?(S.stop!=null?S.stop:S.sc.scrollTop)-S.padT:0,vh=S.vh||(S.vh=S.sc?S.sc.clientHeight:900),pyMin=sc0-350,pyMax=sc0+vh+350,run=null,seg={b:{pl:["",""]},f:{pl:["",""]}};
   /* la banda de nubes es lo más caro de pintar: mientras se mueve se repinta a lo más 20 veces por segundo, y al detenerse una vez más */
-  var nw=performance.now();if(nw-(S.clT||0)>(COARSE?66:48)){S.clT=nw;clouds(S,rot,sc0,vh)}clearTimeout(S.clTm);S.clTm=setTimeout(function(){S.clT=0;clouds(S,S.rot,S.sc?S.sc.scrollTop-S.padT:0,S.vh||vh)},COARSE?140:90);
+  var nw=performance.now();if(nw-(S.clT||0)>(window.__CLT!=null?window.__CLT:0)/* v177: la banda de nubes se repinta en cada cuadro (antes 15 veces por segundo en teléfono: el camino bajaba a saltos) */){S.clT=nw;clouds(S,rot,sc0,vh)}clearTimeout(S.clTm);S.clTm=setTimeout(function(){S.clT=0;clouds(S,S.rot,S.sc?S.sc.scrollTop-S.padT:0,S.vh||vh)},COARSE?140:90);
   for(var a=S.a0;a<=S.a1+.1;a+=5){var q=proj(a,rot,6),py=(q.y-S.ytop)*S.k;if(py<pyMin||py>pyMax){run=null;continue}
    var side=q.d<0?"b":"f",kind=a<=S.doneA?1:0,key=side+kind,c=f1(q.x)+" "+f1(q.y);
    if(run&&run.key===key)seg[side].pl[kind]+="L"+c;else{seg[side].pl[kind]+=(run?"M"+run.c+"L":"M")+c}run={key:key,c:c}}

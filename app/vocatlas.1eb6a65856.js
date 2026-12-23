@@ -8686,7 +8686,7 @@ var TORRE=(function(I){
   /* el camino es una banda de nubes (lienzos) con destellos que viajan por el centro (svg) */
   var rot=S.rot,sc0=S.sc?(S.stop!=null?S.stop:S.sc.scrollTop)-S.padT:0,vh=S.vh||(S.vh=S.sc?S.sc.clientHeight:900),pyMin=sc0-350,pyMax=sc0+vh+350,run=null,seg={b:{pl:["",""]},f:{pl:["",""]}};
   /* la banda de nubes es lo más caro de pintar: mientras se mueve se repinta a lo más 20 veces por segundo, y al detenerse una vez más */
-  var nw=performance.now();if(nw-(S.clT||0)>(COARSE?66:48)){S.clT=nw;clouds(S,rot,sc0,vh)}clearTimeout(S.clTm);S.clTm=setTimeout(function(){S.clT=0;clouds(S,S.rot,S.sc?S.sc.scrollTop-S.padT:0,S.vh||vh)},COARSE?140:90);
+  var nw=performance.now();if(nw-(S.clT||0)>(window.__CLT!=null?window.__CLT:0)/* v177: la banda de nubes se repinta en cada cuadro (antes 15 veces por segundo en teléfono: el camino bajaba a saltos) */){S.clT=nw;clouds(S,rot,sc0,vh)}clearTimeout(S.clTm);S.clTm=setTimeout(function(){S.clT=0;clouds(S,S.rot,S.sc?S.sc.scrollTop-S.padT:0,S.vh||vh)},COARSE?140:90);
   for(var a=S.a0;a<=S.a1+.1;a+=5){var q=proj(a,rot,6),py=(q.y-S.ytop)*S.k;if(py<pyMin||py>pyMax){run=null;continue}
    var side=q.d<0?"b":"f",kind=a<=S.doneA?1:0,key=side+kind,c=f1(q.x)+" "+f1(q.y);
    if(run&&run.key===key)seg[side].pl[kind]+="L"+c;else{seg[side].pl[kind]+=(run?"M"+run.c+"L":"M")+c}run={key:key,c:c}}
@@ -12324,7 +12324,7 @@ function renderRumbo(){
   setTimeout(function(){t.remove();var said=[];ms.forEach(function(m){var e=add(m,keep);var pp=e&&e.querySelector("p");if(pp)said.push(pp.textContent)});RQ.busy=false;sfx("note");
    /* v176: mueve la boca al ritmo de lo que contesta, como en el resto de la app (RUMBO.talk); en crisis no gesticula */
    if(rb&&ms[0].k==="crisis")mood(rb,"idle");
-   else if(rb){var tx=said.join(" ").slice(0,320),dur=typeof RUMBO!=="undefined"&&RUMBO.talk&&!RM()?RUMBO.talk(rb,tx):0;mood(rb,dur?"happy":"talk","nod");rb.classList.add("rq-talk");clearTimeout(rb.__tk);rb.__tk=setTimeout(function(){rb.classList.remove("rq-talk");if(rb.isConnected)mood(rb,"happy")},Math.max(2800,dur*1000))}sug()},RM()?0:520+Math.random()*300)}
+   else if(rb){var tx=said.join(" ").slice(0,44),dur=typeof RUMBO!=="undefined"&&RUMBO.talk&&!RM()?RUMBO.talk(rb,tx,{cps:6}):0;/* v177: más despacio (6 letras por segundo) y unos 7 s como mucho */mood(rb,dur?"happy":"talk","nod");rb.classList.add("rq-talk");clearTimeout(rb.__tk);rb.__tk=setTimeout(function(){rb.classList.remove("rq-talk");if(rb.isConnected)mood(rb,"happy")},Math.max(2800,dur*1000))}sug()},RM()?0:520+Math.random()*300)}
  function ask(i){if(RQ.busy)return;add({w:"u",t:PQ[i].q});say([{w:"r",i:i}])}
  function send(t){t=t.trim();if(!t||RQ.busy)return;var nt=pqN(t);Q.value="";SB.disabled=true;
   if(PQ_CRISIS.test(nt)){add({w:"u",t:t},false);say([{w:"r",k:"crisis"}],false);return}
@@ -12906,7 +12906,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="872f0dc770",last=0;if(base.charAt(0)==="_")base=null;
+ var base="490bb398f1",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}
