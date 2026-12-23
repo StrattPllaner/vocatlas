@@ -1113,3 +1113,14 @@ img.sy-sp.sy-off{animation-play-state:paused}
 .cb-cl{left:16%}
 .cb-sea::after{content:"";position:absolute;left:16%;top:10%;width:26%;height:44%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);transform:rotate(28deg);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.cb-fl{animation:none}}
+/* v183: la pantalla de carga dura la mitad (~1.7 s en vez de ~3 s): mismas animaciones, más rápidas */
+@media (prefers-reduced-motion:no-preference){
+.bt4-hl{animation:bt4HL .85s cubic-bezier(.25,.8,.3,1) .05s both}
+.bt4-hr{animation:bt4HR .85s cubic-bezier(.25,.8,.3,1) .05s both}
+#boot.bt-hold .bt4-hl{animation:bt4HL .85s cubic-bezier(.25,.8,.3,1) .05s both,btSpin .8s linear infinite!important;animation-play-state:paused,running!important}
+#boot.bt-hold .bt4-hr{animation:bt4HR .85s cubic-bezier(.25,.8,.3,1) .05s both,btSpin 1.05s linear infinite!important;animation-play-state:paused,running!important}
+.bt4-cmp{animation:bt4CmpIn .3s ease both,bt4CmpOut .45s cubic-bezier(.5,0,.8,.4) .75s forwards}
+.bt4{animation:bt4Up .45s cubic-bezier(.3,0,.2,1) 1s forwards}
+.bt4-v{animation:bt4Slide2 .4s cubic-bezier(.3,0,.2,1) 1.05s both}
+.bt4-wi i{animation:bt4L .38s cubic-bezier(.3,1.5,.5,1) calc(1.05s + var(--i)*.04s) forwards}
+}

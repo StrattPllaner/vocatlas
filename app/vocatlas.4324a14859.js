@@ -1314,7 +1314,7 @@ function camIntro(){
    requestAnimationFrame(function(){requestAnimationFrame(function(){if(CAMI!==me)return;setTimeout(function(){if(CAMI!==me)return;gate.go();if(typeof sfx==="function")sfx("whoosh");t0=performance.now()+(pf?320:120)},pf?260:120)})})}
   /* las nubes de la orilla se hornean en segundo plano (sprite.js) después de armar el mapa: mientras, tapa la niebla;
      en cuanto están, la niebla se vuelve nubes de verdad, se decodifican y entonces se abren */
-  function art(){if(CAMI!==me)return;pf=gate.upgrade();if(pf||performance.now()-w0>2600){var done=0;gate.ready(function(){if(!done){done=1;INTRO.done();chk()}});setTimeout(function(){if(!done){done=1;INTRO.done();chk()}},1200)}else setTimeout(art,80)}
+  function art(){if(CAMI!==me)return;pf=gate.upgrade();if(pf||performance.now()-w0>900){var done=0;gate.ready(function(){if(!done){done=1;INTRO.done();chk()}});setTimeout(function(){if(!done){done=1;INTRO.done();chk()}},600)}else setTimeout(art,80)}
   art()})();
  function end(cut){if(CAMI!==me)return;CAMI=null;box.removeEventListener("pointerdown",cutI,true);removeEventListener("keydown",cutI,true);box.removeEventListener("wheel",cutI,true);
   if(cut){stopAnim();gate.cut();view.s=s1;view.tx=f.tx;view.ty=f.ty;apply()}}
@@ -2637,7 +2637,7 @@ function boot(){
  var ret=false,bt=$("#boot"),trail=$("#btTrail"),sayEl=$("#btSay");
  /* la V de la carga: si a 1 s el mapa no está listo, las manecillas se quedan girando como aguja de brújula (y todo lo demás
     se detiene ahí); al estar listo frenan con suavidad hasta formar la V, sale la palabra y se va la pantalla */
- BTV.t=setTimeout(function(){if(!BTV.go&&!RM()){BTV.held=performance.now();bt.classList.add("bt-hold")}},Math.max(0,1000-performance.now()));
+ BTV.t=setTimeout(function(){if(!BTV.go&&!RM()){BTV.held=performance.now();bt.classList.add("bt-hold")}},Math.max(0,950-performance.now()));
  var now=function(){return window.performance?performance.now():Date.now()};
  var total=0,fin=0,ended=false,shownAt=ret?0:now(),phr=0,timer=0;
  var PH=["Trazando tu atlas","Cada carrera es una isla","Probar quita dudas","Lo que te gusta es una pista"];
@@ -2659,7 +2659,7 @@ function boot(){
   if(after)return;after=true;fontT.forEach(function(f){f()});
   /* el trabajo pesado (escena y mapa) espera a que termine la animación del logo (~2.8 s desde que abrió la página),
      para no robarle cuadros; la pantalla de carga dura al menos 3.5 s de todos modos */
-  var hold=Math.max(0,2800-(window.performance?performance.now():0));
+  var hold=0;/* v183: lo pesado arranca ya (la animación del logo la mueve la tarjeta gráfica); antes esperaba 2.8 s */
   setTimeout(function(){requestAnimationFrame(function(){
    ensureFlow();sceneT();
    if(mapT)requestAnimationFrame(function(){try{prebuildMap()}catch(e){MAPSIG=null}mapT()});
@@ -2685,12 +2685,12 @@ function boot(){
 }
 var BTV={t:0,go:false,held:0,
  release:function(cb){if(BTV.go)return;BTV.go=true;clearTimeout(BTV.t);var bt=document.getElementById("boot"),now=performance.now();
-  if(!BTV.held){setTimeout(cb,RM()?0:Math.max(250,2950-now));return}
+  if(!BTV.held){setTimeout(cb,RM()?0:Math.max(150,1750-now));return}
   var hs=bt.querySelectorAll(".bt4-hl,.bt4-hr"),ang=[].map.call(hs,function(h){return parseFloat(getComputedStyle(h).rotate)||0});
   bt.classList.remove("bt-hold");
-  [].forEach.call(hs,function(h,i){try{h.animate([{rotate:ang[i]+"deg"},{rotate:(Math.ceil(ang[i]/360)*360+360)+"deg"}],{duration:900,easing:"cubic-bezier(.15,.6,.3,1)"})}catch(e){}});
+  [].forEach.call(hs,function(h,i){try{h.animate([{rotate:ang[i]+"deg"},{rotate:(Math.ceil(ang[i]/360)*360+360)+"deg"}],{duration:650,easing:"cubic-bezier(.15,.6,.3,1)"})}catch(e){}});
   /* desde 1 s, lo que falta de la animación (la V se forma y sale la palabra) dura unos 1.75 s */
-  setTimeout(cb,2000)}};
+  setTimeout(cb,900)}};
 $("#qback").onclick=function(){
  var q=$("#quiz");
  if(hasMap()&&!FL.fromFlow){q.classList.remove("on");$("#app").classList.add("on");return}
@@ -12937,7 +12937,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="050e54da0c",last=0;if(base.charAt(0)==="_")base=null;
+ var base="4d23561bd1",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}

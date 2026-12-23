@@ -2,8 +2,8 @@
    La página se pide primero a la red (así siempre llega la versión nueva) y, si no hay red, sale de la copia guardada.
    Íconos y fuentes salen de la copia y se actualizan por detrás. */
 /* V y APP los escribe src/build.py en cada build: la caché cambia de nombre con cada versión publicada */
-var V = "vocatlas-050e54da0c";
-var APP = ["app/vocatlas.52764b2886.js"];
+var V = "vocatlas-4d23561bd1";
+var APP = ["app/vocatlas.4324a14859.js"];
 var SFX = ["media/sfx/aprobado.m4a", "media/sfx/aviso.m4a", "media/sfx/back.m4a", "media/sfx/book.m4a", "media/sfx/candado.m4a", "media/sfx/carrera.m4a", "media/sfx/casi.m4a", "media/sfx/cofre.m4a", "media/sfx/coin.m4a", "media/sfx/dia.m4a", "media/sfx/drag.m4a", "media/sfx/err.m4a", "media/sfx/go.m4a", "media/sfx/guarda.m4a", "media/sfx/hunde.m4a", "media/sfx/isla.m4a", "media/sfx/leccion.m4a", "media/sfx/llave.m4a", "media/sfx/no.m4a", "media/sfx/noche.m4a", "media/sfx/note.m4a", "media/sfx/off.m4a", "media/sfx/ok.m4a", "media/sfx/open.m4a", "media/sfx/parada.m4a", "media/sfx/pop.m4a", "media/sfx/premium.m4a", "media/sfx/puerta.m4a", "media/sfx/sel.m4a", "media/sfx/shine.m4a", "media/sfx/stamp.m4a", "media/sfx/swipe.m4a", "media/sfx/tab.m4a", "media/sfx/tap.m4a", "media/sfx/tick.m4a", "media/sfx/toggle.m4a", "media/sfx/traje.m4a", "media/sfx/up.m4a", "media/sfx/whoosh.m4a", "media/sfx/win.m4a"];
 var SHELL = APP.concat(["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/favicon-32.png", "fonts/nunito.woff2", "fonts/outfit.woff2"].concat(SFX));
 
