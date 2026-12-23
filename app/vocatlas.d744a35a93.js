@@ -3972,6 +3972,11 @@ var RUMBO=(function(){
     if(!rm){var dvy=cl(-st.vy*.028,-3.2,3.2),dvx=cl(-st.vx*.03,-2.4,2.4);hl.y+=dvy;hr.y+=dvy*.85;hl.x+=dvx;hr.x+=dvx;hl.r+=dvx*3;hr.r+=dvx*3}
     /* al hablar, la mano marca las sílabas fuertes (sube con cada vocal abierta) */
     if(TK&&!rm&&!cls.contains("drive")){var bt=Math.max(0,tko-.55)*tk;hr.y+=-4.5*bt;hr.r+=-9*bt;hl.y+=-1.6*bt}
+    /* v186: desde fuera se le puede pedir que ponga una mano en un punto del dibujo (0–100) con RUMBO.reach: la mano va
+       con su resorte de siempre, así que llega con inercia y sigue el rebote del cuerpo (lo usa el premio para cargar estrellas) */
+    var RC=svg.__reach||{},kq=rm?1:1-Math.exp(-dt/.09);st.rwl=(st.rwl||0)+((RC.l?1:0)-(st.rwl||0))*kq;st.rwr=(st.rwr||0)+((RC.r?1:0)-(st.rwr||0))*kq;if(RC.l)st.rtl=RC.l;if(RC.r)st.rtr=RC.r;
+    if(st.rwl>.002&&st.rtl){var bL=st.hbL||(st.hbL=[+g.handL.getAttribute("data-px")||16,+g.handL.getAttribute("data-py")||70]);hl.x+=(st.rtl[0]-bL[0]-hl.x)*st.rwl;hl.y+=(st.rtl[1]-bL[1]-hl.y)*st.rwl;hl.r+=((st.rtl[2]||0)-hl.r)*st.rwl}
+    if(st.rwr>.002&&st.rtr){var bR=st.hbR||(st.hbR=[+g.handR.getAttribute("data-px")||85,+g.handR.getAttribute("data-py")||58]);hr.x+=(st.rtr[0]-bR[0]-hr.x)*st.rwr;hr.y+=(st.rtr[1]-bR[1]-hr.y)*st.rwr;hr.r+=((st.rtr[2]||0)-hr.r)*st.rwr}
     var by=B.y+lift;hl.y+=by;hr.y+=by;
     var sx2=rm?0:1,HK=150,HC=12;
     var dHL=34*(1-st.tc),dHR=-35*(1-st.tc);
@@ -4281,7 +4286,7 @@ var RUMBO=(function(){
  function pick(m){if(m){cur=m;try{localStorage.setItem("vocatlas_rumbo",m)}catch(e){}}return cur||"U"}
  function svg(m,ek,fx,sk){m=m||pick();return m==="v1"?rumboSVG():build(m,ek,fx,sk)}
  function skin(k){if(k!==undefined)skinCur=SKINS[k]||k==="clasico"?k:null;return skinCur}
- return {hand:hand,handTo:handTo,HPS:HPS,palmTf:palmTf,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,hat34:hat34,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
+ return {reach:function(el,o){var sv=el&&(el.querySelector&&el.querySelector("svg.rbx")||el);if(sv)sv.__reach=o||null},hand:hand,handTo:handTo,HPS:HPS,palmTf:palmTf,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,hat34:hat34,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
 /* para revisar poses desde la consola (y las pruebas): window.__RUMBO */
 if(typeof window!=="undefined")window.__RUMBO=RUMBO;
@@ -8382,66 +8387,94 @@ var LEC=(function(){
    /* v181: premio en tiempos: destello y Rumbo cae festejando → cada estrella vuela con un sonido más agudo y un brinco de
       Rumbo → la tercera sacude la pantalla y llueve confeti → los números cuentan hacia arriba → la barra se llena con brillo →
       al final aparece el botón */
-   /* v185: las estrellas no solo aparecen: Rumbo juega con ellas. Cada vez sale una coreografía distinta (no se repite
-      la anterior): las atrapa y las lanza, hace malabares, le rebotan en la cabeza, llegan rodando y las patea, le giran
-      alrededor, le salen del sombrero o cruzan como cometas. Luego los números cuentan, una bolita «+1» vuela a la barra
-      y la barra se llena con tic-tacs que suben de tono; si subes de rango, explota, cambia tu nombre de rango y vuelve a llenarse. */
+   /* v186: Rumbo usa las manos. Las estrellas no flotan solas: él las atrapa, las carga, se las pasa de una mano a otra,
+      las levanta como trofeo, las saca del sombrero, las hace salir aplaudiendo o las pesca al vuelo, y luego las avienta
+      a su lugar. Las manos van con RUMBO.reach (rumbo.js) y cada estrella sigue a la mano que la carga cuadro por cuadro.
+      Cada vez sale una coreografía distinta (no se repite la anterior). Después: números, bolita «+1» y la barra. */
    w.classList.add("is-seq","is-path");var SF=typeof sfx==="function",rbm=function(m,a){if(rb&&typeof mood==="function")mood(rb,m,a)};
    var rbw=w.querySelector(".lc-win-rb"),SI=[].slice.call(w.querySelectorAll(".lc-stars i")),ON=SI.filter(function(x){return x.classList.contains("on")}),OFF=SI.filter(function(x){return !x.classList.contains("on")});
    var ctr=function(e){var r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}};
-   var hop=function(big){try{rbw.animate([{transform:"none"},{transform:"translateY("+(big?-26:-12)+"px) scale(.95,1.06)"},{transform:"translateY(0) scale(1.08,.92)"},{transform:"none"}],{duration:big?520:380,easing:"ease-out"})}catch(e){}};
-   var trail=function(el,dur){var t0=performance.now();(function tk(){if(performance.now()-t0>dur||!w.isConnected)return;var c=el.getBoundingClientRect(),d=document.createElement("b");d.className="lc-tr";d.style.left=(c.left+c.width/2)+"px";d.style.top=(c.top+c.height/2)+"px";w.appendChild(d);setTimeout(function(){d.remove()},560);setTimeout(tk,50)})()};
-   var snd=["pop","coin","win"],nOn=ON.length;
-   function land(k){var x=ON[k];x.classList.add("go","landed");var sv=x.querySelector("svg");try{sv.animate([{transform:"scale(1.6)"},{transform:"scale(.85)"},{transform:"scale(1)"}],{duration:380,easing:"ease-out"})}catch(e){}
+   var hop=function(big){try{rbw.animate([{transform:"none"},{transform:"translateY("+(big?-22:-10)+"px) scale(.96,1.05)"},{transform:"translateY(0) scale(1.06,.94)"},{transform:"none"}],{duration:big?520:380,easing:"ease-out"})}catch(e){}};
+   var trail=function(el,dur){var t0=performance.now();(function tk(){if(performance.now()-t0>dur||!w.isConnected)return;var c=el.getBoundingClientRect(),d=document.createElement("b");d.className="lc-tr";d.style.left=(c.left+c.width/2)+"px";d.style.top=(c.top+c.height/2)+"px";w.appendChild(d);setTimeout(function(){d.remove()},560);setTimeout(tk,45)})()};
+   var at=function(t,f){setTimeout(function(){if(w.isConnected)f()},t)};
+   var snd=["pop","coin","win"],nOn=ON.length,SL=[],P=ON.map(function(){return {x:0,y:0,s:0,r:0}}),H=ON.map(function(){return null}),live=true;
+   /* manos de Rumbo: dónde están en la pantalla y a dónde se le pide que las ponga (coordenadas del dibujo, 0–100) */
+   var hand=function(sd){var h=rb&&rb.querySelector(sd==="l"?".rk-handL":".rk-handR");if(!h)return ctr(rbw);var a=h.getBoundingClientRect();return {x:a.left+a.width/2,y:a.top+a.height/2}};
+   var both=function(){var a=hand("l"),b=hand("r");return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+   var RS={},reach=function(sd,v,pz){RS[sd]=v;var k="data-pose-"+sd;if(v)rb.setAttribute(k,pz||"sosteniendo");else rb.removeAttribute(k);if(typeof RUMBO!=="undefined"&&RUMBO.reach)RUMBO.reach(rb,{l:RS.l||null,r:RS.r||null})};
+   var relax=function(){reach("l",null);reach("r",null)};
+   var HP={upL:[24,0,160],upR:[76,0,-160],hiL:[40,-4,180],hiR:[60,-4,-180],chL:[42,60,90],chR:[58,60,-90],hatL:[34,9,140],hatR:[66,9,-140],outL:[14,38,110],outR:[86,38,-110],sdL:[30,56,60],sdR:[70,56,-60],tgL:[47,55,70],tgR:[53,55,-70],wdL:[22,-2,200],wdR:[78,-2,-200]};
+   function setT(k){var p=P[k];ON[k].style.transform="translate("+p.x.toFixed(1)+"px,"+p.y.toFixed(1)+"px) rotate("+p.r.toFixed(0)+"deg) scale("+p.s.toFixed(3)+")"}
+   /* las estrellas que van en la mano la siguen cada cuadro, con un bamboleo */
+   (function loop(){if(!w.isConnected||!live)return;var n=performance.now();H.forEach(function(h,k){if(!h)return;var q=h.f(),p=P[k];p.x=q.x+(h.ox||0)-SL[k].x;p.y=q.y+(h.oy==null?-9:h.oy)-SL[k].y;p.s+=(h.s-p.s)*.22;p.r=Math.sin(n/170+k*2)*9;setT(k)});requestAnimationFrame(loop)})();
+   function hold(k,f,s,ox,oy){H[k]={f:f,s:(s==null?.5:s)*1.25,ox:ox,oy:oy};ON[k].classList.add("fly")}
+   function spawn(k,pt,f,s,ox,oy){P[k]={x:pt.x-SL[k].x,y:pt.y-SL[k].y,s:0,r:0};setT(k);hold(k,f,s,ox,oy);if(fx)FX.burst(pt,["#FFE08A","#FFFFFF"],8,.45)}
+   /* vuelo de proyectil: avanza recto y la altura sigue una parábola; el destino puede moverse (una mano) */
+   function flyTo(k,dest,dur,lift,s1,spin,cb){H[k]=null;ON[k].classList.add("fly");var p=P[k],x0=p.x,y0=p.y,s0=p.s,r0=p.r,t0=performance.now();trail(ON[k],dur);
+    (function tk(n){if(!w.isConnected)return;var u=Math.min(1,(n-t0)/dur),d=dest==="slot"?{x:0,y:0}:(function(){var q=dest();return {x:q.x-SL[k].x,y:q.y-SL[k].y-9}})();
+     var s2=dest==='slot'?s1:s1*1.25;p.x=x0+(d.x-x0)*u;p.y=y0+(d.y-y0)*u-lift*4*u*(1-u);p.s=s0+(s2-s0)*u;p.r=r0+spin*u;setT(k);if(u<1)requestAnimationFrame(tk);else if(cb)cb()})(t0)}
+   function land(k){var x=ON[k];x.style.transform="";x.classList.add("go","landed");var sv=x.querySelector("svg");try{sv.animate([{transform:"scale(1.6)"},{transform:"scale(.85)"},{transform:"scale(1)"}],{duration:380,easing:"ease-out"})}catch(e){}
     if(SF)sfx(snd[Math.min(2,k+(3-nOn))]);if(fx){FX.burst(x,["#F6B53D","#FFE08A","#FFFFFF","#FFC447"],16+k*10,.9+k*.2);FX.buzz(12+k*10)}
-    if(k===nOn-1){if(nOn===3){w.classList.add("is-shake");setTimeout(function(){w.classList.remove("is-shake")},450)}if(fx)FX.rain(FX.PARTY,nOn===3?70:30);rbm("joy","cheer")}}
-   /* fr: [x,y,escala,giro,offset,easing,opacidad] en px respecto a su lugar final */
-   function fly(k,fr,dur,at){setTimeout(function(){var x=ON[k];if(!x.isConnected)return;x.classList.add("fly");
-     try{x.animate(fr.map(function(f){var o={transform:"translate("+f[0].toFixed(1)+"px,"+f[1].toFixed(1)+"px) rotate("+(f[3]||0)+"deg) scale("+(f[2]==null?1:f[2])+")",opacity:f[6]==null?1:f[6]};if(f[4]!=null)o.offset=f[4];if(f[5])o.easing=f[5];return o}),{duration:dur,fill:"forwards"})}catch(e){}
-     trail(x,dur);setTimeout(function(){land(k)},dur)},at);return at+dur}
-   var STY=["atrapa","malabar","cabeza","rueda","orbita","magia","cometa"],sty;do{sty=STY[Math.floor(Math.random()*STY.length)]}while(STY.length>1&&sty===window.__lcSty);window.__lcSty=sty;w.setAttribute("data-sty",sty);
-   if(window.__lcForce)sty=window.__lcForce;
-   var S0=860,T1;
-   if(!nOn)T1=S0+300;else{
-   /* las medidas se toman cuando Rumbo ya aterrizó */
-   var plan=function(){var R=ctr(rbw),SL=ON.map(ctr),VW=innerWidth,E=0;
-    var P=function(k,x,y){return [x-SL[k].x,y-SL[k].y]},hand={x:R.x,y:R.y+R.h*.16},head={x:R.x,y:R.y-R.h*.42},feet={x:R.x,y:R.y+R.h*.42};
-    var arc=function(k,from,lift){var m=P(k,(from[0]+SL[k].x)/2,Math.min(from[1],SL[k].y)-lift);return m};
-    ON.forEach(function(_,k){var t,a,b,c,d,fr=[],i,N,ph;
-     if(sty==="atrapa"){t=k*520;a=P(k,hand.x+(k-1)*70,-60);b=P(k,hand.x,hand.y);
-      fly(k,[[a[0],a[1],.7,-200,0,"cubic-bezier(.5,0,.9,.6)"],[b[0],b[1],1.15,0,.42,"ease-out"],[b[0],b[1]-8,1,0,.56,"cubic-bezier(.3,0,.4,1)"],[ (b[0])/2,Math.min(b[1],0)-150,1.3,200,.8,"cubic-bezier(.4,0,.8,.5)"],[0,0,1,360,1]],1150,t);
-      setTimeout(function(){rbm("happy","yes");hop();if(SF)sfx("pop",{p:1.2+k*.15})},t+480);setTimeout(function(){hop(true)},t+650);E=Math.max(E,t+1150)}
-     else if(sty==="cabeza"){t=k*480;a=P(k,head.x+(k-1)*20,-70);b=P(k,head.x,head.y);c=P(k,head.x+(SL[k].x-head.x)*.4,head.y-170);
-      fly(k,[[a[0],a[1],.8,-90,0,"cubic-bezier(.55,0,1,.5)"],[b[0],b[1],1.1,0,.45,"cubic-bezier(.1,.6,.4,1)"],[c[0],c[1],1.2,180,.72,"cubic-bezier(.5,0,.9,.5)"],[0,0,1,360,1]],1100,t);
-      setTimeout(function(){rbm("joy","jump");hop(true);if(SF)sfx("pop",{p:.8+k*.2})},t+495);E=Math.max(E,t+1100)}
-     else if(sty==="rueda"){t=k*430;var fromL=k%2===0;a=P(k,fromL?-50:VW+50,feet.y);b=P(k,feet.x+(fromL?-R.w*.32:R.w*.32),feet.y);c=P(k,(feet.x+SL[k].x)/2,Math.min(SL[k].y,head.y)-190);
-      fly(k,[[a[0],a[1],.9,fromL?-720:720,0,"cubic-bezier(.2,.6,.4,1)"],[b[0],b[1],.95,0,.5,"cubic-bezier(.3,0,.6,1)"],[c[0],c[1],1.3,fromL?200:-200,.76,"cubic-bezier(.4,0,.8,.5)"],[0,0,1,fromL?360:-360,1]],1350,t);
-      setTimeout(function(){rbm("joy","jump");hop(true);if(SF)sfx("tap",{p:1.2})},t+680);E=Math.max(E,t+1350)}
-     else if(sty==="magia"){t=k*420;a=P(k,head.x,head.y+10);b=P(k,head.x+(k-1)*40,head.y-230);c=P(k,(head.x+SL[k].x)/2+30,(head.y-230+SL[k].y)/2);
-      fly(k,[[a[0],a[1],0,0,0,"cubic-bezier(.1,.8,.3,1)",0],[b[0],b[1],1.2,540,.4,"ease-in-out"],[c[0],c[1],1.05,560,.7,"ease-in-out"],[0,0,1,720,1]],1300,t);
-      setTimeout(function(){rbm("happy","yes");hop();if(SF)sfx("shine",{p:1+k*.15})},t+40);E=Math.max(E,t+1300)}
-     else if(sty==="cometa"){t=k*360;a=P(k,VW+80,-80);b=P(k,R.x+R.w*.75,R.y-R.h*.1);
-      fly(k,[[a[0],a[1],.6,-300,0,"cubic-bezier(.3,0,.7,1)"],[b[0],b[1],1.2,-60,.58,"cubic-bezier(.2,.5,.5,1)"],[0,0,1,0,1]],950,t);
-      if(k===0)setTimeout(function(){rbm("happy","wave")},t+200);E=Math.max(E,t+950)}
-     else{/* malabar y órbita: se mueven en círculo juntas y luego salen una por una a su lugar */
-      var orb=sty==="orbita",cx=orb?R.x:hand.x,cy=orb?R.y:head.y-50,rx=orb?R.w*.75:R.w*.45,ry=orb?R.h*.6:R.h*.38,LOOP=orb?1300:1500,rel=LOOP+k*260,dur=rel+520;N=26;ph=k/nOn*Math.PI*2;
-      fr.push((function(){var q=P(k,orb?R.x:hand.x,orb?R.y:hand.y);return [q[0],q[1],0,0,0,null,0]})());
-      for(i=1;i<=N;i++){var u=i/N,tt=u*rel,ang=ph+(tt/(orb?1300:750))*Math.PI*2,px=cx+Math.cos(ang)*rx,py=cy+(orb?Math.sin(ang)*ry:-Math.abs(Math.sin(ang))*ry*1.6+ry*.2);var q2=P(k,px,py);fr.push([q2[0],q2[1],orb?.85:1,tt*.5,(tt/dur),null,1])}
-      var last=fr[fr.length-1];fr.push([last[0]/2,Math.min(last[1],0)-120,1.3,rel*.5+180,(rel+300)/dur,"cubic-bezier(.4,0,.8,.5)"]);fr.push([0,0,1,rel*.5+360,1]);fr[1][5]="ease-out";
-      fly(k,fr,dur,0);if(k===0){rbm("happy",orb?"compass":"sway");if(SF)sfx("whoosh")}
-      for(var j=1;j<(orb?2:4);j++)if(k===0)setTimeout(function(){if(SF)sfx("tick",{p:1.3});if(!orb)hop()},j*(orb?650:375));
-      setTimeout(function(){hop();if(SF)sfx("pop",{p:1+k*.2})},rel);E=Math.max(E,dur)}
-    });return E};
-   var END=1700;setTimeout(function(){END=plan()},S0);
-   /* lo que dura cada coreografía, para que los números empiecen justo al final */
-   T1=S0+({atrapa:1150+520*(nOn-1),cabeza:1100+480*(nOn-1),rueda:1350+430*(nOn-1),magia:1300+420*(nOn-1),cometa:950+360*(nOn-1),malabar:1500+260*(nOn-1)+520,orbita:1300+260*(nOn-1)+520})[sty]+250}
+    if(k===nOn-1){live=false;if(nOn===3){w.classList.add("is-shake");setTimeout(function(){w.classList.remove("is-shake")},450)}if(fx)FX.rain(FX.PARTY,nOn===3?70:30);relax();rbm("joy","cheer");hop(true)}}
+   var throwSlot=function(k,dur){flyTo(k,"slot",dur||640,150,1,360,function(){land(k)});if(SF)sfx("whoosh")};
+   var STY=["atrapa","malabar","trofeo","sombrero","aplauso","pase","pesca"],sty;do{sty=STY[Math.floor(Math.random()*STY.length)]}while(sty===window.__lcSty);window.__lcSty=sty;
+   if(window.__lcForce)sty=window.__lcForce;w.setAttribute("data-sty",sty);
+   var S0=860;
+   /* cada coreografía devuelve cuánto dura (ms) hasta que cae la última estrella */
+   var CHO={
+    /* caen del cielo, una mano sube y la atrapa, la acerca para verla, toma impulso y la avienta */
+    atrapa:function(){var G=780;ON.forEach(function(_,k){var t=k*G,sd=k%2?"l":"r",U=sd==="l"?HP.upL:HP.upR;
+      at(t,function(){reach(sd,U);rbm("happy")});
+      at(t+120,function(){var hp=hand(sd);P[k]={x:hp.x-SL[k].x+(sd==="l"?-30:30),y:-SL[k].y-60,s:.6,r:-120};setT(k);flyTo(k,function(){return hand(sd)},420,0,.5,120,function(){hold(k,function(){return hand(sd)},.5);if(SF)sfx("pop",{p:1.1+k*.15});hop()})});
+      at(t+620,function(){reach(sd,sd==="l"?HP.chL:HP.chR);rbm("happy","nod")});
+      at(t+980,function(){reach(sd,sd==="l"?HP.wdL:HP.wdR)});
+      at(t+1130,function(){throwSlot(k);reach(sd,null)})});return (nOn-1)*G+1130+640},
+    /* malabares de verdad: las estrellas brincan de una mano a la otra y al final salen a su lugar */
+    malabar:function(){var B=265,TOS=2,n=nOn;reach("l",HP.sdL);reach("r",HP.sdR);
+      ON.forEach(function(_,k){var sd=k%2?"r":"l";at(80+k*90,function(){spawn(k,hand(sd),function(){return hand(sd)},.45);if(SF)sfx("pop",{p:1+k*.2})});ON[k].__sd=sd});
+      var beats=TOS*n,t0=450;for(var i=0;i<beats;i++)(function(i){var k=i%n;at(t0+i*B,function(){var from=ON[k].__sd,to=from==="l"?"r":"l";ON[k].__sd=to;
+        reach(from,from==="l"?[30,46,40]:[70,46,-40]);at(110,function(){reach(from,from==="l"?HP.sdL:HP.sdR)});
+        flyTo(k,function(){return hand(to)},B*1.7,95,.45,from==="l"?300:-300,function(){hold(k,function(){return hand(to)},.45);if(SF)sfx("tick",{p:1+i*.06})});if(i%2===0)hop()})})(i);
+      var tf=t0+beats*B+B*1.7;ON.forEach(function(_,k){at(tf+k*260,function(){var sd=ON[k].__sd;reach(sd,sd==="l"?HP.wdL:HP.wdR);at(140,function(){throwSlot(k);reach(sd,sd==="l"?HP.sdL:HP.sdR)})})});
+      at(tf+(n-1)*260+160,function(){rbm("joy","yes")});return tf+(n-1)*260+140+640},
+    /* las junta en las dos manos, las levanta como trofeo y las avienta una por una */
+    trofeo:function(){reach("l",HP.chL);reach("r",HP.chR);var off=function(k){return (k-(nOn-1)/2)*20};
+      ON.forEach(function(_,k){at(120+k*240,function(){var c=ctr(rbw);spawn(k,{x:c.x,y:c.y+40},both,.5,off(k),-14-Math.abs(off(k))*.3);if(SF)sfx("pop",{p:1+k*.2});hop()})});
+      var tl=120+nOn*240+200;at(tl,function(){reach("l",HP.hiL);reach("r",HP.hiR);rbm("joy");if(SF)sfx("shine")});
+      at(tl+500,function(){hop(true);if(fx)FX.burst(both(),["#FFE08A","#FFFFFF","#F6B53D"],18,.8)});
+      ON.forEach(function(_,k){at(tl+950+k*200,function(){throwSlot(k,600);hop()})});return tl+950+(nOn-1)*200+600},
+    /* mete la mano al sombrero, saca una estrella, la enseña y la lanza */
+    sombrero:function(){var G=760;ON.forEach(function(_,k){var t=k*G,sd=k%2?"l":"r";
+      at(t,function(){reach(sd,sd==="l"?HP.hatL:HP.hatR);rbm("happy","nod")});
+      at(t+300,function(){spawn(k,hand(sd),function(){return hand(sd)},.5,0,-14);if(SF)sfx("shine",{p:1+k*.15})});
+      at(t+460,function(){reach(sd,sd==="l"?HP.outL:HP.outR);rbm("happy","yes")});
+      at(t+860,function(){reach(sd,sd==="l"?HP.wdL:HP.wdR)});
+      at(t+1000,function(){throwSlot(k);reach(sd,null)})});return (nOn-1)*G+1000+640},
+    /* aplaude y de entre las manos brota una estrella que sale volando */
+    aplauso:function(){var C=230,k=0,n=nOn,claps=n*2+1;for(var i=0;i<claps;i++)(function(i){at(i*C,function(){var tg=i%2===0;reach("l",tg?HP.tgL:HP.sdL,"aplaudiendo");reach("r",tg?HP.tgR:HP.sdR,"aplaudiendo");
+       if(tg){if(SF)sfx("tap",{p:1.1+i*.05});hop();if(fx)FX.burst(both(),["#FFFFFF","#FFE08A"],6,.35);if(i>0&&k<n){var kk=k++;spawn(kk,both(),both,.5);at(60,function(){throwSlot(kk,620)})}}})})(i);
+      at(claps*C,function(){relax();rbm("joy","yes")});return (claps-1)*C+60+620},
+    /* le sale en la derecha, se la pasa a la izquierda por encima de la cabeza y la izquierda la avienta */
+    pase:function(){var G=820;ON.forEach(function(_,k){var t=k*G;
+      at(t,function(){reach("r",HP.outR);spawn(k,hand("r"),function(){return hand("r")},.5);if(SF)sfx("pop",{p:1+k*.15})});
+      at(t+320,function(){reach("l",HP.upL);reach("r",[66,20,-150])});
+      at(t+420,function(){flyTo(k,function(){return hand("l")},430,90,.5,-260,function(){hold(k,function(){return hand("l")},.5);if(SF)sfx("tick",{p:1.4});hop()});reach("r",null)});
+      at(t+900,function(){reach("l",HP.wdL)});at(t+1040,function(){throwSlot(k);reach("l",null)})});return (nOn-1)*G+1040+640},
+    /* cruzan como cometas y él las pesca al vuelo con una mano, gira con el impulso y las avienta */
+    pesca:function(){var G=700,VW=innerWidth;ON.forEach(function(_,k){var t=k*G,sd=k%2?"l":"r";
+      at(t,function(){reach(sd,sd==="l"?HP.outL:HP.outR);rbm("happy","yes")});
+      at(t+60,function(){var hp=hand(sd);P[k]={x:(sd==="l"?-60:VW+60)-SL[k].x,y:hp.y-120-SL[k].y,s:.6,r:0};setT(k);flyTo(k,function(){return hand(sd)},460,-40,.5,sd==="l"?400:-400,function(){hold(k,function(){return hand(sd)},.5);if(SF)sfx("pop",{p:1.2});hop(true)})});
+      at(t+640,function(){reach(sd,sd==="l"?HP.hiL:HP.hiR)});at(t+800,function(){throwSlot(k,560);reach(sd,null)})});return (nOn-1)*G+800+560}
+   };
    if(SF)sfx("whoosh");if(fx)FX.buzz(12);
    setTimeout(function(){rbm("joy","cheer")},260);
-   OFF.forEach(function(x,i){setTimeout(function(){x.classList.add("go");if(SF)sfx("tick")},T1-200+i*120)});
+   at(S0,function(){var E=0;if(nOn){SL=ON.map(ctr);E=CHO[sty]()}rest(E+120)});
+   function rest(T1){
+   OFF.forEach(function(x,i){at(Math.max(0,T1-200)+i*120,function(){x.classList.add("go");if(SF)sfx("tick")})});
    /* los números cuentan hacia arriba */
    each(w.querySelectorAll(".lc-chips span"),function(c,i){setTimeout(function(){c.classList.add("go");var e=c.querySelector("em");if(!e)return;var to=+e.getAttribute("data-to")||0,t0=performance.now(),dur=Math.min(700,140+to*60);e.textContent="0";
-     (function tk(n){var k=Math.min(1,(n-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));if(e.textContent!==String(v)){e.textContent=v;if(SF&&v>0&&v%Math.max(1,Math.ceil(to/6))===0)sfx("tick")}if(k<1)requestAnimationFrame(tk);else{c.classList.add("done");if(fx)FX.burst(c,["#FFFFFF","#F6B53D"],8,.5)}})(t0)},T1+i*170)});
-   var T2=T1+3*170+200,bw=w.querySelector(".lc-rk-w"),rkS=w.querySelector(".lc-rk-h span:last-child"),hh=w.querySelector(".lc-rk-h b"),done=function(){w.classList.add("go-on");rbm("happy","wave")};
+     (function tk(n){var k=Math.min(1,(n-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));if(e.textContent!==String(v)){e.textContent=v;if(SF&&v>0&&v%Math.max(1,Math.ceil(to/6))===0)sfx("tick")}if(k<1)requestAnimationFrame(tk);else{c.classList.add("done");if(fx)FX.burst(c,["#FFFFFF","#F6B53D"],8,.5)}})(t0)},T1+i*130)});
+   var T2=T1+3*130+120,bw=w.querySelector(".lc-rk-w"),rkS=w.querySelector(".lc-rk-h span:last-child"),hh=w.querySelector(".lc-rk-h b"),done=function(){w.classList.add("go-on");rbm("happy","wave")};
    function barRun(from,to,dur,cb){var t0=performance.now(),q0=-1;bw.classList.add("is-run");
     (function tk(n){if(!w.isConnected)return;var k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,3),v=from+(to-from)*e;bw.style.setProperty("--v",v.toFixed(4));
      var q=Math.floor(v*24);if(q!==q0&&k<1){q0=q;if(SF)sfx("tick",{p:.7+v*1.2})}
@@ -8450,15 +8483,16 @@ var LEC=(function(){
     var an;try{an=o.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:0},{transform:"translate(-50%,-50%) translate(0,-46px) scale(1.25)",opacity:1,offset:.3},{transform:"translate(-50%,-50%) translate("+(bx-a.x).toFixed(0)+"px,"+(by-a.y).toFixed(0)+"px) scale(.55)",opacity:1}],{duration:680,easing:"cubic-bezier(.5,0,.6,1)",fill:"forwards"})}catch(e){}
     trail(o,680);setTimeout(function(){o.remove();if(fx)FX.burst({x:bx,y:by},["#FFE08A","#FFFFFF"],10,.5);cb()},680)}
    if(bw&&fresh)setTimeout(function(){bw.querySelector(".lc-rk-b").classList.add("is-fill");
-     setTimeout(function(){orbTo(function(){
-      if(!up)barRun(r0.p,r1.p,1100,function(){if(SF)sfx("up");if(rkS){rkS.textContent=r1.next?r1.left+" para "+r1.next:"Rango máximo";FX.bump(rkS,"lc-rk-pop")}setTimeout(done,350)});
+     at(T2+380,function(){w.classList.add("go-on")});setTimeout(function(){orbTo(function(){
+      if(!up)barRun(r0.p,r1.p,900,function(){if(SF)sfx("up");if(rkS){rkS.textContent=r1.next?r1.left+" para "+r1.next:"Rango máximo";FX.bump(rkS,"lc-rk-pop")}setTimeout(done,200)});
       else barRun(r0.p,1,1000,function(){
        /* ¡subiste! la barra explota, cambia el nombre (y la insignia) y vuelve a llenarse desde cero */
        if(SF)sfx("premium");if(fx){FX.rain(FX.PARTY,110);FX.buzz([30,40,30]);FX.burst(bw,["#F6B53D","#FFE08A","#FFFFFF","#2F80ED","#8B5CF6"],40,1.4)}
        rbm("joy","cheer");hop(true);w.classList.add("is-shake");setTimeout(function(){w.classList.remove("is-shake")},450);
        var rk=w.querySelector(".lc-rk");rk.classList.add("is-swap");setTimeout(function(){if(hh)hh.textContent=r1.n;var bd=w.querySelector(".lc-rk-bd");if(bd&&typeof pfBadge==="function")bd.innerHTML=pfBadge(r1.i,30);if(rkS)rkS.textContent=r1.next?r1.left+" para "+r1.next:"Rango máximo";rk.classList.remove("is-swap");rk.classList.add("is-new")},260);
-       setTimeout(function(){bw.style.setProperty("--v","0");barRun(0,r1.p,650,function(){setTimeout(done,300)})},900)})})},350)},T2);
+       setTimeout(function(){bw.style.setProperty("--v","0");barRun(0,r1.p,650,function(){setTimeout(done,300)})},900)})})},150)},T2);
    else setTimeout(done,T2+200);
+   }
   }
   var go=w.querySelector("#lcWinGo");setTimeout(function(){if(typeof uiFocus==="function")uiFocus(go)},400);
   go.onclick=function(){w.classList.remove("on");setTimeout(function(){w.remove()},RM()?0:200);real()};
@@ -13004,7 +13038,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
 (function(){
  if(!window.fetch||location.protocol.indexOf("http")!==0)return;
  /* build.py pone aquí la versión de este código: si version.json dice otra, ya hay una nueva publicada */
- var base="4a0490fdf4",last=0;if(base.charAt(0)==="_")base=null;
+ var base="61de274c99",last=0;if(base.charAt(0)==="_")base=null;
  /* la versión publicada vive en version.json (unos cuantos bytes); antes se volvía a bajar la página entera (~700 KB) */
  function sig(){return fetch("version.json?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
  function check(){var now=Date.now();if(now-last<60000)return;last=now;sig().then(function(v){if(!v)return;if(base===null)base=v;else if(v!==base)location.reload()})}

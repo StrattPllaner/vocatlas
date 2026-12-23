@@ -1031,6 +1031,11 @@ var RUMBO=(function(){
     if(!rm){var dvy=cl(-st.vy*.028,-3.2,3.2),dvx=cl(-st.vx*.03,-2.4,2.4);hl.y+=dvy;hr.y+=dvy*.85;hl.x+=dvx;hr.x+=dvx;hl.r+=dvx*3;hr.r+=dvx*3}
     /* al hablar, la mano marca las sílabas fuertes (sube con cada vocal abierta) */
     if(TK&&!rm&&!cls.contains("drive")){var bt=Math.max(0,tko-.55)*tk;hr.y+=-4.5*bt;hr.r+=-9*bt;hl.y+=-1.6*bt}
+    /* v186: desde fuera se le puede pedir que ponga una mano en un punto del dibujo (0–100) con RUMBO.reach: la mano va
+       con su resorte de siempre, así que llega con inercia y sigue el rebote del cuerpo (lo usa el premio para cargar estrellas) */
+    var RC=svg.__reach||{},kq=rm?1:1-Math.exp(-dt/.09);st.rwl=(st.rwl||0)+((RC.l?1:0)-(st.rwl||0))*kq;st.rwr=(st.rwr||0)+((RC.r?1:0)-(st.rwr||0))*kq;if(RC.l)st.rtl=RC.l;if(RC.r)st.rtr=RC.r;
+    if(st.rwl>.002&&st.rtl){var bL=st.hbL||(st.hbL=[+g.handL.getAttribute("data-px")||16,+g.handL.getAttribute("data-py")||70]);hl.x+=(st.rtl[0]-bL[0]-hl.x)*st.rwl;hl.y+=(st.rtl[1]-bL[1]-hl.y)*st.rwl;hl.r+=((st.rtl[2]||0)-hl.r)*st.rwl}
+    if(st.rwr>.002&&st.rtr){var bR=st.hbR||(st.hbR=[+g.handR.getAttribute("data-px")||85,+g.handR.getAttribute("data-py")||58]);hr.x+=(st.rtr[0]-bR[0]-hr.x)*st.rwr;hr.y+=(st.rtr[1]-bR[1]-hr.y)*st.rwr;hr.r+=((st.rtr[2]||0)-hr.r)*st.rwr}
     var by=B.y+lift;hl.y+=by;hr.y+=by;
     var sx2=rm?0:1,HK=150,HC=12;
     var dHL=34*(1-st.tc),dHR=-35*(1-st.tc);
@@ -1340,7 +1345,7 @@ var RUMBO=(function(){
  function pick(m){if(m){cur=m;try{localStorage.setItem("vocatlas_rumbo",m)}catch(e){}}return cur||"U"}
  function svg(m,ek,fx,sk){m=m||pick();return m==="v1"?rumboSVG():build(m,ek,fx,sk)}
  function skin(k){if(k!==undefined)skinCur=SKINS[k]||k==="clasico"?k:null;return skinCur}
- return {hand:hand,handTo:handTo,HPS:HPS,palmTf:palmTf,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,hat34:hat34,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
+ return {reach:function(el,o){var sv=el&&(el.querySelector&&el.querySelector("svg.rbx")||el);if(sv)sv.__reach=o||null},hand:hand,handTo:handTo,HPS:HPS,palmTf:palmTf,talk:talk,stopTalk:stopTalk,talkPlan:plan,skin:skin,SKINS:SKINS,svg:svg,build:build,hat34:hat34,pick:pick,EYES:EYES,EYEK:EYEK,eyePick:eyePick,FIN:FIN,FINK:FINK,finPick:finPick,NAMES:NAMES,models:["U","T","S","P","O","R","v1","A","B","C"]};
 })();
 /* para revisar poses desde la consola (y las pruebas): window.__RUMBO */
 if(typeof window!=="undefined")window.__RUMBO=RUMBO;
