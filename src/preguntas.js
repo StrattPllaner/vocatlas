@@ -331,15 +331,15 @@ function renderRumbo(){
  /* v163: la plática pasa en el cuarto de Rumbo (dibujado completo en rqRoom) y él sentado en su puf, con las piernas colgando */
  v.innerHTML='<div class="rq">'+
   '<header class="rq-h"><span class="rq-av" aria-hidden="true">'+rumboEl("idle")+'</span><div class="rq-ht"><h2>Rumbo</h2><small>Escrito por personas, sin IA</small></div>'+
-   '<button type="button" class="rq-hb" id="rqTemas">'+ico("book")+'<span>Temas</span></button><button type="button" class="rq-hb is-ic" id="rqNew" aria-label="Empezar otra plática">'+ico("refresh")+'</button></header>'+
+   '</header>'+
   '<div class="rq-stage">'+
    rqRoom(S.nick)+
    '<div class="rq-scene"><div class="rq-rb" aria-hidden="true">'+rumboEl("dangle left").replace('data-mood="idle"','data-mood="idle" data-side=".64"')+'</div>'+
     '<div class="rq-log" id="rqLog" aria-live="polite">'+L.map(rqBubble).join("")+'</div></div>'+
-   '<div class="rq-dock"><div class="rq-sug" id="rqSug"></div>'+
-    '<form class="rq-in" id="rqF" autocomplete="off"><input id="rqQ" type="text" maxlength="300" enterkeyhint="send" aria-label="Escribe tu pregunta" placeholder="Pregúntale algo a Rumbo…"><button type="submit" aria-label="Enviar" id="rqSend" disabled>'+ico("next")+'</button></form>'+
+   '<div class="rq-dock"><div class="rq-acts"><button type="button" class="rq-hb" id="rqTemas">'+ico("book")+'<span>Temas</span></button><button type="button" class="rq-hb is-ic" id="rqNew" aria-label="Empezar otra plática">'+ico("refresh")+'</button></div><div class="rq-sug" id="rqSug"></div>'+
+    '<form class="rq-in" id="rqF" autocomplete="off"><input id="rqQ" type="text" maxlength="300" enterkeyhint="send" aria-label="Escribe tu pregunta" placeholder="'+(innerWidth<600?'Pregúntale algo…':'Pregúntale algo a Rumbo…')+'"><button type="submit" aria-label="Enviar" id="rqSend" disabled>'+ico("next")+'</button></form>'+
     '<p class="rq-aviso">Las decisiones importantes platícalas también con tu orientador.</p></div></div></div>';
- rqLimbs(v.querySelector(".rq-rb .rb"));var log=v.querySelector("#rqLog"),Q=v.querySelector("#rqQ"),SB=v.querySelector("#rqSend");
+ rqLimbs(v.querySelector(".rq-rb .rb"));/* v189: la barra para escribir va junto a Rumbo; la plática deja libre lo que mide la barra (cambia con las sugerencias) */(function(){var st=v.querySelector(".rq-stage"),dk=v.querySelector(".rq-dock");if(!st||!dk)return;var m=function(){st.style.setProperty("--dockh",dk.offsetHeight+"px")};m();if(window.ResizeObserver)new ResizeObserver(m).observe(dk)})();var log=v.querySelector("#rqLog"),Q=v.querySelector("#rqQ"),SB=v.querySelector("#rqSend");
  function sug(){var el=v.querySelector("#rqSug");el.innerHTML=rqSug().map(function(i){return '<button type="button" class="rq-chip" data-i="'+i+'">'+esc(PQ[i].q)+'</button>'}).join("")}
  function down(sm){requestAnimationFrame(function(){/* v178: si la respuesta no cabe, se muestra desde su principio (no se corta arriba); si cabe, al fondo */
   var last=log.__from&&log.__from.isConnected?log.__from:log.lastElementChild,top=log.scrollHeight;if(last&&log.scrollHeight-last.offsetTop>log.clientHeight-10){var pt=parseFloat(getComputedStyle(log).paddingTop)||0;top=Math.max(0,last.offsetTop-pt+4)}

@@ -314,3 +314,25 @@
 #v-rumbo .rq-stage .rq-dock{background:none!important}
 #v-rumbo .rq-stage .rq-aviso{text-shadow:0 1px 0 rgba(255,255,255,.6)}
 @media (prefers-color-scheme:dark){#v-rumbo .rq-stage .rq-aviso{text-shadow:0 1px 2px rgba(0,0,0,.6);color:rgba(246,239,226,.75)}}
+/* v189: Rumbo abajo a la izquierda y, a su lado, la barra para escribir con Temas y «otra plática» justo encima.
+   Así la plática gana todo el alto que antes ocupaban Rumbo y la barra uno encima de otro. */
+#v-rumbo .rq-stage{--rbD:138px;--dkL:calc(var(--sal) + 124px)}
+#v-rumbo .rq-stage .rq-rb{--rbw:var(--rbD)!important;left:calc(var(--sal) - 8px)!important;bottom:-2px!important}
+#v-rumbo .rq-stage .rq-dock{position:absolute;z-index:3;left:var(--dkL);right:calc(10px + var(--sar));bottom:calc(92px + var(--sab));padding:0;margin:0;width:auto;max-width:none}
+#v-rumbo .rq-stage .rq-log{bottom:calc(var(--dockh,170px) - 2px)!important;padding-left:12px!important;padding-right:12px!important;--rbw-l:0px}
+#v-rumbo .rq-stage .rq-log>.rq-m.is-r:last-child::before{left:34px}
+.rq-acts{display:flex;gap:8px;justify-content:flex-end;margin:0 0 6px}
+#v-rumbo .rq-acts .rq-hb{box-shadow:0 3px 10px -5px rgba(20,50,63,.35),0 1px 0 var(--c-line)}
+#v-rumbo .rq-stage .rq-sug{margin-bottom:6px}
+#v-rumbo .rq-stage .rq-aviso{font-size:11px;line-height:1.25;margin-top:4px;text-align:left}
+#v-rumbo .rq-hb:not(.is-ic){padding:0 12px!important;width:auto!important}
+#v-rumbo .rq-hb:not(.is-ic) span{position:static!important;width:auto!important;height:auto!important;clip:auto!important}
+@media (min-width:1024px),(max-height:480px) and (orientation:landscape){
+ #v-rumbo .rq-stage{--rbD:250px;--dkL:calc(118px + var(--sal) + 240px)}
+ #v-rumbo .rq-stage .rq-rb{left:calc(108px + var(--sal))!important}
+ #v-rumbo .rq-stage .rq-dock{bottom:calc(14px + var(--sab));right:calc(24px + var(--sar));max-width:860px}
+ #v-rumbo .rq-stage .rq-log{padding-left:calc(var(--dkL) - 118px - var(--sal))!important}
+ #v-rumbo .rq-stage .rq-log>.rq-m.is-r:last-child::before{left:-9px}
+}
+#v-rumbo .rq-stage .rq-rb{left:-8px!important}
+.rq-acts{justify-content:flex-start}
