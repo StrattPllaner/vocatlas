@@ -1083,3 +1083,18 @@ img.sy-sp.sy-off{animation-play-state:paused}
  .nx2-path{margin:10px 0 2px}
  .nx2-go{min-height:50px;margin-top:8px}
 }
+
+/* v179: el camarote con el estilo del cuarto de la plática: pared cálida con paneles y lambrín, duela con perspectiva,
+   luz que entra de lado, tapete de anillos verdes y el puf de Rumbo atrás, junto a los muebles */
+.cb{--wall:#F6EBD8;--wall2:#EEDCC0;
+ background:linear-gradient(180deg,transparent 0 calc(100% - 210px),rgba(220,197,160,.0) calc(100% - 210px)),
+  repeating-linear-gradient(90deg,transparent 0 118px,rgba(217,194,156,.35) 118px 121px),linear-gradient(180deg,var(--wall),var(--wall2))}
+.cb-room::before{content:"";position:absolute;left:-60vw;right:-60vw;top:48%;height:24%;z-index:-2;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(217,194,156,.7) 58px 61px),rgba(233,214,182,.6);border-top:5px solid #DCC5A0}
+.cb-floor{background:none;overflow:hidden}
+.cb-floor::before{display:none}
+.cb-floor svg{position:absolute;inset:0;width:100%;height:100%}
+.cb-beam{position:absolute;left:-30%;top:10%;width:90%;bottom:-20px;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,246,221,.55),rgba(255,246,221,0) 60%);clip-path:polygon(18% 0,42% 0,100% 100%,30% 100%);opacity:.7}
+.cb-rug{background:radial-gradient(closest-side,#A6CDB6 0 58%,#8DBCA1 59% 70%,#A6CDB6 71% 82%,#B9D9C6 83% 90%,#A6CDB6 91%)}
+.cb-pouf{position:absolute;left:70%;width:27%;top:72%;z-index:3;pointer-events:none;filter:saturate(.95)}
+.cb-sea{background:linear-gradient(180deg,#A9DCF4 0 55%,#3C86B6 55%)}
+@media (prefers-color-scheme:dark){.cb{--wall:#3A3329;--wall2:#30291F}.cb-room::before{background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.18) 58px 61px),rgba(0,0,0,.12);border-top-color:#2a241c}.cb-floor svg,.cb-pouf,.cb-rug{filter:brightness(.55) saturate(.8)}.cb-beam{opacity:.15}}
